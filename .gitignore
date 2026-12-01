@@ -207,3 +207,8 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 .aider*
+
+# 本项目工作区临时/生成物（不纳入版本控制）
+.screenshots/
+.trae-html-share-packages/
+study/_tmp/

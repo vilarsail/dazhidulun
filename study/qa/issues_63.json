@@ -1,0 +1,8 @@
+{
+  "static:para:20": {
+    "type": "STATIC-DISPUTE",
+    "problem": "确定性检查将短段「【论议】」判为 SHORT-PARA 需裁定；该段仅是论议部分的节标题（与【经文】同类的结构标记），其后的论议正文（段21-45）均已覆盖（missing_paras 为空），不构成内容缺失或品题变体问题。",
+    "suggestion": "无需修改页面；建议在确定性检查中把『【经文】【论议】【论释】』类节标题标记排除出 SHORT-PARA 覆盖检查。",
+    "evidence": "packet_63 static.short_missing 仅含「【论议】」四字标记；missing_paras 为空，正文段21-45 全部命中。"
+  }
+}

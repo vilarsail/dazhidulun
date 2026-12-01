@@ -1,0 +1,32 @@
+[
+ {
+  "id": "para:2",
+  "verdict": "rejected",
+  "change": "卷头品题行为编辑版式行（《大智度论》解释《无生品》第二十六（第五十三卷）），页面首 caption「大智度论释无生品①第二十六(卷五十三)圣者龙树造后秦龟兹国三藏鸠摩罗什译」已完整覆盖品名＋品次＋造译者信息，仅书名号/引号版式差异，属品题变体（fixlog_1 para:20 先例）",
+  "evidence": "53.html captions 首项"
+ },
+ {
+  "id": "para:214",
+  "verdict": "rejected",
+  "change": "卷尾白话对照行（源文「《大智度论》第五十三卷」为「大智度论卷第五十53」的白话对照）——卷题信息已由页面卷尾 caption 呈现，白话对照属编辑自由，无需逐字呈现",
+  "evidence": "53.html captions 末项"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "build_53.py 卷尾 caption「—— 卷第五十53 终 ——」补「大智度论」前缀为「—— 大智度论卷第五十53 终 ——」，使源文卷题逐字命中（MISSING-CAPTION 为确定性 CONFIRMED 项，须清零；改动一处、语义等同，兼顾 STATIC-DISPUTE 两种立场）",
+  "evidence": "static 复检 caption:1 消失，captions 末项已含「大智度论卷第五十53」"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "STATIC-DISPUTE：以补前缀方式解决——检查器要求逐字命中并未错判，页面 caption 变体补全前缀后双方兼容；比改检查匹配逻辑改动更小（仅本卷 build 一行）",
+  "evidence": "apply_fix GATE PASS，确定性残留无"
+ },
+ {
+  "id": "round:7",
+  "verdict": "applied",
+  "change": "裁定为真张冠李戴，但根因在链锚不在回合领读：CHAIN 25「经·说法人中最在上」锚点「尔时，舍利弗语须菩提：“须菩提」前缀同时命中前文「乐说无生法」块（split/53.md L211）与「说法人中最在上」块（L263），find() 取首者致领读/轨错挂到前者块、且该块落在得道之辩回合 6 容器内。修复：build_53.py 锚点收窄为「…：“须菩提于说法人中」（唯一命中 L263）。回合 6 自身领读「答：非生生非不生生…」本就正确，未改",
+  "evidence": "53.html 复检：ch-25 现锚于「尔时，舍利弗语须菩提：“须菩提于说法人中，应最在上…」块，领读与所锚原文相符；轨/锚 40/40 不变；回合数 9 不变"
+ }
+]

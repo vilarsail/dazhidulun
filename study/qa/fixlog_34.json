@@ -1,0 +1,50 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注，EDITORIAL 类）；页面以原品题/卷题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "本次已补卷首品题 caption「大智度论释初品中见一切佛世界义第五十一之余(卷三十四)」"
+  },
+  {
+    "id": "para:3",
+    "verdict": "applied",
+    "change": "build_34.py main() INTRO 后新增卷首三行 caption（品题·圣者龙树造·译者）",
+    "evidence": "34.html caption 现含「圣者龙树造」「后秦龟兹国三藏鸠摩罗什译」"
+  },
+  {
+    "id": "para:230",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注，EDITORIAL 类）；页面以原品题/卷题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释初品中信持无三毒义第五十二」已呈现卷中换题"
+  },
+  {
+    "id": "para:330",
+    "verdict": "rejected",
+    "change": "该段为卷末「大智度论卷第N完」白话编译语；页面以「—— 大智度论卷第N 终 ——」caption 变体覆盖（本次已补「大智度论」前缀使品题对照命中），非正文缺失",
+    "evidence": "build_34.py volend caption 已改为「—— 大智度论卷第三十四 终 ——」"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_34.py 补渲染卷首品题块",
+    "evidence": "caption 命中"
+  },
+  {
+    "id": "caption:2",
+    "verdict": "applied",
+    "change": "build_34.py volend caption 补「大智度论」前缀",
+    "evidence": "apply_fix GATE PASS"
+  },
+  {
+    "id": "qcard:19",
+    "verdict": "applied",
+    "change": "build_34.py NANnan 增「问曰：有人生值佛世」（chain48/qcard19），问卡显示由「问」改「问难」，与 rail「难：生值佛世或堕地狱，云何闻名得度」及同卷 qcard20/21 一致；链数/轨数/回合数不变",
+    "evidence": "split/34.md:563 引提婆达等堕狱实例反难「闻名得度」，确为问难；34.html ch-48 现渲染「问难」"
+  },
+  {
+    "id": "preview",
+    "verdict": "applied",
+    "change": "build_34.py OUTRO 预告「释 报应品 第二之余」→「释 报应品 第二」，引文「诸法一相，所谓无相」→「菩萨但有字，不见故不着」",
+    "evidence": "split/35.md 全文无「诸法一相」；品题为「释报应品第二(卷三十五)」无之余；习相应品主旨见 split/35.md:423「菩萨但有字…不见故不着」"
+  }
+]

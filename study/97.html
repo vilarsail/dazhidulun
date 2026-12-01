@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大智度论 · 卷九十七 · 对话流剧场</title>
+<style>
+/* ============ 大智度论·卷九十七：纸面排印风 ============
+   底色近纸，正文以字排为主；声部以左侧章型小签区分，
+   大色块仅保留给「问」（极浅水痕），其余尽量素纸。 */
+:root{
+  --paper:#f8f4ea; --paper2:#f1ebdc; --card:#fdfaf2;
+  --ink:#26221c; --ink2:#7d7362; --line:#ded4bf; --line2:#ece4d2;
+  --cinnabar:#a63a28;            /* 朱：路标与答签 */
+  --indigo:#3d5062;              /* 靛：问 */
+  --plum:#5a4c68;                /* 紫：偈与回合 */
+  --moss:#57683f;                /* 苔：缘（故事） */
+  --bronze:#7d6428;              /* 铜：经文 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  background:var(--paper);color:var(--ink);line-height:1.95;font-size:16.5px}
+::selection{background:#ead9ac}
+a{color:var(--cinnabar)}
+#pbar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--cinnabar);z-index:99}
+
+/* ---- 扉页 ---- */
+header.mast{max-width:1080px;margin:0 auto;padding:56px 20px 26px;text-align:center}
+.mast .m-kick{font-size:.82rem;letter-spacing:.45em;color:var(--ink2);margin-bottom:18px}
+.mast h1{font-size:1.95rem;font-weight:600;letter-spacing:.22em;display:inline-block;position:relative}
+.mast h1 .vol{font-size:1rem;letter-spacing:.2em;color:var(--cinnabar);margin-left:16px;vertical-align:4px}
+.mast .seal{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  background:var(--cinnabar);color:#f8f4ea;border-radius:6px;font-size:.82rem;line-height:1.25;
+  letter-spacing:.1em;vertical-align:middle;margin-left:22px;transform:rotate(3deg);
+  box-shadow:1px 2px 0 rgba(90,40,20,.25)}
+.mast .m-sub{margin-top:14px;font-size:.92rem;color:var(--ink2);letter-spacing:.06em}
+.mast .m-rule{max-width:520px;margin:26px auto 0;border-top:1px solid var(--ink);position:relative}
+.mast .m-rule::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--line)}
+
+/* ---- 工具栏 ---- */
+.hbar{position:sticky;top:0;z-index:60;background:rgba(248,244,234,.94);backdrop-filter:blur(5px);
+  border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px;
+  padding:7px 16px;font-size:.82rem;color:var(--ink2)}
+.hbar .sp{flex:1}
+.hbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 15px;
+  font-size:.82rem;color:var(--ink2);cursor:pointer;font-family:inherit;letter-spacing:.05em}
+.hbtn.on{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+#ol-btn{display:none}
+
+/* ---- 百卷地图：细签条 ---- */
+.mapwrap{max-width:1080px;margin:22px auto 0;padding:0 20px}
+.map-head{font-size:.85rem;color:var(--ink2);letter-spacing:.08em;margin-bottom:8px}
+.map-head b{color:var(--cinnabar)}
+.ticks{display:flex;flex-wrap:wrap;gap:2px;align-items:flex-end}
+.tk{width:8px;height:20px;border-radius:2px;display:block;cursor:default}
+.tk.z0{background:#a63a28}.tk.z1{background:#3d5062}.tk.z2{background:#57683f}.tk.z3{background:#7d6428
+  ;opacity:.85}
+.tk.z1,.tk.z2{opacity:.55}
+.tk.here{background:var(--cinnabar);height:30px;width:12px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.tk.on{background:var(--cinnabar);height:30px;width:12px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--ink2);margin-top:8px}
+.map-legend .lg{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.lg.z0{background:#a63a28}.lg.z1{background:#3d5062}.lg.z2{background:#57683f}.lg.z3{background:#7d6428}
+
+/* ---- 布局 ---- */
+.layout{max-width:1080px;margin:0 auto;padding:0 20px 60px;display:flex;gap:34px;align-items:flex-start}
+main{flex:1;min-width:0;max-width:660px}
+
+/* ---- 入门层 ---- */
+details.intro{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);
+  margin:26px 0 6px;background:transparent}
+details.intro summary{cursor:pointer;padding:13px 2px;font-size:.95rem;letter-spacing:.12em;color:var(--ink)}
+details.intro summary span{float:right;font-size:.74rem;color:var(--ink2);letter-spacing:.05em}
+.intro-bd{padding:2px 2px 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.icard{font-size:.94rem;line-height:1.95;color:#4b4437}
+.icard h3{font-size:.98rem;color:var(--cinnabar);margin-bottom:5px;letter-spacing:.1em}
+.icard p{margin:0}
+.fu-demo{color:var(--cinnabar);font-weight:700}
+.vlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;margin-bottom:4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
+.sw-q{background:var(--indigo)}.sw-a{background:var(--cinnabar)}.sw-lun{background:#9a8f7c}
+.sw-verse{background:var(--plum)}.sw-story{background:var(--moss)}.sw-cue{background:#b3a6c4}
+.term-demo{color:var(--cinnabar);border:1px solid var(--cinnabar);border-radius:50%;padding:0 3px;font-size:.7rem}
+
+/* ---- 章节 ---- */
+section.chapter{margin-top:58px}
+.ch-head{display:flex;align-items:baseline;gap:14px;padding-bottom:9px;margin-bottom:16px;
+  border-bottom:1px solid var(--ink);position:relative}
+.ch-head::after{content:"";position:absolute;left:0;right:0;bottom:2px;border-bottom:1px solid var(--line)}
+.ch-head .num{font-size:.92rem;color:var(--cinnabar);letter-spacing:.1em}
+.ch-head h2{font-size:1.16rem;font-weight:600;letter-spacing:.08em}
+.ch-head .meta{margin-left:auto;font-size:.8rem;color:var(--ink2);white-space:nowrap;letter-spacing:.05em}
+.lead{color:var(--ink2);font-size:.95rem;margin-bottom:20px}
+.caption{text-align:center;color:var(--ink2);font-size:.92rem;margin:12px 0;letter-spacing:.12em}
+.chain-note{text-align:center;color:var(--ink2);font-size:.85rem;letter-spacing:.25em;margin:20px 0 14px}
+.lemma-card{border:1px solid var(--bronze);outline:1px solid var(--bronze);outline-offset:3px;
+  background:var(--card);padding:20px 24px;margin:22px 8px;text-align:center}
+.lemma-card .lk{display:inline-block;color:var(--bronze);font-size:.74rem;letter-spacing:.4em;
+  border:1px solid var(--bronze);padding:1px 8px 1px 12px;margin-bottom:10px}
+.lemma-card .orig{font-size:1.2rem;font-weight:700;letter-spacing:.2em}
+.lemma-card .trans{font-size:.92rem;color:var(--ink2);margin-top:6px}
+/* 经→论交替（逐段注释型卷） */
+.divider{display:flex;align-items:center;gap:12px;margin:26px 0 12px;font-size:.76rem;letter-spacing:.28em}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.divider span{padding:1px 10px 1px 14px;border-radius:999px;border:1px solid}
+.divider.d-jing span{color:var(--bronze);border-color:var(--bronze)}
+.divider.d-lun span{color:var(--cinnabar);border-color:var(--cinnabar)}
+.v-jing .who{background:var(--bronze);color:#fdfaf2}
+.v-jing{background:#f6f1df;border-left:2px solid var(--bronze);padding-left:13px}
+.qcard.nan{border-top-style:dashed}
+.qcard.nan .qk{letter-spacing:.12em}
+.bigq{border:1px solid var(--indigo);border-top:3px solid var(--indigo);background:var(--card);
+  padding:22px 24px 18px;margin:4px 0 20px;position:relative}
+.bigq .bq-tag{position:absolute;top:-13px;left:16px;background:var(--indigo);color:#f8f4ea;
+  border-radius:3px;padding:1px 13px;font-size:.8rem;letter-spacing:.3em}
+.bigq p{font-size:1.02rem;font-weight:600;color:var(--indigo)}
+.bigq .trans{font-size:.92rem;font-weight:400;color:var(--ink2);margin-top:8px}
+/* ---- 小问卡：与大问卡同族的细粒度问题卡 ---- */
+.qcard{border:1px solid var(--indigo);border-top:2.5px solid var(--indigo);background:var(--card);
+  padding:13px 18px 12px;margin:10px 0 12px;position:relative}
+.qcard .qk{position:absolute;top:-11px;left:14px;background:var(--indigo);color:#f8f4ea;
+  border-radius:3px;padding:0 11px;font-size:.78rem;letter-spacing:.25em}
+.qcard .orig{color:var(--indigo)}
+.qcard.has-trans .orig{cursor:pointer}
+.qcard.has-trans .orig::after{content:"译";display:inline-block;margin-left:9px;font-size:.66rem;
+  color:#b6ab96;border:1px solid var(--line);border-radius:50%;width:16px;height:16px;
+  line-height:15px;text-align:center;vertical-align:3px}
+.qcard .trans{display:none;margin-top:7px;padding:8px 14px;background:var(--paper2);
+  border-left:2px solid #c4b48c;font-size:.93rem;color:#554c40;line-height:1.85;white-space:pre-line}
+body.show-trans .qcard .trans,.qcard.open .trans{display:block}
+
+.subsec{margin-top:38px}
+.sub-head{display:inline-block;font-size:1.05rem;letter-spacing:.15em;color:var(--ink);
+  border-bottom:2px solid var(--cinnabar);padding-bottom:2px;margin-bottom:10px}
+.subsec .lead{margin-top:6px}
+
+/* ---- 领读注 ---- */
+.leadnote{font-size:.93rem;line-height:1.75;color:#6a6152;margin:0 0 4px;padding-left:10px;
+  border-left:2px solid var(--cinnabar)}
+.leadnote::before{content:"领读 · ";color:var(--cinnabar);letter-spacing:.08em}
+
+/* ---- 段落（声部）：章型边签 + 素纸 ---- */
+.seg{position:relative;display:flex;gap:11px;padding:11px 4px 11px 0;margin:6px 0;border-radius:2px}
+.seg .who{flex-shrink:0;width:22px;height:22px;margin-top:7px;border-radius:3px;font-size:.74rem;
+  display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.seg .bd{flex:1;min-width:0}
+.seg .orig{white-space:pre-wrap}
+.seg.has-trans .orig{cursor:pointer}
+.seg.has-trans .orig::after{content:"译";display:inline-block;margin-left:9px;font-size:.66rem;
+  color:#b6ab96;border:1px solid var(--line);border-radius:50%;width:16px;height:16px;
+  line-height:15px;text-align:center;vertical-align:3px}
+.seg .trans{display:none;margin-top:7px;padding:8px 14px;background:var(--paper2);
+  border-left:2px solid #c4b48c;font-size:.93rem;color:#554c40;line-height:1.85;white-space:pre-line}
+body.show-trans .seg .trans{display:block}
+.seg.open .trans{display:block}
+
+.v-a .who{background:var(--cinnabar);color:#f8f4ea}
+.v-a{border-left:2px solid #d9a79b;padding-left:13px}
+.v-lun .who{background:#9a8f7c;color:#fdfaf2}
+.v-lun{padding-left:32px}
+.v-q{background:#eef1f4;border-left:2px solid var(--indigo);padding-left:13px}
+.v-q .who{background:var(--indigo);color:#f8f4ea}
+.v-q.nan .who{width:auto;padding:0 4px;font-size:.66rem;letter-spacing:.02em}
+.v-q .orig{color:#2e3c49}
+.v-q.nan{border-left-style:dashed}
+.v-story{background:#f2f0e2;border-left:2px solid var(--moss);padding-left:13px}
+.v-story .who{background:var(--moss);color:#f8f4ea}
+.v-cue{padding:2px 0 2px 34px;display:block}
+.v-cue .who{display:none}
+.v-cue .orig{color:#8b7ca0;font-size:.95rem;letter-spacing:.12em;text-align:center}
+.v-verse{display:block;padding:18px 8px;text-align:center}
+.v-verse .who{display:none}
+.v-verse .orig{color:var(--plum);font-size:1em;line-height:2.05;letter-spacing:.12em;font-weight:600;white-space:normal}
+.v-verse .trans{text-align:center}
+
+.mk{font-weight:700}
+.v-q .mk-q{color:#26333f}
+.v-a .mk-a,.v-lun .mk-a{color:var(--cinnabar)}
+.fu{color:var(--cinnabar);font-weight:700}
+.signpost{display:inline-block;background:#efe8d3;border:1px solid var(--line);color:var(--bronze);
+  border-radius:3px;padding:0 7px;margin:0 2px;font-size:.92em;letter-spacing:.06em}
+
+/* 因缘轨 */
+.rail{position:absolute;left:-13px;top:13px;z-index:2}
+.rail i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;font-style:normal;
+  border-radius:50%;border:1.5px solid var(--cinnabar);color:var(--cinnabar);font-size:.78rem;font-weight:700;
+  background:var(--paper)}
+.rail.on i{background:var(--cinnabar);color:#f8f4ea}
+.rail.on::after{content:"";position:absolute;left:11px;bottom:-8px;width:2px;height:8px;background:var(--cinnabar)}
+
+/* ---- 回合 ---- */
+.round{margin:18px 0 18px 6px;border-left:2px solid #cfc3d6;padding-left:18px}
+.rtag{font-size:.92rem;line-height:1.75;margin-bottom:4px}
+.rtag .rg{color:#f8f4ea;background:var(--plum);border-radius:3px;padding:1px 9px;margin-right:8px;letter-spacing:.1em;font-size:.85rem}
+.rtag .rl{color:var(--plum);letter-spacing:.04em}
+.rtag .rn{display:block;font-style:normal;color:#6a6152;font-size:.93rem}
+.rtag .rn::before{content:"— ";color:var(--plum)}
+
+/* ---- 读毕 ---- */
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:18px 0}
+.fn-card{border:1px solid var(--line);background:var(--card);padding:16px 18px;cursor:pointer;position:relative}
+.fn-card:hover{border-color:var(--cinnabar)}
+.fn-card .cn{font-size:1rem;font-weight:700;color:var(--cinnabar);letter-spacing:.04em}
+.fn-card .sub{font-size:.8rem;color:var(--ink2);margin-top:3px}
+.fn-card .tap{position:absolute;right:12px;bottom:9px;font-size:.68rem;color:#b6ab96}
+.fn-card .back{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;
+  font-size:.93rem;color:#4b4437;line-height:1.9}
+.fn-card.open .back{display:block}
+.quiz{border:1px solid var(--line);background:var(--card);padding:20px 22px;margin:20px 0}
+.quiz h3{font-size:.98rem;color:var(--ink);letter-spacing:.12em;margin-bottom:10px}
+.qz{padding:11px 14px;border-bottom:1px dashed var(--line);cursor:pointer;font-size:.94rem}
+.qz:last-child{border-bottom:none}
+.qz b{color:var(--cinnabar);margin-right:10px;letter-spacing:.1em}
+.qz .ans{margin-top:8px;font-size:.93rem;color:var(--moss);border-top:1px dashed var(--line);padding-top:8px;line-height:1.9}
+.nextv{border:1px solid var(--line);border-left:3px solid var(--indigo);padding:15px 20px;font-size:.93rem;background:var(--card)}
+
+/* ---- 侧栏 ---- */
+.outline{position:sticky;top:46px;width:252px;flex-shrink:0;font-size:.87rem;
+  max-height:calc(100vh - 64px);overflow:auto;padding:4px 0}
+.ol-head{font-weight:700;letter-spacing:.3em;padding:0 8px 8px;margin-bottom:6px;
+  border-bottom:1px solid var(--ink)}
+.outline a{display:block;color:var(--ink2);text-decoration:none;padding:3.5px 8px;line-height:1.55}
+.outline a:hover{color:var(--cinnabar)}
+.outline a.ol-sub{padding-left:22px;font-size:.85rem}
+.outline a.ol-ch{padding-left:22px;font-size:.85rem;color:#9a8f7c}
+.outline a.act{color:var(--cinnabar)}
+.outline a.act::before{content:"▪ ";color:var(--cinnabar)}
+
+/* 术语弹卡 */
+#tpop{display:none;position:absolute;z-index:80;max-width:270px;background:var(--card);
+  border:1px solid var(--ink);border-top:2px solid var(--cinnabar);color:#3c352a;
+  padding:10px 14px;font-size:.9rem;line-height:1.75;box-shadow:3px 4px 0 rgba(60,50,30,.12)}
+#tpop b{color:var(--cinnabar);display:block;margin-bottom:3px;letter-spacing:.05em}
+.term{color:var(--cinnabar);cursor:pointer;font-weight:700;margin-left:1px}
+.credits{text-align:center;color:#b6ab96;font-size:.8rem;padding:34px 10px;letter-spacing:.05em}
+
+/* ---- 响应式 ---- */
+@media (max-width:880px){
+  .layout{display:block}
+  #ol-btn{display:inline-block}
+  .outline{display:none;position:fixed;left:12px;right:12px;top:54px;bottom:12px;z-index:70;
+    max-height:none;width:auto;background:var(--paper);border:1px solid var(--line);padding:12px}
+  .outline.show{display:block}
+  .intro-bd{grid-template-columns:1fr}
+  .ch-head .meta{display:none}
+  .rail{left:-4px}
+  body{font-size:16px}
+  .mast h1{font-size:1.8rem;letter-spacing:.18em}
+}
+.caption .ctrans{display:block;font-size:12px;opacity:.6;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<header class="mast">
+  <div class="m-kick">圣者龙树造 · 后秦龟兹国三藏鸠摩罗什译</div>
+  <h1>大智度论<span class="vol">卷第九十七</span><span class="seal">对话<br>剧场</span></h1>
+  <div class="m-sub">萨陀波仑品(余) — 啼哭七日 — 空中佛现 — 众香城 — 昙无竭 — 毒箭之喻 — 五十三昧门</div>
+  <div class="m-rule"></div>
+</header>
+<div class="hbar">
+  <button class="hbtn" id="btn-trans">白话对照</button>
+  <button class="hbtn" id="ol-btn">本卷骨架</button>
+  <span class="sp"></span>
+  <span style="letter-spacing:.03em">术语角标可点击 · 段末「译」可展开</span>
+</div>
+<div class="layout">
+<main>
+<div class="mapwrap">
+  <div class="map-head">《大智度论》百卷 · 你在这里 → <b>卷九十七</b>（萨陀波仑品之余）</div>
+  <div class="ticks"><i class="tk z0" title="卷1 · 序·缘起义"></i><i class="tk z1" title="卷2 · 如是我闻总说"></i><i class="tk z1" title="卷3 · 住王舍城"></i><i class="tk z1" title="卷4 · 菩萨义"></i><i class="tk z1" title="卷5 · 摩诃萨埵"></i><i class="tk z1" title="卷6 · 十喻"></i><i class="tk z1" title="卷7 · 佛土愿"></i><i class="tk z1" title="卷8 · 放光"></i><i class="tk z1" title="卷9 · 放光(余)"></i><i class="tk z1" title="卷10 · 十方菩萨来"></i><i class="tk z1" title="卷11 · 舍利弗因缘"></i><i class="tk z1" title="卷12 · 檀·法施(余)"></i><i class="tk z1" title="卷13 · 尸罗波罗蜜"></i><i class="tk z1" title="卷14 · 尸罗(余)"></i><i class="tk z1" title="卷15 · 羼提·忍辱"></i><i class="tk z1" title="卷16 · 毗梨耶·精进"></i><i class="tk z1" title="卷17 · 禅波罗蜜"></i><i class="tk z1" title="卷18 · 般若波罗蜜"></i><i class="tk z1" title="卷19 · 三十七品"></i><i class="tk z1" title="卷20 · 三十七品(余)"></i><i class="tk z1" title="卷21 · 八背舍"></i><i class="tk z1" title="卷22 · 八念(余)"></i><i class="tk z1" title="卷23 · 十想"></i><i class="tk z1" title="卷24 · 十力"></i><i class="tk z1" title="卷25 · 四无所畏"></i><i class="tk z1" title="卷26 · 十八不共法"></i><i class="tk z1" title="卷27 · 大慈大悲"></i><i class="tk z1" title="卷28 · 六神通"></i><i class="tk z1" title="卷29 · 布施随喜"></i><i class="tk z1" title="卷30 · 善根供养"></i><i class="tk z1" title="卷31 · 十八空"></i><i class="tk z1" title="卷32 · 四缘"></i><i class="tk z1" title="卷33 · 到彼岸"></i><i class="tk z1" title="卷34 · 见一切佛世界"></i><i class="tk z2" title="卷35 · 报应品"></i><i class="tk z2" title="卷36 · 习相应品"></i><i class="tk z2" title="卷37 · 习相应品(余)"></i><i class="tk z2" title="卷38 · 往生品(上)"></i><i class="tk z2" title="卷39 · 往生品(中)"></i><i class="tk z2" title="卷40 · 往生品(下)"></i><i class="tk z2" title="卷41 · 三假品"></i><i class="tk z2" title="卷42 · 集散品(上)"></i><i class="tk z2" title="卷43 · 集散品(下)"></i><i class="tk z2" title="卷44 · 幻人无作品"></i><i class="tk z2" title="卷45 · 摩诃萨品"></i><i class="tk z2" title="卷46 · 乘乘品"></i><i class="tk z2" title="卷47 · 摩诃衍品(余)"></i><i class="tk z2" title="卷48 · 四念处品"></i><i class="tk z2" title="卷49 · 发趣品"></i><i class="tk z2" title="卷50 · 发趣品(余)"></i><i class="tk z2" title="卷51 · 胜出品"></i><i class="tk z2" title="卷52 · 会宗品"></i><i class="tk z2" title="卷53 · 无生品"></i><i class="tk z2" title="卷54 · 天主品"></i><i class="tk z2" title="卷55 · 幻人听法品"></i><i class="tk z2" title="卷56 · 顾视品"></i><i class="tk z2" title="卷57 · 宝塔校量品"></i><i class="tk z2" title="卷58 · 劝受持品"></i><i class="tk z2" title="卷59 · 校量舍利品"></i><i class="tk z2" title="卷60 · 挍量法施品"></i><i class="tk z2" title="卷61 · 随喜回向品"></i><i class="tk z2" title="卷62 · 照明品"></i><i class="tk z2" title="卷63 · 信谤品(余)"></i><i class="tk z2" title="卷64 · 叹净品(余)"></i><i class="tk z2" title="卷65 · 无作实相品(余)"></i><i class="tk z2" title="卷66 · 叹信行品"></i><i class="tk z2" title="卷67 · 叹信行品(余)"></i><i class="tk z2" title="卷68 · 魔事品"></i><i class="tk z2" title="卷69 · 两不和合品(余)"></i><i class="tk z2" title="卷70 · 佛母品(余)"></i><i class="tk z3" title="卷71 · 大事起品"></i><i class="tk z3" title="卷72 · 大如品"></i><i class="tk z3" title="卷73 · 阿毗跋致品"></i><i class="tk z3" title="卷74 · 转不转品(余)"></i><i class="tk z3" title="卷75 · 灯喻品(余)"></i><i class="tk z3" title="卷76 · 学空不证品"></i><i class="tk z3" title="卷77 · 梦中不证品(余)"></i><i class="tk z3" title="卷78 · 愿乐品"></i><i class="tk z3" title="卷79 · 称扬品(余)"></i><i class="tk z3" title="卷80 · 无尽方便品"></i><i class="tk z3" title="卷81 · 六度品(余)"></i><i class="tk z3" title="卷82 · 大方便品"></i><i class="tk z3" title="卷83 · 大方便品(余)"></i><i class="tk z3" title="卷84 · 三慧品(余)"></i><i class="tk z3" title="卷85 · 道树品"></i><i class="tk z3" title="卷86 · 遍学品"></i><i class="tk z3" title="卷87 · 次第学品(余)"></i><i class="tk z3" title="卷88 · 六喻品"></i><i class="tk z3" title="卷89 · 四摄品(余)"></i><i class="tk z3" title="卷90 · 实际品"></i><i class="tk z3" title="卷91 · 照明品(余)"></i><i class="tk z3" title="卷92 · 净佛土品"></i><i class="tk z3" title="卷93 · 净佛土品(余)"></i><i class="tk z3" title="卷94 · 毕定品(余)"></i><i class="tk z3" title="卷95 · 七喻品"></i><i class="tk z3" title="卷96 · 涅槃如化品"></i><i class="tk z3 on" title="卷97 · 萨陀波仑品"></i><i class="tk z3" title="卷98 · 萨陀波仑品(余)"></i><i class="tk z3" title="卷99 · 昙无竭品"></i><i class="tk z3" title="卷100 · 昙无竭品(终)"></i></div>
+  <div class="map-legend"><span><i class="lg z0"></i>卷一 · 纲领</span><span><i class="lg z1"></i>卷2–34 · 初品：大乘义理大厦</span><span><i class="lg z2"></i>卷35–70 · 般若正说：逐品释</span><span><i class="lg z3"></i>卷71–100 · 深行与付嘱</span><span class="you"><i class="lg z3 here"></i>当前</span></div>
+</div><details class="intro" id="intro" open>
+<summary>入门层 · 先读我<span>零基础可读 · 有基础可跳过</span></summary>
+<div class="intro-bd">
+  <div class="icard">
+    <h3>这一卷讲什么？</h3>
+    <p>本卷是般若经卷末本生故事的正场：常啼菩萨受空中教东行，因未问去处而<b>啼哭七日七夜</b>；空中佛现身指示<b>众香城</b>——昙无竭菩萨五欲具足而日三时说般若。萨陀波仑念师如念拔毒箭，一念之顷<b>五十三昧门</b>现在前，即见十方诸佛。论释逐事设问，兼辨昙无竭是生身还是法性生身。</p>
+  </div>
+  <div class="icard">
+    <h3>怎么读「经论交替」？</h3>
+    <p>分隔条<span class="fu-demo">【经】</span>后是《摩诃般若波罗蜜经》原经文（青铜色「经」声部，本卷经文为纯叙事），<span class="fu-demo">【论】</span>后是龙树义疏，以<b>问曰／答曰</b>逐事求解。左侧<b>节点轨</b>标出全卷二十六重推进，紫签<b>回合</b>标出论中攻防。</p>
+  </div>
+  <div class="icard">
+    <h3>本卷主要声部</h3>
+    <p class="vlegend">
+      <span><i class="sw sw-q"></i>问 · 设问／问难</span><span><i class="sw sw-a"></i>答 · 论主作答</span>
+      <span><i class="sw sw-lun"></i>论 · 龙树释文</span><span><i class="sw sw-story"></i>经 · 般若原经</span>
+    </p>
+    <p>正文右侧的<sup class="term-demo">①</sup>术语角标可点击查看释义；点段落末的「译」字或顶部开关可展开<b>白话对照</b>。</p>
+  </div>
+  <div class="icard">
+    <h3>本卷建议路线（45–60 分钟）</h3>
+    <p>① 经一叙事通读：啼哭七日与空中佛现（15 分钟）→ ② 论一：丧子喻、佛现之辩与生身法身之辩（20 分钟）→ ③ 论二：五十三昧门选读性观、破无明、如金刚、见诸佛（15 分钟）。</p>
+  </div>
+</div>
+</details><section class="chapter" id="sec-0">
+<div class="ch-head"><span class="num">壹</span><h2>经一 · 受教东行：啼哭七日与空中佛现</h2><span class="meta">经 · 萨陀波仑品(余) · 约2千字</span></div>
+<p class="lead">纯叙事的一段经文：萨陀波仑受空中教东行，忽忆未问去处，如丧独子般啼哭七日七夜；空中佛现，指示五百由旬外的众香城——七宝城池如画，昙无竭菩萨宫舍在上，日三时说般若；萨陀波仑唯念见师如念拔毒箭，念师之顷五十三昧门现在前。</p><div class="caption">大智度论释萨陀波仑<sup class="term" data-t="萨陀波仑" data-g="菩萨名，意译&quot;常啼&quot;。因求法殷重、常悲泣啼哭得名，是般若经末尾所示&quot;不惜身命求般若&quot;的模范人物。本卷写其受空中声教后东行求师的经过。">①</sup>品第八十八之余(卷第九十七)<span class="ctrans">大智度论解释萨陀波仑品第八十八的剩余部分（卷第九十七）</span></div><div class="caption">龙树菩萨造<span class="ctrans">龙树菩萨所造</span></div><div class="caption">后秦龟兹国三藏鸠摩罗什译<span class="ctrans">后秦时期龟兹国的三藏法师鸠摩罗什翻译</span></div><div class="divider d-jing"><span>经文</span></div><div class="seg v-jing has-trans" id="ch-1"><span class="rail" title="节点 1/26 · 受教东行·住而不起"><i>1</i></span><span class="who">经</span><div class="bd"><div class="leadnote">受空中教东行，旋即自问：何处去？从谁闻？——住念般若，七日七夜不起。</div><p class="orig">“尔时，萨陀波仑菩萨受是空中教已，从是东行。不久，复作是念：‘我云何不问空中声<sup class="term" data-t="空中声" data-g="萨陀波仑在空闲处一心求般若时感得的空中音声，指其东行；因声灭而未及问去处，引出本卷七日忧愁、佛现身指点等情节。">②</sup>？我当何处去？去当远近？当从谁闻般若波罗蜜<sup class="term" data-t="般若波罗蜜" data-g="意译&quot;智慧到彼岸&quot;。论中称其&quot;于诸法中第一实，是十方诸佛真实法宝&quot;，本卷求闻、供养、说听皆围绕此。">③</sup>？’是时即住，啼哭忧愁；作是念：‘我住是中，过一日一夜，若二、三、四、五、六、七日七夜，不念疲极，乃至不念饥渴、寒热，不闻听受般若波罗蜜因缘，终不起也！’”</p><p class="trans">那时，萨陀波仑菩萨接受了空中的教导之后，就从那里向东走。不久，他又这样想：‘我为什么不问问空中的声音？我应当到哪里去？要走多远？应当从谁那里听闻般若波罗蜜？’这时他就停下来，哭泣忧愁；这样想：‘我停在这里，过一天一夜，或者两天、三天、四天、五天、六天、七天七夜，不觉得疲劳，乃至不觉得饥渴、寒冷炎热，如果听不到般若波罗蜜的因缘，终究不起来！’</p></div></div><div class="seg v-jing has-trans" id="ch-2"><span class="rail" title="节点 2/26 · 丧子之喻"><i>2</i></span><span class="who">经</span><div class="bd"><div class="leadnote">如人独子卒死唯怀懊恼不生余念——萨陀波仑亦无一异心，但念般若。</div><p class="orig">“须菩提！譬如人有一子卒死，忧愁苦毒，唯怀懊恼，不生余念。如是，须菩提！萨陀波仑菩萨尔时无有异心，但念：‘我何时当得闻般若波罗蜜？我云何不问空中声？我应何处去？去当远近？当从谁闻般若波罗蜜？’</p><p class="trans">须菩提！譬如有人只有一个儿子突然死了，忧愁痛苦，心中只有懊恼，不生起别的念头。像这样，须菩提！萨陀波仑菩萨那时没有别的心念，只想：‘我什么时候才能听闻般若波罗蜜？我为什么不问问空中的声音？我应当到哪里去？要走多远？应当从谁那里听闻般若波罗蜜？’</p></div></div><div class="seg v-jing has-trans" id="ch-3"><span class="rail" title="节点 3/26 · 空中佛现·指示众香城"><i>3</i></span><span class="who">经</span><div class="bd"><div class="leadnote">愁念时空中佛现身：过去诸佛求般若亦如是；东行五百由旬有众香城——七宝庄严如画。</div><p class="orig">“须菩提！萨陀波仑菩萨如是愁念时，空中有佛，语萨陀波仑菩萨言：‘善哉！善哉！善男子！过去诸佛行菩萨道时，求般若波罗蜜，亦如汝今日。善男子！汝以是勤精进爱乐法故，从是东行，去此五百由旬<sup class="term" data-t="由旬" data-g="古印度里程单位，一由旬约四十里（一说八十里）。文中众香城&quot;去此五百由旬&quot;。">④</sup>，有城名众香。其城七重，七宝<sup class="term" data-t="七宝" data-g="经中列举为黄金、白银、车磲、马瑙、珊瑚、琉璃、颇梨，用以庄严众香城与园池法座。">⑤</sup>庄严，台观栏楯，皆以七宝校饰；七宝之堑，七宝行树，周匝七重。其城纵广十二由旬丰乐安静，人民炽盛。五百市里，街巷相当，端严如画；桥津如地，宽博清净。七重城上，皆有七宝楼橹，宝树行列，以黄金、白银、车磲<sup class="term" data-t="车磲" data-g="即&quot;砗磲&quot;，海中大蛤之壳，白润如玉，七宝之一。">⑥</sup>、马瑙、珊瑚、琉璃、颇梨<sup class="term" data-t="颇梨" data-g="即玻璃，古指天然水晶一类莹澈之宝，七宝之一。">⑦</sup>、红色真珠以为枝叶。宝绳连绵，金为铃网，以覆城上，风吹铃声，其音和雅，娱乐众生；譬如巧作五乐，甚可悦喜。其城四边，流池清净，冷暖调适，中有诸船，七宝严饰；是诸众生宿业所致，乘此宝船娱乐游戏。诸池水中种种莲华：青、黄、赤、白，众杂好华，遍覆水上；是三千大千世界所有众华，皆在其中。其城四边，有五百园观，七宝庄严，甚可爱乐；一一园中，各有五百池，池各纵广十里，皆以七宝校成，杂色庄严。诸池水中亦有青、黄、赤、白莲华弥覆水上；其诸莲华大如车轮，青色青光，黄色黄光，赤色赤光，白色白光。诸池水中凫雁、鸳鸯，异类众鸟，音声相和。是诸园观，适无所属，是诸众生，宿业所致；长夜信乐深法，行般若波罗蜜因缘故，受是果报。</p><p class="trans">须菩提！萨陀波仑菩萨这样忧愁思念的时候，空中有佛，对萨陀波仑菩萨说：‘好啊！好啊！善男子！过去诸佛在行菩萨道时，寻求般若波罗蜜，也像你今天一样。善男子！你因为这样勤奋精进、爱乐佛法的缘故，从这里向东走，离这里五百由旬，有一座城名叫众香。这座城有七重城墙，用七宝庄严，楼台、栏杆，都用七宝装饰；七宝的壕沟，七宝的行道树，周围七重。这座城长宽十二由旬，丰足安乐、安静，人民众多。有五百条街市，街道巷子相对，端正庄严如同图画；桥梁渡口如同平地，宽广清净。七重城墙上面，都有七宝的楼橹，宝树排列成行，用黄金、白银、砗磲、玛瑙、珊瑚、琉璃、玻璃、红色珍珠作为枝叶。宝绳连绵不断，金制的铃网覆盖在城上，风吹动铃声，声音和谐雅致，使众生快乐；就像巧妙演奏的五种音乐，非常令人喜悦。这座城的四边，流动的水池清净，冷暖适中，池中有许多船，用七宝庄严装饰；这些众生由于宿世业力所感，乘坐这些宝船娱乐游戏。各个池水中有种种莲花：青色、黄色、红色、白色，各种美丽的花，普遍覆盖在水面上；这三千大千世界所有的花，都在其中。这座城的四边，有五百座园林，七宝庄严，非常可爱；每一座园林中，各有五百个水池，每个水池长宽十里，都用七宝构成，杂色庄严。各个池水中也有青、黄、赤、白莲花弥漫覆盖在水面上；那些莲花大如车轮，青色莲花发出青光，黄色莲花发出黄光，赤色莲花发出赤光，白色莲花发出白光。各个池水中有野鸭、大雁、鸳鸯，各种不同种类的鸟，声音相互应和。这些园林，没有特定的主人，这些众生，由于宿世业力所感；长久以来相信爱乐深法，修行般若波罗蜜的因缘，所以受到这样的果报。</p></div></div><div class="seg v-jing has-trans" id="ch-4"><span class="rail" title="节点 4/26 · 昙无竭宫·四园八池"><i>4</i></span><span class="who">经</span><div class="bd"><div class="leadnote">众香城大高台上昙无竭宫舍：常喜离忧华饰香饰四园，贤上欢喜安隐等八池。</div><p class="orig">“‘善男子！是众香城<sup class="term" data-t="众香城" data-g="萨陀波仑东行五百由旬所到的城，七宝庄严、丰乐安静，城中人民如郁单越人无有吾我，唯以昙无竭菩萨为王。">⑧</sup>中有大高台，昙无竭<sup class="term" data-t="昙无竭" data-g="菩萨名，梵语&quot;郁伽陀&quot;义为&quot;盛&quot;、&quot;达磨&quot;义为&quot;法&quot;，合称&quot;法盛&quot;。住众香城高台宫舍，日三时为大众说般若波罗蜜，是萨陀波仑世世的善知识。">⑨</sup>菩萨摩诃萨宫舍在上。其宫纵广一由旬，皆以七宝校成，杂色庄严，甚可喜乐。垣墙七重，皆亦七宝；七重栏楯，七宝楼阁宝。堑七重，皆亦七宝；周围深堑，七宝累成。七重行树，七宝枝叶，七重围绕。其宫舍中，有四种娱乐园：一名常喜，二名离忧，三名华饰，四名香饰。一一园中各有八池：一名贤，二名贤上，三名欢喜，四名喜上，五名安隐，六名多安隐，七名远离，八名阿鞞跋致<sup class="term" data-t="阿鞞跋致" data-g="意译&quot;不退转&quot;，菩萨阶位名；入此位则于佛道不再退失，能成就佛事。众香城八池之八即以此命名。">⑩</sup>。诸池四边，面各一宝，黄金、白银、琉璃、颇梨；玟㻁<sup class="term" data-t="玟㻁" data-g="宝石名，与黄金、白银、琉璃、颇梨并举，用以砌池底，其上再布金沙。">⑪</sup>为池底，其上布金沙。一一池侧有八梯陛，种种妙宝以为严饰；诸梯陛间，有阎浮檀金<sup class="term" data-t="阎浮檀金" data-g="出于阎浮河（&quot;阎浮提&quot;得名之河）的金，色泽最胜，佛典中常代指最上等金。">⑫</sup>芭蕉行树。一切池中种种莲华，青、黄、赤、白弥覆水上；诸池四边，生好华树，风吹诸华，堕池水中。其池成就八种功德，香若栴檀，色、味具足。</p><p class="trans">‘善男子！这座众香城中有大高台，昙无竭菩萨摩诃萨的宫殿就在上面。他的宫殿长宽一由旬，都用七宝构成，杂色庄严，非常令人欢喜。围墙七重，也都是七宝；七重栏杆，七宝楼阁。壕沟七重，也都是七宝；周围深壕，用七宝堆砌而成。七重行道树，七宝的枝叶，七重围绕。他的宫殿中，有四种娱乐园：第一个叫常喜，第二个叫离忧，第三个叫华饰，第四个叫香饰。每一个园中各有八个水池：第一个叫贤，第二个叫贤上，第三个叫欢喜，第四个叫喜上，第五个叫安隐，第六个叫多安隐，第七个叫远离，第八个叫阿鞞跋致。各个水池的四边，每一面各有一种宝物，黄金、白银、琉璃、玻璃；玫瑰色宝石作为池底，上面铺着金沙。每一个水池旁边有八道阶梯，用种种妙宝作为庄严装饰；各个阶梯之间，有阎浮檀金芭蕉行树。一切水池中有种种莲花，青、黄、赤、白，弥漫覆盖在水面上；各个水池的四边，生长着美丽的花树，风吹花朵，掉落在池水中。这些水池成就八种功德，香气如同栴檀，颜色、味道具足。</p></div></div><div class="seg v-jing has-trans" id="ch-5"><span class="rail" title="节点 5/26 · 婇女五欲·日三时说法"><i>5</i></span><span class="who">经</span><div class="bd"><div class="leadnote">昙无竭五欲具足共相娱乐，而日三时于大法座说般若——听受持诵书正观行者皆不退转。</div><p class="orig">“‘昙无竭菩萨与六万八千婇女<sup class="term" data-t="婇女" data-g="宫中侍奉歌舞的女子。昙无竭与六万八千婇女&quot;五欲具足，共相娱乐&quot;，是论中讨论其是生身还是化身问题时的重要线索。">⑬</sup>，五欲<sup class="term" data-t="五欲" data-g="色、声、香、味、触五种感官欲乐。论中说利根菩萨&quot;为摄众生故，受五欲而不失禅定&quot;，如人卧泥、还洗则如故。">⑭</sup>具足，共相娱乐；及城中男女俱入常喜等园、贤等池中，五欲具足，共相娱乐。善男子！昙无竭菩萨与诸婇女游戏娱乐已，日三时说般若波罗蜜。众香城内男女大小，于其城中多聚人处，敷大法座。其座四足，或以黄金、或以白银、或以琉璃、或以颇梨，敷以綩綖<sup class="term" data-t="綩綖" data-g="音wǎn yán，精细柔软的席垫褥子，敷设法座时铺于其上。">⑮</sup>，杂色茵褥，垂诸帏带；以妙白㲲<sup class="term" data-t="白㲲" data-g="㲲音dié，白细毛布；&quot;妙白㲲&quot;覆盖法座，是庄严法座的织物。">⑯</sup>而覆其上，散以种种杂妙花香；座高五里，张白珠帐。其池四边，散五色花，烧众名香，泽香涂地，供养恭敬般若波罗蜜故。</p><p class="trans">‘昙无竭菩萨与六万八千名宫女，五欲具足，一起娱乐；以及城中的男女都进入常喜等园林、贤等水池中，五欲具足，一起娱乐。善男子！昙无竭菩萨与宫女们游戏娱乐之后，每天三个时辰演说般若波罗蜜。众香城内的男女大小，在城中人多聚集的地方，铺设大法座。这个法座有四足，有的用黄金，有的用白银，有的用琉璃，有的用玻璃，铺上细软的垫子，杂色的褥子，垂挂着各种帷帐带子；用美妙的白色细棉布覆盖在上面，散布种种杂色美妙的花香；法座高五里，张开白色珍珠帐。水池的四边，散布五色花，烧各种名香，用香泽涂地，为了供养恭敬般若波罗蜜的缘故。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“‘昙无竭菩萨于此座上说般若波罗蜜；彼诸人众如是恭敬供养昙无竭，为闻般若波罗蜜故。于是大会百千万众，诸天、世人，一处和集：中有听者，中有受者，中有持者，中有诵者，中有书者，中有正观者，中有如说行者。当是时中，众生以是因缘故，皆不堕恶道，不退转于阿耨多罗三藐三菩提<sup class="term" data-t="阿耨多罗三藐三菩提" data-g="意译&quot;无上正等正觉&quot;，即佛所证的最高觉悟；菩萨求般若正为趣此。">⑰</sup>。</p><p class="trans">‘昙无竭菩萨在这个法座上演说般若波罗蜜；那些人众这样恭敬供养昙无竭，是为了听闻般若波罗蜜的缘故。在这个大会中，百千万大众，诸天、世人，聚集在一起：其中有听的人，有受持的人，有持守的人，有读诵的人，有书写的人，有正观的人，有如说修行的人。在那个时候，众生因为这个因缘，都不堕入恶道，不退转于阿耨多罗三藐三菩提。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“‘汝善男子！往趣昙无竭菩萨，当闻般若波罗蜜。善男子！昙无竭菩萨世世是汝善知识，能教汝阿耨多罗三藐三菩提，示、教、利、喜<sup class="term" data-t="示、教、利、喜" data-g="法师摄化众生的四种方式——示其是非善恶、教其修行方法、令得现后利益、令心得欢喜。空中声说昙无竭能以此教化萨陀波仑。">⑱</sup>。是昙无竭菩萨本求般若波罗蜜时，亦如汝今。汝去莫计昼夜，莫生障碍心，汝不久当得闻般若波罗蜜！’</p><p class="trans">‘你这位善男子！前往昙无竭菩萨那里，就会听闻般若波罗蜜。善男子！昙无竭菩萨生生世世是你的善知识，能教导你阿耨多罗三藐三菩提，为你开示、教导、利益、欢喜。这位昙无竭菩萨当初求般若波罗蜜的时候，也像你今天一样。你去吧，不要计较白天黑夜，不要生起障碍的心，你不久就会听闻般若波罗蜜！’</p></div></div><div class="seg v-jing has-trans" id="ch-6"><span class="rail" title="节点 6/26 · 毒箭之喻·唯念见师"><i>6</i></span><span class="who">经</span><div class="bd"><div class="leadnote">如人中毒箭更无余念，唯念良医拔箭——萨陀波仑唯愿见昙无竭，闻般若断诸有心。</div><p class="orig">“尔时，萨陀波仑菩萨摩诃萨欢喜心悦，作是念：‘我当何时得见是善男子，得闻般若波罗蜜？’须菩提！譬如有人为毒箭所中，更无余念，唯念：‘何时当得良医，拔出毒箭，除我此苦？’如是，须菩提！萨陀波仑菩萨摩诃萨更无余念，但作是愿：‘我何时当得见昙无竭菩萨，令我得闻般若波罗蜜？我闻是般若波罗蜜，断诸有心。’</p><p class="trans">那时，萨陀波仑菩萨摩诃萨心中欢喜愉悦，这样想：‘我什么时候才能见到这位善男子，听闻般若波罗蜜？’须菩提！譬如有人被毒箭射中，没有别的念头，只想：‘什么时候才能得到良医，拔出毒箭，除去我的痛苦？’像这样，须菩提！萨陀波仑菩萨摩诃萨没有别的念头，只发这样的愿：‘我什么时候才能见到昙无竭菩萨，让我听闻般若波罗蜜？我听闻这般若波罗蜜，就能断除一切有心。’</p></div></div><div class="seg v-jing has-trans" id="ch-7"><span class="rail" title="节点 7/26 · 念师得五十三昧"><i>7</i></span><span class="who">经</span><div class="bd"><div class="leadnote">住念昙无竭，一切法中得无碍知见，无量三昧门现在前——诸法性观乃至见诸佛五十三昧。</div><p class="orig">“是时，萨陀波仑菩萨于是处住念昙无竭菩萨，一切法中得无碍知见已，即得无量三昧<sup class="term" data-t="三昧" data-g="意译正定、正受，心住一境不散乱的定境。萨陀波仑念昙无竭、得无碍知见后，一时现起数十种三昧。">⑲</sup>门现在前，所谓诸法性观三昧，诸法性不可得三昧，破诸法无明<sup class="term" data-t="无明" data-g="不明诸法实相的根本烦恼，凡夫由此于诸法起常乐我净四种颠倒。论中分厚薄（薄名无明、厚名黑闇）与浅深（菩萨分破、佛尽破）。">⑳</sup>三昧，诸法不异三昧，诸法不坏自在三昧，诸法能照明三昧，诸法离闇三昧，诸法无异相续三昧，诸法不可得三昧，散华三昧，诸法无我三昧，如幻威势三昧，得如镜像三昧，得一切众生语言三昧，一切众生欢喜三昧，入分别音声三昧，得种种语言字句庄严三昧，无畏三昧，性常默然三昧，得无碍解脱三昧，离尘垢三昧，名字语句庄严三昧，见诸法三昧，诸法无碍顶三昧，如虚空三昧；如金刚三昧，不畏着色三昧，得胜三昧，转眼三昧，毕法性三昧，能与安隐三昧，师子吼三昧，胜一切众生三昧，华庄严三昧，断疑三昧，随一切坚固三昧，出诸法得神通力无畏三昧，能达诸法三昧，诸法财印三昧，诸法无分别见三昧，离诸见三昧，离一切闇三昧，离一切相三昧，解脱一切着三昧，除一切懈怠三昧，得深法明三昧，不可夺三昧，破魔三昧，不着三界三昧，起光明三昧，见诸佛三昧。</p><p class="trans">这时，萨陀波仑菩萨在这个地方一心忆念昙无竭菩萨，在一切法中得到了无碍的知见之后，立即有无量三昧门现在眼前，就是所谓的：诸法性观三昧、诸法性不可得三昧、破诸法无明三昧、诸法不异三昧、诸法不坏自在三昧、诸法能照明三昧、诸法离闇三昧、诸法无异相续三昧、诸法不可得三昧、散华三昧、诸法无我三昧、如幻威势三昧、得如镜像三昧、得一切众生语言三昧、一切众生欢喜三昧、入分别音声三昧、得种种语言字句庄严三昧、无畏三昧、性常默然三昧、得无碍解脱三昧、离尘垢三昧、名字语句庄严三昧、见诸法三昧、诸法无碍顶三昧、如虚空三昧；如金刚三昧、不畏着色三昧、得胜三昧、转眼三昧、毕法性三昧、能与安隐三昧、师子吼三昧、胜一切众生三昧、华庄严三昧、断疑三昧、随一切坚固三昧、出诸法得神通力无畏三昧、能达诸法三昧、诸法财印三昧、诸法无分别见三昧、离诸见三昧、离一切闇三昧、离一切相三昧、解脱一切着三昧、除一切懈怠三昧、得深法明三昧、不可夺三昧、破魔三昧、不着三界三昧、起光明三昧、见诸佛三昧。</p></div></div><div class="lemma-card"><span class="lk">经文</span><p class="orig">“萨陀波仑菩萨住是诸三昧中，即见十方无量阿僧祇<sup class="term" data-t="阿僧祇" data-g="大数名，意为无央数、不可数。&quot;十方无量阿僧祇诸佛&quot;极言其多。">㉑</sup>诸佛为诸菩萨摩诃萨说般若波罗蜜。”</p><p class="trans">萨陀波仑菩萨安住在这众多三昧中，立即见到十方无量阿僧祇诸佛在为诸菩萨摩诃萨演说般若波罗蜜。</p></div></section><section class="chapter" id="sec-1">
+<div class="ch-head"><span class="num">贰</span><h2>论一 · 本生问答：忘问、丧子喻与生身法身</h2><span class="meta">论释 · 五回合 · 约2千字</span></div>
+<p class="lead">龙树以问答逐事释经：何以忘问（大欢喜覆心）、何以七日（如大渴乃知水美）、何以如丧爱子（般若第一实，得少气味未具足）；空中佛是像现非真佛，应从昙无竭度故不即度；末辨昙无竭是生身还是法性生身——两说并存。</p><div class="divider d-lun"><span>论释</span></div><div class="round"><div class="rtag"><span class="rg">忘问之辩</span><span class="rl">回合 1 · 大欢喜覆心，何以忘问？</span><em class="rn">答：大欢喜（或大忧愁）覆心故忘——人于二事皆易忘。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>萨陀波仑何以忘，不问空中声？</p><p class="trans">有人问道：萨陀波仑为什么忘记了，不去追问空中的声音？回答说：萨陀波仑因为极大的欢喜覆盖了心念，所以忘记了；就像人在极大的忧愁或极大的欢喜时，因为这两种情况而忘记事情一样。</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>萨陀波仑大欢喜覆心故忘；如人大忧愁、大欢喜，以此二事故忘。</p><p class="trans">有人问道：萨陀波仑为什么忘记了，不去追问空中的声音？回答说：萨陀波仑因为极大的欢喜覆盖了心念，所以忘记了；就像人在极大的忧愁或极大的欢喜时，因为这两种情况而忘记事情一样。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">忘问之辩</span><span class="rl">回合 2 · 声已灭，何以住七日不更求？</span><em class="rn">答：欲如本一心冀更闻声断疑；如小儿得少味更复啼泣。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>空中声已灭，何以住此七日，不更求问处？</p><p class="trans">又问道：空中的声音已经消失了，为什么他停留在这地方七天，不再去寻求请问的地方？回答说：如同先前在空闲之处，因为一心求般若波罗蜜的缘故，空中有声音出现；现在他也想如同先前那样一心专注，希望再次听到声音，来断除他的疑惑。再者，萨陀波仑已经舍弃了世间的快乐，深入佛道，爱乐之情极为深切；空中的声音告知，稍微为他开示，但终究没有断除疑惑，那声音就消失了。如同小孩子得到一点美味，因为贪着这个味道，又再啼哭，想要得到它；萨陀波仑也是这样，得到了般若波罗蜜的因缘之味，却不能通达，不知道往哪里去，因此停在那里啼泣。</p></div><div class="seg v-a has-trans" id="ch-8"><span class="rail" title="节点 8/26 · 七日住待·小儿得味"><i>8</i></span><span class="who">答</span><div class="bd"><div class="leadnote">声已灭何以住七日？——欲如本一心冀更闻声；如小儿得少味着味啼泣，求般若味未通达。</div><p class="orig"><span class="mk mk-a">答曰：</span>如本于空闲处，一心求般若故，空中有声；今亦欲一心如本，冀更闻声，断其所疑。复次，萨陀波仑于世乐已舍，深入佛道，爱乐情至；空中声告，少为开示，竟未断疑，其声便灭。如小儿得少美味，着是味故，更复啼泣，而欲得之；萨陀波仑亦如是，得般若波罗蜜因缘味，不能通达，不知那去，是故住而啼泣。</p><p class="trans">又问道：空中的声音已经消失了，为什么他停留在这地方七天，不再去寻求请问的地方？回答说：如同先前在空闲之处，因为一心求般若波罗蜜的缘故，空中有声音出现；现在他也想如同先前那样一心专注，希望再次听到声音，来断除他的疑惑。再者，萨陀波仑已经舍弃了世间的快乐，深入佛道，爱乐之情极为深切；空中的声音告知，稍微为他开示，但终究没有断除疑惑，那声音就消失了。如同小孩子得到一点美味，因为贪着这个味道，又再啼哭，想要得到它；萨陀波仑也是这样，得到了般若波罗蜜的因缘之味，却不能通达，不知道往哪里去，因此停在那里啼泣。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">忘问之辩</span><span class="rl">回合 3 · 何以第七日佛身乃现？</span><em class="rn">答：如大渴乃知水美——三日精进未深，过七恐忧愁妨心。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>何以乃至七日，佛身乃现？</p><p class="trans">又问道：为什么直到第七天，佛身才显现？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>譬如人大渴故，乃知水美。若二日、三日，精进欲未深；若过七日，恐其忧愁妨心，不任求道。是故七日忧愁。如譬喻，经中说。</p><p class="trans">回答说：譬如人极度口渴时，才知道水的甘美。如果只经过两天、三天，精进求法的欲望还不深切；如果超过七天，恐怕他的忧愁会妨碍心念，不能胜任求道。所以让他忧愁七天。如同譬喻，在经中所说的那样。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">丧子之喻</span><span class="rl">回合 1 · 何以愁忧如丧爱子？</span><em class="rn">答：般若第一实，得少气味未具足故忧愁；子报恩一世，般若之益至成佛——种种因缘喻差别相。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>萨陀波仑何以愁忧乃尔，如丧爱子？</p><p class="trans">问：萨陀波仑为什么忧愁到这种地步，如同失去了心爱的儿子？</p></div><div class="seg v-a has-trans" id="ch-9"><span class="rail" title="节点 9/26 · 丧爱子喻·法味未足"><i>9</i></span><span class="who">答</span><div class="bd"><div class="leadnote">般若第一实，得少气味未具足故忧愁如丧爱子；子报恩极一世，般若之益至无量世成佛。</div><p class="orig"><span class="mk mk-a">答曰：</span>般若波罗蜜于诸法中第一实，是十方诸佛真实法宝；萨陀波仑得少气味，未具足故忧愁。如丧爱子，念其长大多所成办，冀得其力；菩萨亦如是，念增益般若波罗蜜力，得阿鞞跋致已，成就佛事。如子于父，孝行终身，无有异心；般若波罗蜜于菩萨亦如是，若能得入，乃至成佛，终不远离。如父见子，心即欢悦；菩萨虽得种种诸法，不如见般若波罗蜜之欢喜。如子假为其名；般若波罗蜜亦如是，空无定实，但有假名。如是等，是总相因缘。父虽爱子，不能以头目与之；菩萨为般若波罗蜜故，无量世中，以头目髓脑施与众生。</p><p class="trans">答：般若波罗蜜在一切法中是最为真实的第一义谛，是十方诸佛的真实法宝；萨陀波仑只得到了少许的法味，尚未圆满具足，所以忧愁。如同失去爱子，想念他长大以后能成就许多事业，期望得到他的助力；菩萨也是这样，想着增长般若波罗蜜的力量，证得不退转位之后，成就佛事。如同儿子对于父亲，终身孝顺，没有二心；般若波罗蜜对于菩萨也是这样，如果能证入其中，直到成佛，始终不会远离。如同父亲见到儿子，心中就欢喜愉悦；菩萨虽然得到种种法门，都不如见到般若波罗蜜那样欢喜。如同儿子的名字只是假名施设；般若波罗蜜也是这样，空无固定的实体，只有假名。像这些，是总相因缘。父亲虽然疼爱儿子，却不能把自己的头目给予他；菩萨为了般若波罗蜜，在无量世中，把头、目、髓、脑布施给众生。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">子之于父，或不能报恩，若能报恩，正可现世小利，衣食欢乐等；菩萨于般若波罗蜜中，无所不得，乃至一切智慧，何况菩萨力势、世间富乐！子之报父，恩极一世；般若之益，至无量世，乃至成佛。子之于父，或好、或恶；般若波罗蜜无诸不可。子但是假名，虚诳不实之法；般若波罗蜜真实圣法，无有虚诳。子之报恩，虽得现世小乐，而有忧愁苦恼无量之苦；般若波罗蜜但得欢喜实乐，乃至佛乐。子但能以供养利益于父，不能免其生、老、病、死；般若波罗蜜令菩萨毕竟清净，无复老、病、死、患。子但能令父得世乐自在；般若波罗蜜能令菩萨于一切世间为天人主。如是等，种种因缘譬喻差别相。世人皆知丧子忧愁故，以此为喻。</p><p class="trans">儿子对于父亲，或许不能报恩，即使能报恩，也只能是现世的小利益，如衣食欢乐等；菩萨在般若波罗蜜中，无所不得，乃至一切智慧，何况菩萨的威德势力、世间的富贵安乐！儿子报答父亲的恩情，最多只是一生；般若波罗蜜的利益，能延续到无量世，乃至成佛。儿子对于父亲，关系可能好也可能不好；般若波罗蜜没有任何不可意之处。儿子只是假名，是虚妄不实的法；般若波罗蜜是真实的圣法，没有虚妄。儿子报恩，虽然能得到现世的小安乐，却伴随着忧愁苦恼等无量的苦；般若波罗蜜只带来欢喜真实的安乐，乃至佛的安乐。儿子只能用供养利益父亲，不能免除父亲的生、老、病、死；般若波罗蜜能让菩萨毕竟清净，不再有老、病、死的过患。子女只能让父亲获得世俗的快乐和自在；般若波罗蜜却能让菩萨在一切世间成为天人和人类的主宰。像这样，用种种因缘和比喻来说明其中的差别相。世人都知道失去子女的忧愁痛苦，所以用这个来做比喻。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">佛现之辩</span><span class="rl">回合 1 · 空中佛是真佛吗？为何不即度？</span><em class="rn">答：非真佛，是像现耳——福德成就故见身；与昙无竭世世因缘，应从彼度（有人应从舍利弗度，佛现身亦不悟）。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>空中佛现，是何等佛？先何以但有音声而今现身？</p><p class="trans">有人问：在虚空中出现的佛，是什么样的佛？先前为什么只有声音而现在却显现身形？</p></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛既现身，何以不即度，方遣至昙无竭所？</p><p class="trans">佛既然已经现身，为什么不立即度化他，反而让他前往昙无竭那里？回答说：有人说：那不是真佛，只是化现的影像罢了——或者是诸佛派遣的化身，或者是大菩萨变现出来的。因为他先前的善根福德还没有成就，所以只能听到声音；现在经过七天七夜一心念佛，功德成就了，所以能够见到佛的身相。佛之所以不立即度化他，是因为他与昙无竭有生生世世的因缘，应当由昙无竭来度化他。有的人应该由舍利弗度化，假使诸佛现身，也不能让他开悟。</p></div></div><div class="seg v-a has-trans" id="ch-10"><span class="rail" title="节点 10/26 · 非真佛·是像现耳"><i>10</i></span><span class="who">答</span><div class="bd"><div class="leadnote">空中佛是何等佛？——或诸佛遣化或大菩萨现作；福德成就故见身，不即度者应从昙无竭度故。</div><p class="orig"><span class="mk mk-a">答曰：</span>有人言：非真佛，但是像现耳——或诸佛遣化，或大菩萨现作。以先善根福德未成就故，但闻声；今七日七夜一心念佛，功德成就故，得见佛身。佛所以不即度者，以其与昙无竭世世因缘，应当从彼度故。有人应从舍利弗度，假使诸佛现身，不能令悟。</p><p class="trans">佛既然已经现身，为什么不立即度化他，反而让他前往昙无竭那里？回答说：有人说：那不是真佛，只是化现的影像罢了——或者是诸佛派遣的化身，或者是大菩萨变现出来的。因为他先前的善根福德还没有成就，所以只能听到声音；现在经过七天七夜一心念佛，功德成就了，所以能够见到佛的身相。佛之所以不立即度化他，是因为他与昙无竭有生生世世的因缘，应当由昙无竭来度化他。有的人应该由舍利弗度化，假使诸佛现身，也不能让他开悟。</p></div></div><div class="seg v-lun has-trans" id="ch-11"><span class="rail" title="节点 11/26 · 佛赞善哉·安慰勤苦"><i>11</i></span><span class="who">论</span><div class="bd"><div class="leadnote">赞其至意求知去处；安慰言：因时皆苦受果时乐，思惟诸佛功德果报以自劝勉。</div><p class="orig">“佛赞言善哉”者，以萨陀波仑至意求知去处、闻般若因缘故，佛现身而赞“善哉”。过去诸佛行菩萨道时，求此般若，亦如是种种勤苦；以初发心，先罪厚重，福德未集故。佛安慰其心：“汝求般若波罗蜜，虽勤苦，莫懈怠，莫生退没心！一切众生行异，因时皆苦，受果时乐。当思惟诸佛无量功德果报，以自劝勉。”如是安慰已，作是言：“汝从是东行，去此五百由旬，有城名众香，乃至不久当闻般若波罗蜜。”</p><p class="trans">佛赞叹说“善哉”，是因为萨陀波仑诚心诚意地求问去往何处、听闻般若的因缘，所以佛现身并赞叹“善哉”。过去诸佛在行菩萨道时，求取这个般若，也是这样经历种种辛勤劳苦；因为初发心时，过去的罪业深重，福德还没有积聚。佛安慰他的心说：“你求般若波罗蜜，虽然辛勤劳苦，但不要懈怠，不要生起退转之心！一切众生所行不同，在因地时都是苦的，受果报时才是乐的。应当思惟诸佛无量的功德果报，用来劝勉自己。”这样安慰之后，又这样说：“你从这里往东走，距离这里五百由旬，有一座城名叫众香，不久就会听闻般若波罗蜜。”</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">众香城之辩</span><span class="rl">回合 1 · 众香城究竟在哪里？</span><em class="rn">答：过去佛灭后遗法不遍阎浮提，有闻法因缘处则到；国丰多七宝故以七宝作城。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>众香城在何处？</p><p class="trans">有人</p></div><div class="seg v-a has-trans" id="ch-12"><span class="rail" title="节点 12/26 · 众香城在无佛世界"><i>12</i></span><span class="who">答</span><div class="bd"><div class="leadnote">众香城在何处？——过去佛灭后遗法不遍阎浮提，众生有闻法因缘处则到；国丰多七宝故。</div><p class="orig"><span class="mk mk-a">答曰：</span>过去佛灭度后，但有遗法，是法不周遍阎浮提<sup class="term" data-t="阎浮提" data-g="四大洲之南洲，即人类所居的世界。萨陀波仑与众香城同在此洲，但一在无佛法处、一在有佛法遗存之处。">㉒</sup>，众生有闻法因缘处则到。尔时，众香国土丰乐，多出七宝故，以七宝作城。</p><p class="trans">问：众香城在什么地方？回答说：在过去佛灭度以后，只剩下遗留下来的教法，这些教法并没有遍布整个阎浮提世界，众生只有到了有听闻佛法因缘的地方才能接触到。那时，众香国国土富饶安乐，出产很多七宝，所以用七宝建造了城市。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">时萨陀波仑虽同在阎浮提，而在无佛法、无七宝处生，但传闻佛名，般若波罗蜜是佛道。是人先世广集福德，烦恼轻微故，闻即信乐，厌恶世乐，舍其亲属，到空林中住，欲至有佛法国土。音声示语者，恐其异去，不得到昙无竭菩萨所，是故语之；次后佛为现身，示其去处。</p><p class="trans">当时萨陀波仑虽然同样处在阎浮提世界中，却生在既没有佛法、也没有七宝的地方，只是传闻有佛的名号，知道般若波罗蜜是成佛之道。这个人前世广泛积集了福德，烦恼微薄，所以一听到就生起信乐，厌恶世间的享乐，舍弃了自己的亲属，到空旷的树林中居住，想要去有佛法的国土。之所以用音声告诉他，是怕他走到别的地方去，不能到达昙无竭菩萨所在之处，因此才告诉他；随后佛又为他示现身形，指示他要去的地方。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">众香城之辩</span><span class="rl">回合 2 · 昙无竭是何因缘？</span><em class="rn">答：「郁伽陀」秦言盛、「达磨」言法——随众生意说法故号法盛；国无王，唯以菩萨为王。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>萨陀波仑因缘，已具闻于上；今昙无竭因缘为云何？</p><p class="trans">问：萨陀波仑的因缘，在上面已经详细听到了；现在昙无竭的因缘又是怎样的呢？回答说：“郁伽陀”，汉语的意思是“盛”；“达磨”，汉语的意思是“法”。这位菩萨在众香城中，随顺众生的心意宣说佛法，让众生广泛种下善根，所以称为“法盛”。那个国家没有国王，国中的人民都没有人我分别，如同郁单越洲的人一样，只把昙无竭菩萨当作国王。那个国家很难到达，萨陀波仑不惜身命，又得到诸佛菩萨的接引帮助，才能够到达。大菩萨为了度化众生的缘故，出生在这样的国土中；众生没有任何匮乏短缺，心地调顺柔和，容易得到度化的缘故。</p></div><div class="seg v-a has-trans" id="ch-13"><span class="rail" title="节点 13/26 · 昙无竭·法盛为王"><i>13</i></span><span class="who">答</span><div class="bd"><div class="leadnote">昙无竭（法盛）随众生意说法令种善根；其国无王人民无吾我，唯以昙无竭为王——大菩萨为度生故生此国。</div><p class="orig"><span class="mk mk-a">答曰：</span>“郁伽陀”，秦言<sup class="term" data-t="秦言" data-g="即汉语。鸠摩罗什于后秦译经，故解释梵语词义时用&quot;秦言某&quot;表示&quot;汉地称为某&quot;，如&quot;郁伽陀，秦言盛&quot;。">㉓</sup>“盛”；“达磨”，秦言“法”。此菩萨在众香城中，为众生随意说法，令众生广种善根，故号“法盛”。其国无王，此中人民皆无吾我，如郁单越<sup class="term" data-t="郁单越" data-g="四大洲之北洲（北俱卢洲），人民福德自然、不蓄私财、少我慢贪争；论中以之喻众香城人&quot;皆无吾我&quot;。">㉔</sup>人，唯以昙无竭菩萨为王。其国难到，萨陀波仑不惜身命，又得诸佛菩萨接助能到。大菩萨为度众生故，生如是国中；众生无所乏短，其心调柔，易可得度故。</p><p class="trans">问：萨陀波仑的因缘，在上面已经详细听到了；现在昙无竭的因缘又是怎样的呢？回答说：“郁伽陀”，汉语的意思是“盛”；“达磨”，汉语的意思是“法”。这位菩萨在众香城中，随顺众生的心意宣说佛法，让众生广泛种下善根，所以称为“法盛”。那个国家没有国王，国中的人民都没有人我分别，如同郁单越洲的人一样，只把昙无竭菩萨当作国王。那个国家很难到达，萨陀波仑不惜身命，又得到诸佛菩萨的接引帮助，才能够到达。大菩萨为了度化众生的缘故，出生在这样的国土中；众生没有任何匮乏短缺，心地调顺柔和，容易得到度化的缘故。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">众香城之辩</span><span class="rl">回合 3 · 生身还是法身？化身何用婇女？</span><em class="rn">答：两说——生身菩萨受欲不失禅定（如避热卧泥）；或法性生身变化而度（如金翅鸟应时来食）。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>昙无竭菩萨为是生身<sup class="term" data-t="生身" data-g="由父母惑业所感、烦恼未断的血肉之身。论中第一解认为昙无竭是生身菩萨，以实相与禅定神通力，故能受五欲不失禅定、七岁入定。">㉕</sup>？为是法身，为度众生故，以神通力化作此身？若化身者，何用六万婇女，园观浴池，种种庄严而自娱乐？</p><p class="trans">问：昙无竭菩萨是生身呢？还是法身，为了度化众生的缘故，用神通力变化出这个身体？如果是化身的话，为什么还要用六万宫女、园林浴池等种种庄严来娱乐自己呢？</p></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">若是生身，云何能令萨陀波仑供养具皆在空中化成大台，入诸三昧，乃至七岁？</p><p class="trans">如果他是生身菩萨，又怎么能让萨陀波仑的供养器具都在空中化成大台，进入各种三昧，乃至长达七年呢？回答说：有人说：这是生身菩萨，因为证得诸法实相以及禅定神通力的缘故，想要度化这座城中的众生。如同其他利根菩萨一样，既能入禅定，也能入欲界法；为了摄受众生，虽受用五欲却不失禅定。好比有人为了避热，躺在泥中，起来洗浴后还像原来一样。凡夫根器钝劣，所以不能如此。因此用神通力化作花台，入定七年；又因为方便力的缘故，能受用五欲，如同前面所说的义理。菩萨不只行一种道，为了众生，行种种道来引导他们。如同龙兴云，能降下大雨、雷电、霹雳；菩萨也是这样，虽然是生身，尚未脱离烦恼却能修行善法，为了众生而不完全断除烦恼。</p></div></div><div class="seg v-a has-trans" id="ch-14"><span class="rail" title="节点 14/26 · 生身菩萨·受欲不失定"><i>14</i></span><span class="who">答</span><div class="bd"><div class="leadnote">生身法身之辩（上）：生身得实相禅定神通力，为摄众生受五欲而不失禅定——如人避热在泥中卧。</div><p class="orig"><span class="mk mk-a">答曰：</span>有人言：是生身菩萨，得诸法实相及禅定神通力故，欲度是城中众生。如余菩萨利根故，能入禅定，亦能入欲界法；为摄众生故，受五欲而不失禅定。如人避热故，在泥中卧，还洗则如故。凡夫钝根故，不能如是。是故以神通力化作华台，七岁入定；又以方便力故，能受五欲，如先义说。菩萨不但行一道，为众生故，行种种道引导之。如龙起云，能降大雨、雷电、礔礰<sup class="term" data-t="礔礰" data-g="象声词，即霹雳、雷声。论中以龙起云、降雨雷电礔礰，喻菩萨虽是生身而能现种种方便度众生。">㉖</sup>；菩萨亦如是，虽是生身，未离烦恼而能修行善法，为众生故不尽结使<sup class="term" data-t="结使" data-g="烦恼的异名——缠缚众生如绳结，驱役众生如使者。生身菩萨&quot;为众生故不尽结使&quot;。">㉗</sup>。</p><p class="trans">如果他是生身菩萨，又怎么能让萨陀波仑的供养器具都在空中化成大台，进入各种三昧，乃至长达七年呢？回答说：有人说：这是生身菩萨，因为证得诸法实相以及禅定神通力的缘故，想要度化这座城中的众生。如同其他利根菩萨一样，既能入禅定，也能入欲界法；为了摄受众生，虽受用五欲却不失禅定。好比有人为了避热，躺在泥中，起来洗浴后还像原来一样。凡夫根器钝劣，所以不能如此。因此用神通力化作花台，入定七年；又因为方便力的缘故，能受用五欲，如同前面所说的义理。菩萨不只行一种道，为了众生，行种种道来引导他们。如同龙兴云，能降下大雨、雷电、霹雳；菩萨也是这样，虽然是生身，尚未脱离烦恼却能修行善法，为了众生而不完全断除烦恼。</p></div></div><div class="seg v-lun has-trans" id="ch-15"><span class="rail" title="节点 15/26 · 法性生身·金翅鸟喻"><i>15</i></span><span class="who">论</span><div class="bd"><div class="leadnote">生身法身之辩（下）：能令十方佛称赞、遣人从受得六万三昧——知是大菩萨法性生身；因缘熟故来度。</div><p class="orig">有人言：是菩萨是法性生身<sup class="term" data-t="法性生身" data-g="断除惑结后以法性为身的大菩萨之身，神通变化自在。论中第二解认为昙无竭是法性生身，为度众香城人而变化现受五欲之相。">㉘</sup>，为度众香城人故，变化而度。若是生身，云何能令十方佛称赞，而遣萨陀波仑令从受法，得六万三昧？是故知是大菩萨变化身。譬如大海中龙死相出时，如果熟应堕，金翅鸟<sup class="term" data-t="金翅鸟" data-g="即迦楼罗，以龙为食的巨鸟。论中以&quot;果熟应堕，金翅鸟则来食之&quot;，喻众生行业因缘成熟时大菩萨来度。">㉙</sup>则来食之；众生亦如是，行业因缘熟故，大菩萨来度之。</p><p class="trans">有人说：这位菩萨是法性生身，为了度化众香城人的缘故，变化示现而度化。如果他是生身，怎么能让十方佛称赞，并派遣萨陀波仑让他跟随受法，得到六万种三昧呢？因此知道这是大菩萨的变化身。譬如大海中龙死相出现时，如果果实成熟应当坠落，金翅鸟就会来吃它；众生也是这样，行业因缘成熟时，大菩萨便来度化他们。</p></div></div></div></div><div class="seg v-lun has-trans" id="ch-16"><span class="rail" title="节点 16/26 · 毒箭入心·断诸有心"><i>16</i></span><span class="who">论</span><div class="bd"><div class="leadnote">毒箭在身更无余念：苦痛急、毒不速出则失命——邪疑箭毒伤心，闻昙无竭能拔；「所有心」即取相着。</div><p class="orig">尔时，萨陀波仑闻空中佛教，大欢喜，大欲心生故：“我何时当得见昙无竭菩萨——说般若波罗蜜者，能令我心中爱、见等诸烦恼箭出？”欲明是事故，此中佛说毒箭譬喻：如人毒箭在身，更无余念：一者、苦痛急；二者、毒不疾出，则遍满身中而失命。萨陀波仑亦如是，诸邪、疑等箭入心，贪欲等毒涂箭；闻昙无竭菩萨能拔出此箭。是人以邪见箭毒伤心，人畏贪欲等毒遍入身中，夺智慧命，与凡人同死。是故急欲见昙无竭菩萨，无复余念。此中说“断诸所有心<sup class="term" data-t="所有心" data-g="&quot;所有&quot;即取相染著——于诸法执取相状而生执著，乃至善法中亦有此病。萨陀波仑求闻般若正为&quot;断诸有心&quot;。">㉚</sup>”——“所有心”者，取相着，乃至善法中亦有是病。</p><p class="trans">那时，萨陀波仑听到空中佛的教导，生起大欢喜、大欲心，心想：“我什么时候才能见到昙无竭菩萨——这位讲说般若波罗蜜的人，能让我心中贪爱、邪见等种种烦恼箭拔出？”为了阐明这件事，这里佛说毒箭的譬喻：如同有人毒箭在身，再没有其他念头：一是痛苦急迫；二是毒如果不迅速排出，就会遍满全身而丧命。萨陀波仑也是这样，各种邪见、疑惑等箭射入心中，贪欲等毒涂在箭上；听说昙无竭菩萨能拔出此箭。这人被邪见箭毒伤害内心，人们畏惧贪欲等毒遍入身中，夺去智慧命，与凡人一样死去。因此急切想见昙无竭菩萨，不再有其他念头。这里说“断除一切所有心”——“所有心”是指取相执着，乃至在善法中也有这种病。</p></div></div><div class="seg v-lun has-trans" id="ch-17"><span class="rail" title="节点 17/26 · 目睹佛身·得无碍知见"><i>17</i></span><span class="who">论</span><div class="bd"><div class="leadnote">从佛闻教得法喜，离五欲喜，得一切法中无碍知见——「无碍」如萨陀波仑力所得，非佛无碍。</div><p class="orig">萨陀波仑目睹佛身，先所未见，从佛闻教，得法喜故，离五欲喜，即得一切法中无碍知见——“无碍知见”者，如萨陀波仑力所得无碍，非佛无碍。是时，得入诸三昧门：</p><p class="trans">萨陀波仑亲眼目睹佛身，是先前所未曾见过的，从佛闻教，得到法喜的缘故，脱离五欲之喜，当即在一切法中得到无碍知见——“无碍知见”，是指像萨陀波仑那样凭自身力量所得的无碍，并非佛的无碍。这时，得以进入各种三昧门：</p></div></div></section><section class="chapter" id="sec-2">
+<div class="ch-head"><span class="num">叁</span><h2>论二 · 五十三昧门：逐条释名</h2><span class="meta">论释 · 一回合 · 约2千字</span></div>
+<p class="lead">五十三昧一一释名：性观、性不可得、破无明、不异、不坏、照明、离闇、如幻威势、如镜像、无碍顶、如金刚、离诸见、不着三界、见诸佛——念昙无竭菩萨之顷，般若法门次第现前；住是三昧中即见十方诸佛。</p><div class="seg v-lun has-trans" id="ch-18"><span class="rail" title="节点 18/26 · 性观·性不可得·破无明"><i>18</i></span><span class="who">论</span><div class="bd"><div class="leadnote">能观诸法实性；得性而不住性不得决定相；破与常乐我净相应的无明，但观无常空无我。</div><p class="orig">“诸法性观三昧”者，能观一切诸法实性。“实性”者，如先种种因缘说。“诸法性不可得三昧”者，初得三昧，所谓空、无生、无灭；今得是三昧，则不着是性，不得其决定相。“破诸法无明三昧”者，诸法于凡夫人心中，以无明因缘故，邪曲不正，所谓常、乐、我、净<sup class="term" data-t="常、乐、我、净" data-g="四颠倒：凡夫于无常、苦、无我、不净法中妄执为常、乐、我、净；&quot;破诸法无明三昧&quot;正破此颠倒。">㉛</sup>；得是三昧故，常等颠倒相应无明破，但观一切法无常、空、无我。</p><p class="trans">“诸法性观三昧”，是指能观一切诸法的真实体性。“实性”，如同先前种种因缘所宣说的。“诸法性不可得三昧”，是指最初证得的三昧，即所谓空、无生、无灭；现在证得这个三昧，便不执着于这个性，不得其决定相。“破诸法无明三昧”，是指诸法在凡夫心中，因为无明的因缘，邪曲不正，所谓常、乐、我、净；证得这个三昧的缘故，与常等颠倒相应的无明被破除，只观一切法无常、空、无我。</p></div></div><div class="round"><div class="rtag"><span class="rg">破无明之辩</span><span class="rl">回合 1 · 既破无明，何用更至昙无竭所？</span><em class="rn">答：破无明有多种——遮令不起亦名破；无明种数甚多，菩萨所破分乃至佛所破分，如灯喻。</em></div><div class="rbody"><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>若是菩萨破一切法中无明，此人尚不须见佛，何用至昙无竭菩萨所？</p><p class="trans">问：如果这位菩萨已破除一切法中的无明，此人尚且不须见佛，何必要到昙无竭菩萨那里去呢？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>破无明不唯一种；有遮令不起，亦名为破；有得诸法实相故破无明。又无明种数甚多：有菩萨所破分，有佛所破分，有小菩萨所破分、大菩萨所破分；如先说灯譬喻。又须陀洹亦名破无明，乃至阿罗汉方是实破；大乘法中亦如是，新发意菩萨得诸法实相故亦名破无明，乃至佛无明尽破无余。是故萨陀波仑于佛法中邪见、无明及我见皆尽故，得名“破无明三昧”，无咎。</p><p class="trans">答：破除无明不只是一种方式；有的通过遮止让它不再生起，也叫做破；有的因为证得诸法实相而破除无明。而且无明的种类数量非常多：有菩萨所破除的部分，有佛所破除的部分，有小菩萨所破除的部分、大菩萨所破除的部分；如同前面所说的灯盏的比喻。再者，须陀洹也叫做破无明，直到阿罗汉才是真实破除；大乘法中也是如此，新发心的菩萨因为证得诸法实相的缘故也叫做破无明，直到佛才把无明完全破除，没有剩余。因此，萨陀波仑在佛法中，因为邪见、无明以及我见都灭尽的缘故，得以称为“破无明三昧”，这是没有过失的。</p></div></div></div></div><div class="seg v-lun has-trans" id="ch-19"><span class="rail" title="节点 19/26 · 不异·不坏·照明·离闇"><i>19</i></span><span class="who">论</span><div class="bd"><div class="leadnote">观一切法一相无相；如法性实际无为相故名不坏，为佛道故不证；总别相知一切法；破厚无明名离闇。</div><p class="orig">“诸法不异三昧”者，得是三昧，观一切法一相，所谓无相。“诸法不坏自在三昧”者，得是三昧，观一切法如、法性、实际、无为相故名不坏。得是法已，得自在，了了知诸法，为佛道故不证是法。“诸法能照明三昧”者，以总相、别相知一切法。“诸法离闇三昧”者，无明有二种：一者、厚，二者、薄。薄者名“无明”，厚者名“黑闇。”破厚无明故，名“离闇”；先破薄无明故，名“破诸法无明”。</p><p class="trans">“诸法不异三昧”，是指证得这种三昧，观一切法都是同一相，也就是无相。“诸法不坏自在三昧”，是指证得这种三昧，观一切法都是真如、法性、实际、无为相，所以称为不坏。证得这个法之后，获得自在，清清楚楚地了知一切法，为了佛道的缘故而不证入这个法。“诸法能照明三昧”，是指以总相、别相来了知一切法。“诸法离闇三昧”，无明有两种：第一种是厚的，第二种是薄的。薄的叫做“无明”，厚的叫做“黑闇”。破除厚的无明，所以称为“离闇”；先前破除薄的无明，所以称为“破诸法无明”。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“诸法无异相续三昧”者，五众<sup class="term" data-t="五众" data-g="即五蕴——色、受、想、行、识，&quot;众&quot;是积聚义。论中&quot;五众念念灭，相似相续生&quot;，用以释&quot;诸法无异相续三昧&quot;。">㉜</sup>念念灭，相似相续生，死时相续生而不相似；得是三昧，知诸法念念相续法不异。“诸法不可得三昧”者，即是一切法空相应三昧。“散华三昧”者，得是三昧者，于十方佛前，能以七宝华散佛。“诸法无我三昧”者，观一切法无我。</p><p class="trans">“诸法无异相续三昧”，五蕴念念生灭，以相似相续的方式生起，死的时候相续生起却不相似；证得这种三昧，了知诸法念念相续而法性不异。“诸法不可得三昧”，就是与一切法空相应的三昧。“散华三昧”，是指证得这种三昧的人，能在十方佛前，用七宝花散在佛上。“诸法无我三昧”，是指观一切法无我。</p></div></div><div class="seg v-lun has-trans" id="ch-20"><span class="rail" title="节点 20/26 · 如幻威势·镜像·语言"><i>20</i></span><span class="who">论</span><div class="bd"><div class="leadnote">如大幻师转一国人心；观三界如镜中像虚诳无实；能解众生语言、转瞋心令欢喜。</div><p class="orig">“如幻威势三昧”者，得是三昧者，能种种变化身。如大幻师，能引导众生发希有心；如大幻师，以幻力故，能转一国人心。“得如镜像三昧”者，得是三昧者，观三界所有，如镜中像，虚诳无实。“得一切众生语言三昧”者，得是三昧故，能解一切众生语言。“一切众生欢喜三昧”者，入是三昧，能转众生瞋心令欢喜。</p><p class="trans">“如幻威势三昧”，是指证得这种三昧的人，能作种种变化身。如同大幻师，能引导众生发起稀有之心；如同大幻师，凭借幻力的缘故，能转变一国人的心。“得如镜像三昧”，是指证得这种三昧的人，观三界中的一切，如同镜中的影像，虚妄不真实。“得一切众生语言三昧”，是指因为证得这种三昧的缘故，能理解一切众生的语言。所谓“一切众生欢喜三昧”，证入这种三昧，能够转化众生的嗔怒之心，让他们生起欢喜。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“入分别音声三昧”者，入是三昧中，皆能分别一切天、人音声大小、粗细等。“得种种语言字句庄严三昧”者，得是三昧者，义理虽浅，能庄严字句语言，令人欢喜，何况深义！“无畏三昧”者，得是三昧者，不畏一切魔民、外道、论师及诸烦恼。“性常默然三昧”者，入是三昧者，常默然摄心；为度众生故，随所应闻而出音声，如天妓乐，应意而出。</p><p class="trans">所谓“入分别音声三昧”，在证入这种三昧的状态中，能够完全分辨一切天界和人间众生的音声大小、粗细等差别。所谓“得种种语言字句庄严三昧”，证得这种三昧的人，即使义理很浅显，也能用庄严的字句语言来表达，让人听了心生欢喜，更何况是深奥的义理呢！所谓“无畏三昧”，证得这种三昧的人，不畏惧一切魔众、外道、论师以及各种烦恼。所谓“性常默然三昧”，证入这种三昧的人，恒常保持静默，收摄心念；但为了度化众生，会随顺众生所应听闻的而发出音声，就像天界的伎乐，随心意自然流出。</p></div></div><div class="seg v-lun has-trans" id="ch-21"><span class="rail" title="节点 21/26 · 无碍解脱·离尘垢"><i>21</i></span><span class="who">论</span><div class="bd"><div class="leadnote">一切法中得无碍智慧；烦恼结使尘垢皆灭——即是无生法忍三昧；见世谛第一义谛知诸法。</div><p class="orig">“得无碍解脱三昧”者，得是三昧者，于一切法中得无碍智慧。“离尘垢三昧”者，得是三昧者，诸烦恼、结使尘垢皆灭，即是无生法忍<sup class="term" data-t="无生法忍" data-g="忍可安住于诸法无生无灭实相的智慧。论说&quot;离尘垢三昧&quot;——烦恼结使皆灭——即与此忍相应。">㉝</sup>三昧。“名字语句庄严三昧”者，得是三昧者，能种种庄严偈句语言说法。“见诸法三昧”者，入是三昧者，以见世谛及第一义谛<sup class="term" data-t="第一义谛" data-g="真实究竟的真理，与世谛（世俗层面相对真实的道理）相对。&quot;见诸法三昧&quot;即以二谛知诸法。">㉞</sup>知诸法。</p><p class="trans">所谓“得无碍解脱三昧”，证得这种三昧的人，在一切法中获得了无碍的智慧。所谓“离尘垢三昧”，证得这种三昧的人，一切烦恼、结使等尘垢全都消灭，这也就是无生法忍三昧。所谓“名字语句庄严三昧”，证得这种三昧的人，能够用种种庄严的偈颂、语句、语言来宣说佛法。所谓“见诸法三昧”，证入这种三昧的人，通过彻见世俗谛和第一义谛来了知一切诸法。</p></div></div><div class="seg v-lun has-trans" id="ch-22"><span class="rail" title="节点 22/26 · 无碍顶·虚空·金刚"><i>22</i></span><span class="who">论</span><div class="bd"><div class="leadnote">如山顶遍观四方普见诸法；身及外法皆如虚空得自在；如金刚破诸山，直破障般若法至佛道。</div><p class="orig">“诸法无碍顶三昧”者，如人在山顶遍观四方；菩萨住是三昧中，普见一切诸法无碍。“如虚空三昧”者，入是三昧者，身及外法皆如虚空，皆得自在。“如金刚三昧”者，如金刚能破诸山；是三昧亦如是，能破障碍六波罗蜜法，直至佛道。“不畏着色三昧”者，得是三昧者，乃至天色尚不着，何况余色！</p><p class="trans">所谓“诸法无碍顶三昧”，就像人站在山顶上能普遍观览四方；菩萨安住在这种三昧中，能普遍照见一切诸法而没有障碍。所谓“如虚空三昧”，证入这种三昧的人，身体以及外在的一切法都如同虚空一样，都能获得自在。所谓“如金刚三昧”，如同金刚能摧毁一切山岩；这种三昧也是这样，能破除障碍六波罗蜜的一切法，直至成就佛道。所谓“不畏着色三昧”，证得这种三昧的人，连天界的妙色尚且不会贪着，何况是其余粗劣的色相呢！</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“得胜三昧”者，欲有所作，皆能得胜不负。“转眼三昧”者，得是三昧者，魔及魔民欲见菩萨短者，转之令作好见。“毕法性三昧”者，得是三昧者，见一切法毕入法性中。“能与安隐三昧”者，得是三昧，虽往来六道回转，自知必当作佛，安乐无忧。“师子吼三昧”者，入是三昧者，皆能降伏一切魔民、外道，无敢当者。</p><p class="trans">所谓“得胜三昧”，想要有所作为时，都能获得胜利而不落败。所谓“转眼三昧”，证得这种三昧的人，当魔王和魔众想要看见菩萨的短处时，菩萨能转化他们的心念，让他们只看见好的方面。“毕法性三昧”的意思是，证得这种三昧的人，能见到一切法最终都归于法性之中。“能与安隐三昧”的意思是，证得这种三昧，虽然在六道中往来轮回，但自己知道必定会成佛，所以安乐没有忧愁。“师子吼三昧”的意思是，进入这种三昧的人，都能降伏一切魔众和外道，没有敢抵挡的。</p></div></div><div class="seg v-lun has-trans" id="ch-23"><span class="rail" title="节点 23/26 · 胜一切·花庄严·断疑"><i>23</i></span><span class="who">论</span><div class="bd"><div class="leadnote">于着心凡夫乃至未得三昧者中最胜；见十方佛雨宝莲华；虽未得佛，能断一切众生所疑。</div><p class="orig">“胜一切众生三昧”者，得是三昧，于一切众生最胜。“一切”有二种：一者、名字一切，二者、实一切。于三界着心凡夫及声闻、辟支佛<sup class="term" data-t="辟支佛" data-g="意译缘觉、独觉，于无佛之世自观因缘悟道者。论中明萨陀波仑所得三昧&quot;于声闻、辟支佛及初发意菩萨中胜&quot;。">㉟</sup>及初发意未得是三昧者中胜，故言“一切”。“花庄严三昧”者，得是三昧者，见十方佛，坐七宝莲花上，于虚空中，雨宝莲花于诸佛上。“断疑三昧”者，得是三昧者，虽未得佛，能断一切众生所疑。</p><p class="trans">“胜一切众生三昧”的意思是，证得这种三昧，在一切众生中最为殊胜。“一切”有两种：一是名字上的一切，二是真实的一切。是在三界中执著心的凡夫、声闻、辟支佛以及初发心还未证得这种三昧的人中最为殊胜，所以称为“一切”。“花庄严三昧”的意思是，证得这种三昧的人，能见到十方诸佛坐在七宝莲花上，在虚空中，降下宝莲花雨落在诸佛之上。“断疑三昧”的意思是，证得这种三昧的人，虽然还没有成佛，但能断除一切众生的疑惑。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“随一切坚固三昧”者，诸法实相名“坚固”；得是三昧者，随诸法实相，不随余法。“出诸法得神通力无畏三昧”者，得是三昧者，过出一切凡夫法，得菩萨六神通、十力、四无所畏<sup class="term" data-t="四无所畏" data-g="佛（大菩萨）说法的四种无畏：一切智无畏、漏尽无畏、说障道无畏、说尽苦道无畏。与六神通、十力并为&quot;出诸法得神通力无畏三昧&quot;所得。">㊱</sup>。“能达诸法三昧”者，得是三昧者，乃至诸法如、法性、实际中通达不住，乃至诸法平等。“诸法财印三昧”者，“财”名善法，“印”者名相。如人得印绶<sup class="term" data-t="印绶" data-g="官印与系印的丝带，古代权位的凭证。论中以&quot;善法财印&quot;喻菩萨得善法之印，无人敢欺陵作留难。">㊲</sup>，无敢陵易；菩萨得善法财印，亦无能为作留难者。</p><p class="trans">“随一切坚固三昧”的意思是，诸法的实相称为“坚固”；证得这种三昧的人，随顺诸法实相，不随顺其他法。“出诸法得神通力无畏三昧”的意思是，证得这种三昧的人，超出一切凡夫法，获得菩萨的六神通、十力、四无所畏。“能达诸法三昧”的意思是，证得这种三昧的人，乃至在诸法的如、法性、实际中通达而不停滞，乃至通达诸法平等。“诸法财印三昧”的意思是，“财”指善法，“印”指名相。如同人得到官印绶带，没有人敢欺凌轻视；菩萨得到善法财印，也没有能作障碍为难的。</p></div></div><div class="seg v-lun has-trans" id="ch-24"><span class="rail" title="节点 24/26 · 无分别见·离诸见"><i>24</i></span><span class="who">论</span><div class="bd"><div class="leadnote">分别诸法即生憎爱，得三昧则不作分别；六十二见乃至佛见法见涅槃见皆名「见」——取相生着故。</div><p class="orig">“诸法无分别见三昧”者，若分别诸法，即生憎、爱心；得是三昧者，见一切法不作分别。“离诸见三昧”者，“见”者，六十二邪见<sup class="term" data-t="六十二邪见" data-g="外道依五蕴计我我所而生的六十二种邪见总目。&quot;离诸见三昧&quot;所离之&quot;见&quot;，还摄色等取相及佛、法、僧、涅槃等见——凡取相能生着心者皆是。">㊳</sup>，及色等法中取相，乃至佛见、法见、僧见、涅槃<sup class="term" data-t="涅槃" data-g="贪瞋痴火灭尽、超脱生死的解脱境界。&quot;不着三界三昧&quot;身在三界而心常在涅槃，故于三界不著。">㊴</sup>见，皆名为“见”。所以者何？取相能生着心故。“离一切相三昧”者，即是无相解脱门<sup class="term" data-t="无相解脱门" data-g="三解脱门（空、无相、无作）之一，观一切法无相而得解脱。&quot;离一切相三昧&quot;与之相应。">㊵</sup>相应三昧。“离一切着三昧”者，离一切相故，于一切法亦不着。</p><p class="trans">“诸法无分别见三昧”的意思是，如果分别诸法，就会产生憎恨、爱著之心；证得这种三昧的人，见一切法都不作分别。“离诸见三昧”的意思是，“见”指六十二种邪见，以及在色等法中执取相状，乃至佛见、法见、僧见、涅槃见，都称为“见”。为什么呢？因为执取相状能产生执著心的缘故。“离一切相三昧”的意思是，就是与无相解脱门相应的三昧。“离一切着三昧”的意思是，因为远离一切相，所以对一切法也不执著。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“除一切懈怠三昧”者，得是三昧者，如此中说乃至七岁不坐不卧。菩萨得是三昧，常无懈怠心，乃至得佛，初不止息。“得深法明三昧”者，“深法”名诸佛法一切智慧等；菩萨得是三昧故，能遥见佛法，思惟筹量，知深妙无比。“不可夺三昧”者，得是三昧者，行菩萨法，无能夺其志者。“破魔三昧”者，得是三昧力，魔虽是欲界主，菩萨以人身能破魔事。</p><p class="trans">“除一切懈怠三昧”的意思是，证得这种三昧的人，如同这里所说乃至七年不坐不卧。菩萨证得这种三昧，恒常没有懈怠心，直到成佛，最初也不停息。“得深法明三昧”的意思是，“深法”是指诸佛的一切智慧等；菩萨得到这个三昧，就能遥见佛法，通过思惟筹量，知晓其深奥微妙无比。“不可夺三昧”的意思是，得到这个三昧的人，修习菩萨法，没有人能夺走他的志向。“破魔三昧”的意思是，得到这个三昧的力量，魔王虽然是欲界的主宰，菩萨以人身也能破除魔事。</p></div></div><div class="seg v-lun has-trans" id="ch-25"><span class="rail" title="节点 25/26 · 不着三界·见诸佛"><i>25</i></span><span class="who">论</span><div class="bd"><div class="leadnote">身在三界心常在涅槃；放光照十方；虽未得天眼天耳而能见十方佛咨问所疑。</div><p class="orig">“不着三界三昧”者，得是三昧，身虽在三界中，心常在涅槃故不着。“起光明三昧”者，得是三昧者，能放无量光明，照于十方。“见诸佛三昧”者，得是三昧，虽未得天眼、天耳，而能见十方诸佛，闻十方诸佛所说法，咨问所疑。</p><p class="trans">“不着三界三昧”的意思是，得到这个三昧，身体虽然在三界之中，但心常安住在涅槃，所以不执着。“起光明三昧”的意思是，得到这个三昧的人，能放出无量光明，照耀十方世界。“见诸佛三昧”的意思是，得到这个三昧，虽然没有获得天眼通、天耳通，却能看见十方诸佛，听闻十方诸佛所说的法，并咨问心中的疑惑。</p></div></div><div class="seg v-lun has-trans" id="ch-26"><span class="rail" title="节点 26/26 · 住三昧见十方佛"><i>26</i></span><span class="who">论</span><div class="bd"><div class="leadnote">收束：住如是等三昧中，即见十方无量阿僧祇诸佛在大众中为诸菩萨说般若波罗蜜。</div><p class="orig">萨陀波仑住如是等三昧中，即见十方无量阿僧祇诸佛在大众中为诸菩萨说般若波罗蜜。</p><p class="trans">萨陀波仑安住在这样的三昧中，随即看见十方无量阿僧祇诸佛在大众中为诸菩萨宣说般若波罗蜜。</p></div></div><div class="caption">大智度论卷第九十七<span class="ctrans">《大智度论》第九十七卷</span></div></section><section class="chapter" id="sec-end"><div class="ch-head"><span class="num">✦</span><h2>读毕 · 带走三件事 &amp; 自测三问</h2></div>
+<div class="fn-grid">
+  <div class="fn-card"><div class="front"><div class="cn">啼哭七日，如大渴知水美</div><div class="sub">大欢喜覆心故忘 · 得少味未足</div><div class="tap">点击展开</div></div>
+    <div class="back">何以忘问？大欢喜覆心故。何以七日佛乃现？如人极渴方知水美——三日精进未深，过七恐忧愁妨心。求法之「渴」本身就是精进的刻度。</div></div>
+  <div class="fn-card"><div class="front"><div class="cn">空中佛是像现，度化看因缘</div><div class="sub">应从昙无竭度故不即度</div><div class="tap">点击展开</div></div>
+    <div class="back">空中佛非真佛，是像现（或佛遣化、或菩萨现作）；佛不即度，因萨陀波仑与昙无竭世世因缘——有人应从舍利弗度，假使诸佛现身亦不悟。求法须对机，度化看因缘。</div></div>
+  <div class="fn-card"><div class="front"><div class="cn">念师一顷，五十三昧现前</div><div class="sub">毒箭入心 · 唯念拔除</div><div class="tap">点击展开</div></div>
+    <div class="back">如人中毒箭更无余念，唯念良医——萨陀波仑唯念见昙无竭、闻般若「断诸有心」。念师之顷得无碍知见，五十三昧次第现前，即见十方诸佛：一心系念，即是法门。</div></div>
+</div>
+<div class="quiz">
+  <h3>自测三问（点击亮答案）</h3>
+  <div class="qz" data-a="般若于诸法中第一实，是十方诸佛真实法宝；萨陀波仑得少气味未具足故忧愁。如丧爱子念其长大多所成办；且子报恩极一世，般若之益至无量世乃至成佛。"><b>问一</b>萨陀波仑何以愁忧如丧爱子？</div>
+  <div class="qz" data-a="答云「有人言非真佛，是像现耳」——先福德未成故但闻声，七日一心念佛功德成故得见身。不即度者，与昙无竭世世因缘、应当从彼度故；应机度化，非佛有吝。"><b>问二</b>空中佛是真佛吗？佛为何不即度他？</div>
+  <div class="qz" data-a="两说并存：一说生身菩萨，得实相禅定神通力，为摄众生受五欲而不失禅定（如避热卧泥）；一说法性生身，为度众香城人变化而度——能令十方佛称赞、令人得六万三昧故。"><b>问三</b>昙无竭是生身还是法性生身？化身何用婇女？</div>
+</div>
+<div class="nextv">
+  <b>下一卷预告 · 卷九十八</b>　〈萨陀波仑品〉之终（昙无竭品）：萨陀波仑卖身求供养、见昙无竭七岁入定、散华供养与得诸三昧——常啼求法的最后一程将在卷九十八收束。
+</div></section>
+</main>
+<aside class="outline" id="outline">
+  <div class="ol-head">本卷骨架</div>
+  <a class="ol-sec" href="#intro">入门层</a>
+  <a class="ol-sec" href="#sec-0">壹 受教东行：啼哭七日与空中佛现</a>
+  <a class="ol-sec" href="#sec-1">贰 本生问答：忘问、丧子喻与生身法身</a>
+  <a class="ol-sec" href="#sec-2">叁 五十三昧门：逐条释名</a>
+  <a class="ol-ch" href="#ch-1">1　受教东行·住而不起</a>
+  <a class="ol-ch" href="#ch-2">2　丧子之喻</a>
+  <a class="ol-ch" href="#ch-3">3　空中佛现·指示众香城</a>
+  <a class="ol-ch" href="#ch-4">4　昙无竭宫·四园八池</a>
+  <a class="ol-ch" href="#ch-5">5　婇女五欲·日三时说法</a>
+  <a class="ol-ch" href="#ch-6">6　毒箭之喻·唯念见师</a>
+  <a class="ol-ch" href="#ch-7">7　念师得五十三昧</a>
+  <a class="ol-ch" href="#ch-8">8　七日住待·小儿得味</a>
+  <a class="ol-ch" href="#ch-9">9　丧爱子喻·法味未足</a>
+  <a class="ol-ch" href="#ch-10">10　非真佛·是像现耳</a>
+  <a class="ol-ch" href="#ch-11">11　佛赞善哉·安慰勤苦</a>
+  <a class="ol-ch" href="#ch-12">12　众香城在无佛世界</a>
+  <a class="ol-ch" href="#ch-13">13　昙无竭·法盛为王</a>
+  <a class="ol-ch" href="#ch-14">14　生身菩萨·受欲不失定</a>
+  <a class="ol-ch" href="#ch-15">15　法性生身·金翅鸟喻</a>
+  <a class="ol-ch" href="#ch-16">16　毒箭入心·断诸有心</a>
+  <a class="ol-ch" href="#ch-17">17　目睹佛身·得无碍知见</a>
+  <a class="ol-ch" href="#ch-18">18　性观·性不可得·破无明</a>
+  <a class="ol-ch" href="#ch-19">19　不异·不坏·照明·离闇</a>
+  <a class="ol-ch" href="#ch-20">20　如幻威势·镜像·语言</a>
+  <a class="ol-ch" href="#ch-21">21　无碍解脱·离尘垢</a>
+  <a class="ol-ch" href="#ch-22">22　无碍顶·虚空·金刚</a>
+  <a class="ol-ch" href="#ch-23">23　胜一切·花庄严·断疑</a>
+  <a class="ol-ch" href="#ch-24">24　无分别见·离诸见</a>
+  <a class="ol-ch" href="#ch-25">25　不着三界·见诸佛</a>
+  <a class="ol-ch" href="#ch-26">26　住三昧见十方佛</a>
+  <a class="ol-sec" href="#sec-end">✦ 读毕与自测</a>
+</aside>
+</div>
+<div id="tpop"></div>
+<div class="credits">生成自 split/97.md 双语对勘版与 split/97.notes.md 词语注释 · 对话流剧场教学页 v2 · 卷九十七</div>
+<script>
+(function(){
+  var bt=document.getElementById('btn-trans');
+  function setTrans(on){document.body.classList.toggle('show-trans',on);bt.classList.toggle('on',on);
+    try{localStorage.setItem('d97-trans',on?'1':'0')}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('d97-trans')}catch(e){}
+  setTrans(saved==='1');
+  bt.addEventListener('click',function(){setTrans(!document.body.classList.contains('show-trans'))});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.term'))return;  // 术语角标只弹注释，不切换段落译文
+    var seg=e.target.closest('.seg,.qcard');
+    if(seg&&seg.classList.contains('has-trans')&&(e.target.closest('.orig')||e.target.closest('.who')))
+      seg.classList.toggle('open');
+  });
+  var pop=document.getElementById('tpop');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.term');
+    if(t){e.stopPropagation();
+      pop.innerHTML='<b>'+t.dataset.t+'</b>'+t.dataset.g;
+      pop.style.display='block';
+      var r=t.getBoundingClientRect();
+      pop.style.left=Math.min(Math.max(10,r.left+window.scrollX-120),window.scrollX+document.documentElement.clientWidth-280)+'px';
+      pop.style.top=(r.bottom+window.scrollY+8)+'px';return;}
+    pop.style.display='none';
+  });
+  document.querySelectorAll('.fn-card').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open')})});
+  document.querySelectorAll('.qz').forEach(function(q){q.addEventListener('click',function(){
+    if(q.classList.contains('shown')){q.classList.remove('shown');q.querySelector('.ans')&&q.querySelector('.ans').remove();return;}
+    q.classList.add('shown');var a=document.createElement('div');a.className='ans';a.textContent=q.dataset.a;q.appendChild(a);})});
+  var olBtn=document.getElementById('ol-btn');
+  if(olBtn)olBtn.addEventListener('click',function(){document.getElementById('outline').classList.toggle('show')});
+  var secs=[].slice.call(document.querySelectorAll('.chapter,.subsec'));
+  var links=[].slice.call(document.querySelectorAll('.outline a'));
+  var chainLinks={};document.querySelectorAll('.outline a.ol-ch').forEach(function(a){chainLinks[a.getAttribute('href').slice(1)]=a});
+  var segs=[].slice.call(document.querySelectorAll('.seg[id^="ch-"]'));
+  function spy(){
+    var y=window.scrollY+140,cur=null;
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
+    links.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+cur)});
+    var curCh=null;
+    segs.forEach(function(s){if(s.offsetTop<=y)curCh=s.id});
+    for(var k in chainLinks)chainLinks[k].classList.toggle('act',k===curCh);
+    var rail=document.querySelector('.rail.on');rail&&rail.classList.remove('on');
+    var el=curCh&&document.getElementById(curCh);if(el){var r=el.querySelector('.rail');r&&r.classList.add('on')}
+  }
+  window.addEventListener('scroll',spy);spy();
+  var pb=document.getElementById('pbar');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    pb.style.width=(p*100).toFixed(2)+'%';
+  });
+})();
+</script>
+</body>
+</html>

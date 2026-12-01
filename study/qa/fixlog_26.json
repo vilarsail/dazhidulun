@@ -1,0 +1,5 @@
+[
+  {"id": "para:2", "verdict": "rejected", "change": "编辑白话章节描述行（含龙树造署名拼接），页面以古典品题 caption「大智度论初品中十八不共法释论第四十一(卷第二十六)圣者龙树造后秦龟兹国三藏鸠摩罗什译」呈现，属编辑导读自由", "evidence": "26.html caption 品题"},
+  {"id": "para:336", "verdict": "rejected", "change": "卷尾白话对照行，页面以「—— 大智度论卷第二十六 终 ——」变体 caption 覆盖其职能", "evidence": "26.html 卷尾 caption"},
+  {"id": "caption:1", "verdict": "applied", "change": "卷尾 caption 补「大智度论」前缀：「—— 大智度论卷第二十六 终 ——」；另补 build_26.py 无参运行默认路径 fallback", "evidence": "apply_fix GATE PASS"}
+]

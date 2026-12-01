@@ -1,0 +1,14 @@
+[
+ {
+  "id": "para:2",
+  "verdict": "rejected",
+  "change": "卷头品题行为编辑版式行（《大智度论》解释“较量法施品”第三十八（卷六十）），页面首 caption「大智度论释挍量法施①品第三十八(卷六十)」已完整覆盖品名＋品次＋造译者信息，仅书名号/引号版式差异，属品题变体（fixlog_1 para:20 先例）",
+  "evidence": "60.html captions 首项"
+ },
+ {
+  "id": "para:146",
+  "verdict": "rejected",
+  "change": "卷尾白话对照行（源文「《大智度论》第六十卷」为「大智度论卷第五十60」的白话对照）——卷题信息已由页面卷尾 caption 呈现，白话对照属编辑自由，无需逐字呈现",
+  "evidence": "60.html captions 末项"
+ }
+]

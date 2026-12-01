@@ -1,0 +1,38 @@
+[
+ {
+  "id": "para:2",
+  "verdict": "rejected",
+  "change": "「《大智度论》初品中关于'住王舍城'的解释…」为编辑白话章节描述行（split 中成对出现于古典品题之后），页面已以古典品题 caption「大智度初品中住王舍城」+节结构呈现，属编辑导读自由",
+  "evidence": "3.html caption「大智度初品中住王舍城」"
+ },
+ {
+  "id": "para:6",
+  "verdict": "rejected",
+  "change": "「后秦龟兹国三藏法师鸠摩罗什 奉旨翻译」为译者行白话对照（古典行已由 FRONT 规则豁免且页面 caption「后秦龟兹国三藏法师鸠摩罗什奉　诏译」逐字渲染），译者署名属版式自由",
+  "evidence": "3.html caption 列表第3项"
+ },
+ {
+  "id": "para:114",
+  "verdict": "rejected",
+  "change": "「《大智度论》关于'与大比丘僧共处'的解释，第六部分」为编辑白话章节描述行，页面 caption「大智度共摩诃比丘僧释论第六」覆盖该节",
+  "evidence": "3.html caption 列表"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "rejected",
+  "change": "页面已有样式变体「—— 卷第三 终 ——」caption 覆盖卷终题行「大智度论卷第三」；fixplan verdict 改 REJECTED",
+  "evidence": "3.html 卷尾 caption"
+ },
+ {
+  "id": "para:340",
+  "verdict": "rejected",
+  "change": "「《大智度论》卷三。」为卷尾题行的白话对照，页面卷终变体 caption 已覆盖其职能",
+  "evidence": "3.html 卷尾 caption"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "build_3.py 卷尾 caption「—— 卷第三 终 ——」补「大智度论」前缀 →「—— 大智度论卷第三 终 ——」（对齐卷11-100 先例，使卷终题行命中）",
+  "evidence": "apply_fix GATE PASS；static 复检 caption 残留清零"
+ }
+]

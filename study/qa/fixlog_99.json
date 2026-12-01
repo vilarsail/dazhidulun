@@ -1,0 +1,3 @@
+[
+  {"id": "para:176", "verdict": "rejected", "change": "无需修改：split/99.md 卷末「大智度论卷第九十九」之后的「> 《大智度论》卷第九十九」为卷末题的白话/写法变体；正题段已由页面 caption 命中（missing_paras 为空）；build_hits[3] 仅指 build_99.py 文档字符串，页面无此变体，不构成内容缺失", "evidence": "static_99.json missing_paras=[]；build_99.py:3 为脚本 docstring"}
+]

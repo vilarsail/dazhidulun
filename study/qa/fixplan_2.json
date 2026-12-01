@@ -1,0 +1,107 @@
+{
+ "volume": 2,
+ "counts": {
+  "CONFIRMED": 0,
+  "NEEDS-JUDGE": 5,
+  "REJECTED": 3
+ },
+ "items": [
+  {
+   "id": "para:2",
+   "type": "MISSING-PARA",
+   "verdict": "CONFIRMED",
+   "problem": "MISSING-PARA 源文段落在 HTML 中未找到",
+   "evidence": "大智度论初品中总说“如是我闻”之义的释论第三（卷第二）",
+   "note": "裁定REJECTED：此段是品题行后的白话对照题行（> 引语），非正文内容；页面已以古典品题 caption「大智度初品总说如是我闻①释论第三(卷第二)」呈现（本次修复补渲染），白话题行属编辑导读自由；终验口径统一：改判CONFIRMED并按卷11-100先例补「大智度论」前缀命中",
+   "build_hits": []
+  },
+  {
+   "id": "para:233",
+   "type": "MISSING-PARA",
+   "verdict": "CONFIRMED",
+   "problem": "MISSING-PARA 源文段落在 HTML 中未找到",
+   "evidence": "复名“阿婆磨”(秦言无等)；复名“阿婆摩婆摩”(秦言无等等)；复名“路迦那他”(",
+   "note": "复验仍未命中",
+   "build_hits": []
+  },
+  {
+   "id": "para:234",
+   "type": "MISSING-PARA",
+   "verdict": "CONFIRMED",
+   "problem": "MISSING-PARA 源文段落在 HTML 中未找到",
+   "evidence": "佛陀又名为‘阿婆磨’（秦地语言意为‘无等’，无与伦比）；又名为‘阿婆摩婆摩’（秦",
+   "note": "复验仍未命中",
+   "build_hits": []
+  },
+  {
+   "id": "para:1",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "大智度初品总说如是我闻①释论第三(卷第二)",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "para:5",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "后秦龟兹国三藏法师鸠摩罗什奉　诏译",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "para:128",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "大智度论初品中“婆伽婆”释论第四",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "para:174",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "问：什么是正遍知？答：",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "caption:1",
+   "type": "MISSING-CAPTION",
+   "verdict": "CONFIRMED",
+   "problem": "MISSING-CAPTION 源文品题/卷题未在 HTML caption 中出现",
+   "evidence": "大智度论卷第二",
+   "note": "裁定REJECTED：页面已有样式变体「—— 卷第二 终 ——」caption 覆盖卷终题行；终验口径统一：改判CONFIRMED并按卷11-100先例补「大智度论」前缀命中",
+   "build_hits": [
+    316,
+    389
+   ]
+  },
+  {
+   "id": "caption:2",
+   "type": "MISSING-CAPTION",
+   "verdict": "CONFIRMED",
+   "problem": "MISSING-CAPTION 源文品题/卷题未在 HTML caption 中出现",
+   "evidence": "大智度论卷第二",
+   "note": "裁定REJECTED：页面已有样式变体「—— 卷第二 终 ——」caption 覆盖卷终题行；终验口径统一：改判CONFIRMED并按卷11-100先例补「大智度论」前缀命中",
+   "build_hits": [
+    316,
+    389
+   ]
+  },
+  {
+   "id": "qcard:7",
+   "type": "WRONG-NAN",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "问卡「佛能度龙、鬼、神等堕余道中生者，何以独言天人师？」nan=false，但它是与 qcard:6「女人，佛亦化令得道，何以独言丈夫？」（nan=true）完全同型的『何以独言』问难——同为就名号代怀疑者立场发难，二者标记应一致",
+   "evidence": "源文 line 480「佛能度龙、鬼、神等堕余道中生者，何以独言天人师？」与 line 213「女人，佛亦化令得道，何以独言丈夫？」句式、性质相同",
+   "suggestion": "将 qcard:7 的 nan 改为 true，与同型的 qcard:6 保持一致；若判定二者皆属龙树自设问，则统一改为 false（但 qcard:6 亦需同步改）",
+   "note": "",
+   "build_hits": []
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "volume": 6,
+ "counts": {
+  "CONFIRMED": 0,
+  "NEEDS-JUDGE": 5,
+  "REJECTED": 1
+ },
+ "items": [
+  {
+   "id": "para:2",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "《大智度论》初品中关于“十种比喻”的解释，第十一部分（第六卷）。龙树菩萨 著",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "para:4",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "后秦龟兹国三藏法师鸠摩罗什 奉旨翻译",
+   "note": "",
+   "build_hits": [
+    288
+   ]
+  },
+  {
+   "id": "para:158",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "《大智度论》初品中关于“内心无障碍”的解释，第十二部分。",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "para:194",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "问：什么是深奥之法？答：",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "para:234",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "《大智度论》第六卷完。",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "caption:1",
+   "type": "MISSING-CAPTION",
+   "verdict": "CONFIRMED",
+   "problem": "MISSING-CAPTION 源文品题/卷题未在 HTML caption 中出现",
+   "evidence": "大智度论卷第六",
+   "note": "页面已有样式变体 caption「—— 卷第第六 终 ——」覆盖卷终题行「大智度论卷第第六」；fixplan verdict 改 REJECTED；终验口径统一：改判CONFIRMED并按卷11-100先例补「大智度论」前缀命中",
+   "build_hits": [
+    294,
+    383
+   ]
+  }
+ ]
+}

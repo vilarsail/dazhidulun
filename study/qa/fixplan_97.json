@@ -1,0 +1,1 @@
+{"volume": 97, "counts": {"CONFIRMED": 0, "NEEDS-JUDGE": 1, "REJECTED": 0}, "items": [{"id": "para:30", "type": "SHORT-PARA", "verdict": "NEEDS-JUDGE", "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定", "evidence": "论说", "note": "", "build_hits": []}]}

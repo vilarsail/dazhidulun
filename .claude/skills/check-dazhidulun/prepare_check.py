@@ -32,7 +32,9 @@ def is_heading(line: str) -> bool:
 
 
 def is_trans(line: str) -> bool:
-    return line.lstrip('　 \t').startswith('*')
+    # 译文段：`>` 引用格式（现行）或 `*` 斜体格式（旧版）均支持
+    s = line.lstrip('　 \t')
+    return s.startswith('*') or s.startswith('>')
 
 
 def extract_pairs(filepath: Path) -> dict[str, dict]:
@@ -65,8 +67,9 @@ def extract_pairs(filepath: Path) -> dict[str, dict]:
         while i < n and is_trans(lines[i]):
             trans_lines.append(lines[i].rstrip())
             i += 1
-        # 格式B：末 * 行未闭合（不以 * 结尾），吞并跨行续行直到以 * 结尾的行
-        if trans_lines and not trans_lines[-1].rstrip().endswith('*'):
+        # 格式B（仅斜体格式）：末 * 行未闭合（不以 * 结尾），吞并跨行续行直到以 * 结尾的行
+        if trans_lines and trans_lines[0].lstrip().startswith('*') \
+                and not trans_lines[-1].rstrip().endswith('*'):
             while i < n:
                 l = lines[i]
                 if l.strip() == '' or is_heading(l) or is_trans(l):

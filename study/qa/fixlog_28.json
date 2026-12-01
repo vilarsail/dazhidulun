@@ -1,0 +1,7 @@
+[
+  {"id": "para:1", "verdict": "applied", "change": "核实为真缺：品题行「大智度论初品中欲住六神通释论第四十三(卷二十八)圣者龙树造后秦龟兹国三藏鸠摩罗什译」在 caption_set 中但壹章 emit 自 J[0] 起，从未渲染。壹章 emit_range 起点前移至 i_title，品题（含粘连的造/译署名）逐字入页", "evidence": "apply_fix GATE PASS，28.html caption 逐字命中品题整行"},
+  {"id": "para:2", "verdict": "rejected", "change": "编辑白话章节描述行，本次 caption 分支补渲染块内 trans 后已随品题 caption 一并呈现，职能覆盖", "evidence": "28.html 品题 caption 内 trans"},
+  {"id": "para:190", "verdict": "rejected", "change": "编辑白话小节标题行，本次 caption 补 trans 后已随「◎大智度论释布施随喜心过上第四十四」caption 呈现，职能覆盖", "evidence": "28.html 第二条 caption 内 trans"},
+  {"id": "para:220", "verdict": "rejected", "change": "卷尾白话对照行，页面以「—— 大智度论卷第二十八 终 ——」变体 caption 覆盖其职能", "evidence": "28.html 卷尾 caption"},
+  {"id": "caption:1", "verdict": "applied", "change": "卷尾 caption 补「大智度论」前缀：「—— 大智度论卷第二十八 终 ——」", "evidence": "apply_fix GATE PASS"}
+]

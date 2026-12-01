@@ -1,0 +1,44 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注，EDITORIAL 类）；页面以原品题/卷题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "本次已补卷首品题 caption「大智度论释报应品第二(卷三十五)」"
+  },
+  {
+    "id": "para:3",
+    "verdict": "applied",
+    "change": "build_35.py main() INTRO 后新增卷首三行 caption（品题·圣者龙树造·译者）",
+    "evidence": "35.html caption 现含「圣者龙树造」「后秦龟兹国三藏鸠摩罗什译」"
+  },
+  {
+    "id": "para:123",
+    "verdict": "rejected",
+    "change": "问答合写段被拆为问卡+答声部渲染，内容均在页面中（norm 可命中），仅 rail 序号/问难签插入致非连续，属设计允许",
+    "evidence": "「问曰：云何令离？」渲染为问卡 ch-24 在页（35.html 实存），属问卡拆分渲染设计允许"
+  },
+  {
+    "id": "para:212",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注，EDITORIAL 类）；页面以原品题/卷题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释习相应品第三之一」已呈现卷中换题"
+  },
+  {
+    "id": "para:380",
+    "verdict": "rejected",
+    "change": "该段为卷末「大智度论卷第N完」白话编译语；页面以「—— 大智度论卷第N 终 ——」caption 变体覆盖（本次已补「大智度论」前缀使品题对照命中），非正文缺失",
+    "evidence": "build_35.py volend caption 已补全（见 caption:2）"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_35.py 补渲染卷首品题块",
+    "evidence": "caption 命中"
+  },
+  {
+    "id": "caption:2",
+    "verdict": "applied",
+    "change": "build_35.py volend caption →「—— 大智度论卷第三十五(释第二品讫第三品上) 终 ——」：源卷题带「(释第二品讫第三品上)」后缀，checker 品题对照 core 剥离正则只剥「(卷…)」，须全串命中",
+    "evidence": "apply_fix GATE PASS（首轮 FAIL 残留 caption:1 即此项，补全后清零）"
+  }
+]

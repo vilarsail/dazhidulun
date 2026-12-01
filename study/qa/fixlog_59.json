@@ -1,0 +1,26 @@
+[
+ {
+  "id": "para:2",
+  "verdict": "rejected",
+  "change": "卷头品题行为编辑版式行（《大智度论》解释校量舍利篇章第三十七（卷五十九）），页面首 caption「大智度论释校量舍利①品第三十七(卷五十九)」已完整覆盖品名＋品次＋造译者信息，仅书名号/引号版式差异，属品题变体（fixlog_1 para:20 先例）",
+  "evidence": "59.html captions 首项"
+ },
+ {
+  "id": "para:4",
+  "verdict": "rejected",
+  "change": "「圣者龙树所著」为「圣者龙树造」署名行的白话对照（split/59.md L7/9 成对），页面 caption「圣者龙树造」已覆盖，署名版式自由",
+  "evidence": "split/59.md L7/9；59.html captions 第二项"
+ },
+ {
+  "id": "para:6",
+  "verdict": "rejected",
+  "change": "「后秦时期龟兹国三藏法师鸠摩罗什翻译」为「后秦龟兹国三藏鸠摩罗什译」译者行的白话对照（split/59.md L11/13 成对），页面 caption 已覆盖，版式自由",
+  "evidence": "split/59.md L11/13；59.html captions 第三项"
+ },
+ {
+  "id": "para:200",
+  "verdict": "rejected",
+  "change": "卷尾白话对照行（源文「大智度论 第五十九卷」为「大智度论卷第五十59」的白话对照）——卷题信息已由页面卷尾 caption 呈现，白话对照属编辑自由，无需逐字呈现",
+  "evidence": "59.html captions 末项"
+ }
+]

@@ -1,0 +1,4 @@
+[
+  {"id": "para:20", "verdict": "rejected", "change": "无需修改：split/63.md 行41「> 【论议】」为论议部分的结构性节标题标记（与「◎【经文】」同类），非品题或导读语；static_63.json missing_paras 为空，其后论议正文全部命中", "evidence": "static_63.json missing_paras=[]，short_missing 仅此四字标记"},
+  {"id": "static:para:20", "verdict": "rejected", "change": "同 para:20：结构标记，正文段 21-45 已全覆盖，属检查器应豁免的结构标记，页面无实质缺失", "evidence": "missing_paras 为空；与【经文】标记同类的节标题"}
+]

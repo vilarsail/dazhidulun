@@ -1,0 +1,4 @@
+[
+  {"id": "qcard:7", "verdict": "applied", "change": "build_88.py:178 NANnan 增加前缀「问曰：若尔者，不应有三恶道」，并改造本卷 qcard()（原先硬编码「问」）按 build_83 先例支持 nan 标记——该问卡标签「问」→「问难」并加 qcard nan class", "evidence": "split/88.md 行431「问曰：若尔者，不应有三恶道！答曰：……」反证式问难，与卷 83/84 同类问难标法一致；重建后 rounds=23/qcard=23 与修复前一致，页面恰 2 处问难"},
+  {"id": "qcard:8", "verdict": "applied", "change": "build_88.py:178 NANnan 增加前缀「问曰：若众生割截菩萨，或食其肉」，qcard() 改造同 qcard:7——标签「问」→「问难」并加 nan 标记", "evidence": "split/88.md 行435「问曰：若众生割截菩萨，或食其肉，应当有罪，云何得度？答曰：此菩萨本愿……」以他人立场发难；重建后 rounds=23/qcard=23 与修复前一致，页面恰 2 处问难"}
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption 已呈现原品题「大智度论释初品中舍利弗因缘第十六(卷第十一)龙树菩萨造」，品题对照命中"
+  },
+  {
+    "id": "para:4",
+    "verdict": "rejected",
+    "change": "该段为译者行的白话编译语，页面 caption 已呈现原文「后秦龟兹国三藏鸠摩罗什奉　诏译」，属版式自由",
+    "evidence": "norm(后秦龟兹国三藏鸠摩罗什奉诏译) 在 11.html 命中"
+  },
+  {
+    "id": "para:104",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释初品中檀波罗蜜义第十七」命中"
+  },
+  {
+    "id": "para:136",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释初品中赞檀波罗蜜义第十八」命中"
+  },
+  {
+    "id": "para:152",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释初品中檀相义第十九」命中"
+  },
+  {
+    "id": "para:248",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释初品中檀波罗蜜法施义第二十」命中"
+  },
+  {
+    "id": "para:288",
+    "verdict": "rejected",
+    "change": "该段为卷末「大智度论卷第N」的白话编译语；页面以「—— 大智度论卷第N 终 ——」caption 变体覆盖（本次已补全前缀使品题对照可命中），非正文缺失",
+    "evidence": "build_11.py:407 caption 改为「—— 大智度论卷第十一 终 ——」后品题对照命中"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_11.py volend caption「—— 卷第十一 终 ——」→「—— 大智度论卷第十一 终 ——」，使源文卷题「大智度论卷第十一」可命中",
+    "evidence": "apply_fix GATE PASS，确定性残留无"
+  }
+]

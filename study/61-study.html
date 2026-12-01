@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《大智度论》卷61 · 交互式学习模块</title>
+<style>
+:root{
+  --ink:#2b2620;
+  --ink-soft:#5c5348;
+  --paper:#f7f3ec;
+  --card:#fffdf8;
+  --accent:#9a3b2e;      /* 朱红 */
+  --accent-soft:#f3e2dd;
+  --blue:#2e4a62;        /* 藏青 */
+  --blue-soft:#e2eaf1;
+  --gold:#8a6d1f;
+  --gold-soft:#f4ecd4;
+  --green:#3d6b4f;
+  --green-soft:#e0eee5;
+  --line:#e4dccc;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  background:var(--paper);color:var(--ink);line-height:1.85;
+}
+a{color:var(--blue)}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 120px}
+
+/* ===== 顶部 ===== */
+header.hero{
+  background:linear-gradient(135deg,#2e4a62 0%,#3d5f7d 60%,#5a4632 100%);
+  color:#f5efe2;text-align:center;padding:64px 20px 56px;
+}
+header.hero .kicker{letter-spacing:.35em;font-size:.85rem;opacity:.75;margin-bottom:14px}
+header.hero h1{font-size:2rem;font-weight:600;letter-spacing:.08em;margin-bottom:14px}
+header.hero p.sub{max-width:640px;margin:0 auto;opacity:.88;font-size:1.02rem}
+header.hero .tagline{
+  display:inline-block;margin-top:26px;padding:10px 26px;border:1px solid rgba(245,239,226,.4);
+  border-radius:999px;font-size:.95rem;letter-spacing:.12em;
+}
+
+/* ===== 导航 ===== */
+nav.toc{
+  position:sticky;top:0;z-index:50;background:rgba(247,243,236,.96);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(6px);
+  overflow-x:auto;white-space:nowrap;padding:10px 12px;
+}
+nav.toc a{
+  display:inline-block;padding:4px 12px;margin:0 3px;border-radius:999px;
+  font-size:.86rem;color:var(--ink-soft);text-decoration:none;
+}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+nav.toc a.done{color:var(--green)}
+
+/* ===== 学习路径 ===== */
+.path-box{
+  margin:34px 0 10px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 26px;
+}
+.path-box h2{font-size:1.15rem;margin-bottom:6px;color:var(--blue)}
+.path-box p.hint{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px}
+.step-item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.step-item:first-of-type{border-top:none}
+.step-item label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;flex:1}
+.step-item input{margin-top:8px;accent-color:var(--green);width:17px;height:17px;flex-shrink:0}
+.step-item .no{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);
+  color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:4px;
+}
+.step-item.completed .no{background:var(--green);color:#fff}
+.step-item .txt b{font-size:1rem}
+.step-item .txt span{display:block;font-size:.87rem;color:var(--ink-soft)}
+.progress-bar{height:8px;background:var(--blue-soft);border-radius:99px;overflow:hidden;margin-top:14px}
+.progress-bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--green),#6fa585);transition:width .4s}
+.progress-text{font-size:.82rem;color:var(--ink-soft);text-align:right;margin-top:4px}
+
+/* ===== 章节 ===== */
+section.chapter{margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-head .num{
+  font-size:2.4rem;font-weight:700;color:var(--accent);opacity:.25;line-height:1;
+}
+.sec-head h2{font-size:1.5rem;color:var(--ink)}
+.sec-lead{color:var(--ink-soft);font-size:.98rem;margin-bottom:22px;max-width:720px}
+.divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin-top:18px}
+
+/* ===== 卡片 ===== */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:18px;
+}
+.card h3{font-size:1.08rem;color:var(--blue);margin-bottom:10px}
+.card .quote{
+  background:var(--blue-soft);border-left:3px solid var(--blue);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.9rem;color:var(--blue);
+  margin:10px 0;
+}
+.card .quote .src{display:block;text-align:right;font-size:.78rem;opacity:.65;margin-top:4px}
+.analogy{
+  background:var(--gold-soft);border-left:3px solid var(--gold);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.93rem;margin:10px 0;
+}
+.analogy::before{content:"比喻 ";font-weight:700;color:var(--gold);font-size:.82rem;letter-spacing:.1em}
+.analogy b{color:var(--gold)}
+.plain{background:var(--green-soft);border-left:3px solid var(--green);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.95rem;margin:10px 0}
+.plain::before{content:"一句话 ";font-weight:700;color:var(--green);font-size:.82rem;letter-spacing:.1em}
+.case{
+  background:var(--accent-soft);border:1px dashed var(--accent);
+  padding:10px 16px;border-radius:10px;font-size:.93rem;margin:10px 0;
+}
+.case::before{content:"案例 · ";font-weight:700;color:var(--accent);font-size:.82rem;letter-spacing:.1em}
+
+/* 翻转卡片 */
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fn-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;
+}
+.fn-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(60,50,30,.1)}
+.fn-card .front .cn{font-size:1.15rem;font-weight:700;color:var(--accent)}
+.fn-card .front .sub{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
+.fn-card .front .tap{position:absolute;right:16px;bottom:12px;font-size:.75rem;color:#b7ab98}
+.fn-card.open{background:var(--blue-soft);border-color:var(--blue)}
+.fn-card .back{display:none;font-size:.9rem;margin-top:12px;border-top:1px dashed var(--blue);padding-top:12px}
+.fn-card.open .back{display:block}
+.fn-card .back em{display:block;color:var(--blue);font-size:.85rem;margin-top:8px}
+
+/* 演示区 */
+.demo-area{text-align:center;padding:10px 0}
+
+/* 流程推演（问答链） */
+.flow-track{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px;justify-content:center}
+.flow-node{
+  padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);
+  font-size:.9rem;color:var(--ink-soft);transition:all .25s;cursor:pointer;
+}
+.flow-node.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.flow-node.past{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.flow-detail{
+  min-height:96px;background:var(--card);border:1px dashed var(--accent);
+  border-radius:var(--radius);padding:18px 22px;font-size:.97rem;text-align:left;
+}
+.flow-detail b{color:var(--accent)}
+.flow-ctrl{text-align:center;margin-top:12px}
+
+/* 条件模拟器 */
+.cond-row{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 6px;border-top:1px dashed var(--line)}
+.cond-row:first-of-type{border-top:none}
+.cond-row .name{font-weight:700}
+.cond-row .name small{display:block;font-weight:400;color:var(--ink-soft);font-size:.84rem}
+.switch{position:relative;width:52px;height:28px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#cfc4b2;border-radius:99px;cursor:pointer;transition:.2s}
+.slider::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;
+  background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .slider{background:var(--green)}
+.switch input:checked + .slider::before{transform:translateX(24px)}
+#condResult{
+  margin-top:16px;padding:16px 20px;border-radius:var(--radius);
+  background:var(--blue-soft);color:var(--blue);font-size:.98rem;
+}
+#condResult.fail{background:var(--accent-soft);color:var(--accent)}
+.obstacle-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.obstacle-tags span{font-size:.83rem;background:var(--paper);border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;color:var(--ink-soft)}
+
+/* 时间轴 */
+.timeline{position:relative;margin:22px 0 6px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:6px 0 20px}
+.tl-item::before{content:"";position:absolute;left:-25px;top:14px;width:12px;height:12px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--accent)}
+.tl-item .t{font-weight:700;color:var(--accent)}
+.tl-item .d{font-size:.92rem;color:var(--ink-soft)}
+
+/* 对比卡片 */
+.yuan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.yuan-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.yuan-card h4{color:var(--blue);font-size:1.02rem;margin-bottom:6px}
+.yuan-card .y-tag{display:inline-block;font-size:.75rem;background:var(--blue-soft);color:var(--blue);
+  border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.yuan-card p{font-size:.9rem;color:var(--ink-soft)}
+.yuan-card p b{color:var(--ink)}
+
+/* 归类练习 */
+.tri-row{display:flex;gap:10px;align-items:center;justify-content:space-between;
+  padding:10px 6px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.tri-row:first-of-type{border-top:none}
+.tri-row .acts{display:flex;gap:8px}
+.tri-btn{font-family:inherit;font-size:.85rem;padding:5px 16px;border-radius:99px;cursor:pointer;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);transition:all .15s}
+.tri-btn.correct{background:var(--green);border-color:var(--green);color:#fff}
+.tri-btn.wrong{background:var(--accent);border-color:var(--accent);color:#fff}
+.tri-exp{width:100%;font-size:.86rem;color:var(--green);display:none;padding-top:4px}
+.tri-exp.show{display:block}
+
+/* 字典区 */
+details.dict{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);
+  margin-bottom:10px;overflow:hidden}
+details.dict summary{cursor:pointer;padding:15px 20px;font-weight:700;color:var(--blue);
+  list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.dict summary::after{content:"展开 ▾";font-size:.8rem;color:var(--ink-soft);font-weight:400}
+details.dict[open] summary::after{content:"收起 ▴"}
+details.dict summary .hint{font-size:.8rem;font-weight:400;color:var(--ink-soft);margin-left:10px}
+details.dict .body{padding:0 20px 18px;font-size:.92rem;color:var(--ink-soft)}
+details.dict .body p{margin-bottom:8px}
+details.dict .body p b{color:var(--ink)}
+
+/* 词源卡 */
+.ety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ety{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.ety .zi{font-size:1.9rem;font-weight:700;color:var(--accent);line-height:1}
+.ety .gc{font-size:.85rem;color:var(--ink-soft);margin:8px 0;font-style:italic}
+.ety .bhu{font-size:.9rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+
+/* 表格 */
+.table-wrap{overflow-x:auto}
+table.nine{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);
+  border-radius:var(--radius);overflow:hidden}
+table.nine th,table.nine td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+table.nine th{background:var(--blue);color:#fff;font-weight:600}
+table.nine td:nth-child(2){color:var(--accent);font-weight:600;white-space:nowrap}
+
+/* 偈颂 */
+.gatha{
+  text-align:center;background:linear-gradient(135deg,#2e4a62,#5a4632);
+  color:#f5efe2;border-radius:var(--radius);padding:34px 20px;margin:26px 0;
+}
+.gatha .lines{font-size:1.15rem;letter-spacing:.2em;line-height:2.4}
+.gatha .mean{margin-top:16px;font-size:.9rem;opacity:.8;letter-spacing:.05em}
+
+footer{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:.84rem}
+@media (max-width:640px){
+  .sec-head .num{font-size:1.8rem}
+  header.hero h1{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">大智度论 · 释随喜回向品第三十九</div>
+  <h1>卷第六十一 · 交互式学习模块</h1>
+  <p class="sub">这一卷是弥勒与须菩提围绕「随喜回向」的连环答辩：替别人的好事真心欢喜，再把功德导向成佛——但一旦执着于相状，最甜的美食就成了毒药。</p>
+  <div class="tagline">7 个主题 · 6 个学习步骤 · 22 组案例</div>
+</header>
+
+<nav class="toc" id="toc">
+  <a href="#s1">① 全卷地图</a>
+  <a href="#s2">② 随喜</a>
+  <a href="#s3">③ 回向与共众生</a>
+  <a href="#s4">④ 连环问难</a>
+  <a href="#s5">⑤ 深法对谁说</a>
+  <a href="#s6">⑥ 杂毒与正回向</a>
+  <a href="#s7">⑦ 校量与收官</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 学习路径 ============ -->
+<div class="path-box">
+  <h2>学习路径（由易到难）</h2>
+  <p class="hint">按顺序勾选，进度会自动保存在浏览器里。每一步对应下方一个章节。</p>
+  <div id="steps">
+    <div class="step-item" data-target="#s1"><label><input type="checkbox" data-step="1"><span class="no">1</span><span class="txt"><b>看懂全卷地图</b><span>分清弥勒与须菩提的一立一破，掌握全卷七回合问答骨架</span></span></label></div>
+    <div class="step-item" data-target="#s2"><label><input type="checkbox" data-step="2"><span class="no">2</span><span class="txt"><b>弄懂随喜与回向的机制</b><span>为什么替别人高兴本身就是福德？功德如何「共一切众生」？（第二、三章）</span></span></label></div>
+    <div class="step-item" data-target="#s4"><label><input type="checkbox" data-step="3"><span class="no">3</span><span class="txt"><b>跟上须菩提的连环问难</b><span>取相为何即颠倒？心念念灭尽，拿什么回向？（第四章）</span></span></label></div>
+    <div class="step-item" data-target="#s5"><label><input type="checkbox" data-step="4"><span class="no">4</span><span class="txt"><b>判断深法该对谁说</b><span>新学与久修：鸟子、熔炉与善知识（第五章）</span></span></label></div>
+    <div class="step-item" data-target="#s6"><label><input type="checkbox" data-step="5"><span class="no">5</span><span class="txt"><b>辨明杂毒与正回向</b><span>全卷最重的警告：取相回向为何「杂毒」甚至「谤佛」（第六章）</span></span></label></div>
+    <div class="step-item" data-target="#s7"><label><input type="checkbox" data-step="6"><span class="no">6</span><span class="txt"><b>校量功德，收官回顾</b><span>三番悬殊校量、五番对比、与解脱等的口诀（第七章）</span></span></label></div>
+  </div>
+  <div class="progress-bar"><div id="pathBar"></div></div>
+  <div class="progress-text" id="pathText">0 / 0</div>
+</div>
+
+<!-- ============ 第一章 ============ -->
+<section class="chapter" id="s1">
+  <div class="sec-head"><span class="num">01</span><h2>全卷地图：谁在问，谁在答</h2></div>
+  <p class="sec-lead">《大智度论》卷六十一释的是《大品般若经》的「随喜回向品」。随喜（看见他人修福，自己心生同等的欢喜）、回向（把功德定向导流到阿耨多罗三藐三菩提——无上正等正觉，即佛的觉悟——这一目标）这两个词，就是全卷的钥匙。这一卷佛基本不说话——主角是弥勒菩萨（继释迦牟尼之后将在此世界成佛的下一尊佛，此处为当机说法的大菩萨）与须菩提（佛弟子中以「解空第一」著称的阿罗汉），一个立、一个破，把这件看似简单的修行拆到毕竟空的深处。先看清对话骨架，后面的义理才不会迷路。</p>
+
+  <div class="card">
+    <h3>承前启后：为什么换弥勒开口</h3>
+    <div class="quote">先七品中，佛命须菩提令说般若，中间帝释多问、多说功德事。今弥勒顺佛本意，还欲令须菩提因随喜法广说般若波罗蜜。<span class="src">—— 卷61原文</span></div>
+    <p>前面数卷的格局是：佛命须菩提代佛讲般若波罗蜜（以智慧到达解脱彼岸），帝释（释提桓因，欲界忉利天主、般若法会的常任听众）反复追问供养功德。这一卷弥勒接过话头，把话题引到「随喜回向」上，目的是让须菩提把般若空义发挥得更透。</p>
+    <div class="plain">这一卷是一场有剧本的高手对谈：弥勒立「随喜回向最胜」，须菩提负责用空义把它逼到极限。</div>
+    <div class="analogy">像一场研讨课：导师全程只听不讲，让两位学长一个立论、一个专挑漏洞，攻防三轮之后导师才开口定音。你要是只顾抄结论，不如先画一张「谁在问、谁在答、第几回合」的攻防表。</div>
+    <div class="case"><b>研讨课的打法：</b>研究生研讨课上，导师全程只听不讲，先让大师兄立论、二师兄专挑漏洞，两人攻防三轮后导师才总结——你若只顾记结论，不如先画一张「谁在问、谁在答、第几回合」的攻防表。读这一卷同理：先分清弥勒（立）与须菩提（破），再入细节。</div>
+  </div>
+
+  <div class="card">
+    <h3>弥勒的暗礁：敲一敲帝释的得意</h3>
+    <div class="quote">帝释闻上供养般若，以华香、妓乐、幡盖之具，得福甚多，深自庆幸<span class="src">—— 卷61原文</span></div>
+    <p>论主点破开场白的另一层动机：帝释听说以天花、香乐、幡盖供养般若得福甚多，暗自得意「这排场只有我们天人办得起，出家人可没有」——弥勒便借赞叹随喜，抑制这份自满：菩萨仅以一念心随喜，就已胜过声闻（亲闻佛陀说法而证悟的弟子）、辟支佛（无师自观缘起而觉悟的圣者）及一切众生的布施等功德，何况那些华香供养。</p>
+    <div class="plain">天帝以为供得起天花璎珞就是第一功德；弥勒点破——菩萨单凭一念真诚随喜，已胜过这一切有相供养。</div>
+    <div class="analogy">像公司年会上赞助商晒出全场最大的红包，老板却把年度致敬给了那位天天默默替同事顶班的普通职员——排场与心量，从来不在一把秤上。</div>
+    <div class="case"><b>慈善晚宴的排场：</b>年度慈善晚宴上，赞助商包下最贵的鲜花与乐队，深庆「这排场非我莫属」；角落里一位实习生刷到环卫工人捡到钱包归还失主的新闻，真心替他高兴了几秒。论中弥勒的判词正对着这一幕：后者那一念随喜，胜过前者的华香妓乐。</div>
+  </div>
+
+  <div class="card">
+    <h3>全卷七回合 · 问答链推演</h3>
+    <p>点击下方节点（或用按钮逐步推进），把这一卷的对话骨架先走一遍。每个回合的细节，后面各章展开。</p>
+    <div class="demo-area">
+      <div class="flow-track" id="mapTrack"></div>
+      <div class="flow-detail" id="mapDetail"></div>
+      <div class="flow-ctrl">
+        <button class="tri-btn" id="mapPrev">← 上一回合</button>
+        <button class="tri-btn" id="mapNext">下一回合 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>本卷高频名相速查表</h3>
+    <p>音译词多是《大智度论》的第一阅读障碍。这张表覆盖本卷反复出现的名相，读到卡壳时回来查。</p>
+    <div class="table-wrap">
+      <table class="nine">
+        <tr><th>名相</th><th>出处语境</th><th>通俗理解</th></tr>
+        <tr><td>随喜</td><td>弥勒赞随喜福德最上无比</td><td>见他人修福，心生真诚欢喜——零成本的功德放大器</td></tr>
+        <tr><td>回向</td><td>回向阿耨多罗三藐三菩提</td><td>给功德指定流向：不落人天小果，直导成佛利生</td></tr>
+        <tr><td>般若波罗蜜</td><td>本卷随喜以般若为体</td><td>以智慧到达解脱彼岸（般若＝智慧，波罗蜜＝到彼岸）</td></tr>
+        <tr><td>阿耨多罗三藐三菩提</td><td>回向的终极目标</td><td>无上正等正觉——佛的觉悟</td></tr>
+        <tr><td>声闻</td><td>二乘福德，为自调自净自度</td><td>亲闻佛陀说法而证悟的弟子</td></tr>
+        <tr><td>辟支佛</td><td>与声闻并称二乘</td><td>无师自观缘起而独觉的圣者</td></tr>
+        <tr><td>帝释（释提桓因）</td><td>闻深法担忧新学者惊怖</td><td>欲界忉利天主，般若法会常任听众</td></tr>
+        <tr><td>阿僧祇</td><td>十方无量无边阿僧祇世界</td><td>印度极大数词，意近「无量无数」</td></tr>
+        <tr><td>阿鞞跋致</td><td>深法可为此人所说</td><td>不退转位的菩萨——信位已固，不再退堕</td></tr>
+        <tr><td>三昧</td><td>念过去佛即是念佛三昧</td><td>心系一缘、湛然不散的定境</td></tr>
+        <tr><td>五众</td><td>所起福德离五众</td><td>即五蕴：色、受、想、行、识</td></tr>
+        <tr><td>须陀洹</td><td>学是法得须陀洹果</td><td>初入圣流的初果圣者</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第二章 ============ -->
+<section class="chapter" id="s2">
+  <div class="sec-head"><span class="num">02</span><h2>随喜：一念欢喜的顶级功德</h2></div>
+  <p class="sec-lead">「随喜」听起来轻飘飘——替别人高兴也算修行？龙树的回答是：不但算，而且做透了能胜过一切有相的苦修与供养。这一章先把「随喜」这个字掰开看清楚，再看它在论的价值观里为什么值钱。</p>
+
+  <div class="card">
+    <h3>随喜的官方定义：不劳身口的功德</h3>
+    <div class="quote">不劳身、口业作诸功德，但以心方便见他修福，随而欢喜<span class="src">—— 卷61原文</span></div>
+    <p>论主给出定义：不必劳累身体与言语去造作功德，只用心智的方便，看见他人修福，便随之生起欢喜——并认定「一切众生中，能修福行道者最为殊胜」。论中还补了两层心理动机：</p>
+    <div class="quote">一切众生行善，与我相似，是我同伴，是故随喜<span class="src">—— 卷61原文</span></div>
+    <div class="plain">随喜＝不出钱、不出力、不动嘴，看见别人修福，内心生起真诚的同喜。它的全部成本，只是放下那点「凭什么是他」的酸。</div>
+    <div class="analogy">论中说菩萨自念「我应与一切众生乐，而众生能自行福德，是故心生欢喜」——如家长本想帮孩子辅导作业，推门一看孩子自己写完了还检查了一遍：欣慰加倍，欢喜不打折。</div>
+    <div class="case"><b>朋友圈募捐：</b>同事在群里为山区学童发起募捐接龙，你月底手头紧没捐，但点开链接认真看完，真心为捐了款的人高兴，还顺手转发扩散——按本卷定义，这一念真诚的欢喜本身就是福德，不因没出钱而打折。</div>
+  </div>
+
+  <div class="card">
+    <h3>福德有多要紧：人与畜生的分界线</h3>
+    <div class="quote">若离福德，人与畜生同行三事；三事者：淫欲、饮食、战斗<span class="src">—— 卷61原文</span></div>
+    <p>论的价值观非常冷峻：不修福的人，生活内容与动物无异——只剩食色与争斗三件事；修福行道，才把人从畜生频道切换出来。所以福德「是一切圣人所赞叹、智人所行处」，无智人才毁呰远离。</p>
+    <div class="plain">福德不是可有可无的加分项，而是「人之所以为人」的分界线——菩萨的根本、满愿的本钱。</div>
+    <div class="analogy">原文自带比喻：修福之人「譬如热时，清凉满月，无不乐仰」——盛夏夜里的清凉满月，没有人不乐意仰望；又像大集会告示一出、音乐美食齐备，远近的人都欣然赴会。修福的人自带这种引力场。</div>
+    <div class="case"><b>地铁上的两种人：</b>早高峰地铁里，一位乘客给抱孩子的老人让了座；同一节车厢，另一个人瘫着刷短视频，为「午饭吃什么」跟网友吵了两百楼。论中的分界线冷峻而清楚：后者的日常与畜生的「饮食、战斗」频道重叠，前者才叫修福之人。</div>
+  </div>
+
+  <div class="card">
+    <h3>福德的果报阶梯：从人王到佛</h3>
+    <p>论中顺势排出一列福德兑换链——「是福德因缘故，作人王、转轮圣王、天王、阿罗汉、辟支佛」，乃至佛的一切功德「皆从福德中生」。福报的天花板，取决于发心的高度。</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="t">人王 · 转轮圣王</div><div class="d">世间福报的顶端。转轮圣王：以正法治世的理想帝王。</div></div>
+      <div class="tl-item"><div class="t">天王</div><div class="d">福德升至天界，成为一方天主。</div></div>
+      <div class="tl-item"><div class="t">阿罗汉 · 辟支佛</div><div class="d">二乘圣果。阿罗汉：断尽烦恼的圣者；辟支佛：无师自观缘起而觉悟。</div></div>
+      <div class="tl-item"><div class="t">佛果</div><div class="d">大慈大悲、十力、四无所畏、一切种智、自在无碍——皆从福德中生。</div></div>
+    </div>
+    <div class="case"><b>升旗时刻：</b>奥运会深夜，你看到运动员夺冠、国旗升起的那一刻，心里涌起纯粹的激动与赞叹，连刷了好几条相关视频——论中说「念过去佛」即是念佛三昧（三昧即定境，心系一缘不动摇）：那种专注、纯净、无杂念的随喜心，本身就通于定境。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第三章 ============ -->
+<section class="chapter" id="s3">
+  <div class="sec-head"><span class="num">03</span><h2>回向与「共众生」：功德怎么送出去</h2></div>
+  <p class="sec-lead">弥勒的经文说菩萨随喜福德「与一切众生共之」。功德又不是钱，怎么「共」？能转账吗？这一章处理回向的机制问题，并回答全卷第一个大问题：为什么菩萨动动念头的随喜，胜过二乘实打实的布施持戒修定？</p>
+
+  <div class="card">
+    <h3>果中说因：福德送不出去，果报可以</h3>
+    <div class="quote">是福德，不可得与一切众生，而果报可与<span class="src">—— 卷61原文</span></div>
+    <p>论主明说：「善法体不可与人，今直以无畏、无恼施与众生用。」福德本体无法像物品那样过户，但福德长出的果报可以分享给众生——所谓「与众生共」，是「果中说因」：站在果报可共享的角度，说因地的福德是共的。论还反证：若福德能直接送人，诸佛从初发心攒的福德早该全送完再重攒了——正因为送不出去，修行才无可替代。</p>
+    <div class="plain">功德本体不可转交，果报可以共享——「共一切众生」共的是果子，不是种子。</div>
+    <div class="analogy">好比手艺没法「复制粘贴」给另一个人，但手艺做出的成果可以随便用——你会做菜没法把「会做菜」塞进家人脑子里，但端上桌的菜全家人都能吃。</div>
+    <div class="case"><b>面包师的手艺：</b>小区里的烘焙阿姨没法把自己「会做面包」这门手艺直接塞进邻居脑子——技能送不出去；但她每天烤好的面包可以整盘端给楼里的独居老人。论说「善法体不可与人」而果报可与，正是这个结构。</div>
+    <div class="case"><b>开源程序员：</b>工程师老陈无法把十年编程功力打包传人，但他把功底写成一个开源库挂上网——全世界项目因此受益，一修十年 bug，荫蔽后来人。菩萨的福德果报辗转利益众生，结构与开源无异。</div>
+  </div>
+
+  <div class="card">
+    <h3>这份果报的流转链：从乐具到舍利</h3>
+    <p>论中把「共众生」的果报铺成一条完整的时间线：菩萨得果报→利益众生→清净身口而说法→成佛示现→灭度留荫。功德像滚雪球，越往后共得越广。</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="t">现世：乐具利生</div><div class="d">菩萨以福德得衣服、饮食等世间乐具，转手用于利益众生。</div></div>
+      <div class="tl-item"><div class="t">身口清净</div><div class="d">福德令菩萨身业口业清净，人所信受——说话有人听。</div></div>
+      <div class="tl-item"><div class="t">说法化他</div><div class="d">为众生说法，令得十善道、四禅（色界四种禅定层次）等，与作后世利益。</div></div>
+      <div class="tl-item"><div class="t">成佛示现</div><div class="d">三十二相、八十种随形好、无量光明，观者无厌；梵音柔和。</div></div>
+      <div class="tl-item"><div class="t">灭度留荫</div><div class="d">般涅槃（圆满寂灭）后碎身舍利（荼毗遗骨）与人供养，久后皆令得道。</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>为什么菩萨随喜胜过二乘实修：方向决定含金量</h3>
+    <div class="quote">声闻、辟支佛，及一切众生布施、持戒、修定、随喜，为自调、为自净、为自度故<span class="src">—— 卷61原文</span></div>
+    <p>经文给出胜负手：二乘与众生修福是给自己「消毒」——自调、自净、自度；菩萨持同样一份随喜功德，目标却是「为调一切众生、为净一切众生、为度一切众生故起」。事可以一样，心量不一样，福德便判若云泥。</p>
+    <div class="plain">同一份修行，写上「为我」是有限功德，写上「为一切众生」就成了无限功德——弥勒的判词，胜负在发心的方向。</div>
+    <div class="yuan-grid">
+      <div class="yuan-card"><span class="y-tag">二乘 · 戒</span><h4>自调</h4><p><b>持戒即自调：</b>正语、正业、正命——把自己的言行调伏顺直。目标：我。</p></div>
+      <div class="yuan-card"><span class="y-tag">二乘 · 定</span><h4>自净</h4><p><b>修禅即自净：</b>正念、正定——把自己的心洗涮干净。目标：我。</p></div>
+      <div class="yuan-card"><span class="y-tag">二乘 · 慧</span><h4>自度</h4><p><b>智慧即自度：</b>正见、正思惟、正方便——用智慧把自己渡过河。目标：我。</p></div>
+      <div class="yuan-card"><span class="y-tag">菩萨 · 发心异</span><h4>调净度一切众生</h4><p>同样的布施、持戒、修定，菩萨却是<b>为调、净、度一切众生故起</b>——事同而心异，福德悬殊。</p></div>
+    </div>
+    <div class="case"><b>自习室的两种刷题：</b>考研自习室里，小林独自刷题只求自己上岸；隔壁桌的小赵建了打卡群，把整理好的笔记全部共享，带着三十个研友一起过线。论判二人福德悬殊：一个为自度，一个为度一切众生故起。</div>
+  </div>
+
+  <div class="card">
+    <h3>预设问难：实不度一切众生，凭什么说「为度故胜」？</h3>
+    <div class="quote">譬如大火常有烧力，但以薪不近，故不得烧，近则能烧<span class="src">—— 卷61原文</span></div>
+    <p>论主自问自答：菩萨随喜并无勤劳之相，实际上也没度尽一切众生，凭什么说「为度一切众生故胜」？答：诸佛菩萨的功德力本来就能度一切众生，只是众生自身没有和合因缘（不靠近）。</p>
+    <div class="plain">佛度人的能力像火一样常在；没被度，是柴没凑上来，不是火没有烧力。</div>
+    <div class="analogy">原文自带大火喻：火常具烧力，薪不近故不得烧，近则能烧——度生的门槛不在佛那边，在众生与因缘的「距离」上。</div>
+    <div class="case"><b>不灭的炉火：</b>社区活动室常年备着开水炉，谁来了都能接一杯；楼上住户常年不下楼，还抱怨「从来没人给我送过热水」。论中大火喻正说此理——火常具烧力，薪不近故不得烧；佛度生的能力恒在，不度由众生自身因缘。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第四章 ============ -->
+<section class="chapter" id="s4">
+  <div class="sec-head"><span class="num">04</span><h2>连环问难：取相即颠倒</h2></div>
+  <p class="sec-lead">须菩提号称「解空第一」，一开口就把话题推向深水区：随喜所念的是过去早已灭度的佛，你却抓着相状去回向——这不是把不存在的东西当真实吗？这一章的问答是全卷最烧脑的部分，也是般若味最浓的部分。先用推演走一遍这条问难链。</p>
+
+  <div class="card">
+    <h3>问难链推演：从「如所念不」到「二心不俱」</h3>
+    <div class="demo-area">
+      <div class="flow-track" id="qaTrack"></div>
+      <div class="flow-detail" id="qaDetail"></div>
+      <div class="flow-ctrl">
+        <button class="tri-btn" id="qaPrev">← 上一步</button>
+        <button class="tri-btn" id="qaNext">下一步 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>弥勒为什么答「不也」</h3>
+    <div class="quote">诸佛及功德，出三界，出三世，断戏论语言道，如涅槃相，毕竟空清净<span class="src">—— 卷61原文</span></div>
+    <p>须菩提问：随喜所念的过去佛，「如所念不」？——真像你想的那样存在吗？弥勒答「不得如所念」，论主拆出两个理由：其一，过去无量阿僧祇（极大数词，意近无量无数）劫的诸佛久已灭度无遗，菩萨或无宿命智、或有而不能及，忆念只是凭所闻作的忆想分别；其二，更根本地——诸佛及其功德超出三界（欲界、色界、无色界）、超出三世（过去现在未来），断了概念思维的路，如涅槃相毕竟空。</p>
+    <div class="plain">你怀念的「过去佛」是印象拼图加上概念包装；佛的功德本身在时间与语言之外，怎么抓都抓不到实体。</div>
+    <div class="case"><b>老宅照片：</b>老家拆迁后，母亲把祖宅每个角落拍了几百张照片存进硬盘，隔三差五翻出来对着照片抹泪，坚持「家还在」。须菩提问的正是这一层：所念的过去佛久已灭度，忆念只是忆想分别——照片越清晰，越不是那栋房子本身。</div>
+  </div>
+
+  <div class="card">
+    <h3>须菩提的重锤：取相回向＝四颠倒</h3>
+    <div class="quote">无常谓常，想颠倒、心颠倒、见颠倒；不净谓净，苦谓乐，无我谓我<span class="src">—— 卷61原文</span></div>
+    <p>既然缘、事无所有，菩萨却取相回向，岂不是颠倒？须菩提直接点名四颠倒——把无常的当恒常、不净的当干净、苦的当乐、无我的当有「我」，每一种都在想、心、见三个层面发作。论主点破类比的机锋：「无佛而忆想念佛」与「无常而念常、不净而念净」是同一种认知错位。</p>
+    <div class="plain">给空无之事贴上实有标签，跟把前任的记忆照片当现实，是同一种颠倒——取相回向，正是这样一场对着空气的深情。</div>
+    <div class="analogy">论主自带类喻：这种颠倒如「如渧水⑱堕大热铁上，即时消灭」——念头再炽热，落在毕竟空的实相上，瞬间蒸发，了无可得。</div>
+    <details class="dict">
+      <summary>细节：三种颠倒的生灭次第<span class="hint">可跳过，不影响主线</span></summary>
+      <div class="body">
+        <p><b>生起与断除的次序相反：</b>颠倒生时，想在前，次是心，后是见；断除时反过来了——先断见（见谛道所断），想与心在后。</p>
+        <p><b>见是根本：</b>颠倒体皆是见相，见谛所断。已见谛的初果圣者没有见颠倒，只剩想、心二种。</p>
+        <p><b>学人的小颠倒：</b>未离欲的学人因忆念忘失而取净相、起结使，还得正念即时灭——如渧水⑱堕大热铁上，即时消灭。过错微小，假名颠倒，非实颠倒。</p>
+        <p><b>结论：</b>凡夫人三种颠倒俱全，学人只有二种。须菩提以「无佛而忆想念佛」类比「无常而念常」，正是要说明：给空无之事贴实有标签，就是颠倒的发动机制。</p>
+      </div>
+    </details>
+    <div class="case"><b>前任滤镜：</b>分手三年，有人仍把前任的照片设成屏保，记忆里的争吵自动消音，只循环播放高光时刻——把无常的当恒常、把苦的当甜，正是论中「无常谓常、苦谓乐」的想颠倒、心颠倒、见颠倒在日常生活中的原样演出。</div>
+  </div>
+
+  <div class="card">
+    <h3>最狠的一问：心念念灭尽，拿什么回向？</h3>
+    <div class="quote">二心不俱，是心性亦不可得回向<span class="src">—— 卷61原文</span></div>
+    <div class="quote">是心尽、灭、变、离，是缘、是事，是诸善根，亦尽、灭、变、离<span class="src">—— 卷61原文</span></div>
+    <p>经文随后把难题推到极致：起随喜心时，心在每一刹那耗尽、寂灭、变异、离散（尽、灭、变、离），所缘的佛、事、善根也一一样如此；而且「一时二心不和合」——念佛的随喜心灭掉了才生起回向心，两颗心从不同时在场。那么，是谁把功德递给谁？</p>
+    <div class="plain">回向面临一个「死锁」：能回向的心留不住，所回向的法也抓不住——正因无住无捉，般若的回向才要在这一切的「灭」中成立。</div>
+    <div class="analogy">像接力赛交接棒，可前棒已经熄灭、后棒还未点燃；又像你对着一封已发出的邮件狂按「撤回」——按下撤回键的那一刻的你，已经不是按下发送键的那个你。念念相续而无一念可住，正是回向必须面对的实相。</div>
+    <div class="case"><b>弹幕飘过：</b>你在直播里打出一句吐槽，弹幕飘出屏幕的瞬间，打字的那念心已经灭去；若想撤回，操刀撤回的又是另一念心——前后两念从不同时在场。经文「二心不俱，是心性亦不可得回向」，说的正是这种念念交不上手的困境。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第五章 ============ -->
+<section class="chapter" id="s5">
+  <div class="sec-head"><span class="num">05</span><h2>深法对谁说：新学与久修</h2></div>
+  <p class="sec-lead">弥勒刚论证「取相回向不名回向」，立刻补了一句足以劝退所有人的话：这般若深义，不应对新学菩萨讲。为什么？讲了会怎样？新学者就没救了吗？这一章是全卷的「教学法」章节——龙树借弥勒与须菩提之口，讲了一套修行次第论。</p>
+
+  <div class="card">
+    <h3>深法是双刃剑：为什么「不应为新学菩萨说」</h3>
+    <div class="quote">不应为新学菩萨说<span class="src">—— 卷61原文</span></div>
+    <p>经文叮嘱：般若波罗蜜乃至一切种智的深义（内空乃至无法有法空），不应对新学菩萨说——「是菩萨所有少许信乐恭敬清净心，皆亡失」。论主解释：福德善根尚浅者听闻毕竟空，容易执着空，作念「若一切法毕竟空无所有者，我何为作福德」——从此忘失善业。</p>
+    <div class="plain">根基不稳的人听到「一切空」，第一反应往往是「那还修什么」——一句深法，反而把人劝退出修行。</div>
+    <div class="analogy">像老中医不肯给底子虚的病人下猛药——药越猛，越要先问根器；深空义是大泻之剂，福德善根是病人的底子。</div>
+    <div class="case"><b>健身的劝退：</b>健身教练对新会员强调「练太狠会横纹肌溶解」，本是安全提示，却被吓退成「那我不练了」。论中的警告同构：福德善根尚浅者听闻毕竟空，第一个念头往往是「一切既空，我何必修福」——深法入口即劝退。</div>
+  </div>
+
+  <div class="card">
+    <h3>鸟子喻：教学要匹配翅膀的长度</h3>
+    <div class="quote">譬如鸟子，羽翼未成，不可逼令高翔；六翮成就，则能远飞<span class="src">—— 卷61原文</span></div>
+    <p>论主给出教学次第：新发意菩萨先教「取相随喜」——有形有相、可抓可感的修行；渐渐获得方便力之后，才能行「无相随喜」。深空义留给羽翼长成者。</p>
+    <div class="plain">给初学者的法，要能被他当下的心量接住——先取相，后无相，是慈悲而非妥协。</div>
+    <div class="analogy">原文自带鸟子喻：幼鸟羽翼未成，不可逼它高翔；六翮（翅膀上的六根大羽）成就，自然能远飞。教学顺序错了，不是学生不行，是教的人害了它。</div>
+    <div class="case"><b>浅水区浮板：</b>游泳教练绝不上来就教转身跳水，而是让学员在浅水区带浮板练打腿，动作稳了再摘板、再进深水。论主对新学菩萨的安排一模一样：先教取相随喜（有形可抓），方便力长了，再行无相随喜。</div>
+  </div>
+
+  <div class="card">
+    <h3>铁入熔炉：久行者的心是怎样炼成的</h3>
+    <div class="quote">譬如铁虽坚䩕㉓，入炉则柔软，随作何器<span class="src">—— 卷61原文</span></div>
+    <p>那么久行者的条件具体是什么？经文列出：久行六波罗蜜（布施、持戒、忍辱、精进、禅定、智慧六种到彼岸的修行）、多供养诸佛、种善根、与善知识相随、善学自相空法（了知事物自身无固定不变的本质）。论主说，这样的菩萨「结使折损，其心柔软」——烦恼习气被长年功德磨薄，心才扛得住深空而不坏。</p>
+    <div class="plain">扛得住「一切空」的心不是天生的，是久修+善缘炼出来的——坚铁入炉，才柔软得随作何器。</div>
+    <div class="analogy">原文自带熔炉喻：再硬的铁，入炉便柔软，可以打成任何器物。菩萨的心久行六波罗蜜、得善知识护持，刚强尽去——面对「无相回向」这种高难操作，才不崩不断。</div>
+    <div class="case"><b>改需求的老程序员：</b>需求评审会上，产品经理第五次推翻方案，入职三个月的年轻人当场血压飙升，而工作十五年的老陈只是端起茶杯记下改动点——这份柔软不是天生的，是多年项目磨炼加一路好导师带着，恰如坚铁久炼入炉，随作何器。</div>
+  </div>
+
+  <div class="card">
+    <h3>条件模拟器：这位菩萨能行「无相回向」吗？</h3>
+    <p>弥勒给出的资格判据是五项（利根为共通前提，此处取四项核心开关）。拨动开关，看弥勒与须菩提怎么判——试试全关、全开、只开「善知识」各会发生什么。</p>
+    <div class="cond-row"><div class="name">久行六波罗蜜<small>布施、持戒、忍辱、精进、禅定、智慧的长期串习</small></div><label class="switch"><input type="checkbox" id="simA"><span class="slider"></span></label></div>
+    <div class="cond-row"><div class="name">多供养诸佛、种善根<small>积集无量功德，结使折损，其心柔软</small></div><label class="switch"><input type="checkbox" id="simB"><span class="slider"></span></label></div>
+    <div class="cond-row"><div class="name">与善知识相随<small>好师、好同学，为其开示六波罗蜜义、示诸魔事</small></div><label class="switch"><input type="checkbox" id="simC"><span class="slider"></span></label></div>
+    <div class="cond-row"><div class="name">善学自相空法<small>了知诸法自性空，且以方便力不执着于空</small></div><label class="switch"><input type="checkbox" id="simD"><span class="slider"></span></label></div>
+    <div id="condResult"></div>
+  </div>
+
+  <div class="card">
+    <h3>新发意的例外通道：利根与善知识</h3>
+    <div class="quote">若新发意菩萨，行般若波罗蜜，不受是般若波罗蜜，以无所得故，无相故<span class="src">—— 卷61原文</span></div>
+    <p>帝释担心新学者被深法吓到，须菩提为新手撑腰：新发意菩萨虽不久行、未广供养，但以「利根、得善知识」二因缘故，同样堪任正回向。秘诀是「行而不受」——修般若而不执着般若，乃至檀波罗蜜（布施度）亦复如是。善知识还会预告魔事（扰乱修行、破坏心念的种种障碍），令其闻已不增不减。</p>
+    <div class="quote">若魔欲破，为欲破空，空则无破；若有增益，如幻如梦，何所增益<span class="src">—— 卷61原文</span></div>
+    <div class="plain">新手并非无解：利根打底、善知识护航，照样能行无相回向——修一切法而不受一切法，魔事来了也无处下手。</div>
+    <div class="analogy">像新司机跑高速：车况好（利根）加上一位靠谱的老司机坐副驾（善知识），长途也敢上路；同样的车没有副驾，就先在小区里慢慢开——次第不是刁难，是护送。</div>
+    <div class="case"><b>新人与导师：</b>应届生小吴入职便分到一位资深导师，从代码规范教到「哪些办公室传闻听听就好」；半年后项目组流言满天飞，小吴照常按进度交付。论中说新发意菩萨以利根、善知识二因缘堪任正回向，闻魔事而不增不减——正是这幅画面。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第六章 ============ -->
+<section class="chapter" id="s6">
+  <div class="sec-head"><span class="num">06</span><h2>杂毒食与正回向：全卷最重的警告</h2></div>
+  <p class="sec-lead">这一卷的注意力高光在末段：取相回向不只「效果打折」，论中直接判它「杂毒」，甚至「谤佛」。同时经文给出正回向的操作模板。这一章把两面对照着看——先是毒在哪里，再是解药长什么样。</p>
+
+  <div class="card">
+    <h3>杂毒食喻：全卷最狠的比喻</h3>
+    <div class="quote">是回向杂毒故。譬如美食杂毒，虽有好色、好香，为人所贪而杂毒<span class="src">—— 卷61原文</span></div>
+    <p>论主逐项拆解这个比喻的映射——「食」是随喜福德；「毒」是取相所生的爱见烦恼；「好色」是福德感人王、天王之福乐；「好香」是名誉富贵势力；「食之欢喜」是天人中受富乐；「饭欲消时」则是无常破坏之际。经文续曰：</p>
+    <div class="quote">饭欲消时，受若死、若死等苦<span class="src">—— 卷61原文</span></div>
+    <p>论解「若死、若死等」：失命根名「死」，失所爱物名「死等」；苦恼多而失智慧命名「死」，妨碍善道名「死等」。</p>
+    <div class="plain">取相回向当下很爽——有目标感、有兑换感；但毒在果报显现时发作：福尽之时，苦如死等。有所得的回向，是有相、有动、有戏论的回向。</div>
+    <div class="analogy">原文自带杂毒食喻——一道卖相香气俱全的菜，毒掺在里面：吃的人贪其色香美口，欢喜下肚，等饭消化时苦就来了。取相的甜头与毒性，同样隔着一段时间差。</div>
+    <div class="case"><b>过期奶油的下午茶：</b>网红店的草莓蛋糕卖相极佳、香气逼人，入口十分钟幸福感爆棚——半小时后上吐下泻进了急诊。论中杂毒食喻逐项对应：好色好香是福德果报，食之欢喜是天人富乐，「饭欲消时，受若死、若死等苦」是福尽之时的总账单。</div>
+  </div>
+
+  <div class="card">
+    <h3>谤佛的红线：不解义而教人</h3>
+    <div class="quote">若如是回向，则为谤佛，不随佛教、不随法说<span class="src">—— 卷61原文</span></div>
+    <p>经文描画了踩线者画像：善男子善女人「不谛受、不谛取相、不谛诵读、不解中义」——没领会义理只执着语言、不如法分别、忘失句读、不得经意——却照本宣科教别人取相回向。论主判：这样的「少智师」教化弟子，即为谤佛、不随佛教、不随法说。</p>
+    <div class="plain">自己取相已是一层毒；不解经义还教弟子取相回向，就是打着佛的旗号反佛法——这一条红线，比「修错」重得多。</div>
+    <div class="analogy">像转述领导讲话却抄错了核心条款，还盖上「领导原话」的章群发全员——错话的锅，远比私下说错话重，因为它借走了权威的信用。</div>
+    <div class="case"><b>二把刀教练：</b>健身房来了个自己都没考过证的「教练」，照着短视频比划着教新人深蹲，学员们接连伤了腰。论中对「少智师」的判罚重得多：不谛受、不解中义而教弟子取相回向，不只是一般教学事故，而是「谤佛、不随佛教、不随法说」。</div>
+  </div>
+
+  <div class="card">
+    <h3>正回向的模板：如诸佛所知</h3>
+    <div class="quote">如诸佛所知无上智慧，是诸善根相、是诸善根性，我亦如是随喜<span class="src">—— 卷61原文</span></div>
+    <p>那正确操作是什么？经文亲授口诀：照诸佛以无上智慧所了知的那样——善根的相与性本自无所得——我也这样随喜、这样回向。「若如是回向，则为不谤佛，如佛所教、如佛法说」，此菩萨的回向「则无杂毒」。</p>
+    <div class="plain">正回向不是什么都不想，而是换一套认知框架：内容照做（念佛、随喜、回向一样不少），执着归零（佛不可得、善根不可得、回向心不可得）。</div>
+    <div class="analogy">原文自带射地喻：「譬如射地无不着时；若射余物，或着、或不着」——照佛慧回向如朝地面射箭，必无落空；凭自己的执情回向如射远处小物，中不中全看运气。</div>
+    <div class="case"><b>按评分标准答题：</b>两位考生同场竞技：一位完全按官方评分标准逐项作答，一位随性发挥自认为写得漂亮。放榜时前者稳定命中每一分。论中射地喻正说此理——如诸佛所知而随喜回向，如射地无不着时。</div>
+  </div>
+
+  <div class="card">
+    <h3>归类练习：这念回向，落在哪一格？</h3>
+    <p>按你的判断点选一项——答错也会显示正确答案与理由。</p>
+    <div id="sort61"></div>
+  </div>
+
+  <div class="card">
+    <h3>喻的宝库：本卷九个自带比喻</h3>
+    <p>龙树在这一卷埋了成串的比喻。点击卡片翻开，正面是喻名，背面是喻义与现代映射。</p>
+    <div class="fn-grid">
+      <div class="fn-card"><div class="front"><div class="cn">热时满月</div><div class="sub">修福之人如盛夏凉月</div><div class="tap">点击展开 ↓</div></div><div class="back">「譬如热时，清凉满月，无不乐仰；亦如大会告集，伎乐肴馔无不毕备，远近诸人咸共欣赴。修福之人，亦复如是。」<em>现代映射：社区里常年顺手做好事的那位，如盛夏一轮凉月——没有人不想多看一眼。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">大火薪近</div><div class="sub">佛力常具，众生自远</div><div class="tap">点击展开 ↓</div></div><div class="back">「譬如大火常有烧力，但以薪不近，故不得烧，近则能烧。」诸佛菩萨功德力能度一切众生，但以众生无和合因缘故。<em>现代映射：图书馆彻夜亮灯，你不来借书，灯照旧亮——不度，在柴不在火。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">渧水热铁</div><div class="sub">学人小颠倒，触空即消</div><div class="tap">点击展开 ↓</div></div><div class="back">「如渧水⑱堕大热铁上，即时消灭。」学人未离欲时忆念忘失而起想、心颠倒，还得正念即时灭——小错假名颠倒，非实颠倒。<em>现代映射：一滴水落进烧红的铁锅，滋一声就没了——瑕疵再炽，落在实相上瞬间蒸发。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">铁入熔炉</div><div class="sub">久修者的心，柔软堪造</div><div class="tap">点击展开 ↓</div></div><div class="back">「譬如铁虽坚䩕㉓，入炉则柔软，随作何器；菩萨心亦如是。」久行六波罗蜜、善知识所护，其心调柔，能不取相而随喜回向。<em>现代映射：老手面对变故不炸毛的定力，是年头加好师傅煅出来的——坚铁久炼，随作何器。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">鸟子六翮</div><div class="sub">深法要配羽翼长度</div><div class="tap">点击展开 ↓</div></div><div class="back">「譬如鸟子，羽翼未成，不可逼令高翔；六翮成就，则能远飞。」新发意先教取相随喜，渐得方便力乃能行无相随喜。<em>现代映射：浅水区浮板是慈悲，直接扔进深水是伤害——教学次第即护生。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">久饥得食</div><div class="sub">堪受者闻深法之喜</div><div class="tap">点击展开 ↓</div></div><div class="back">「如久饥渴者，得好饮食；如大热得凉，大寒得温，其心爱乐欢喜。」久行者与被善知识护持者闻无相法，不惊不怖，欢喜信受。<em>现代映射：沙漠旅人接过一壶水——深法对够渴的人，不是惊吓是解药。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">木屐摧刺</div><div class="sub">以禅智之屐踏五欲</div><div class="tap">点击展开 ↓</div></div><div class="back">「如人着木屐践刺，刺则摧折；如是诸佛以禅定、智慧屐，摧五欲刺。」白衣舍有五欲之刺，佛以定慧践之，刺反自折。<em>现代映射：穿着厚底靴走荆棘路——不是路上没刺，是脚下的装备让刺够不着你。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">杂毒美食</div><div class="sub">取相回向的甜与毒</div><div class="tap">点击展开 ↓</div></div><div class="back">「譬如美食杂毒，虽有好色、好香，为人所贪而杂毒；愚痴之人，食之欢喜，贪其好色香美可口，饭欲消时，受若死、若死等苦。」食是随喜福德，毒是取相爱见。<em>现代映射：卖相极佳的过期奶油蛋糕——入口的十分钟越幸福，账单来得越狠。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">射地必中</div><div class="sub">如佛所知则无落空</div><div class="tap">点击展开 ↓</div></div><div class="back">「譬如射地无不着时；若射余物，或着、或不着。」如诸佛所知随喜，如射地无不着；若用余道随喜，如射余物。<em>现代映射：完全按评分标准作答与自由发挥的差别——前者每一分都稳稳落袋。</em></div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第七章 ============ -->
+<section class="chapter" id="s7">
+  <div class="sec-head"><span class="num">07</span><h2>功德校量与收官：无著者的胜利</h2></div>
+  <p class="sec-lead">义理讲完，经文用三轮悬殊到夸张的对比收尾，诸天从四天王天到色究竟天层层登场赞叹，佛最后亲口定音。为什么无著的回向赢得如此彻底？赢在哪个变量？这一章收官。</p>
+
+  <div class="card">
+    <h3>三番校量：一场碾压级的对比</h3>
+    <p>经文连设三个「极端富有的对照组」：</p>
+    <p><b>第一番：</b>三千大千世界众生全部修得十善道、四禅、四无量心（慈悲喜舍四种广大心量）、四无色定、五神通（天眼、天耳、他心、宿命、神足五种超常能力）——佛问福多吗？须菩提答「甚多」。佛判：<b>不如</b>一人于诸善根心不着而回向。</p>
+    <p><b>第二番：</b>全世界人都证须陀洹（初入圣流的初果）乃至阿罗汉、辟支佛，有人尽形寿供养他们衣服饮食卧具医药——佛判：仍<b>不如</b>无著回向。</p>
+    <p><b>第三番：</b>全世界人皆发菩提心，十方恒河沙世界的每个众生用恒河沙劫的时间供养赞叹——福德多到「十方如恒河沙等世界所不受」，佛仍判：<b>不如</b>。</p>
+    <div class="quote">是无著回向功德，比前功德，百倍、千倍、百千亿倍，乃至算数譬喻所不能及<span class="src">—— 卷61原文</span></div>
+    <div class="plain">三番校量不是数学题，是让你掂出「执着」这个变量的权重——同一份功德，挂上「我的、实的、可兑换的」标签，价值立刻坍缩。</div>
+    <div class="analogy">像同一笔巨款，存在随时会倒闭销户的银行与存在永不贬值的硬通货里——数字相同，含金量天差地别。取相是前者，无著是后者。</div>
+    <div class="case"><b>冠名与匿名：</b>企业家捐楼必挂大名，楼在基金在，人走茶凉楼旧名褪；另一位每月匿名转账助学，从不留名也不记账。论中五番对比给前者定性「有量、有尽、不定」，给后者定性「无量、无尽、定到必疾作佛」——执着与否，决定功德是存款还是泉眼。</div>
+  </div>
+
+  <div class="card">
+    <h3>五番对比：论主的胜负拆解</h3>
+    <div class="quote">先福德有量，今福德无量；先福德有尽，今福德无尽；先福德杂毒，今福德无毒；先福德随生死，今福德随涅槃；先福德不定，或作佛、或退，今福德定到，必疾作佛<span class="src">—— 卷61原文</span></div>
+    <p>论主把「有所得修福」与「无所得随喜回向」摆在五组天平上：</p>
+    <div class="yuan-grid">
+      <div class="yuan-card"><span class="y-tag">取相修福 · 有所得</span><h4>五种局限</h4><p><b>有量</b>（可计量）· <b>有尽</b>（会耗尽）· <b>杂毒</b>（掺着贪执）· <b>随生死</b>（被业流裹挟）· <b>不定</b>（或作佛、或退转）</p></div>
+      <div class="yuan-card"><span class="y-tag">无著回向 · 无所得</span><h4>五种胜义</h4><p><b>无量</b>（不可计量）· <b>无尽</b>（果报常不尽）· <b>无毒</b>（纯净无杂）· <b>随涅槃</b>（顺解脱而流）· <b>定到</b>（必疾作佛）</p></div>
+    </div>
+    <div class="analogy">取相福德如漏桶盛水——舀多少是多少，桶还会漏；无著回向如凿井得泉——源头不断，愈汲愈涌。同一滴水，装进漏桶还是接上泉眼，命运截然不同。</div>
+    <div class="case"><b>红包与果树：</b>过年发的现金红包，花一次少一次，有量有尽；院里种下的果树，年年开花结果，荫及子孙。取相福德如红包，随生死流转终有尽时；无著回向如果树，随涅槃而果报常无尽。</div>
+  </div>
+
+  <div class="card">
+    <h3>最上随喜的口诀：与解脱等</h3>
+    <div class="quote">布施与解脱等，戒、忍、精进、禅、智与解脱等<span class="src">—— 卷61原文</span></div>
+    <p>佛给出的终极操作是：随喜时作念——布施与解脱平等，戒忍精进禅智与解脱平等，五蕴、六度、诸佛、灭度、一切法相，<b>通通与解脱平等，因为同样不生不灭</b>。有人问：诸法各有各的相，怎么都等于解脱？论主答：凡夫以肉眼看诸法有差别；以慧眼观，诸法皆虚妄，唯涅槃为实——有为解脱随顺无为，故名解脱。</p>
+    <div class="plain">把一切法放在「不生不灭」的同一实相里衡量，差别相自然抹平——这就是与解脱等。</div>
+    <div class="analogy">外汇柜台上美元、欧元、日币面额图案各异，一旦全部折成黄金，差异瞬间归零——慧眼所见，万法同金。</div>
+    <div class="case"><b>统一含金量：</b>外汇柜台前，各种货币面额图案五花八门，折算成黄金的那一刻全部相等。经末口诀「布施与解脱等……一切诸法相亦与解脱等」——以慧眼观，万象差别归于不生不灭的同一实相，如万币折金。</div>
+  </div>
+
+  <div class="card">
+    <h3>收官：这一卷在整部论中的位置</h3>
+    <div class="quote">是略说诸回向品，菩萨礼佛有三品：一者、悔过品，二者、随喜回向品，三者、劝请诸佛品<span class="src">—— 卷61原文</span></div>
+    <p>论末点题：菩萨礼佛的功课分三品——悔过、随喜回向、劝请诸佛，本品是其中一品的展开。卷尾还留了一幅众生全景：</p>
+    <div class="quote">是故四种人：若凡夫人求世间乐，若声闻、辟支佛人求涅槃乐，若诸菩萨摩诃萨求佛乐<span class="src">—— 卷61原文</span></div>
+    <p><b>全卷回顾：</b>随喜是不劳身口的一念欢喜（第2章）；它的功德通过果报与众生共享（第3章）；须菩提示范了如何用空义逼问「取相回向」直到「二心不俱」的死锁（第4章）；弥勒给出受众判据——久行者如铁入炉，新学者如羽翼未成，利根加善知识是例外通道（第5章）；取相回向被判为杂毒食、甚至谤佛，正回向以「如诸佛所知」为模板，如射地必中（第6章）；三番校量与五番对比定音——无著者无量、无尽、无毒、随涅槃、定到必疾作佛（第7章）。经云：「菩萨成就是随喜功德，当疾得阿耨多罗三藐三菩提。」</p>
+    <div class="plain">一卷读罢，带走一句话就够：替别人的好事真心欢喜，按佛所知的实相（无所得）回向——事上精进，相上无住。</div>
+    <div class="analogy">整卷像一场完整的「验资」：先盘资产（福德）、再讲转账机制（回向共众生）、审计师连环质询（问难）、客户分级（新学久修）、查出假账（杂毒）、最后定级授信（校量）——般若，就是那枚验真章。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+</div>
+
+<footer>
+基于《大智度论》卷第六十一（split/61.md 原文译文对照版）制作 · 交互式学习模块<br>比喻仅作理解辅助，法义以原文为准
+</footer>
+
+<script>
+/* ===== 学习路径进度（固定，勿改） ===== */
+const STUDY_KEY='dazhidulun61-study-progress';
+function loadProgress(){try{return JSON.parse(localStorage.getItem(STUDY_KEY))||{}}catch(e){return{}}}
+function saveProgress(p){localStorage.setItem(STUDY_KEY,JSON.stringify(p))}
+function renderPath(){
+  const p=loadProgress();
+  const steps=document.querySelectorAll('#steps input');
+  let done=0;
+  steps.forEach(cb=>{
+    cb.checked=!!p[cb.dataset.step];
+    cb.closest('.step-item').classList.toggle('completed',cb.checked);
+    if(cb.checked)done++;
+    const item=cb.closest('.step-item');
+    const target=item.dataset.target;
+    if(target){
+      const link=document.querySelector('#toc a[href="'+target+'"]');
+      if(link)link.classList.toggle('done',cb.checked);
+    }
+  });
+  document.getElementById('pathBar').style.width=(steps.length?done/steps.length*100:0)+'%';
+  document.getElementById('pathText').textContent=done+' / '+steps.length;
+}
+document.querySelectorAll('#steps input').forEach(cb=>{
+  cb.addEventListener('change',()=>{
+    const p=loadProgress();p[cb.dataset.step]=cb.checked;saveProgress(p);renderPath();
+  });
+});
+
+/* ===== 流程推演组件（通用，勿改） ===== */
+function initStepper(trackId,detailId,prevId,nextId,data){
+  let idx=0;
+  const track=document.getElementById(trackId),detail=document.getElementById(detailId);
+  function render(){
+    track.innerHTML=data.map((c,i)=>'<div class="flow-node '+(i===idx?'active':i<idx?'past':'')+'">'+c.t+'</div>').join('');
+    track.querySelectorAll('.flow-node').forEach((n,i)=>n.onclick=()=>{idx=i;render();});
+    detail.innerHTML=data[idx].d;
+  }
+  if(prevId)document.getElementById(prevId).onclick=()=>{idx=Math.max(0,idx-1);render();};
+  if(nextId)document.getElementById(nextId).onclick=()=>{idx=Math.min(data.length-1,idx+1);render();};
+  render();
+}
+
+/* ===== 归类练习组件（通用，勿改） ===== */
+function initSorter(areaId,items){
+  const area=document.getElementById(areaId);
+  area.innerHTML=items.map((t,i)=>
+    '<div class="tri-row"><div style="flex:1;min-width:200px;font-size:.95rem">'+t.a+'</div>'+
+    '<div class="acts">'+t.opts.map(o=>'<button class="tri-btn" data-i="'+i+'" data-v="'+o+'">'+o+'</button>').join('')+'</div>'+
+    '<div class="tri-exp" id="triExp'+i+'">✓ 正确答案：'+t.ans+' —— '+t.exp+'</div></div>'
+  ).join('');
+  area.querySelectorAll('.tri-btn').forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.i,v=b.dataset.v,t=items[i];
+      b.closest('.tri-row').querySelectorAll('.tri-btn').forEach(x=>{
+        x.classList.remove('correct','wrong');
+        if(x.dataset.v===t.ans)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      document.getElementById('triExp'+i).classList.add('show');
+    };
+  });
+}
+
+/* ===== 本章定制交互 ===== */
+(function(){
+'use strict';
+
+/* --- 翻转卡（喻的宝库） --- */
+document.querySelectorAll('.fn-card').forEach(function(c){
+  c.addEventListener('click',function(){c.classList.toggle('open');});
+});
+
+/* --- 第一章：全卷七回合问答地图 --- */
+initStepper('mapTrack','mapDetail','mapPrev','mapNext',[
+  {t:'① 弥勒开题',d:'<b>立宗：</b>弥勒对须菩提说：菩萨随喜福德，与一切众生共之，回向阿耨多罗三藐三菩提，以无所得故——其福<b>最上、第一、最妙、无上、无与等</b>。理由：二乘与众生修福为自调、自净、自度，菩萨是为调、净、度一切众生。'},
+  {t:'② 须菩提一问',d:'<b>追问：</b>随喜所念的是十方过去久已灭度的佛。若有人执着相状回向（取相回向），「如所念可得不」？——能像他想的那样得成吗？'},
+  {t:'③ 弥勒一答',d:'<b>回答：</b>「不得如所念！」两个理由：一、过去无量阿僧祇劫（阿僧祇：极大数，意近无量无数）的诸佛久已灭度，菩萨的忆念只是凭所闻而作的忆想分别；二、诸佛及功德出三界、出三世，断戏论语言道，如涅槃相毕竟空。'},
+  {t:'④ 须菩提二难',d:'<b>进逼：</b>若诸缘、诸事无所有，菩萨却取相回向，岂不成了颠倒——无常谓常、不净谓净、苦谓乐、无我谓我的想颠倒、心颠倒、见颠倒？'},
+  {t:'⑤ 弥勒二答',d:'<b>解围：</b>久行六波罗蜜（布施、持戒、忍辱、精进、禅定、智慧）、多供养诸佛、种善根、与善知识相随、善学自相空法的菩萨，<b>不取相</b>回向，是名回向；不久行者诸心取相回向，不名回向。并叮嘱：此深义不应对新学菩萨说。'},
+  {t:'⑥ 帝释插问',d:'<b>转折：</b>帝释担心：新发意菩萨听这些深空义，会不会惊惧恐怖？须菩提示范：新学者依善知识、行而不受、于魔事不增不减，同样堪任正回向。'},
+  {t:'⑦ 佛赞定音',d:'<b>收束：</b>佛赞须菩提「善哉！善哉！」随后三番校量功德，诸天从四天王天到色究竟天层层赞叹——无著回向胜过一切取相修福，百倍千倍百千亿倍乃至算数譬喻所不能及。'}
+]);
+
+/* --- 第四章：问难链推演 --- */
+initStepper('qaTrack','qaDetail','qaPrev','qaNext',[
+  {t:'立宗',d:'<b>弥勒立：</b>菩萨随喜福德回向无上道，胜过声闻、辟支佛及一切众生三种福德——因为二乘修福为自调、自净、自度，菩萨为调、净、度一切众生故起。'},
+  {t:'问·如所念不',d:'<b>须菩提：</b>随喜念的是过去久已灭度的佛——「是生心缘事，若善男子取相回向阿耨多罗三藐三菩提，如所念可得不？」'},
+  {t:'答·不也',d:'<b>弥勒：</b>「心是缘事，若善男子取相，不得如所念！」过去佛久灭无遗，菩萨忆念只是忆想分别；诸佛功德出三界三世、断戏论、毕竟空清净。'},
+  {t:'难·岂非颠倒',d:'<b>须菩提：</b>既然缘、事无所有，菩萨取相回向，岂非把空当有——如「无常谓常」「不净谓净」的想颠倒、心颠倒、见颠倒？'},
+  {t:'释·颠倒深析',d:'<b>论主：</b>三种颠倒生时想→心→见，断时先断见（见谛所断）；学人的想心颠倒如渧水堕大热铁上即时消灭，非实颠倒——凡夫三种，学人二种。'},
+  {t:'结·心念念灭',d:'<b>经文推进：</b>更深的一层来了——「是心尽、灭、变、离」，「二心不俱，是心性亦不可得回向」。随喜心灭已，回向心方生，两心从不同时在场，谁把功德递给谁？答案留待弥勒分品细说。'}
+]);
+
+/* --- 第六章：正回向 / 杂毒回向 / 谤佛式教人 归类 --- */
+initSorter('sort61',[
+  {a:'小周随喜后作念：「如诸佛所知，是诸善根相、是诸善根性，我亦如是随喜回向。」',
+   opts:['正回向','杂毒回向','谤佛式教人'],ans:'正回向',
+   exp:'以佛所知的实相（无所得、无自性）为基准回向——这是经文亲授的正回向模板，则无杂毒、不谤佛。'},
+  {a:'小郑回向后盘算：「我攒下这份大功德，来世先换个转轮圣王当当。」',
+   opts:['正回向','杂毒回向','谤佛式教人'],ans:'杂毒回向',
+   exp:'取相有所得、贪着果报（论中的「好色好香」）——杂毒食喻：饭欲消时，受若死、若死等苦。'},
+  {a:'小冯自己没读懂经义，就照着经文表面教弟子：「你把这些功德死死抓住，拿去换佛果。」',
+   opts:['正回向','杂毒回向','谤佛式教人'],ans:'谤佛式教人',
+   exp:'论云：如是少智师，教化弟子……则为谤佛，不随佛教、不随法说——比修错重得多。'},
+  {a:'小阮随喜时了知：「是心尽、灭、变、离，所回向处法亦自性空，无有法能回向法。」',
+   opts:['正回向','杂毒回向','谤佛式教人'],ans:'正回向',
+   exp:'知心念念灭、一切法自性空而回向，即「无相无得回向」——论判此为真回向、正回向。'},
+  {a:'小唐每随喜一次就在记事本上记一笔「功德存款」，并时常核对余额，指望按汇率兑换佛果。',
+   opts:['正回向','杂毒回向','谤佛式教人'],ans:'杂毒回向',
+   exp:'把功德实体化、账目化，正是「取相得法」——有相、有动、有戏论，故杂毒；福德堕有量有尽。'}
+]);
+
+/* --- 第五章：无相回向资格模拟器 --- */
+function updSim61(){
+  var st={
+    a:document.getElementById('simA').checked,
+    b:document.getElementById('simB').checked,
+    c:document.getElementById('simC').checked,
+    d:document.getElementById('simD').checked
+  };
+  var out=document.getElementById('condResult');
+  out.classList.remove('fail');
+  var n=(st.a?1:0)+(st.b?1:0)+(st.c?1:0)+(st.d?1:0);
+  var miss=[];
+  if(!st.a)miss.push('久行六波罗蜜');
+  if(!st.b)miss.push('多供养诸佛、种善根');
+  if(!st.c)miss.push('与善知识相随');
+  if(!st.d)miss.push('善学自相空法');
+  if(n===4){
+    out.innerHTML='✅ <b>是名回向。</b>四缘具足，如经所说：「不取相，回向阿耨多罗三藐三菩提……是名回向。」此菩萨于诸善根不取相而回向——坚铁久炼入炉，随作何器；照佛所知而行，如射地无不着时。';
+  }else if(n===0){
+    out.classList.add('fail');
+    out.innerHTML='⛔ <b>不名回向。</b>如经所说：「诸心取相，回向阿耨多罗三藐三菩提，是不名回向。」五项全缺，此菩萨闻深空义还易惊怖、亡失信乐之心——当先从取相随喜入门，如鸟子羽翼未成，不可逼令高翔。';
+  }else if(st.c&&!st.a&&!st.d){
+    out.innerHTML='🌤 <b>新发意的例外通道。</b>虽不久行六波罗蜜、未学自相空法，但「与善知识相随」已开——须菩提说：新发意菩萨以利根、得善知识二因缘故，堪任正回向。善知识为说六波罗蜜义、示诸魔事，此人行般若而不受般若，亦可修无相回向。';
+  }else{
+    out.classList.add('fail');
+    out.innerHTML='⚠️ <b>尚不圆满。</b>当前缺：'+miss.join('、')+'。论云「与上相违者，是名不能回向」——缺哪一条，哪一条就成为取相的入口；此时取相回向，即堕杂毒。可再补齐条件试试。';
+  }
+}
+['simA','simB','simC','simD'].forEach(function(id){
+  document.getElementById(id).addEventListener('change',updSim61);
+});
+updSim61();
+
+})();
+
+renderPath();
+</script>
+</body>
+</html>

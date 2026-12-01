@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《大智度论》卷九十七 · 交互式学习模块</title>
+<style>
+:root{
+  --ink:#2b2620;
+  --ink-soft:#5c5348;
+  --paper:#f7f3ec;
+  --card:#fffdf8;
+  --accent:#9a3b2e;      /* 朱红 */
+  --accent-soft:#f3e2dd;
+  --blue:#2e4a62;        /* 藏青 */
+  --blue-soft:#e2eaf1;
+  --gold:#8a6d1f;
+  --gold-soft:#f4ecd4;
+  --green:#3d6b4f;
+  --green-soft:#e0eee5;
+  --line:#e4dccc;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  background:var(--paper);color:var(--ink);line-height:1.85;
+}
+a{color:var(--blue)}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 120px}
+
+/* ===== 顶部 ===== */
+header.hero{
+  background:linear-gradient(135deg,#2e4a62 0%,#3d5f7d 60%,#5a4632 100%);
+  color:#f5efe2;text-align:center;padding:64px 20px 56px;
+}
+header.hero .kicker{letter-spacing:.35em;font-size:.85rem;opacity:.75;margin-bottom:14px}
+header.hero h1{font-size:2rem;font-weight:600;letter-spacing:.08em;margin-bottom:14px}
+header.hero p.sub{max-width:640px;margin:0 auto;opacity:.88;font-size:1.02rem}
+header.hero .tagline{
+  display:inline-block;margin-top:26px;padding:10px 26px;border:1px solid rgba(245,239,226,.4);
+  border-radius:999px;font-size:.95rem;letter-spacing:.12em;
+}
+
+/* ===== 导航 ===== */
+nav.toc{
+  position:sticky;top:0;z-index:50;background:rgba(247,243,236,.96);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(6px);
+  overflow-x:auto;white-space:nowrap;padding:10px 12px;
+}
+nav.toc a{
+  display:inline-block;padding:4px 12px;margin:0 3px;border-radius:999px;
+  font-size:.86rem;color:var(--ink-soft);text-decoration:none;
+}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+nav.toc a.done{color:var(--green)}
+
+/* ===== 学习路径 ===== */
+.path-box{
+  margin:34px 0 10px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 26px;
+}
+.path-box h2{font-size:1.15rem;margin-bottom:6px;color:var(--blue)}
+.path-box p.hint{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px}
+.step-item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.step-item:first-of-type{border-top:none}
+.step-item label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;flex:1}
+.step-item input{margin-top:8px;accent-color:var(--green);width:17px;height:17px;flex-shrink:0}
+.step-item .no{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);
+  color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:4px;
+}
+.step-item.completed .no{background:var(--green);color:#fff}
+.step-item .txt b{font-size:1rem}
+.step-item .txt span{display:block;font-size:.87rem;color:var(--ink-soft)}
+.progress-bar{height:8px;background:var(--blue-soft);border-radius:99px;overflow:hidden;margin-top:14px}
+.progress-bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--green),#6fa585);transition:width .4s}
+.progress-text{font-size:.82rem;color:var(--ink-soft);text-align:right;margin-top:4px}
+
+/* ===== 章节 ===== */
+section.chapter{margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-head .num{
+  font-size:2.4rem;font-weight:700;color:var(--accent);opacity:.25;line-height:1;
+}
+.sec-head h2{font-size:1.5rem;color:var(--ink)}
+.sec-lead{color:var(--ink-soft);font-size:.98rem;margin-bottom:22px;max-width:720px}
+.divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin-top:18px}
+
+/* ===== 卡片 ===== */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:18px;
+}
+.card h3{font-size:1.08rem;color:var(--blue);margin-bottom:10px}
+.card .quote{
+  background:var(--blue-soft);border-left:3px solid var(--blue);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.9rem;color:var(--blue);
+  margin:10px 0;
+}
+.card .quote .src{display:block;text-align:right;font-size:.78rem;opacity:.65;margin-top:4px}
+.analogy{
+  background:var(--gold-soft);border-left:3px solid var(--gold);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.93rem;margin:10px 0;
+}
+.analogy::before{content:"比喻 ";font-weight:700;color:var(--gold);font-size:.82rem;letter-spacing:.1em}
+.analogy b{color:var(--gold)}
+.plain{background:var(--green-soft);border-left:3px solid var(--green);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.95rem;margin:10px 0}
+.plain::before{content:"一句话 ";font-weight:700;color:var(--green);font-size:.82rem;letter-spacing:.1em}
+.case{
+  background:var(--accent-soft);border:1px dashed var(--accent);
+  padding:10px 16px;border-radius:10px;font-size:.93rem;margin:10px 0;
+}
+.case::before{content:"案例 · ";font-weight:700;color:var(--accent);font-size:.82rem;letter-spacing:.1em}
+
+/* 翻转卡片 */
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fn-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;
+}
+.fn-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(60,50,30,.1)}
+.fn-card .front .cn{font-size:1.15rem;font-weight:700;color:var(--accent)}
+.fn-card .front .sub{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
+.fn-card .front .tap{position:absolute;right:16px;bottom:12px;font-size:.75rem;color:#b7ab98}
+.fn-card.open{background:var(--blue-soft);border-color:var(--blue)}
+.fn-card .back{display:none;font-size:.9rem;margin-top:12px;border-top:1px dashed var(--blue);padding-top:12px}
+.fn-card.open .back{display:block}
+.fn-card .back em{display:block;color:var(--blue);font-size:.85rem;margin-top:8px}
+
+/* 演示区 */
+.demo-area{text-align:center;padding:10px 0}
+
+/* 流程推演（问答链） */
+.flow-track{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px;justify-content:center}
+.flow-node{
+  padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);
+  font-size:.9rem;color:var(--ink-soft);transition:all .25s;cursor:pointer;
+}
+.flow-node.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.flow-node.past{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.flow-detail{
+  min-height:96px;background:var(--card);border:1px dashed var(--accent);
+  border-radius:var(--radius);padding:18px 22px;font-size:.97rem;
+}
+.flow-detail b{color:var(--accent)}
+.flow-ctrl{text-align:center;margin-top:12px}
+
+/* 条件模拟器 */
+.cond-row{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 6px;border-top:1px dashed var(--line)}
+.cond-row:first-of-type{border-top:none}
+.cond-row .name{font-weight:700}
+.cond-row .name small{display:block;font-weight:400;color:var(--ink-soft);font-size:.84rem}
+.switch{position:relative;width:52px;height:28px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#cfc4b2;border-radius:99px;cursor:pointer;transition:.2s}
+.slider::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;
+  background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .slider{background:var(--green)}
+.switch input:checked + .slider::before{transform:translateX(24px)}
+#condResult{
+  margin-top:16px;padding:16px 20px;border-radius:var(--radius);
+  background:var(--blue-soft);color:var(--blue);font-size:.98rem;
+}
+#condResult.fail{background:var(--accent-soft);color:var(--accent)}
+.obstacle-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.obstacle-tags span{font-size:.83rem;background:var(--paper);border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;color:var(--ink-soft)}
+
+/* 时间轴 */
+.timeline{position:relative;margin:22px 0 6px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:6px 0 20px}
+.tl-item::before{content:"";position:absolute;left:-25px;top:14px;width:12px;height:12px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--accent)}
+.tl-item .t{font-weight:700;color:var(--accent)}
+.tl-item .d{font-size:.92rem;color:var(--ink-soft)}
+
+/* 对比卡片 */
+.yuan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.yuan-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.yuan-card h4{color:var(--blue);font-size:1.02rem;margin-bottom:6px}
+.yuan-card .y-tag{display:inline-block;font-size:.75rem;background:var(--blue-soft);color:var(--blue);
+  border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.yuan-card p{font-size:.9rem;color:var(--ink-soft)}
+.yuan-card p b{color:var(--ink)}
+
+/* 归类练习 */
+.tri-row{display:flex;gap:10px;align-items:center;justify-content:space-between;
+  padding:10px 6px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.tri-row:first-of-type{border-top:none}
+.tri-row .acts{display:flex;gap:8px}
+.tri-btn{font-family:inherit;font-size:.85rem;padding:5px 16px;border-radius:99px;cursor:pointer;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);transition:all .15s}
+.tri-btn.correct{background:var(--green);border-color:var(--green);color:#fff}
+.tri-btn.wrong{background:var(--accent);border-color:var(--accent);color:#fff}
+.tri-exp{width:100%;font-size:.86rem;color:var(--green);display:none;padding-top:4px}
+.tri-exp.show{display:block}
+
+/* 字典区 */
+details.dict{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);
+  margin-bottom:10px;overflow:hidden}
+details.dict summary{cursor:pointer;padding:15px 20px;font-weight:700;color:var(--blue);
+  list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.dict summary::after{content:"展开 ▾";font-size:.8rem;color:var(--ink-soft);font-weight:400}
+details.dict[open] summary::after{content:"收起 ▴"}
+details.dict summary .hint{font-size:.8rem;font-weight:400;color:var(--ink-soft);margin-left:10px}
+details.dict .body{padding:0 20px 18px;font-size:.92rem;color:var(--ink-soft)}
+details.dict .body p{margin-bottom:8px}
+details.dict .body p b{color:var(--ink)}
+
+/* 词源卡 */
+.ety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ety{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.ety .zi{font-size:1.9rem;font-weight:700;color:var(--accent);line-height:1}
+.ety .gc{font-size:.85rem;color:var(--ink-soft);margin:8px 0;font-style:italic}
+.ety .bhu{font-size:.9rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+
+/* 表格 */
+.table-wrap{overflow-x:auto}
+table.nine{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);
+  border-radius:var(--radius);overflow:hidden}
+table.nine th,table.nine td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+table.nine th{background:var(--blue);color:#fff;font-weight:600}
+table.nine td:nth-child(2){color:var(--accent);font-weight:600;white-space:nowrap}
+
+/* 偈颂 */
+.gatha{
+  text-align:center;background:linear-gradient(135deg,#2e4a62,#5a4632);
+  color:#f5efe2;border-radius:var(--radius);padding:34px 20px;margin:26px 0;
+}
+.gatha .lines{font-size:1.15rem;letter-spacing:.2em;line-height:2.4}
+.gatha .mean{margin-top:16px;font-size:.9rem;opacity:.8;letter-spacing:.05em}
+
+footer{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:.84rem}
+@media (max-width:640px){
+  .sec-head .num{font-size:1.8rem}
+  header.hero h1{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">大智度论 · 释萨陀波仑品第八十八之余</div>
+  <h1>卷第九十七 · 交互式学习模块</h1>
+  <p class="sub">一个求法者站在旷野里哭了七天七夜，只因得到一句方向、却不知路在何方。这一卷讲他如何从「不知去处」一路走到「住三昧中、见十方诸佛说般若」——而龙树负责把每一步都问个明白。</p>
+  <div class="tagline">8 个主题 · 6 个学习步骤 · 28 组案例</div>
+</header>
+
+<nav class="toc" id="toc">
+<a href="#s1">① 全卷地图</a>
+<a href="#s2">② 求法者之心</a>
+<a href="#s3">③ 般若的分量</a>
+<a href="#s4">④ 化佛与善知识</a>
+<a href="#s5">⑤ 众香城</a>
+<a href="#s6">⑥ 生身与化身</a>
+<a href="#s7">⑦ 三昧宝库</a>
+<a href="#s8">⑧ 收官回顾</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 学习路径 ============ -->
+<div class="path-box">
+  <h2>学习路径（由易到难）</h2>
+  <p class="hint">按顺序勾选，进度会自动保存在浏览器里。每一步对应下方一个章节。</p>
+  <div id="steps">
+<div class="step-item" data-target="#s1"><label><input type="checkbox" data-step="1"><span class="no">1</span><span class="txt"><b>看懂全卷地图</b><span>一条故事线、五幕时间轴：本卷从「空中教」走到「见十方佛」</span></span></label></div>
+<div class="step-item" data-target="#s2"><label><input type="checkbox" data-step="2"><span class="no">2</span><span class="txt"><b>读懂求法者之心</b><span>丧独子与毒箭两个比喻：他为什么站在原地哭七天</span></span></label></div>
+<div class="step-item" data-target="#s3"><label><input type="checkbox" data-step="3"><span class="no">3</span><span class="txt"><b>掂量般若的分量</b><span>父子喻六番较量：般若凭什么值得这样痛哭</span></span></label></div>
+<div class="step-item" data-target="#s4"><label><input type="checkbox" data-step="4"><span class="no">4</span><span class="txt"><b>追问化佛与善知识</b><span>先闻声后见身、佛为何不即度——拨动条件开关试试</span></span></label></div>
+<div class="step-item" data-target="#s5"><label><input type="checkbox" data-step="5"><span class="no">5</span><span class="txt"><b>走进众香城</b><span>七宝城的因果账与法盛菩萨，兼看生身化身之辩（下一章）</span></span></label></div>
+<div class="step-item" data-target="#s7"><label><input type="checkbox" data-step="6"><span class="no">6</span><span class="txt"><b>打开三昧宝库，收官见十方佛</b><span>五十一个三昧名的类型学，末章带走四句话</span></span></label></div>
+  </div>
+  <div class="progress-bar"><div id="pathBar"></div></div>
+  <div class="progress-text" id="pathText">0 / 0</div>
+</div>
+
+<!-- ============ 第 1 章 ============ -->
+<section class="chapter" id="s1">
+  <div class="sec-head"><span class="num">01</span><h2>全卷地图：一个人、一条路、一城香</h2></div>
+  <p class="sec-lead">读长卷先看骨架再读肉。这一卷是《萨陀波仑品》故事的后半程：求法者萨陀波仑已经得到一句空中的指引，接下来发生的每一件事，论主都要逐段盘问。</p>
+
+  <div class="card">
+    <h3>这一卷在《大智度论》的什么位置</h3>
+    <p>《大智度论》卷九十七，释《萨陀波仑品》第八十八的剩余部分。主角萨陀波仑（本品的求法者，一位求法若渴的菩萨）此前已在空旷处听闻空中之声，得了般若波罗蜜（以智慧到达彼岸的圆满智慧）的消息。经文一线叙事，论释却极厚：龙树把故事里每一处「为什么」拆开来问答——为什么忘了追问、为什么哭七天、为什么如丧独子、为什么佛不亲自度他、为什么城与人都如此铺张，以及那一长串三昧名各是什么意思。</p>
+    <div class="quote">萨陀波仑菩萨受是空中教已，从是东行。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">经文一线：受教东行 → 立誓七日 → 空中佛指路众香城 → 忆念昙无竭得无量三昧 → 见十方诸佛说般若；论释几层：忘问之因、七日之期、啼泣之喻、不即度之理、众香城与昙无竭之辨、生身化身之辩、三昧名录之释。</div>
+    <div class="analogy"><b>先看导航再上路：</b>导航软件先把全程路线摆在你眼前——哪里上高速、哪个口下、共多少公里——然后才一段一段开。本卷开头就把故事的起点（一句空中教）与终点（见十方佛）摆上地图，后面章节再逐段放大。</div>
+    <div class="case"><b>出发前拖一遍全程：</b>小林周末自驾去陌生山区民宿，出发前在导航上把路线拖了一遍——哪里上高速、哪个出口下、共两百多公里，心里有底才发动。本卷开头干的就是这件事：从「空中教」到「见十方佛」的全程，先给你看。</div>
+    <div class="case"><b>入职先看架构图：</b>新员工报到第一天，HR 先递一张部门架构图，再讲业务细节。论主的连环「问曰—答曰」就是这张架构图：先告诉你本卷有几组问题，再一组组展开。</div>
+  </div>
+
+  <div class="card">
+    <h3>故事五幕（时间轴）</h3>
+    <p>经文叙事线不长，但每一幕都是论主盘问的对象。几个名相先备好：三昧（心专注一境的定境）、由旬（古印度计程单位）、阿僧祇（无量数）、阿耨多罗三藐三菩提（无上正等正觉）、昙无竭（音译名，论主下文释为「法盛」）。</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="t">第一幕 · 受教东行</div><div class="d">接受空中教导后向东走，随即生疑：我该走多远？该从谁听闻般若波罗蜜？</div></div>
+      <div class="tl-item"><div class="t">第二幕 · 住立啼哭</div><div class="d">停在原地立誓：过一日一夜乃至七日七夜，不念疲极饥渴寒热，不闻般若因缘终不起。</div></div>
+      <div class="tl-item"><div class="t">第三幕 · 空中佛现身</div><div class="d">赞叹过去诸佛行菩萨道求般若亦如是；指示东行五百由旬有众香城，城有昙无竭菩萨，日三时说般若波罗蜜。</div></div>
+      <div class="tl-item"><div class="t">第四幕 · 忆念得定</div><div class="d">萨陀波仑一心忆念昙无竭，于一切法得无碍知见，无量三昧门现在前。</div></div>
+      <div class="tl-item"><div class="t">第五幕 · 见十方佛</div><div class="d">住诸三昧中，即见十方无量阿僧祇诸佛，在大众中为诸菩萨说般若波罗蜜。</div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第 2 章 ============ -->
+<section class="chapter" id="s2">
+  <div class="sec-head"><span class="num">02</span><h2>求法者之心：如丧独子，如中毒箭</h2></div>
+  <p class="sec-lead">一个菩萨为什么会站在旷野里哭七天七夜？论主连出数问，把「哭」这件事讲到入情入理——大喜大悲如何让人失忆，尝过一点甜头的人为何最难放下。</p>
+
+  <div class="card">
+    <h3>他为什么忘了问、又为什么站着不走</h3>
+    <p>论主第一问：萨陀波仑何以忘，不问空中声？答：大欢喜覆心故忘——如人大忧愁、大欢喜，以此二事故忘。第二问：空中声已灭，何以住此七日，不更求问处？答：先前因一心求般若故空中有声，如今仍照旧一心，盼再闻声、断其所疑；再者，他已舍世乐、深入佛道、爱乐情至，得般若因缘之「味」却不能通达，不知去向，是故住而啼泣。</p>
+    <div class="quote">如小儿得少美味，着是味故，更复啼泣，而欲得之<span class="src">—— 卷97原文</span></div>
+    <div class="plain">极度的大喜大悲都会让人「掉线」：他不是忘了问路，是被欢喜淹没了；他不是走不动，是尝过一口之后再放不下。</div>
+    <div class="analogy"><b>论以小儿得少美味喻他：</b>婴儿尝到一口甜，反而哭得更凶要第二口；他得了般若的因缘之味却不能通达、不知去处——正如吃到一口、追不到第二口的人。现代映射：追剧追到本季最精彩一集，平台断更，你在沙发上翻来覆去，外卖都懒得点，满脑只有「然后呢」。</div>
+    <div class="case"><b>查分日的空白：</b>小周查到考研初试成绩那一刻，狂喜到给三个人连发同一张截图，却独独没注意成绩页最下方的「专业排名」入口——大欢喜覆心故忘，圣者也在所难免。</div>
+    <div class="case"><b>婴儿与苹果泥：</b>八个月的婴儿第一次尝到苹果泥，从此一看见勺子就伸手；一口没跟上就放声大哭——得少美味、着味更啼，与萨陀波仑得少法味而立誓七日，是同一种放不下。</div>
+  </div>
+
+  <div class="card">
+    <h3>为什么恰好是七天</h3>
+    <p>论主第三问：何以乃至七日，佛身乃现？答分两层：一层讲「渴」，一层讲「火候」。</p>
+    <div class="quote">譬如人大渴故，乃知水美。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">七天不是刁难，是把求法的欲望淬炼到「正好」的火候：二日三日嫌浅，超过七日怕忧愁压垮求道的心。</div>
+    <div class="analogy"><b>论以「大渴知水美」喻七日之期：</b>极度口渴的人才真正懂水的甘美。现代映射：在山里走了半天的徒步者坐下来喝到常温白水，说「这是我这辈子喝过最好喝的水」——七日的渴，是为了让他此后受用般若时，知道它的甘美。</div>
+    <div class="demo-area">
+      <div class="flow-track" id="s2track"></div>
+      <div class="flow-detail" id="s2detail"></div>
+      <div class="flow-ctrl"><button class="tri-btn" id="s2prev">← 上一步</button> <button class="tri-btn" id="s2next">下一步 →</button></div>
+    </div>
+    <div class="case"><b>平台期的教练：</b>节食两周的学员想放弃，教练只说一句：「你现在每一次饿，都在逼身体换燃料——别在称重前放弃。」这正是佛安慰萨陀波仑的句式：勤苦在因，其乐在果。</div>
+  </div>
+
+  <div class="card">
+    <h3>两种喻，给「专念」定标</h3>
+    <p>经文先后用两个比喻标定萨陀波仑的心。一是如丧独子——唯怀懊恼，不生余念；二是如中毒箭——被箭射中的人没有余念，只想找良医拔箭除苦。论主把毒箭喻拆成两层：一者苦痛急；二者毒不疾出，则遍满身中而失命。对萨陀波仑而言，诸邪、疑等箭已入心，贪欲等毒涂在箭上，夺的是智慧命；闻昙无竭能拔此箭，是故急欲相见，无复余念。</p>
+    <div class="quote">譬如人有一子卒死，忧愁苦毒，唯怀懊恼，不生余念。<span class="src">—— 卷97原文</span></div>
+    <div class="quote">如人毒箭在身，更无余念：一者、苦痛急；二者、毒不疾出，则遍满身中而失命。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">中毒箭的人没空刷手机——他只剩一件事：找医生拔箭。求法之心，就是把心调成这种「单任务模式」。</div>
+    <div class="analogy"><b>论以毒箭喻求法之急：</b>箭伤之痛让人无暇他顾，箭上之毒不速拔则遍身失命。现代映射：被剧毒蛇咬伤的人满脑子只有「最近的抗蛇毒血清在哪」，导航、打车、借钱全部只围绕这一件事——萨陀波仑心里只有「昙无竭菩萨能拔我心中贪爱、邪见等烦恼之箭」。</div>
+    <div class="case"><b>急诊室的单句人：</b>被鱼刺卡喉的食客，挂号、缴费、问诊全程只会重复一句话——「能帮我取出来吗」。论主说他「更无余念」，就是这个状态。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第 3 章 ============ -->
+<section class="chapter" id="s3">
+  <div class="sec-head"><span class="num">03</span><h2>般若的分量：父子喻的六番较量</h2></div>
+  <p class="sec-lead">世人都懂丧子之痛。论主反手用父子关系给般若「称重」：一层层比下来，般若之恩处处超出父子之恩——最后告诉你，为什么非举这种痛作比喻不可。</p>
+
+  <div class="card">
+    <h3>他哭的到底是什么</h3>
+    <p>论主第四问：萨陀波仑何以愁忧乃尔，如丧爱子？答：般若波罗蜜于诸法中最为真实，是十方诸佛的真实法宝；萨陀波仑得少气味、未具足故忧愁。如丧爱子者，念其长大多所成办、冀得其力；菩萨亦如是，念增益般若之力，得阿鞞跋致（不退转位——修行至此不再退失）已，成就佛事。</p>
+    <div class="quote">般若波罗蜜于诸法中第一实，是十方诸佛真实法宝<span class="src">—— 卷97原文</span></div>
+    <div class="plain">他哭的不是「失去」，而是「拿到了世上最贵重的东西，却只摸到一角」。</div>
+    <div class="analogy"><b>论以丧爱子的「账目」喻求法之心：</b>父亲在机场落泪，哭的不是离别本身，是「这个家还没交到他手里」。萨陀波仑哭的是般若之力未到手、佛事未成——哭的是差一步，不是差一段。</div>
+    <div class="case"><b>创始人的机场：</b>家族企业创始人送独子远行深造，登机口前红了眼眶；家人以为是舍不得，其实他心里算的是「公司还没交班」。萨陀波仑的忧愁同款：念其长大多所成办，冀得其力。</div>
+  </div>
+
+  <div class="card">
+    <h3>六番较量：子之于父 vs 般若之于菩萨</h3>
+    <p>论主把父子之恩与般若之益逐条对垒。每一张卡都是一句原文的对照——左眼看人间至亲之恩，右眼看般若之益如何层层超出。</p>
+    <div class="yuan-grid">
+      <div class="yuan-card"><span class="y-tag">较量一 · 不离</span><h4>孝行终身 vs 终不远离</h4><p><b>子之于父：</b>孝行终身，无有异心。<br><b>般若之于菩萨：</b>若能得入，乃至成佛，终不远离。</p></div>
+      <div class="yuan-card"><span class="y-tag">较量二 · 欢悦</span><h4>父见子欢 vs 见般若之喜</h4><p><b>父见子：</b>心即欢悦。<br><b>菩萨：</b>虽得种种诸法，不如见般若波罗蜜之欢喜。</p></div>
+      <div class="yuan-card"><span class="y-tag">较量三 · 头目</span><h4>父不能与头目 vs 施头目髓脑</h4><p><b>父虽爱子：</b>不能以头目与之。<br><b>菩萨为般若：</b>无量世中，以头目髓脑施与众生。</p></div>
+      <div class="yuan-card"><span class="y-tag">较量四 · 时长</span><h4>恩极一世 vs 至无量世</h4><p><b>子之报父：</b>恩极一世。<br><b>般若之益：</b>至无量世，乃至成佛。</p></div>
+      <div class="yuan-card"><span class="y-tag">较量五 · 真假</span><h4>假名虚诳 vs 真实圣法</h4><p><b>子：</b>但是假名，虚诳不实之法。<br><b>般若：</b>真实圣法，无有虚诳。</p></div>
+      <div class="yuan-card"><span class="y-tag">较量六 · 生死</span><h4>不能免老病死 vs 毕竟清净</h4><p><b>子于父：</b>不能免其生、老、病、死。<br><b>般若：</b>令菩萨毕竟清净，无复老、病、死、患。</p></div>
+    </div>
+    <div class="quote">子之报父，恩极一世；般若之益，至无量世，乃至成佛。<span class="src">—— 卷97原文</span></div>
+    <div class="case"><b>师傅与手艺：</b>老工程师把毕生手艺倾囊传给徒弟，徒弟逢年过节问候备至——报恩止于此生此身；而手艺养了徒弟一生又传给他的徒弟。报恩一世与受用一生（乃至传之无量世）的落差，正是这番较量的缩影。</div>
+  </div>
+
+  <div class="card">
+    <h3>为什么非要举丧子之痛作比</h3>
+    <p>较量到最后，论主亮出比喻的选材逻辑：不是丧子之痛与求般若之痛性质相同，而是它强度相当、且人尽皆知。</p>
+    <div class="quote">世人皆知丧子忧愁故，以此为喻。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">比喻的选材原则：拿世人都懂的痛，给世人都陌生的「求法之切」定标。</div>
+    <div class="analogy"><b>定标法：</b>设计师跟客户描述颜色，永远先指共同经验——「消防栓那种红」。论主用「丧独子」这种人类共通经验做标尺，量出「一心求般若、更无余念」的强度。</div>
+    <div class="case"><b>科普的标尺：</b>心理学科普作者要说明「创伤性闪回」的强度，不堆术语，只说「像丧亲之人耳边反复响起最后一通电话」——用共识经验为陌生体验定标，与论主同一手法。</div>
+    <div class="case"><b>伦理的边界：</b>父母可以为孩子花光积蓄，却不可能、也不会被允许把自己的眼睛移植给孩子；论主却写菩萨为般若于无量世施头目髓脑——两相对照，量级之差正是要点所在。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第 4 章 ============ -->
+<section class="chapter" id="s4">
+  <div class="sec-head"><span class="num">04</span><h2>化佛与善知识：为什么不直接度他</h2></div>
+  <p class="sec-lead">空中先有声、后有身；佛现身了却不亲自教，反而叫他再走五百由旬去找昙无竭。这段「绕路」被论主讲得一点不浪费——声与身的差别，全在听的人。</p>
+
+  <div class="card">
+    <h3>先闻声、后见身的原理</h3>
+    <p>论主第五问：空中佛现，是何等佛？先何以但有音声而今现身？答：有人言，非真佛，但是像现——或诸佛遣化，或大菩萨现作。以先善根福德未成就故，但闻声；今七日七夜一心念佛，功德成就故，得见佛身。</p>
+    <div class="quote">有人言：非真佛，但是像现耳——或诸佛遣化，或大菩萨现作。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">「听得见声、看得见身」，差别不在佛那边，而在接收端——自己的善根福德调到什么级别，就收到什么级别的信号。</div>
+    <div class="analogy"><b>接收机喻：</b>老收音机只能收到本地台，换了专业设备才收得到短波；台一直都在播，差别在接收机。七日七夜一心忆念，就是把他的接收机从「只闻其声」升级到「得见其身」。</div>
+    <div class="case"><b>山村通网记：</b>山里住户早年只能用收音机听一档节目，村里通了网之后，同一档节目终于看得见主持人了——信号早就有，变的是接收能力。</div>
+  </div>
+
+  <div class="card">
+    <h3>佛为何不即度，方遣至昙无竭所</h3>
+    <p>论主接着问：佛既现身，何以不即度？答：以其与昙无竭世世因缘，应当从彼度故。有人应从舍利弗度，假使诸佛现身，不能令悟。佛还安慰他：过去诸佛行菩萨道求般若亦如是勤苦——初发心，先罪厚重，福德未集故；虽勤苦，莫懈怠，莫生退没心！一切众生行异，因时皆苦，受果时乐，当思惟诸佛无量功德果报，以自劝勉。拨动下面的开关，看看哪一条断了会发生什么。</p>
+    <div class="quote">以其与昙无竭世世因缘，应当从彼度故。<span class="src">—— 卷97原文</span></div>
+    <div class="quote">有人应从舍利弗度，假使诸佛现身，不能令悟。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">谁能度你，不取决于谁更高明，而取决于你们之间有没有那条线。</div>
+    <div class="analogy"><b>引线喻：</b>烟花筒里装再多火药，没有引线也点不着。诸佛现身是火药，宿世师缘是引线——舍利弗能点着的人，换诸佛现身也是哑炮。</div>
+    <div class="cond-row"><div class="name">七日七夜，一心忆念<small>善根福德由未成就到功德成就</small></div><label class="switch"><input type="checkbox" id="c97recite"><span class="slider"></span></label></div>
+    <div class="cond-row"><div class="name">与昙无竭菩萨的世世师徒因缘<small>应当从彼得度</small></div><label class="switch"><input type="checkbox" id="c97bond"><span class="slider"></span></label></div>
+    <div class="cond-row"><div class="name">莫计昼夜、莫生障碍心<small>佛的最后一句叮嘱</small></div><label class="switch"><input type="checkbox" id="c97nobs"><span class="slider"></span></label></div>
+    <div id="condResult"></div>
+    <div class="case"><b>开窍的留学生：</b>小陈在国内听过诺奖得主的公开课毫无感觉，出国跟一位普通副教授做实验却忽然开窍——能点醒你的不一定是「最大牌」的那位，是对你「有因缘」的那位。有人应从舍利弗度，诸佛现身不能令悟。</div>
+  </div>
+
+  <div class="card">
+    <h3>善知识：示、教、利、喜</h3>
+    <p>佛对萨陀波仑说：昙无竭菩萨世世是汝善知识（修行路上能引导你的良师益友），能教汝阿耨多罗三藐三菩提，示、教、利、喜。又说：昙无竭本求般若波罗蜜时，亦如汝今——求法者与引导者，曾经是同一种人。临别只有一句：汝去莫计昼夜，莫生障碍心，汝不久当得闻般若波罗蜜！</p>
+    <div class="quote">昙无竭菩萨世世是汝善知识，能教汝阿耨多罗三藐三菩提，示、教、利、喜。<span class="src">—— 卷97原文</span></div>
+    <div class="quote">汝去莫计昼夜，莫生障碍心，汝不久当得闻般若波罗蜜！<span class="src">—— 卷97原文</span></div>
+    <div class="plain">点化不是一次性交易，是长跑接力——所以善知识要论「世世」，导师也曾是你这个位置上的求法者。</div>
+    <div class="analogy"><b>导航不挪终点：</b>地图 App 不会因为你抱怨堵车就移动终点，只会提醒「前方畅通后再走二十分钟」。佛的安慰不改路程，只修心态：莫计昼夜，莫生障碍心。</div>
+    <div class="case"><b>外婆的送别：</b>外婆送外孙女进城读大学，只叮嘱两句：「别老算还有几站，到了再给我打电话」——莫计昼夜；「半路谁说什么专业没前途，别听」——莫生障碍心。两句话，正是佛送萨陀波仑的那两句。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第 5 章 ============ -->
+<section class="chapter" id="s5">
+  <div class="sec-head"><span class="num">05</span><h2>众香城：七宝之城的因果账</h2></div>
+  <p class="sec-lead">一座香气弥漫、莲花大如车轮的城，被论主解释为「有闻法因缘的地方」。富丽的描写背后，是一本福德与法的因果账，和一位名叫「法盛」的菩萨。</p>
+
+  <div class="card">
+    <h3>众香城在哪、为什么是七宝造的</h3>
+    <p>论主第六问：众香城在何处？答：过去佛灭度后，但有遗法，是法不周遍阎浮提（人类所居的洲），众生有闻法因缘处则到。尔时，众香国土丰乐、多出七宝，故以七宝作城。萨陀波仑虽同在阎浮提，却生在无佛法、无七宝处，但传闻佛名；先世广集福德、烦恼轻微，故闻即信乐，厌恶世乐。</p>
+    <div class="quote">尔时，众香国土丰乐，多出七宝故，以七宝作城。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">七宝城不是炫富——本地出产什么，就用什么来供养「闻法」这件事。</div>
+    <div class="analogy"><b>就地取材喻：</b>产竹的镇子，最气派的建筑是竹编书院；产茶的山村，最好的房子是茶博物馆。「以七宝作城」的逻辑相同：拿本地最丰厚的资源，供养本地最重要的事。</div>
+    <div class="case"><b>竹镇书院：</b>浙南一个产竹的小镇，全镇最好的建筑是竹编书院——梁是竹、墙是竹、连书架都是竹。众人以为是风雅，镇上老人说得更直白：我们只有这个，那就用它办最重要的事。</div>
+    <div class="case"><b>骑楼旧书店：</b>老城区骑楼三层有家没有招牌的旧书店，无数人从楼下路过从未抬头；真正爱书的人互相打听，却总能找到。法不周遍阎浮提——众生有闻法因缘处则到。</div>
+  </div>
+
+  <div class="card">
+    <h3>城里众生的因果账</h3>
+    <p>经文写得明白：城中宝船、莲池、园林，「是诸众生宿业所致」，而其源头是「长夜信乐深法，行般若波罗蜜因缘故，受是果报」。城中法会的图景是：昙无竭游戏娱乐已，日三时说般若波罗蜜；大会百千万众中，有听者、受者、持者、诵者、书者、正观者、如说行者——七种深度，由浅入深。众生以是因缘，皆不堕恶道，不退转于阿耨多罗三藐三菩提。</p>
+    <div class="quote">长夜信乐深法，行般若波罗蜜因缘故，受是果报。<span class="src">—— 卷97原文</span></div>
+    <div class="quote">中有听者，中有受者，中有持者，中有诵者，中有书者，中有正观者，中有如说行者。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">城里的好日子不是天上掉的：「宿业」是存下的本金，「长夜信乐深法」是持续投入的利息。</div>
+    <div class="analogy"><b>账本喻：</b>几代人坚持把盈余投入教育的家族，到某一代既有家底又有学问——旁人只看见「生来富足」，论主翻开的是宿世的账页。</div>
+    <div class="case"><b>面馆的凌晨：</b>胡同口面馆三代人凌晨四点起来吊汤，街坊只当是「生意好」；只有老板知道那是六十年攒下的口碑账户。众香城众生看似生来享乐，论主替他们翻开的正是宿世账户。</div>
+  </div>
+
+  <div class="card">
+    <h3>昙无竭：为什么叫「法盛」</h3>
+    <p>论主第七问：昙无竭因缘云何？答：「郁伽陀」秦言「盛」、「达磨」秦言「法」——此菩萨在众香城随众生心意说法，令众生广种善根，故号「法盛」。其国无王，人民皆无吾我，如郁单越（经典所说北方一洲，以自然丰足著称）人，唯以昙无竭菩萨为王。其国难到，萨陀波仑不惜身命、又得诸佛菩萨接助方能到。最后一句点破大菩萨的选址逻辑：</p>
+    <div class="quote">“郁伽陀”，秦言㉓“盛”；“达磨”，秦言“法”<span class="src">—— 卷97原文</span></div>
+    <div class="quote">大菩萨为度众生故，生如是国中；众生无所乏短，其心调柔，易可得度故。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">大菩萨的选址逻辑要反着读：不是好地方成就了菩萨，而是「需要度且容易被度」的众生在哪里，菩萨就投生在哪里。</div>
+    <div class="analogy"><b>驻地图：</b>名医申请常驻新城分院，理由从来不是分院条件好，而是「这里病人多、依从性好」。菩萨生在丰乐之国，图的是众生心调柔、易得度。</div>
+    <div class="case"><b>名医去分院：</b>三甲医院的名刀主动申请常驻新城分院三年，同事不解，他的理由写在申请表末行：那边病人多、随访依从性好，手术意义最大化。</div>
+    <div class="case"><b>无人管理的图书馆：</b>社区图书馆的老馆长去世后，社区照常运转：人人按需取还、书归原位，大家只认馆长留下的章程——如众香城其国无王、人民无吾我，唯以昙无竭菩萨为王。</div>
+  </div>
+
+  <details class="dict">
+    <summary>昙无竭宫舍的园林池水清单<span class="hint">清单可跳过</span></summary>
+    <div class="body">
+      <p><b>四种娱乐园：</b>一名常喜，二名离忧，三名华饰，四名香饰——园名本身就是一组心理地图：欢喜、离忧、以华以香为饰。</p>
+      <p><b>每园八池：</b>一名贤，二名贤上，三欢喜，四喜上，五安隐，六多安隐，七远离，八阿鞞跋致（以「不退转」命名的第八池）——池名从「贤」到「不退转」，也是一道由浅入深的阶次。</p>
+      <p><b>池之庄严：</b>四边各以一宝为面（金、银、琉璃、颇梨）；玟㻁（美石）作池底，其上布金沙；池侧八道梯陛，梯陛间有阎浮檀金（经中最胜之金）芭蕉行树；青黄赤白莲华弥覆水上，池边华树，风吹诸华堕池水中；池水成就八种功德，香若栴檀（檀香木），色、味具足。</p>
+    </div>
+  </details>
+
+  <div class="card">
+    <h3>本卷名相速查表</h3>
+    <div class="table-wrap">
+      <table class="nine">
+        <tr><th>名相</th><th>出处语境</th><th>通俗理解</th></tr>
+        <tr><td>众香城</td><td>「去此五百由旬，有城名众香」</td><td>以七宝供养闻法因缘的福地之城</td></tr>
+        <tr><td>昙无竭</td><td>「郁伽陀」言「盛」、「达磨」言「法」</td><td>义为「法盛」：令众生广种善根</td></tr>
+        <tr><td>阎浮提</td><td>「是法不周遍阎浮提」</td><td>我们所居的人类世界</td></tr>
+        <tr><td>郁单越</td><td>「如郁单越人」</td><td>经典所说北方一洲，以自然丰足著称</td></tr>
+        <tr><td>由旬</td><td>「去此五百由旬」</td><td>古印度计程单位</td></tr>
+        <tr><td>七宝</td><td>「黄金、白银、车磲、马瑙、珊瑚、琉璃、颇梨、红色真珠」</td><td>金、银、砗磲、玛瑙、珊瑚、琉璃、玻璃、赤珠等宝</td></tr>
+        <tr><td>婇女</td><td>「与六万八千婇女」</td><td>宫女</td></tr>
+        <tr><td>五欲</td><td>「五欲具足，共相娱乐」</td><td>色、声、香、味、触五种感官之乐</td></tr>
+        <tr><td>阿鞞跋致</td><td>池名；「得阿鞞跋致已」</td><td>不退转位：修行至此不再退失</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第 6 章 ============ -->
+<section class="chapter" id="s6">
+  <div class="sec-head"><span class="num">06</span><h2>生身还是化身：一场「人设」之辩</h2></div>
+  <p class="sec-lead">一个真有那么大修为的菩萨，凭什么还与六万婇女五欲自娱？论主替我们把这个现代人也会问的难题摆上台面，然后给出两种答案——一个比一个深。</p>
+
+  <div class="card">
+    <h3>两头堵的问难</h3>
+    <p>论主第八问：昙无竭为是生身？为是法身，为度众生故以神通力化作此身？若化身者，何用六万婇女（宫女）、园观浴池种种庄严而自娱乐？若是生身，云何能令萨陀波仑的供养具皆在空中化成大台，入诸三昧乃至七岁？</p>
+    <div class="quote">若化身者，何用六万婇女，园观浴池，种种庄严而自娱乐？<span class="src">—— 卷97原文</span></div>
+    <div class="plain">这是一记两头堵：说是化身，化个身为何还要享乐？说是肉身，肉身哪来空中化台、七岁入定的本事？</div>
+    <div class="analogy"><b>人设之辩：</b>像网友质疑综艺里的学霸选手：「说是学霸，怎么天天打游戏？说是学神，成绩又怎么解释？」——两头的反差恰恰逼出更高一层的答案。</div>
+  </div>
+
+  <div class="card">
+    <h3>答一：生身菩萨的「入局不染」</h3>
+    <p>有人言：是生身菩萨，得诸法实相及禅定神通力故，欲度是城中众生。利根菩萨能入禅定、亦能入欲界法；为摄众生故，受五欲（色、声、香、味、触五种感官之乐）而不失禅定；如人避热，在泥中卧，还洗则如故；凡夫钝根，不能如是。又以方便力故能受五欲。菩萨不但行一道，为众生故行种种道引导之；如龙起云，能降大雨、雷电、礔礰（霹雳）。虽是生身，未离烦恼而能修行善法，为众生故不尽结使（烦恼）。</p>
+    <div class="quote">为摄众生故，受五欲而不失禅定。如人避热故，在泥中卧，还洗则如故。<span class="src">—— 卷97原文</span></div>
+    <div class="quote">如龙起云，能降大雨、雷电、礔礰；菩萨亦如是，虽是生身，未离烦恼而能修行善法，为众生故不尽结使。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">高段位的「入局」是手段，「不染」是功夫：下水是为了救人，上岸冲洗，如故。</div>
+    <div class="analogy"><b>泥中卧喻（论自带）：</b>避热的人卧在泥里，起身一洗，干干净净。现代映射：专业救援队员潜进污水救人，上来彻底冲洗，人还是原来那个人——下水不是堕落，是任务；不染不是没下过水，是上来洗得干净。</div>
+    <div class="case"><b>抢救铃响起时：</b>急诊科老护士在 KTV 团建唱到一半，抢救铃一响，立刻切回无菌流程、口令零失误——唱歌没有污染她的专业，专业也没有没收她的生活。利根菩萨「能入禅定，亦能入欲界法」。</div>
+    <div class="case"><b>卧底归队：</b>卧底警官在娱乐场所办了三年案，收队回警局，纪律与操守如旧——「为摄众生故受五欲而不失禅定」的极端版本：身在局中，心有底线。</div>
+  </div>
+
+  <div class="card">
+    <h3>答二：法性生身，大菩萨变化</h3>
+    <p>又有人言：是菩萨是法性生身，为度众香城人故，变化而度。若是生身，云何能令十方佛称赞，而遣萨陀波仑令从受法、得六万三昧？是故知是大菩萨变化身。论主随即给出一个惊人的比喻：</p>
+    <div class="quote">譬如大海中龙死相出时，如果熟应堕，金翅鸟㉙则来食之；众生亦如是，行业因缘熟故，大菩萨来度之。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">众生熟了，菩萨就到——不是菩萨恰好路过，是因缘的果实落地时，接果的人早已在树下等。</div>
+    <div class="analogy"><b>金翅鸟喻（论自带）：</b>果熟自落，候者即至。现代映射：果子熟透的那个早晨，收购商的卡车准时进村——不是巧合，是多年合作养成的行业因缘；大菩萨之来，如金翅鸟之至，皆因「熟」。</div>
+    <div class="case"><b>成熟点：</b>创业者打磨产品五年无人问津，某天行业需求忽然成熟，几家机构同时找上门——他以为是运气，其实是积累落在了成熟点上：行业因缘熟故，来者自至。</div>
+  </div>
+
+  <div class="card">
+    <h3>问难与遮破（点击卡片翻面）</h3>
+    <div class="fn-grid">
+      <div class="fn-card"><div class="front"><div class="cn">难·若化身</div><div class="sub">何用六万婇女自娱？</div><div class="tap">点击展开 ▾</div></div><div class="back">为摄众生故受五欲而不失禅定；以方便力故能受五欲——娱乐之后，日三时说般若波罗蜜，不误正业。<em>现代映射：救援队员下水上岸，冲洗如故。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">难·若生身</div><div class="sub">云何空中化台、七岁入定？</div><div class="tap">点击展开 ▾</div></div><div class="back">生身而得诸法实相及禅定神通力，故能化华台、入定七岁；或言：法性生身大菩萨，为度众香城人变化而度。<em>现代映射：能人所不能，未必违肉身之常——功夫在别处。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">喻·避热卧泥</div><div class="sub">入局不染的机制</div><div class="tap">点击展开 ▾</div></div><div class="back">「如人避热故，在泥中卧，还洗则如故」——为避热而卧泥，起洗如故；凡夫卧泥则染，利根者不然。<em>现代映射：下水救人靠的是本事，上岸干净靠的是纪律。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">喻·金翅鸟</div><div class="sub">因缘熟则圣者至</div><div class="tap">点击展开 ▾</div></div><div class="back">龙死相出、果熟应堕，金翅鸟则来食之；众生行业因缘熟故，大菩萨来度——「熟」是前提，「来」是响应。<em>现代映射：果熟自落的清晨，收购商的卡车已到村口。</em></div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第 7 章 ============ -->
+<section class="chapter" id="s7">
+  <div class="sec-head"><span class="num">07</span><h2>三昧宝库：五十一个名字的走法</h2></div>
+  <p class="sec-lead">萨陀波仑站着哭了七天，站起来时已推开五十一道三昧之门。这一章不让你背名字，教你认门的类型——观照实相的、破暗离执的、神通威力的、利他庄严的。</p>
+
+  <div class="card">
+    <h3>五十一个名字，一件事</h3>
+    <p>经文让他「于是处住念昙无竭菩萨，一切法中得无碍知见已，即得无量三昧门现在前」，一口气列举五十一个三昧之名。论主先定标：此无碍知见，「如萨陀波仑力所得无碍，非佛无碍」——是他自身力量所及的无碍，不是佛的无碍。而知见的来路是：目睹佛身（先前所未见）、从佛闻教、得法喜故，离五欲之喜。</p>
+    <div class="quote">如萨陀波仑力所得无碍，非佛无碍。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">五十一个三昧不是五十一样杂技，是从一个「无碍知见」里推开的五十一扇窗。</div>
+    <div class="analogy"><b>山顶喻（论自带）：</b>「如人在山顶遍观四方」——登顶之后看全城脉络一望而知。现代映射：地图全解锁的游戏玩家，扫一眼小地图就知道自己在哪、往哪走。</div>
+    <div class="case"><b>塔台视角：</b>机场塔台管制员同时追踪几十个航班，随时报出每架的航向与高度——外行看是超能力，内行知道这是「登顶之后」的全局视野，一扇窗接一扇窗打开的结果。</div>
+  </div>
+
+  <div class="card">
+    <h3>「破无明」也有段位</h3>
+    <p>论主代问：若是菩萨已破一切法中无明，何用再至昙无竭所？答：破无明不唯一种——有遮令不起，亦名为破；有得诸法实相故破无明。无明种数甚多：有小菩萨所破分、大菩萨所破分、佛所破分（论主于此引此前讲过的灯喻为证，未再展开）。须陀洹（初入圣流的初果圣者）亦名破无明，乃至阿罗汉（断尽烦恼的圣者）方是实破；大乘中新发意菩萨得诸法实相故亦名破无明，乃至佛无明尽破无余。又无明分厚薄：薄者名无明，厚者名黑闇——故先有「破诸法无明」，再有「离闇」。</p>
+    <div class="quote">破无明不唯一种；有遮令不起，亦名为破；有得诸法实相故破无明。<span class="src">—— 卷97原文</span></div>
+    <div class="quote">无明有二种：一者、厚，二者、薄。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">「破」有两档：忍住不犯也叫破，从根上不再渴望也叫破——名目相同，段位不同。</div>
+    <div class="analogy"><b>调光灯喻：</b>论主只举灯喻之名而未展开，此处以调光作映射：从「先压暗一点」到「全部点亮」，亮度有次第——破无明亦然，从初果到佛，一路在调亮。</div>
+    <div class="case"><b>戒烟两档：</b>老张用尼古丁贴片压住烟瘾，逢人递烟摆手——遮令不起，亦名为破；十年后闻到烟味自然无感，连「忍」字都用不上——得实相故破。两种都叫戒，功夫完全不同。</div>
+    <div class="case"><b>司机两代：</b>新手司机背口诀「一踩二挂三松刹」也能上路，老师傅扫一眼路况就知道下一秒谁要变道——须陀洹亦名破无明，乃至阿罗汉方是实破：名同，段位分层。</div>
+  </div>
+
+  <div class="card">
+    <h3>喻的宝库（点击翻面）</h3>
+    <div class="fn-grid">
+      <div class="fn-card"><div class="front"><div class="cn">山顶遍观</div><div class="sub">诸法无碍顶三昧</div><div class="tap">点击展开 ▾</div></div><div class="back">「如人在山顶遍观四方；菩萨住是三昧中，普见一切诸法无碍。」<em>现代映射：登上观景台，全城脉络一望而尽。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">镜中之像</div><div class="sub">得如镜像三昧</div><div class="tap">点击展开 ▾</div></div><div class="back">「观三界所有，如镜中像，虚诳无实。」<em>现代映射：视频通话里的脸再逼真也只是影像——知其不实，情绪不被画面绑架。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">大幻师</div><div class="sub">如幻威势三昧</div><div class="tap">点击展开 ▾</div></div><div class="back">「如大幻师，以幻力故，能转一国人心」——能种种变化身，引导众生发希有心。<em>现代映射：顶级魔术师让全场情绪随他流转。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">官印印绶</div><div class="sub">诸法财印三昧</div><div class="tap">点击展开 ▾</div></div><div class="back">「如人得印绶㊲，无敢陵易；菩萨得善法财印，亦无能为作留难者」——财名善法，印者名相。<em>现代映射：持认证资质办事，一路无人刁难。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">金刚破山</div><div class="sub">如金刚三昧</div><div class="tap">点击展开 ▾</div></div><div class="back">「如金刚能破诸山」——能破障碍六波罗蜜（布施、持戒、忍辱、精进、禅定、般若六种到达彼岸的行法）之法，直至佛道。<em>现代映射：金刚钻头钻透一切岩层，直到底。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">天乐应意</div><div class="sub">性常默然三昧</div><div class="tap">点击展开 ▾</div></div><div class="back">「常默然摄心；为度众生故，随所应闻而出音声，如天妓乐，应意而出。」<em>现代映射：平时静音的师傅，只在徒弟真有问题时开口，句句中的。</em></div></div>
+    </div>
+    <div class="case"><b>会风逆转：</b>评审会吵到要人身攻击，主持人一句话把话锋转回方案本身：「魔及魔民欲见菩萨短者，转之令作好见」——转眼三昧：把等着看你出丑的目光，反转成看事情做成的目光。</div>
+  </div>
+
+  <div class="card">
+    <h3>归类练习：这个场景对应哪一类三昧</h3>
+    <p>名相速查：三界（众生轮回的三层世界：欲界、色界、无色界）、五众（即五蕴：色受想行识）。判断以下场景分别对应哪一类三昧的门风。</p>
+    <div id="s7sort"></div>
+  </div>
+
+  <details class="dict">
+    <summary>五十一个三昧全名录 · 按四种门风分类<span class="hint">清单可跳过</span></summary>
+    <div class="body">
+      <p><b>观照实相 · 11 项：</b>诸法性观（能观一切法的真实体性）、诸法性不可得（先证空、无生、无灭，于此性亦不执着）、诸法不异（观一切法同一相——无相）、诸法不坏自在（观法如、法性、实际、无为相，为佛道故不证）、诸法能照明（以总相、别相知一切法）、诸法无异相续（五众念念灭、相似相续生，而知法性不异）、毕法性（见一切法毕竟入于法性）、随一切坚固（诸法实相名坚固，随实相不随余法）、能达诸法（于如、法性、实际通达不住，乃至诸法平等）、得如镜像（观三界所有如镜中像，虚诳无实）、见诸法（以见世谛——世俗层面的真实——及第一义谛——终极的真理——知诸法）。</p>
+      <p><b>破暗离执 · 12 项：</b>破诸法无明（破凡夫常、乐、我、净之颠倒，观法无常、空、无我）、诸法离闇（破厚无明——黑闇）、离一切闇、离诸见（离六十二邪见——古印度外道所立的六十二种错误见解——乃至佛见、法见、僧见、涅槃见：取相皆名见）、离一切相（与无相解脱门相应）、解脱一切着（离一切相故于一切法不着）、诸法无分别见（不作分别，则不生憎爱）、诸法无我（观一切法无我）、诸法不可得（与一切法空相应）、离尘垢（烦恼尘垢皆灭，即无生法忍三昧——心安住于诸法本不生之理而不动）、不畏着色（天色尚不着，何况余色）、不着三界（身虽在三界中，心常在涅槃）。</p>
+      <p><b>神通威力 · 15 项：</b>散华（于十方佛前以七宝华散佛）、如幻威势（能种种变化身，如大幻师转一国人心）、如虚空（身及外法皆如虚空，得自在）、如金刚（如金刚破山，破障碍六波罗蜜之法，直至佛道）、诸法财印（善法之印，如人得印绶无敢陵易）、转眼（魔欲见菩萨短者，转之令作好见）、得胜（欲有所作皆得胜不负）、师子吼（降伏一切魔民、外道，无敢当者）、华庄严（见十方佛坐七宝莲华上，雨宝莲华于诸佛）、出诸法得神通力无畏（过出凡夫法，得菩萨六神通、十力、四无所畏——圣者的神通、智力与无畏辩才）、除一切懈怠（如本卷所说乃至七岁不坐不卧，乃至得佛不止息）、得深法明（遥见佛法，知其深妙无比）、不可夺（行菩萨法，无能夺其志）、破魔（魔虽是欲界主，菩萨以人身能破魔事）、起光明（放无量光照于十方）。</p>
+      <p><b>无碍智辩与利他 · 13 项：</b>得一切众生语言（能解一切众生语言）、一切众生欢喜（转众生瞋心令欢喜）、入分别音声（分别一切天、人音声大小粗细）、得种种语言字句庄严（义理虽浅亦能以庄严字句令人欢喜，何况深义）、无畏（不畏一切魔民、外道、论师及诸烦恼）、性常默然（常默然摄心，为度众生随所应闻而出音声，如天妓乐应意而出）、得无碍解脱（于一切法得无碍智慧）、名字语句庄严（以庄严偈句语言说法）、诸法无碍顶（如人山顶遍观四方，普见诸法无碍）、能与安隐（虽往来六道，自知必当作佛，安乐无忧）、胜一切众生（于三界着心凡夫及声闻——闻法而悟的弟子、辟支佛——观缘独悟的圣者中为最胜）、断疑（虽未得佛，能断一切众生所疑）、见诸佛（未得天眼、天耳——超常的视听之力，而能见十方佛、闻法问疑）。</p>
+    </div>
+  </details>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第 8 章 ============ -->
+<section class="chapter" id="s8">
+  <div class="sec-head"><span class="num">08</span><h2>收官：从一处啼泣，到十方见佛</h2></div>
+  <p class="sec-lead">把这一卷折起来收好：一条故事线、两组比喻、三层问答、一册名录——最后带走四句话。</p>
+
+  <div class="card">
+    <h3>全卷结构回顾</h3>
+    <p>一条故事线：受教东行 → 立誓七日 → 佛指众香城 → 忆念得三昧 → 见十方佛。两组比喻为心定标：如丧独子（爱之切）、如中毒箭（求之急）。三层问答破局：先声后身（接收端的条件）、不即度（师徒的因缘）、生身化身（入局与不染）。一册名录：五十一个三昧，从观照实相到利他庄严。</p>
+    <div class="plain">本卷的终点同时是新的起点：他还要继续东行，走到昙无竭面前——故事在此收卷，路还长。</div>
+  </div>
+
+  <div class="card">
+    <h3>连「求善法」的相也要放</h3>
+    <p>经文说他闻般若之后要「断诸有心」。论主释：所有心者，取相着，乃至善法中亦有是病——执取相状之心，即便挂在善法上，也仍是病。所以萨陀波仑立誓的下一句是「断诸有心」，求法者连「我在求法」这个念头之相，最终也要放。</p>
+    <div class="quote">“所有心”者，取相着，乃至善法中亦有是病。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">求法者最终的房间要腾空：空了，才装得下十方佛。</div>
+    <div class="analogy"><b>登山杖：</b>杖帮你走上山顶，但登顶那一刻把它放下——山顶的照片里，人是两手空空的。善法如杖：靠它走完全程，不扛它到顶。</div>
+    <div class="case"><b>别跟水较劲：</b>学游泳的人头几个月天天呛水，动作分解得像广播体操；某天下水忽然「游起来」了。教练最常说的一句是「别跟水较劲」——放下较劲心，水才托得住你：求法的「相」放下了，法才进来。</div>
+  </div>
+
+  <div class="card">
+    <h3>卷末一行</h3>
+    <div class="quote">萨陀波仑住如是等三昧中，即见十方无量阿僧祇诸佛在大众中为诸菩萨说般若波罗蜜。<span class="src">—— 卷97原文</span></div>
+    <div class="plain">站在原地哭了七天的人，此刻站在十方诸佛的说法会里——位置没变，见地全变。</div>
+    <div class="analogy"><b>推窗见景：</b>不是风景搬来了，是窗全推开了。三昧把窗一扇扇打开，十方佛说法的场面，本来就在那里。</div>
+    <div class="case"><b>主厨与新手：</b>新手厨师严格按菜谱做完第一桌菜，兴奋地请家人逐道打分；十年后的主厨随手一炒，不再需要掌声——「如萨陀波仑力所得无碍，非佛无碍」：次第的后面，永远还有次第。</div>
+    <div class="fn-grid">
+      <div class="fn-card"><div class="front"><div class="cn">求法如中毒箭</div><div class="sub">单任务模式</div><div class="tap">点击展开 ▾</div></div><div class="back">苦痛急、毒不速出则遍身失命——被箭射中的人只有一个念头：找良医。求般若的心，就是这种专注。<em>现代映射：被蛇咬的人只查一件事——最近的血清在哪。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">因时皆苦，受果时乐</div><div class="sub">佛的安慰</div><div class="tap">点击展开 ▾</div></div><div class="back">「汝求般若波罗蜜，虽勤苦，莫懈怠，莫生退没心！」<em>现代映射：教练说，饿的每一下都在减脂，别在称重前放弃。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">善法中亦有是病</div><div class="sub">取相之病</div><div class="tap">点击展开 ▾</div></div><div class="back">「所有心」者，取相着，乃至善法中亦有是病——连「我在求善法」这条念头挂得太紧也是病。<em>现代映射：捐完款反复晒证书的执念，与善事本身无关。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">见十方佛说般若</div><div class="sub">本卷终点</div><div class="tap">点击展开 ▾</div></div><div class="back">住如是等三昧中，即见十方无量阿僧祇诸佛在大众中为诸菩萨说般若波罗蜜。<em>现代映射：窗全推开之后，风景一直都在。</em></div></div>
+    </div>
+    <div class="case"><b>连载合卷：</b>连载小说本卷最后一页，主角在定中望见十方世界的说法会——读者合上书就知道：他还要继续往东走。本卷也一样：见十方佛不是结束，是他走向昙无竭之前的加油站。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+</div>
+
+<footer>
+基于《大智度论》卷第九十七（split/97.md 原文译文对照版）制作 · 交互式学习模块<br>比喻仅作理解辅助，法义以原文为准
+</footer>
+
+<script>
+/* ===== 学习路径进度（固定，勿改） ===== */
+const STUDY_KEY='dazhidulun97-study-progress';
+function loadProgress(){try{return JSON.parse(localStorage.getItem(STUDY_KEY))||{}}catch(e){return{}}}
+function saveProgress(p){localStorage.setItem(STUDY_KEY,JSON.stringify(p))}
+function renderPath(){
+  const p=loadProgress();
+  const steps=document.querySelectorAll('#steps input');
+  let done=0;
+  steps.forEach(cb=>{
+    cb.checked=!!p[cb.dataset.step];
+    cb.closest('.step-item').classList.toggle('completed',cb.checked);
+    if(cb.checked)done++;
+    const item=cb.closest('.step-item');
+    const target=item.dataset.target;
+    if(target){
+      const link=document.querySelector('#toc a[href="'+target+'"]');
+      if(link)link.classList.toggle('done',cb.checked);
+    }
+  });
+  document.getElementById('pathBar').style.width=(steps.length?done/steps.length*100:0)+'%';
+  document.getElementById('pathText').textContent=done+' / '+steps.length;
+}
+document.querySelectorAll('#steps input').forEach(cb=>{
+  cb.addEventListener('change',()=>{
+    const p=loadProgress();p[cb.dataset.step]=cb.checked;saveProgress(p);renderPath();
+  });
+});
+
+/* ===== 流程推演组件（通用，勿改） ===== */
+function initStepper(trackId,detailId,prevId,nextId,data){
+  let idx=0;
+  const track=document.getElementById(trackId),detail=document.getElementById(detailId);
+  function render(){
+    track.innerHTML=data.map((c,i)=>'<div class="flow-node '+(i===idx?'active':i<idx?'past':'')+'">'+c.t+'</div>').join('');
+    track.querySelectorAll('.flow-node').forEach((n,i)=>n.onclick=()=>{idx=i;render();});
+    detail.innerHTML=data[idx].d;
+  }
+  if(prevId)document.getElementById(prevId).onclick=()=>{idx=Math.max(0,idx-1);render();};
+  if(nextId)document.getElementById(nextId).onclick=()=>{idx=Math.min(data.length-1,idx+1);render();};
+  render();
+}
+
+/* ===== 归类练习组件（通用，勿改） ===== */
+function initSorter(areaId,items){
+  const area=document.getElementById(areaId);
+  area.innerHTML=items.map((t,i)=>
+    '<div class="tri-row"><div style="flex:1;min-width:200px;font-size:.95rem">'+t.a+'</div>'+
+    '<div class="acts">'+t.opts.map(o=>'<button class="tri-btn" data-i="'+i+'" data-v="'+o+'">'+o+'</button>').join('')+'</div>'+
+    '<div class="tri-exp" id="triExp'+i+'">✓ 正确答案：'+t.ans+' —— '+t.exp+'</div></div>'
+  ).join('');
+  area.querySelectorAll('.tri-btn').forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.i,v=b.dataset.v,t=items[i];
+      b.closest('.tri-row').querySelectorAll('.tri-btn').forEach(x=>{
+        x.classList.remove('correct','wrong');
+        if(x.dataset.v===t.ans)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      document.getElementById('triExp'+i).classList.add('show');
+    };
+  });
+}
+
+/* ===== 本章定制交互 ===== */
+/* 翻转卡（全局绑定） */
+document.querySelectorAll('.fn-card').forEach(function(c){
+  c.addEventListener('click',function(){c.classList.toggle('open');});
+});
+
+/* s2 · 七日之期的问答链推演 */
+initStepper('s2track','s2detail','s2prev','s2next',[
+ {t:'问',d:'<b>空中声已灭，为何原地站住七日，不另找去处？</b>他刚得到一句指引，声音却消失了，路还没说清。'},
+ {t:'答',d:'<b>等声音回来。</b>论主：如本于空闲处一心求般若故，空中有声；今亦欲一心如本，冀更闻声、断其所疑。'},
+ {t:'复次',d:'<b>尝过一口的人最难放下。</b>如小儿得少美味，着是味故更复啼泣；他得般若因缘之味却不能通达、不知那去，是故住而啼泣。'},
+ {t:'问',d:'<b>为何恰到第七日，佛身才显现？</b>'},
+ {t:'答',d:'<b>大渴故乃知水美。</b>若二日、三日，精进欲未深；若过七日，恐其忧愁妨心、不任求道——七日，正是把求法欲淬炼到恰好的火候。'},
+ {t:'结',d:'<b>勤苦在因，其乐在果。</b>佛安慰其心：一切众生行异，因时皆苦，受果时乐；当思惟诸佛无量功德果报，以自劝勉。'}
+]);
+
+/* s4 · 见佛闻法条件模拟器 */
+function upd97cond(){
+  var a=document.getElementById('c97recite').checked,
+      b=document.getElementById('c97bond').checked,
+      c=document.getElementById('c97nobs').checked,
+      r=document.getElementById('condResult');
+  if(!a){
+    r.className='fail';
+    r.innerHTML='<b>但闻空中声，不见佛身。</b>论主：以先善根福德未成就故，但闻声；七日七夜一心念佛、功德成就，方得见佛身。<div class="obstacle-tags"><span>缺：七日七夜一心忆念</span></div>';
+  }else if(!b){
+    r.className='fail';
+    r.innerHTML='<b>诸佛现身，也点不醒他。</b>论主：有人应从舍利弗度，假使诸佛现身，不能令悟——能不能度，系于宿世有缘之师。<div class="obstacle-tags"><span>缺：与昙无竭的世世因缘</span></div>';
+  }else if(!c){
+    r.className='fail';
+    r.innerHTML='<b>路指了，脚步会乱。</b>佛叮嘱：汝去莫计昼夜，莫生障碍心——一路计着远近、生障碍心，则迟迟难闻般若。<div class="obstacle-tags"><span>缺：莫计昼夜、莫生障碍心</span></div>';
+  }else{
+    r.className='';
+    r.innerHTML='<b>见佛身、得赞叹、得方向。</b>佛现身而赞「善哉」，安慰其心，指示东行五百由旬至众香城——不久当得闻般若波罗蜜。<div class="obstacle-tags"><span>七日忆念 ✓</span><span>宿世师缘 ✓</span><span>不生障碍心 ✓</span></div>';
+  }
+}
+['c97recite','c97bond','c97nobs'].forEach(function(id){
+  document.getElementById(id).addEventListener('change',upd97cond);
+});
+upd97cond();
+
+/* s7 · 三昧归类练习 */
+initSorter('s7sort',[
+ {a:'视频通话时，你忽然意识到屏幕里的「对方」只是影像，情绪不再被画面牵着走。',
+  opts:['观照实相','破暗离执','神通变化','利他庄严'],ans:'观照实相',
+  exp:'对应「得如镜像三昧」——观三界所有，如镜中像，虚诳无实。'},
+ {a:'体检指标一切正常，你却总觉得「有个我在生病」；禅观之后，看穿这个念头只是念头。',
+  opts:['观照实相','破暗离执','神通变化','利他庄严'],ans:'破暗离执',
+  exp:'对应「破诸法无明三昧」——破常、乐、我、净的颠倒想，观法无常、空、无我。'},
+ {a:'魔术师一场演出，让全场的呼吸与心跳随他流转。',
+  opts:['观照实相','破暗离执','神通变化','利他庄严'],ans:'神通变化',
+  exp:'对应「如幻威势三昧」——如大幻师以幻力故，能转一国人心。'},
+ {a:'同声传译员戴上耳机，各国代表的发言都能即时转译。',
+  opts:['观照实相','破暗离执','神通变化','利他庄严'],ans:'利他庄严',
+  exp:'对应「得一切众生语言三昧」——能解一切众生语言。'},
+ {a:'一位平时寡言的师傅，只在徒弟真遇到问题时才开口，一句中的。',
+  opts:['观照实相','破暗离执','神通变化','利他庄严'],ans:'利他庄严',
+  exp:'对应「性常默然三昧」——常默然摄心，为度众生随所应闻而出音声，如天妓乐应意而出。'}
+]);
+
+renderPath();
+</script>
+</body>
+</html>

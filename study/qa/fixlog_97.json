@@ -1,0 +1,3 @@
+[
+  {"id": "para:30", "verdict": "rejected", "change": "无需修改：split/97.md 行61「> 论说」是编辑对「【论】」节标题标记的白话对照（结构标记变体），非品题或导读语；static_97.json missing_paras 为空，其后论释正文全部命中", "evidence": "split/97.md 行59「【论】」+ 行61「> 论说」成对出现；static_97.json missing_paras=[]"}
+]

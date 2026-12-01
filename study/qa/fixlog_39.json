@@ -1,0 +1,32 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注，EDITORIAL 类）；页面以原品题/卷题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "本次已补卷首品题 caption「大智度论释往生品第四之中(卷三十九)」"
+  },
+  {
+    "id": "para:3",
+    "verdict": "applied",
+    "change": "build_39.py main() INTRO 后新增卷首三行 caption（品题·圣者龙树造·译者）",
+    "evidence": "39.html caption 现含「圣者龙树造」「后秦龟兹国三藏鸠摩罗什译」"
+  },
+  {
+    "id": "para:292",
+    "verdict": "rejected",
+    "change": "该段为卷末「大智度论卷第N完」白话编译语；页面以「—— 大智度论卷第N 终 ——」caption 变体覆盖（本次已补「大智度论」前缀使品题对照命中），非正文缺失",
+    "evidence": "build_39.py volend caption 已改为「—— 大智度论卷第三十九 终 ——」"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_39.py 补渲染卷首品题块（修复前 39.html 仅卷末 caption 一处）",
+    "evidence": "caption 命中"
+  },
+  {
+    "id": "caption:2",
+    "verdict": "applied",
+    "change": "build_39.py volend caption 补「大智度论」前缀",
+    "evidence": "apply_fix GATE PASS"
+  }
+]

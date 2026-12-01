@@ -1,0 +1,32 @@
+[
+ {
+  "id": "para:2",
+  "verdict": "rejected",
+  "change": "为编辑白话章节描述行（split 中与古典品题成对出现），页面以古典品题 caption 覆盖，属编辑导读自由",
+  "evidence": "8.html caption「大智度初品中放光释论第十四之余(卷第八)龙树菩萨造」"
+ },
+ {
+  "id": "para:4",
+  "verdict": "rejected",
+  "change": "译者行白话对照；古典译者行页面 caption 逐字渲染（「后秦龟兹国三藏法师鸠摩罗什奉　诏译」），署名属版式自由",
+  "evidence": "8.html caption 列表"
+ },
+ {
+  "id": "para:272",
+  "verdict": "rejected",
+  "change": "为卷尾题行的白话对照，页面卷终变体 caption「—— 卷第八 终 ——」覆盖其职能",
+  "evidence": "8.html 卷尾 caption"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "rejected",
+  "change": "页面已有样式变体 caption「—— 卷第八 终 ——」覆盖卷终题行「大智度论卷第八」；fixplan verdict 改 REJECTED",
+  "evidence": "8.html 卷尾 caption"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "build_8.py 卷尾 caption「—— 卷第八 终 ——」补「大智度论」前缀 →「—— 大智度论卷第八 终 ——」（对齐卷11-100 先例，使卷终题行命中）",
+  "evidence": "apply_fix GATE PASS；static 复检 caption 残留清零"
+ }
+]

@@ -49,7 +49,9 @@ def is_heading(line: str) -> bool:
 
 
 def is_trans(line: str) -> bool:
-    return line.lstrip('　 \t').startswith('*')
+    # 译文段：`>` 引用格式（现行）或 `*` 斜体格式（旧版）均支持
+    s = line.lstrip('　 \t')
+    return s.startswith('*') or s.startswith('>')
 
 
 def load_verdicts_json(path: Path) -> dict | None:
@@ -115,20 +117,25 @@ def load_verdicts_json(path: Path) -> dict | None:
 
 
 def validate_new_trans(new_trans: str, orig_trans: str) -> tuple[bool, str]:
-    """校验 new_trans 格式。
+    """校验 new_trans 格式（与原译文同格式）。
 
-    1. 非空且以 * 开头、以 * 结尾
-    2. 原译文为单行 *…* 时，new_trans 不得含换行（单行是本项目主格式，跨行破坏下游解析）
-    3. 原译文为跨行格式B时，new_trans 同样首行 * 开头、末行 * 结尾（由 1 保证）
+    - 原译文为 `>` 引用格式：new_trans 须以 `>` 开头，且行首风格一致
+    - 原译文为 `*` 斜体格式：new_trans 须以 * 开头、以 * 结尾
+    2. 原译文为单行时，new_trans 不得含换行（单行是本项目主格式，跨行破坏下游解析）
     """
     if not new_trans or len(new_trans) < 2:
         return False, 'new_trans 为空或过短'
-    if not new_trans.startswith('*'):
-        return False, 'new_trans 未以 * 开头'
-    if not new_trans.endswith('*'):
-        return False, 'new_trans 未以 * 结尾'
+    orig = (orig_trans or '').lstrip()
+    if orig.startswith('>'):
+        if not new_trans.lstrip().startswith('>'):
+            return False, '原译文为 > 引用格式，新译文须以 > 开头'
+    else:
+        if not new_trans.startswith('*'):
+            return False, 'new_trans 未以 * 开头'
+        if not new_trans.endswith('*'):
+            return False, 'new_trans 未以 * 结尾'
     if '\n' in new_trans and '\n' not in (orig_trans or ''):
-        return False, '原译文为单行 *…*，新译文不得跨行（本项目译文须单行）'
+        return False, '原译文为单行，新译文不得跨行（本项目译文须单行）'
     return True, ''
 
 
@@ -165,8 +172,9 @@ def locate_paragraph_block(lines: list[str], para_num: int):
         if first is not None:
             trans_start = first
             trans_end = i - 1
-            # 格式B：末 * 行未闭合，吞并跨行续行直到以 * 结尾的行
-            if not lines[trans_end].rstrip().endswith('*'):
+            # 格式B（仅斜体格式）：末 * 行未闭合，吞并跨行续行直到以 * 结尾的行
+            if lines[trans_start].lstrip().startswith('*') \
+                    and not lines[trans_end].rstrip().endswith('*'):
                 while i < n:
                     l = lines[i]
                     if l.strip() == '' or is_heading(l) or is_trans(l):

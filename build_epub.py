@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """
-build_epub.py - 把 split/ 下的导读、原文译文、注释打包为《大智度论》epub。
+build_epub.py - 把 split/ 下的导读、原文译文、注释打包为《大智度论》epub 和 pdf。
 
 顺序：前言(0.md) → 各卷 guide/md/notes，共 100 卷。
-使用 pandoc 转换为 epub，带封面、目录。
+使用 pandoc 转换为 epub，带封面、目录；再用 ebook-convert(calibre) 由 epub 转 pdf。
 原文中的圈号标注（①-㊿）与注释条目之间自动生成双向跳转链接。
 
 用法：
-    python3 build_epub.py                  # 打包 split/0-100，封面 pic/cover1.jpg
+    python3 build_epub.py                  # 打包 split/0-100，生成 epub + pdf
     python3 build_epub.py 1 50             # 打包指定区间（不含前言）
-    python3 build_epub.py -o 大智度论.epub  # 自定义输出文件名
+    python3 build_epub.py -o 大智度论.epub  # 自定义输出文件名（pdf 同名派生）
     python3 build_epub.py -c pic/cover2.jpg # 自定义封面
     python3 build_epub.py --no-cover       # 不使用封面（用 -c "" 触发）
+    python3 build_epub.py --no-pdf         # 只生成 epub，不转 pdf
 """
 
 from __future__ import annotations
@@ -27,8 +28,10 @@ OUTPUT_DIR = Path('split')
 DEFAULT_OUT = '大智度论.epub'
 TITLE = '大智度论'
 AUTHOR = '龙树菩萨造 鸠摩罗什译'
-DEFAULT_COVER = 'pic/cover1.jpg'
+DEFAULT_COVER = 'pic/cover.jpg'
 LIST_CSS = Path('epub-list.css')  # 显式列表样式，保证阅读器正确显示列表
+PDF_SERIF_FONT = 'Songti SC'  # PDF 正文衬线字体（需系统已装，缺失则用默认）
+PDF_FONT_FILE = Path('/System/Library/Fonts/Supplemental/Songti.ttc')
 
 
 def collect_files(start: int, end: int) -> list[Path]:
@@ -124,21 +127,20 @@ def normalize_lists(text: str) -> str:
 
 
 def transform_file(f: Path, note_idxs_by_vol: dict[int, set[int]]) -> str:
-    """按文件类型套用双向链接转换，返回处理后的文本。"""
+    """按文件类型套用双向链接转换，返回处理后的文本。
+    所有文件统一过一遍 normalize_lists：列表紧跟在普通段落后会被
+    markdown 当作懒续行，列表符号变字面文本且粘连成一段。"""
     text = f.read_text(encoding='utf-8')
     name = f.name
     m = re.match(r'^(\d+)\.md$', name)           # 原文+译文
     if m:
         vol = int(m.group(1))
-        return add_text_links(text, vol, note_idxs_by_vol.get(vol, set()))
+        return normalize_lists(add_text_links(text, vol, note_idxs_by_vol.get(vol, set())))
     m = re.match(r'^(\d+)\.notes\.md$', name)    # 注释
     if m:
         vol = int(m.group(1))
-        return add_notes_links(text, vol)
-    m = re.match(r'^(\d+)\.guide\.md$', name)    # 导读
-    if m:
-        return normalize_lists(text)
-    return normalize_lists(text) if name == '0.md' else text
+        return normalize_lists(add_notes_links(text, vol))
+    return normalize_lists(text)
 
 
 def build_combined_md(files: list[Path], tmp_dir: Path) -> Path:
@@ -196,12 +198,39 @@ def build_epub(combined: Path, out_path: Path, tmp_dir: Path, cover: Path | None
     return result.returncode
 
 
+def build_pdf(epub_path: Path, pdf_path: Path, cover: Path | None = None) -> int:
+    """调用 ebook-convert 由 epub 生成 pdf。"""
+    cmd = [
+        'ebook-convert', str(epub_path), str(pdf_path),
+        '--title', TITLE,
+        '--authors', AUTHOR,
+        '--paper-size', 'a4',
+        '--pdf-page-numbers',
+        '--pdf-default-font-size', '15',
+        '--pdf-page-margin-left', '57',
+        '--pdf-page-margin-right', '57',
+        '--pdf-page-margin-top', '57',
+        '--pdf-page-margin-bottom', '57',
+        '--chapter-mark', 'pagebreak',
+    ]
+    if PDF_FONT_FILE.exists():
+        cmd.extend(['--pdf-serif-family', PDF_SERIF_FONT])
+    if cover and cover.exists():
+        cmd.extend(['--cover', str(cover)])
+    print('运行:', ' '.join(cmd))
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        print('ebook-convert 错误:', result.stderr, file=sys.stderr)
+    return result.returncode
+
+
 def main():
-    parser = argparse.ArgumentParser(description='打包《大智度论》epub')
+    parser = argparse.ArgumentParser(description='打包《大智度论》epub 和 pdf')
     parser.add_argument('start', type=int, nargs='?', default=1, help='起始卷号（默认1）')
     parser.add_argument('end', type=int, nargs='?', default=100, help='结束卷号（默认100）')
     parser.add_argument('-o', '--output', default=DEFAULT_OUT, help=f'输出文件名（默认 {DEFAULT_OUT}）')
     parser.add_argument('-c', '--cover', default=DEFAULT_COVER, help=f'封面图片路径（默认 {DEFAULT_COVER}，不存在则跳过）')
+    parser.add_argument('--no-pdf', action='store_true', help='只生成 epub，不转 pdf')
     args = parser.parse_args()
 
     if not shutil.which('pandoc'):
@@ -233,6 +262,20 @@ def main():
             print(f'✓ 已生成: {out_path} ({size_mb:.1f} MB)')
         else:
             print(f'✗ 生成失败（退出码 {code}）', file=sys.stderr)
+            return code
+
+        if args.no_pdf:
+            return 0
+        if not shutil.which('ebook-convert'):
+            print('提示：未找到 ebook-convert（calibre），跳过 pdf 生成', file=sys.stderr)
+            return 0
+        pdf_path = out_path.with_suffix('.pdf')
+        code = build_pdf(out_path, pdf_path, cover)
+        if code == 0:
+            size_mb = pdf_path.stat().st_size / (1024 * 1024)
+            print(f'✓ 已生成: {pdf_path} ({size_mb:.1f} MB)')
+        else:
+            print(f'✗ pdf 生成失败（退出码 {code}）', file=sys.stderr)
         return code
 
 

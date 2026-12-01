@@ -1,0 +1,44 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption 命中原品题"
+  },
+  {
+    "id": "para:4",
+    "verdict": "rejected",
+    "change": "该段为译者行的白话编译语，页面 caption 已呈现原文「后秦龟兹国三藏鸠摩罗什奉　诏译」，属版式自由",
+    "evidence": "norm 译者行在 13.html 命中"
+  },
+  {
+    "id": "para:52",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释初品中戒相义第二十二之一」式品题命中（norm 对照）"
+  },
+  {
+    "id": "para:110",
+    "verdict": "rejected",
+    "change": "问答合写段被拆为问卡+答声部渲染，内容均在页面中（norm 可命中问句与答文），仅 rail 序号插入致非连续，属设计允许",
+    "evidence": "norm(不偷盗有什么好处) 命中 13.html；问卡+答声部拆分渲染，rail 序号插入致非连续"
+  },
+  {
+    "id": "para:264",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释初品中赞尸罗波罗蜜义第二十三」命中"
+  },
+  {
+    "id": "para:308",
+    "verdict": "rejected",
+    "change": "该段为卷末「大智度论卷第N」的白话编译语；页面以「—— 大智度论卷第N 终 ——」caption 变体覆盖（本次已补全前缀使品题对照可命中），非正文缺失",
+    "evidence": "build_13.py:706 caption 改为「—— 大智度论卷第十三 终 ——」"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_13.py volend caption 补「大智度论」前缀；另补默认路径 fallback",
+    "evidence": "apply_fix GATE PASS"
+  }
+]

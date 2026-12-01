@@ -31,3 +31,19 @@ ul li {
 ol li {
   display: list-item;
 }
+
+/* 引用块样式：紧凑边距 + 左侧竖线 + 灰色，避免默认 margin 产生大片空白 */
+blockquote {
+  margin: 0.8em 0 0.8em 0.2em;
+  padding: 0.1em 0 0.1em 0.9em;
+  border-left: 3px solid #aaaaaa;
+  color: #555555;
+}
+blockquote p {
+  margin: 0.3em 0;
+}
+
+/* 链接统一去掉下划线，保持版面干净 */
+a {
+  text-decoration: none;
+}

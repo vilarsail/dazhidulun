@@ -1,0 +1,3 @@
+[
+  {"id": "para:52", "verdict": "rejected", "change": "无需修改：split/91.md 行103「【论】」/行105「> “【论】”」为论释部分的结构性节标题标记（带弯引号的变体），非品题或导读语；static_91.json missing_paras 为空，其后论释正文全部命中", "evidence": "static_91.json missing_paras=[]，short_missing 仅「“【论】”」标记"}
+]

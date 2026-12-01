@@ -1,0 +1,26 @@
+[
+ {
+  "id": "para:2",
+  "verdict": "rejected",
+  "change": "卷头品题行为编辑版式行（《大智度论》解释《天主品》第二十七（第五十四卷）），页面首 caption「大智度论释天主品第二十七(卷五十四)圣者龙树造后秦龟兹国三藏鸠摩罗什译」已完整覆盖品名＋品次＋造译者信息，仅书名号/引号版式差异，属品题变体（fixlog_1 para:20 先例）",
+  "evidence": "54.html captions 首项"
+ },
+ {
+  "id": "para:210",
+  "verdict": "rejected",
+  "change": "卷尾白话对照行（源文「大智度论第五十四卷」为「大智度论卷第五十54」的白话对照）——卷题信息已由页面卷尾 caption 呈现，白话对照属编辑自由，无需逐字呈现",
+  "evidence": "54.html captions 末项"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "build_54.py 卷尾 caption「—— 卷第五十54 终 ——」补「大智度论」前缀为「—— 大智度论卷第五十54 终 ——」，使源文卷题逐字命中（MISSING-CAPTION 为确定性 CONFIRMED 项，须清零；改动一处、语义等同，兼顾 STATIC-DISPUTE 两种立场）",
+  "evidence": "static 复检 caption:1 消失，captions 末项已含「大智度论卷第五十54」"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "STATIC-DISPUTE：以补前缀方式解决——检查器要求逐字命中并未错判，页面 caption 变体补全前缀后双方兼容；比改检查匹配逻辑改动更小（仅本卷 build 一行）",
+  "evidence": "apply_fix GATE PASS，确定性残留无"
+ }
+]

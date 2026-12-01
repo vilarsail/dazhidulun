@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《大智度论》卷100 · 交互式学习模块</title>
+<style>
+:root{
+  --ink:#2b2620;
+  --ink-soft:#5c5348;
+  --paper:#f7f3ec;
+  --card:#fffdf8;
+  --accent:#9a3b2e;      /* 朱红 */
+  --accent-soft:#f3e2dd;
+  --blue:#2e4a62;        /* 藏青 */
+  --blue-soft:#e2eaf1;
+  --gold:#8a6d1f;
+  --gold-soft:#f4ecd4;
+  --green:#3d6b4f;
+  --green-soft:#e0eee5;
+  --line:#e4dccc;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  background:var(--paper);color:var(--ink);line-height:1.85;
+}
+a{color:var(--blue)}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 120px}
+
+/* ===== 顶部 ===== */
+header.hero{
+  background:linear-gradient(135deg,#2e4a62 0%,#3d5f7d 60%,#5a4632 100%);
+  color:#f5efe2;text-align:center;padding:64px 20px 56px;
+}
+header.hero .kicker{letter-spacing:.35em;font-size:.85rem;opacity:.75;margin-bottom:14px}
+header.hero h1{font-size:2rem;font-weight:600;letter-spacing:.08em;margin-bottom:14px}
+header.hero p.sub{max-width:640px;margin:0 auto;opacity:.88;font-size:1.02rem}
+header.hero .tagline{
+  display:inline-block;margin-top:26px;padding:10px 26px;border:1px solid rgba(245,239,226,.4);
+  border-radius:999px;font-size:.95rem;letter-spacing:.12em;
+}
+
+/* ===== 导航 ===== */
+nav.toc{
+  position:sticky;top:0;z-index:50;background:rgba(247,243,236,.96);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(6px);
+  overflow-x:auto;white-space:nowrap;padding:10px 12px;
+}
+nav.toc a{
+  display:inline-block;padding:4px 12px;margin:0 3px;border-radius:999px;
+  font-size:.86rem;color:var(--ink-soft);text-decoration:none;
+}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+nav.toc a.done{color:var(--green)}
+
+/* ===== 学习路径 ===== */
+.path-box{
+  margin:34px 0 10px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 26px;
+}
+.path-box h2{font-size:1.15rem;margin-bottom:6px;color:var(--blue)}
+.path-box p.hint{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px}
+.step-item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.step-item:first-of-type{border-top:none}
+.step-item label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;flex:1}
+.step-item input{margin-top:8px;accent-color:var(--green);width:17px;height:17px;flex-shrink:0}
+.step-item .no{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);
+  color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:4px;
+}
+.step-item.completed .no{background:var(--green);color:#fff}
+.step-item .txt b{font-size:1rem}
+.step-item .txt span{display:block;font-size:.87rem;color:var(--ink-soft)}
+.progress-bar{height:8px;background:var(--blue-soft);border-radius:99px;overflow:hidden;margin-top:14px}
+.progress-bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--green),#6fa585);transition:width .4s}
+.progress-text{font-size:.82rem;color:var(--ink-soft);text-align:right;margin-top:4px}
+
+/* ===== 章节 ===== */
+section.chapter{margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-head .num{
+  font-size:2.4rem;font-weight:700;color:var(--accent);opacity:.25;line-height:1;
+}
+.sec-head h2{font-size:1.5rem;color:var(--ink)}
+.sec-lead{color:var(--ink-soft);font-size:.98rem;margin-bottom:22px;max-width:720px}
+.divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin-top:18px}
+
+/* ===== 卡片 ===== */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:18px;
+}
+.card h3{font-size:1.08rem;color:var(--blue);margin-bottom:10px}
+.card .quote{
+  background:var(--blue-soft);border-left:3px solid var(--blue);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.9rem;color:var(--blue);
+  margin:10px 0;
+}
+.card .quote .src{display:block;text-align:right;font-size:.78rem;opacity:.65;margin-top:4px}
+.analogy{
+  background:var(--gold-soft);border-left:3px solid var(--gold);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.93rem;margin:10px 0;
+}
+.analogy::before{content:"比喻 ";font-weight:700;color:var(--gold);font-size:.82rem;letter-spacing:.1em}
+.analogy b{color:var(--gold)}
+.plain{background:var(--green-soft);border-left:3px solid var(--green);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.95rem;margin:10px 0}
+.plain::before{content:"一句话 ";font-weight:700;color:var(--green);font-size:.82rem;letter-spacing:.1em}
+.case{
+  background:var(--accent-soft);border:1px dashed var(--accent);
+  padding:10px 16px;border-radius:10px;font-size:.93rem;margin:10px 0;
+}
+.case::before{content:"案例 · ";font-weight:700;color:var(--accent);font-size:.82rem;letter-spacing:.1em}
+
+/* 翻转卡片 */
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fn-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;
+}
+.fn-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(60,50,30,.1)}
+.fn-card .front .cn{font-size:1.15rem;font-weight:700;color:var(--accent)}
+.fn-card .front .sub{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
+.fn-card .front .tap{position:absolute;right:16px;bottom:12px;font-size:.75rem;color:#b7ab98}
+.fn-card.open{background:var(--blue-soft);border-color:var(--blue)}
+.fn-card .back{display:none;font-size:.9rem;margin-top:12px;border-top:1px dashed var(--blue);padding-top:12px}
+.fn-card.open .back{display:block}
+.fn-card .back em{display:block;color:var(--blue);font-size:.85rem;margin-top:8px}
+
+/* 演示区 */
+.demo-area{text-align:center;padding:10px 0}
+
+/* 流程推演（问答链） */
+.flow-track{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px;justify-content:center}
+.flow-node{
+  padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);
+  font-size:.9rem;color:var(--ink-soft);transition:all .25s;cursor:pointer;
+}
+.flow-node.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.flow-node.past{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.flow-detail{
+  min-height:96px;background:var(--card);border:1px dashed var(--accent);
+  border-radius:var(--radius);padding:18px 22px;font-size:.97rem;
+}
+.flow-detail b{color:var(--accent)}
+.flow-ctrl{text-align:center;margin-top:12px}
+
+/* 条件模拟器 */
+.cond-row{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 6px;border-top:1px dashed var(--line)}
+.cond-row:first-of-type{border-top:none}
+.cond-row .name{font-weight:700}
+.cond-row .name small{display:block;font-weight:400;color:var(--ink-soft);font-size:.84rem}
+.switch{position:relative;width:52px;height:28px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#cfc4b2;border-radius:99px;cursor:pointer;transition:.2s}
+.slider::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;
+  background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .slider{background:var(--green)}
+.switch input:checked + .slider::before{transform:translateX(24px)}
+#condResult{
+  margin-top:16px;padding:16px 20px;border-radius:var(--radius);
+  background:var(--blue-soft);color:var(--blue);font-size:.98rem;
+}
+#condResult.fail{background:var(--accent-soft);color:var(--accent)}
+.obstacle-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.obstacle-tags span{font-size:.83rem;background:var(--paper);border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;color:var(--ink-soft)}
+
+/* 时间轴 */
+.timeline{position:relative;margin:22px 0 6px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:6px 0 20px}
+.tl-item::before{content:"";position:absolute;left:-25px;top:14px;width:12px;height:12px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--accent)}
+.tl-item .t{font-weight:700;color:var(--accent)}
+.tl-item .d{font-size:.92rem;color:var(--ink-soft)}
+
+/* 对比卡片 */
+.yuan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.yuan-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.yuan-card h4{color:var(--blue);font-size:1.02rem;margin-bottom:6px}
+.yuan-card .y-tag{display:inline-block;font-size:.75rem;background:var(--blue-soft);color:var(--blue);
+  border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.yuan-card p{font-size:.9rem;color:var(--ink-soft)}
+.yuan-card p b{color:var(--ink)}
+
+/* 归类练习 */
+.tri-row{display:flex;gap:10px;align-items:center;justify-content:space-between;
+  padding:10px 6px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.tri-row:first-of-type{border-top:none}
+.tri-row .acts{display:flex;gap:8px}
+.tri-btn{font-family:inherit;font-size:.85rem;padding:5px 16px;border-radius:99px;cursor:pointer;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);transition:all .15s}
+.tri-btn.correct{background:var(--green);border-color:var(--green);color:#fff}
+.tri-btn.wrong{background:var(--accent);border-color:var(--accent);color:#fff}
+.tri-exp{width:100%;font-size:.86rem;color:var(--green);display:none;padding-top:4px}
+.tri-exp.show{display:block}
+
+/* 字典区 */
+details.dict{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);
+  margin-bottom:10px;overflow:hidden}
+details.dict summary{cursor:pointer;padding:15px 20px;font-weight:700;color:var(--blue);
+  list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.dict summary::after{content:"展开 ▾";font-size:.8rem;color:var(--ink-soft);font-weight:400}
+details.dict[open] summary::after{content:"收起 ▴"}
+details.dict summary .hint{font-size:.8rem;font-weight:400;color:var(--ink-soft);margin-left:10px}
+details.dict .body{padding:0 20px 18px;font-size:.92rem;color:var(--ink-soft)}
+details.dict .body p{margin-bottom:8px}
+details.dict .body p b{color:var(--ink)}
+
+/* 词源卡 */
+.ety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ety{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.ety .zi{font-size:1.9rem;font-weight:700;color:var(--accent);line-height:1}
+.ety .gc{font-size:.85rem;color:var(--ink-soft);margin:8px 0;font-style:italic}
+.ety .bhu{font-size:.9rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+
+/* 表格 */
+.table-wrap{overflow-x:auto}
+table.nine{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);
+  border-radius:var(--radius);overflow:hidden}
+table.nine th,table.nine td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+table.nine th{background:var(--blue);color:#fff;font-weight:600}
+table.nine td:nth-child(2){color:var(--accent);font-weight:600;white-space:nowrap}
+
+/* 偈颂 */
+.gatha{
+  text-align:center;background:linear-gradient(135deg,#2e4a62,#5a4632);
+  color:#f5efe2;border-radius:var(--radius);padding:34px 20px;margin:26px 0;
+}
+.gatha .lines{font-size:1.15rem;letter-spacing:.2em;line-height:2.4}
+.gatha .mean{margin-top:16px;font-size:.9rem;opacity:.8;letter-spacing:.05em}
+
+footer{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:.84rem}
+@media (max-width:640px){
+  .sec-head .num{font-size:1.8rem}
+  header.hero h1{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">大智度论 · 释昙无竭品之余 · 嘱累品</div>
+  <h1>卷第100 · 般若的相状与最后的嘱托</h1>
+  <p class="sub">全论最后一卷。前半，昙无竭为萨陀波仑说「般若波罗蜜相」：诸法平等，般若亦平等；诸法离、不动、无念、无畏、一味、无边，般若亦如是。萨陀波仑一闻即得六百万三昧。后半是〈嘱累品〉：佛把般若反复嘱托给阿难，「莫作最后断种人」，并说出「般若在世，则为佛在」。</p>
+  <div class="tagline">8 个主题 · 6 个学习步骤 · 22 组案例</div>
+</header>
+
+<nav class="toc" id="toc">
+<a href="#s1">① 全卷地图</a>
+<a href="#s2">② 般若相：平等、离、不动</a>
+<a href="#s3">③ 一味、无边、大海、须弥</a>
+<a href="#s4">④ 金刚、无分别、性不可得</a>
+<a href="#s5">⑤ 六百万三昧与二世果报</a>
+<a href="#s6">⑥ 嘱累品：三嘱与灯喻</a>
+<a href="#s7">⑦ 为何嘱阿难</a>
+<a href="#s8">⑧ 全论收官</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 学习路径 ============ -->
+<div class="path-box">
+  <h2>学习路径（由易到难）</h2>
+  <p class="hint">按顺序勾选，进度会自动保存在浏览器里。每一步对应下方一个章节。</p>
+  <div id="steps">
+<div class="step-item" data-target="#s1"><label><input type="checkbox" data-step="1"><span class="no">1</span><span class="txt"><b>站到全论末尾</b><span>看清本卷两大部分与整部论的位置</span></span></label></div>
+<div class="step-item" data-target="#s2"><label><input type="checkbox" data-step="2"><span class="no">2</span><span class="txt"><b>先抓般若总相</b><span>平等、离、不动、无念、无畏五句怎么连起来</span></span></label></div>
+<div class="step-item" data-target="#s3"><label><input type="checkbox" data-step="3"><span class="no">3</span><span class="txt"><b>过六组比喻</b><span>石蜜、百川、大海、须弥、虚空、五蕴</span></span></label></div>
+<div class="step-item" data-target="#s4"><label><input type="checkbox" data-step="4"><span class="no">4</span><span class="txt"><b>拆最后六法</b><span>金刚、无分别、性不可得、无所有、无作、不可思议</span></span></label></div>
+<div class="step-item" data-target="#s5"><label><input type="checkbox" data-step="5"><span class="no">5</span><span class="txt"><b>看智慧怎么变三昧</b><span>六百万三昧、今世后世果报、如大海水</span></span></label></div>
+<div class="step-item" data-target="#s6"><label><input type="checkbox" data-step="6"><span class="no">6</span><span class="txt"><b>收下最后的嘱托</b><span>三嘱、断种人、灯喻、般若在世即佛在世</span></span></label></div>
+  </div>
+  <div class="progress-bar"><div id="pathBar"></div></div>
+  <div class="progress-text" id="pathText">0 / 0</div>
+</div>
+
+<!-- ============ s1 ============ -->
+<section class="chapter" id="s1">
+  <div class="sec-head"><span class="num">01</span><h2>全卷地图：一百卷的最后一页</h2></div>
+  <p class="sec-lead">这是《大智度论》汉译百卷的最后一卷。它包含两部分：〈昙无竭品〉的结尾——般若波罗蜜的「相」终于被正面说出；以及〈嘱累品〉——佛把这部经交付给阿难。读完这一卷，整部论的求法故事与大乘理路一起收束。</p>
+
+  <div class="card">
+    <h3>最后两品，三条线</h3>
+    <div class="timeline">
+      <div class="tl-item"><div class="t">昙无竭品·正面定义</div><div class="d">「诸法等故，般若波罗蜜亦等」——一共二十余句「诸法 X 故，般若亦 X」，把般若的相从平等、离、不动一直说到不可思议。</div></div>
+      <div class="tl-item"><div class="t">昙无竭品·得法与果报</div><div class="d">萨陀波仑闻法即得六百万三昧；佛告须菩提：他今世多闻如海、常不离佛，后世随愿往生有佛国土。</div></div>
+      <div class="tl-item"><div class="t">嘱累品·付托</div><div class="d">佛问阿难「我是汝师不」，三遍嘱累般若：「莫作最后断种人」「般若在世，则为佛在」。</div></div>
+      <div class="tl-item"><div class="t">全论尾声</div><div class="d">论主解释为何嘱阿难而非弥勒、为何大乘不在三藏，并以译者鸠摩罗什的译经记录作结。</div></div>
+    </div>
+    <div class="plain">一句话：前半是「法是什么」，后半是「法交给谁、怎么传下去」。</div>
+  </div>
+
+  <div class="card">
+    <h3>三卷连读：98 问、99 破、100 立</h3>
+    <div class="quote">诸法等故，当知般若波罗蜜亦等。<span class="src">—— 卷100原文</span></div>
+    <p>卷98 提出问题、讲求法故事；卷99 破「来去」、讲诸法如；卷100 不再破，而是正面列出般若的相。理解顺序应当是：先知道问什么（98），再知道为什么旧答案不成立（99），最后看新答案如何展开（100）。</p>
+    <div class="plain">一句话：98 是问号，99 是破折号，100 是等号——「诸法怎样，般若就怎样」。</div>
+    <div class="case"><b>三份文档一起读：</b>小宋接手一个老项目，先读「需求变更记录」（知道为什么改），再读「事故复盘」（知道旧方案哪里错），最后读「当前架构文档」。顺序反过来，会把已废弃的设计当成现状。</div>
+    <div class="case"><b>先看问题再看方案：</b>小何直接抄了一份竞品方案，上线后发现用户场景完全不同。后来他补读最初的用户调研，才明白对方为什么那样设计。方案是答案，问题才是前提。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ s2 ============ -->
+<section class="chapter" id="s2">
+  <div class="sec-head"><span class="num">02</span><h2>般若相：平等、离、不动、无念、无畏</h2></div>
+  <p class="sec-lead">昙无竭开口第一句不是「般若很神秘」，而是「诸法平等，所以般若平等」。这一节先把最核心的五句拆开，理解「以诸法为模板来描述般若」这种说法方式。</p>
+
+  <div class="card">
+    <h3>句式：诸法 X，故般若 X</h3>
+    <div class="quote">诸法等故，当知般若波罗蜜亦等；诸法离故，当知般若波罗蜜亦离；诸法不动故，当知般若波罗蜜亦不动；诸法无念故，当知般若波罗蜜亦无念；诸法无畏故，当知般若波罗蜜亦无畏。<span class="src">—— 卷100原文</span></div>
+    <p>论中解释：般若不是在诸法之外另有一种「般若状态」，它只是如实观诸法。因此诸法有什么相，般若就有什么相。先说「平等」：因果相似，初观诸法平等是因，决定心得般若为果；众生平等则怨亲憎爱平等，法平等则忆想分别、取相皆灭。</p>
+    <div class="plain">一句话：般若没有自己的「样子」，它随诸法的真实相而说。</div>
+    <div class="analogy">像一面干净的镜子：镜子本身没有固定图案，有什么站在它前面，就如实映出什么。说「镜子是圆的」不等于镜子里有个圆东西；说「般若平等」，是说它如实照见诸法平等，而非另造一个平等。</div>
+    <div class="case"><b>好会计不造数：</b>小纪做账，从不为了好看调整口径。收入是多少就记多少，异常就标注原因。她的报表之所以可信，不是因为「做得多漂亮」，而是因为她让数字如实呈现。</div>
+    <div class="case"><b>好翻译不添戏：</b>译者小周遇到原文含糊处，不自行补成流畅故事，而是加注说明不确定。读者信任他，正因为他没有把自己的理解塞进原文。</div>
+    <div class="case"><b>好医生不替病人下结论：</b>医生先看指标、问症状，再判断；不会因为「希望是小病」就忽略异常值。如实，是专业判断的起点。</div>
+  </div>
+
+  <div class="card">
+    <h3>「离」与「不动」：连平等也不能抓</h3>
+    <div class="quote">离平等、不平等二边，是般若波罗蜜相。<span class="src">—— 卷100原文</span></div>
+    <p>论中设问：已经说了「平等」，为什么还要说「离」？答：修行人听了「诸法平等」，容易执取一个「平等相」。所以进一步说：般若的平等相自性本离，色等诸法的自相也离。得平等而又于平等离，安住空中，空中则不动——戏论不能动，烦恼山不能动，无常也不能动。</p>
+    <div class="plain">一句话：先让你看见平等，再把你对「平等」的执取拿走；拿走后，心才真正不动。</div>
+    <div class="analogy">爬楼梯到顶，最后一步是「离开楼梯」。若站在最高一级不肯下来，还说自己到了顶，其实是被「顶」绊住了。平等是梯子，离是下梯。</div>
+    <div class="case"><b>把「客观」当成新立场：</b>小梁做评审，标榜自己「只看数据」。后来他发现，自己只挑支持既有结论的指标，所谓客观成了新的偏见。真正的客观，是连「我很客观」这个自我形象也放下。</div>
+    <div class="case"><b>把「松弛感」练成任务：</b>小陈学冥想，每天打卡「必须放松」，越练越紧。教练让他连「我要放松」也放下，只如实知道当下紧或松，反而安定了。</div>
+  </div>
+
+  <div class="card">
+    <h3>无念与无畏：不是失神，也不是逞强</h3>
+    <div class="quote">若有念，即是有相着处；是故说：“诸法无念故，当知般若波罗蜜亦无念”。<span class="src">—— 卷100原文</span></div>
+    <p>论中解释：只要有念，就有执着相的落脚处。「无念」不是把念头压死，而是不随念取相。接着说「无畏」：若不了解般若，或对涅槃不了，人在大众中被人诘难时会生怖畏；深入法性、得无相、入无生法忍，知道一切法不可得，所以无所畏。</p>
+    <div class="plain">一句话：无念是不粘，无畏是不怕；两者都来自「见诸法不可得」，不是来自硬撑。</div>
+    <div class="analogy">走夜路的人若总想象拐角有东西，越走越怕；打开手电看清路面，怕就少了。看清不是「什么都不想」，而是把想象换成了如实知。</div>
+    <div class="case"><b>答辩时的底气：</b>小许论文答辩被追问「样本为什么这么小」，他没有慌，因为 limitation 早就想清楚，直接说明范围与后续方案。底气来自准备，不来自声量。</div>
+    <div class="case"><b>被质问时不急着反击：</b>会议上小郭被质疑方案「太保守」，他先复述对方担心的问题，再给数据。对方反而缓和下来。无畏不是压过对方，而是不被问题本身吓住。</div>
+  </div>
+
+  <div class="card">
+    <h3>五句怎么连：一步步走</h3>
+    <div class="flow-track" id="flow1"></div>
+    <div class="flow-detail" id="flow1d"></div>
+    <div class="flow-ctrl"><button class="tri-btn" id="flow1p">上一步</button><button class="tri-btn" id="flow1n">下一步</button></div>
+    <div class="case"><b>拆解一句口号：</b>公司墙上写「客户第一」，小唐追问：谁是客户？第一体现在哪些决策？冲突时怎么排序？三问之后，口号才变成可执行的标准。五句般若相也要这样一句句落地。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ s3 ============ -->
+<section class="chapter" id="s3">
+  <div class="sec-head"><span class="num">03</span><h2>一味、无边、大海、须弥：六个可触摸的比喻</h2></div>
+  <p class="sec-lead">抽象说了五句，昙无竭开始借物：石蜜、百川、大海、须弥山、虚空、五蕴。每一个都在说同一件事——诸法入般若，差别消融，而般若本身不可测量。</p>
+
+  <div class="card">
+    <h3>一味：石蜜与百川</h3>
+    <div class="quote">譬如煮石蜜欲熟时，虽异物和合，皆为石蜜。又如大海，百川归之，皆为一味，所谓“毕竟空味”。<span class="src">—— 卷100原文</span></div>
+    <p>论中先说「味」的来历：人被诸见取相、好丑筹量所困，忽然得到诸法平等空心，大欢喜，所以叫「味」；像热渴的人喝到凉水，觉得无比好喝。但真实的毕竟空里，没有「有味」也没有「不味」。再说「一味」：菩萨行般若时，所缘所观都成为一味，空智力量大，其余法随之而空。</p>
+    <div class="plain">一句话：不是把各种味道调成一种，而是所有味道进入空智后，都不再各自成立。</div>
+    <div class="analogy">百川入海，淡水、咸水、河水、雨水都失去原来的名字，只剩「海水」一味。不是海把每条河消灭了，而是到了海里，河水的独立性不再可指认。</div>
+    <div class="case"><b>不同部门的语言：</b>产品说「体验」，技术说「性能」，销售说「成交」。进入同一个用户问题后，这些词都要让位给「用户到底卡在哪」。不是谁吞并谁，而是回到共同的事实。</div>
+    <div class="case"><b>一锅汤：</b>番茄、洋葱、牛骨各自有味道，炖足时间后融为一体，你很难再指出「这一口是洋葱」。好的协作也是这样：贡献还在，但不再争各自的名分。</div>
+    <div class="case"><b>多本书读成一个判断：</b>小顾读了三本观点相反的书，最后不站队，而是提炼出「在什么条件下哪种说法成立」。三种观点进了他的判断体系，变成一种「味」。</div>
+  </div>
+
+  <div class="card">
+    <h3>无边：两种「没有边」</h3>
+    <div class="quote">无边有二种：一者、实无边；二者、人不能到故无边。<span class="src">—— 卷100原文</span></div>
+    <p>论中设问：大海有由旬数量、有人能渡，为什么说无边？答：海有两种，小船可渡的是小海，围绕须弥山、广八万二千由旬的大海，世间船力不能到边，所以叫无边。外道凡夫靠禅定船能渡欲界、色界，无色界如大海，因不能破我执而渡不过；贤圣以智慧与禅定双翅，破邪相、得实相，才能渡。</p>
+    <div class="plain">一句话：「无边」不等于「不存在边界」，而是「以你的能力到不了边」；般若的无边，是智慧到了究竟，不再有边可得。</div>
+    <div class="analogy">井底的人看天，以为天有井口那么大；站到地面，才知道不是天有边，是视野被井口限制了。能力的边界，常被误读成对象的边界。</div>
+    <div class="case"><b>「这个领域学不完」：</b>小褚初学编程，觉得技术无穷无尽，很焦虑。半年后他明白：不是要学完，而是要建立「遇到新问题能查、能验证」的能力。边界从「知识总量」换成「方法能力」，焦虑就降下来了。</div>
+    <div class="case"><b>市场调研的边界：</b>团队说「用户需求无法穷尽」，于是迟迟不立项。后来改为「先锁定一个场景，做到可验证的最小闭环」，反而启动了。无边的是全部需求，有边的是当前决策。</div>
+    <div class="case"><b>情绪的无边：</b>小孟失恋后觉得痛苦没有尽头。朋友没有劝他「想开」，而是陪他把每天该做的事列出来。痛苦没有被否认，但被放进了有边的日常里。</div>
+  </div>
+
+  <div class="card">
+    <h3>须弥庄严：上下都有庄严</h3>
+    <div class="quote">如须弥山，上、下皆有庄严。般若波罗蜜庄严亦尔，未具足时，诸天王等庄严；具足已，诸道果庄严。<span class="src">—— 卷100原文</span></div>
+    <p>论中描述须弥山：四面金、银、颇梨、琉璃，鸟飞到哪一面就同那一面的色；山顶有三十三天喜见城，九百九十九门，各有青衣鬼神守护；四天王、日月五星、二十八宿围绕。般若也这样：未具足时，以转轮王、梵王、帝释、净居天、大自在天的果报为庄严；具足时，以须陀洹果乃至佛道果为庄严。</p>
+    <div class="plain">一句话：修行途中的福报是「过程中的庄严」，不是终点；终点是道果。</div>
+    <div class="analogy">须弥山无论上下都被宝物装饰，但山顶与山脚的装饰层次不同。修行也是这样：人天福报与解脱道果都可以说是「庄严」，但不能把山脚的风景当成山顶。</div>
+    <div class="case"><b>把升职当终点：</b>小梁做到主管后松了劲，觉得「已经成了」。两年后公司调整，他的团队被合并。职级是过程中的庄严，能力和判断才是道果。</div>
+    <div class="case"><b>粉丝数是过程中的庄严：</b>小周做内容，一度盯着涨粉，为追热点改选题，内容越来越空。后来他回到「每篇是否解决一个具体问题」，粉丝反而稳步增长。</div>
+  </div>
+
+  <div class="card">
+    <h3>六个比喻一览（点击翻面）</h3>
+    <div class="fn-grid">
+      <div class="fn-card"><div class="front"><div class="cn">石蜜</div><div class="sub">异物和合，皆成石蜜</div><div class="tap">点击翻面</div></div><div class="back">诸法入般若，差别消融为一味。<em>不是消灭差别，是不再执取差别。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">百川入海</div><div class="sub">皆为一味</div><div class="tap">点击翻面</div></div><div class="back">空智力大，余法随空，同一毕竟空味。<em>共同事实高于各自术语。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">小海可渡，大海不可渡</div><div class="sub">两种无边</div><div class="tap">点击翻面</div></div><div class="back">实无边 + 人不能到故无边。<em>能力的边界容易被当成对象的边界。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">须弥四宝</div><div class="sub">鸟到哪方，同其色</div><div class="tap">点击翻面</div></div><div class="back">诸法入般若，皆同一相，所谓无相。<em>进入同一套标准，表述自然趋同。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">虚空无分别</div><div class="sub">无内外、远近、净不净</div><div class="tap">点击翻面</div></div><div class="back">般若于诸法无内外、善不善等分别。<em>不作价值预设，先如实看见。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">五蕴无边</div><div class="sub">常遍满世间</div><div class="tap">点击翻面</div></div><div class="back">般若不远五蕴，五蕴实相即般若。<em>觉悟不在生活之外。</em></div></div>
+    </div>
+    <div class="plain">一句话：六个比喻各管一层，合起来是「差别宛然，同一实相」。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ s4 ============ -->
+<section class="chapter" id="s4">
+  <div class="sec-head"><span class="num">04</span><h2>金刚、无分别、性不可得：最后六道刀口</h2></div>
+  <p class="sec-lead">「一味」容易被当成一种舒服的统一感，「无边」容易被当成宏大。昙无竭随后连说六个更硬的词：金刚、无分别、性不可得、无所有、无作、不可思议。它们不是形容词，而是一把把刀，把最后的执着削掉。</p>
+
+  <div class="card">
+    <h3>金刚：无憎无爱，随用皆碎</h3>
+    <div class="quote">如金钢等故，当知般若波罗蜜亦等。<span class="src">—— 卷100原文</span></div>
+    <p>论中说：天王所执金刚，没有憎也没有爱，随所用处无不摧碎；诸佛一切智前心，此心中的三昧能断一切结使、烦恼、颠倒及习气，所以叫「如金刚」。金刚三昧相应的智慧观一切法平等，般若也这样；而且般若先观诸法平等，然后才得此三昧。</p>
+    <div class="plain">一句话：真正的锋利，不是对谁特别狠，而是对一切执着都同样有效。</div>
+    <div class="analogy">金刚杵不挑对象：石头、铁块，碰上就碎。般若也不是「只破别人的见解、不破自己的」，它一视同仁。</div>
+    <div class="case"><b>好制度不认人：</b>一家公司报销制度对老板和实习生同样适用，谁超支都要说明。制度的力量不在于罚得重，而在于不因对象不同而改口径。</div>
+    <div class="case"><b>好复盘不护短：</b>项目失败，团队先查自己的决策，不把责任推给「市场变化」。能破自己的执着，复盘才有用。</div>
+  </div>
+
+  <div class="card">
+    <h3>无分别：不是不分，是不随分别转</h3>
+    <div class="quote">诸法无分别故，当知般若波罗蜜亦无分别。<span class="src">—— 卷100原文</span></div>
+    <p>论中说：凡夫因烦恼力，对诸法种种分别；得诸法实相后，这些分别被破坏、变异。圣人得般若，不随忆想分别诸法，入空、无相、无作三昧；遇到诸法变异，也不忧愁，因为从一开始就不分别取相。</p>
+    <div class="plain">一句话：分别仍然发生，但不再被它牵着走。</div>
+    <div class="analogy">厨师切菜要分大小、厚薄，手却不会因为「这块切得不好」就发抖。分别属于工作，执着属于情绪；般若去掉的是后者。</div>
+    <div class="case"><b>绩效考核要分，但不能贴死人标签：</b>主管给员工打分，是为了分配资源与反馈，不是给人格定级。分数是分别，标签是执着。</div>
+    <div class="case"><b>医生分科室，不分成败：</b>急诊按病情分流，这是必要的分别；但不能因此对某类病人冷淡。分别用于处理，慈悲不因分别而减。</div>
+    <div class="case"><b>产品分级，不弃用户：</b>团队把用户分为免费、付费、企业三档，服务资源不同；但基础可用性不能因为「他不付费」就随意破坏。</div>
+  </div>
+
+  <div class="card">
+    <h3>性不可得、无所有、无作、不可思议</h3>
+    <div class="quote">诸法性不可得故，当知般若波罗蜜性亦不可得。<span class="src">—— 卷100原文</span></div>
+    <p>论中定义「性」为本有、决定、不待因缘的实体。若性从因缘和合生，未和合时则无；先无今有，即知无性；若从因缘生，性就成了「作法」，与「性」的定义矛盾。所以有为法没有自性。性不可得故，众因缘也不可得，皆入无所有；无所有故平等。再进一步：众生空、法空，所以无作者、无所作；但凡夫颠倒，才说「我有所作」。</p>
+    <div class="quote">诸法不可思议故，当知般若波罗蜜亦不可思议。<span class="src">—— 卷100原文</span></div>
+    <p>一切法不可决定为常、无常、苦、乐、实、空、我、无我……因为这些都从心中忆想分别生。诸法实性过心、过心数法、出名字语言道，所以不可思议。</p>
+    <div class="plain">一句话：不是「想不通所以神秘」，而是「一切可用概念固定的，都不是它的实性」。</div>
+    <div class="analogy">地图再精细，也不是地形本身；你可以用坐标描述山，但坐标不会长出树。概念是地图，实相是地形。</div>
+    <div class="case"><b>把 KPI 当业务：</b>团队把「日活」当目标，于是用弹窗拉活跃，日活上去了，用户却更烦。指标是可说的，业务实感不是指标能固定的。</div>
+    <div class="case"><b>把「用户画像」当人：</b>小郑做了精细画像，按年龄、城市推送内容，转化却没提升。后来他发现用户在同一周里既看育儿也看游戏，画像只是切面，不是人。</div>
+    <div class="case"><b>把「性格测试」当自己：</b>小唐测出「内向」，于是拒绝所有公开表达。三年后他发现自己在熟悉领域讲得很顺。标签能描述倾向，不能决定可能性。</div>
+  </div>
+
+  <div class="card">
+    <h3>六法速览</h3>
+    <table class="nine">
+      <tr><th>法相</th><th>论文要点</th><th>现代一句话</th></tr>
+      <tr><td>金刚</td><td>无憎无爱，随用皆碎；断一切结使烦恼</td><td>规则对所有人同样有效</td></tr>
+      <tr><td>无分别</td><td>不随忆想分别，遇变异不忧</td><td>可以分类，不必贴死标签</td></tr>
+      <tr><td>性不可得</td><td>因缘生故无自性；性非作法</td><td>没有脱离条件的固定本质</td></tr>
+      <tr><td>无所有</td><td>性不可得故因缘不可得，皆入无所有</td><td>拆到最后，没有可抓的底</td></tr>
+      <tr><td>无作</td><td>众生空、法空，无作者无所作</td><td>成果是条件聚合，不是「我」独造</td></tr>
+      <tr><td>不可思议</td><td>过心、过心数、出名字语言道</td><td>概念能指路，不能替代实感</td></tr>
+    </table>
+    <div class="plain">一句话：六法从「破执着」一路推到「破概念」，最后连「般若是什么」也不让你抓成一个定义。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ s5 ============ -->
+<section class="chapter" id="s5">
+  <div class="sec-head"><span class="num">05</span><h2>六百万三昧：智慧怎么变成定</h2></div>
+  <p class="sec-lead">听法不是听完就完。萨陀波仑在座上得六百万三昧，论中特别解释「散乱心中的智慧不叫三昧」——同样的法，听进去、一心思惟、摄心不散，才变成定。</p>
+
+  <div class="card">
+    <h3>从「听懂」到「定住」</h3>
+    <div class="quote">散乱心中但有智慧，不名三昧；今从师闻已，一心思惟名为三昧，摄心不散，智慧变成三昧。<span class="src">—— 卷100原文</span></div>
+    <p>论中用两个比喻：风中的灯不能照明，静室闭门才遍照；水在寒风未至时不成冰，没有坚硬的作用，结成冻冰才能行走。先前欲界心散乱，智慧力未成就；如今入摄心，所闻诸法都叫三昧，能破烦恼与魔民。</p>
+    <div class="quote">如风中灯不能照明；在静室闭门，明乃遍照。<span class="src">—— 卷100原文</span></div>
+    <div class="plain">一句话：智慧是火，定是挡风的门；没有门，火再亮也照不远。</div>
+    <div class="analogy">同一盏灯，放在风口只冒烟，放进暗室才照见角落。不是灯换了，是环境让光稳定。三昧就是让智慧稳定的那间暗室。</div>
+    <div class="case"><b>读完书就忘：</b>小许一年读三十本书，合上书什么也说不出来。后来他改成「读一章，合书复述五分钟，再写三句应用」，记住的反而多了。复述与摄心，就是把智慧变成自己的三昧。</div>
+    <div class="case"><b>开会记满笔记却不会做：</b>小顾会议记录密密麻麻，回到工位仍不知从哪下手。同事只记「三个决定 + 一个待办」，当天就能推进。信息不等于行动，摄心才有用。</div>
+    <div class="case"><b>健身时刷手机：</b>老李在健身房每组之间刷视频，练了一年效果一般。后来他把手机锁进柜子，专注感受发力，同样的重量效果明显。专注本身就是训练的一部分。</div>
+  </div>
+
+  <div class="card">
+    <h3>今世与后世：佛亲自作证</h3>
+    <div class="quote">多闻、智慧不可思议，如大海水；常不离诸佛，生于有佛土中。<span class="src">—— 卷100原文</span></div>
+    <p>佛告须菩提：萨陀波仑得六百万三昧后，见十方如恒河沙数世界诸佛，也以同样的相、同样的名号说般若。今世果报是：多闻如海、常不离佛、乃至梦中不见佛时；后世果报是：舍身常生有佛国土、地狱等难永绝、随愿往生。论中补充：因为他深入般若、集无量功德，所以不随业生。</p>
+    <div class="plain">一句话：得法不是得到一个证书，而是整个生命的方向被重新安排。</div>
+    <div class="analogy">论中把他的转身比作「豪贵长者从一会至一会」：不是被业力推着走，而是随愿赴会。差别在于「被动漂流」与「主动赴约」。</div>
+    <div class="case"><b>换工作后的节奏：</b>小褚从加班文化跳到一家重视深度的公司，第一年很不适应，第二年才体会到「不被琐事推着走」的好处。环境变了，人的判断方式也会慢慢变。</div>
+    <div class="case"><b>从「追热点」到「做积累」：</b>小周以前每周换选题，后来固定做一个系列，三年后有了稳定的读者与方法论。随愿赴会，前提是知道自己要去哪。</div>
+    <div class="case"><b>「常不离佛」的现代版：</b>小梁把每天早晨的二十分钟留给读经与复盘，出差也不断。他说这不是自律表演，而是「每天都能回到同一个坐标」。</div>
+  </div>
+
+  <div class="card">
+    <h3>条件模拟器：智慧何时变成三昧？</h3>
+    <p>依本卷论义，听来的智慧要变成三昧，至少要「从师闻」「一心思惟」「摄心不散」。拨动开关看看。</p>
+    <div class="cond-row"><span class="name">从师闻法<small>有可靠来源，不是自己猜</small></span><span class="switch"><input type="checkbox" id="cond1" checked><span class="slider"></span></span></div>
+    <div class="cond-row"><span class="name">一心思惟<small>反复咀嚼，不是听完就过</small></span><span class="switch"><input type="checkbox" id="cond2" checked><span class="slider"></span></span></div>
+    <div class="cond-row"><span class="name">摄心不散<small>让心稳定，不被信息打断</small></span><span class="switch"><input type="checkbox" id="cond3" checked><span class="slider"></span></span></div>
+    <div id="condResult"></div>
+    <div class="case"><b>报了很多课却没变化：</b>小孟买了七门课，每门听两节就换。知识停在「听过」，没有进入思惟与摄心。后来他只留一门，每周做一次输出，才真正掌握。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ s6 ============ -->
+<section class="chapter" id="s6">
+  <div class="sec-head"><span class="num">06</span><h2>嘱累品：三嘱、断种人、灯喻</h2></div>
+  <p class="sec-lead">《大智度论》最后一品的场景非常朴素：佛问阿难「我是你师父吗」，阿难答是；佛说「弟子该做的你都做了」，然后把般若交给他，说了三遍。</p>
+
+  <div class="card">
+    <h3>先确认关系，再交付</h3>
+    <div class="quote">于汝意云何？佛是汝大师不？汝是佛弟子不？<span class="src">—— 卷100原文</span></div>
+    <p>阿难答：佛是我大师，修伽陀（善逝）是我大师，我是佛弟子。佛连说「如是！如是！」并肯定：弟子所应作，你已作竟；你以身、口、意慈业供养我，常如我意，无有违失。然后才说：我灭度后，这一切供养应当转向般若波罗蜜。</p>
+    <div class="plain">一句话：嘱托不是突然甩任务，而是先确认「你是不是自己人、你有没有资格接」。</div>
+    <div class="analogy">老师傅退休前把工具交给徒弟，先问的不是「你会不会」，而是「你认不认这门手艺」。认了，工具才有意义。</div>
+    <div class="case"><b>交接项目先确认责任：</b>老周离职前把客户交给小梁，没有直接发名单，而是先问：「你愿不愿意对这些客户负责？」小梁答愿意，他才逐条讲历史与雷区。没有承诺的交接，名单只是通讯录。</div>
+    <div class="case"><b>传承手艺先认师门：</b>一位陶艺师傅收徒，前三个月只让徒弟看、扫地、和泥。三个月后问：「你还想学吗？」徒弟答想，才开始教拉坯。确认心意，比急着教技术重要。</div>
+  </div>
+
+  <div class="card">
+    <h3>三嘱：法不能断在阿难身上</h3>
+    <div class="quote">汝莫忘莫失，莫作最后断种人！<span class="src">—— 卷100原文</span></div>
+    <p>佛说：我身体在时，你爱敬供养我；我灭度后，这一切供养应当转向般若波罗蜜。乃至第二、第三，以般若嘱累你。论中解释为何说三遍：诸佛常法语不过三；一说太缓，过三太急；钝根者要到第三次才生善心；阿难虽利根，但心向声闻，只求一身得度，所以三告。</p>
+    <div class="quote">譬如一灯复然余灯，其明转多。<span class="src">—— 卷100原文</span></div>
+    <p>「断种人」的比喻：世间人有子，若不绍继，就叫断种，最为可耻。佛以此告阿难：你不要在你身上让般若断绝。传法的方式是「你教化弟子，弟子再教余人，展转相教」，像一灯点燃多灯，光明越来越多。</p>
+    <div class="plain">一句话：传承不是把一份文件锁进柜子，而是让下一个人也能点亮下一个人。</div>
+    <div class="analogy">一盏灯再亮，也只照一间屋；它点燃第二盏，第二盏再点第三盏，整条街才亮。灯的亮度没有增加，亮着的灯变多了。</div>
+    <div class="case"><b>知识库不是传承：</b>公司把文档全放进 wiki，却没人讲、没人维护，新人还是不会。另一家公司要求每个项目结束做一次内部分享，听的人再在自己的项目里用。前者是存档，后者是点灯。</div>
+    <div class="case"><b>师傅留一手：</b>老技工怕被取代，关键步骤不教人，退休后整条线停摆。另一位师傅带出三个徒弟，每个徒弟又带人，十年后技术反而升级了。留一手，最后断的是自己。</div>
+    <div class="case"><b>家庭手艺的延续：</b>一家小面馆的老板把配方、火候、采购都教给店员，还让店员去别家试吃。有人担心「教会徒弟饿死师傅」，结果分店开起来，老店反而更稳。</div>
+  </div>
+
+  <div class="card">
+    <h3>般若在世，则为佛在</h3>
+    <div class="quote">随尔所时般若波罗蜜在世，当知尔所时有佛在世说法。<span class="src">—— 卷100原文</span></div>
+    <p>论中解释：般若是诸佛母，诸佛以法为师，法就是般若。师在、母在，就不叫失利，因为利的根本还在。法宝与佛宝不相离：菩萨有三十二相、八十随形好，还不叫佛；得法宝才叫佛。所以「般若在世，如佛在世说法无异」。</p>
+    <div class="plain">一句话：佛像会坏、寺院会毁，但法还在，佛就没有真正离开。</div>
+    <div class="analogy">一个人留下的不是照片，而是他做事的方法与判断。照片会褪色，方法还在被使用时，这个人就还在影响世界。</div>
+    <div class="case"><b>创始人的制度还在：</b>一位创始人去世多年，公司仍按他定下的「先修产品再谈增长」运作。员工未必见过他，但每天都在用他的判断。这就是「法在，人未远」。</div>
+    <div class="case"><b>老师退休后：</b>一位数学老师退休十年，学生还在用他教的「先画图再列式」。没有塑像、没有纪念馆，但方法在每个学生的作业本里。</div>
+  </div>
+
+  <div class="card">
+    <h3>三嘱怎么走</h3>
+    <div class="flow-track" id="flow2"></div>
+    <div class="flow-detail" id="flow2d"></div>
+    <div class="flow-ctrl"><button class="tri-btn" id="flow2p">上一步</button><button class="tri-btn" id="flow2n">下一步</button></div>
+    <div class="case"><b>交接要分三步说：</b>小宋交接账号，第一次说「密码在这」，第二次说「哪些操作不能做」，第三次说「出问题找谁」。只说一次，对方记不住；说三遍，才形成可执行的责任。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ s7 ============ -->
+<section class="chapter" id="s7">
+  <div class="sec-head"><span class="num">07</span><h2>为何嘱阿难：声闻人也能护大乘</h2></div>
+  <p class="sec-lead">读到这里自然会有疑问：般若这么深，为什么不交给弥勒、文殊这些大菩萨，反而交给声闻的阿难？论主给了几层回答，也顺带交代了大乘为何不在三藏里。</p>
+
+  <div class="card">
+    <h3>阿难的三个条件</h3>
+    <div class="quote">阿难得闻持陀罗尼，又常亲近世尊，故广嘱累。<span class="src">—— 卷100原文</span></div>
+    <p>论中列出理由：阿难常侍佛左右，供给所须，得闻持陀罗尼，一闻不失；他是佛的堂弟，多知多识，名闻广普，为四众所依，是能随佛转法轮的第三师；佛知舍利弗寿短早灭度，所以不嘱他；阿难又是六神通、三明、共解脱五百阿罗汉之师，能多所利益。</p>
+    <div class="quote">般若波罗蜜非秘密法。<span class="src">—— 卷100原文</span></div>
+    <p>更进一步：般若有两种，一种是共声闻说，一种是但为十地大菩萨说。总相是一，深浅有异。所以嘱阿难并无过失：浅深各得其分，声闻能受持的部分并不妨碍大乘。</p>
+    <div class="plain">一句话：传法看的是「谁能长期、准确地守住并传下去」，不只是「谁境界最高」。</div>
+    <div class="analogy">论中用商主的比喻：商主远行，把财宝托给儿子，对最贵的宝特别叮嘱，因为儿子还不识宝价。佛也这样：阿难尚不知般若的全部力用，所以反复嘱托；大菩萨深知，不必苦嘱。</div>
+    <div class="case"><b>让最细心的人管档案：</b>实验室把关键实验记录交给一位不一定学术最强、但最稳定细心的管理员。论文谁都能写，记录断了就再也补不回来。岗位匹配，不看头衔。</div>
+    <div class="case"><b>让长期在场的人做交接：</b>项目组换负责人，没有选能力最强但刚入职的明星员工，而选了跟了全程、知道每个坑的人。传承首先要求「在场」。</div>
+  </div>
+
+  <div class="card">
+    <h3>大乘为何不在三藏</h3>
+    <div class="quote">如摩诃迦叶将诸比丘，在耆阇崛山中集三藏。<span class="src">—— 卷100原文</span></div>
+    <p>论中说：佛灭后，大迦叶带诸比丘结集三藏；文殊师利、弥勒等大菩萨也带阿难结集大乘。阿难知道众生的志向与根器大小，所以不在声闻人中说摩诃衍，说了会错乱、无所成办。三藏正有三十万偈；般若品有二万二千偈，大般若品有十万偈，天宫还有千亿万偈。小物可入大，大物不能入小——若问，应问「小乘为何不在大乘中」，因为大乘能兼小乘。</p>
+    <div class="plain">一句话：不是大乘被排除，而是容器装不下；分类的标准不同，不是高低判决。</div>
+    <div class="analogy">一个抽屉装不下整间仓库的东西，不是仓库的东西不重要，而是抽屉本来只为常用工具设计。三藏是「常用工具箱」，摩诃衍是「整座仓库」。</div>
+    <div class="case"><b>公司文档分库：</b>核心流程放内网 wiki，历史归档放冷存储。不是归档不重要，而是日常检索不需要它。分类服务于使用场景。</div>
+    <div class="case"><b>教材与论文集：</b>大学课程用教材，研究用论文集。教材没有收录所有论文，不是论文水平低，而是教材要可教、可学、可考。</div>
+  </div>
+
+  <div class="card">
+    <h3>小练习：这段内容归哪一类？</h3>
+    <p>依论末的分类，把下列内容放进「三藏（声闻）」「摩诃衍（大乘）」「通于二者」。</p>
+    <div id="sort1"></div>
+    <div class="plain">一句话：分类不是贴高低标签，而是看它服务哪一类根器与场景。</div>
+  </div>
+
+  <div class="card">
+    <h3>两个概念，收进档案</h3>
+    <details class="dict">
+      <summary>二种般若 · 三藏结集 <span class="hint">展开看</span></summary>
+      <div class="body">
+        <p><b>共声闻说：</b>与小乘共同宣说的般若分，声闻弟子也能闻、能受持。</p>
+        <p><b>但为十地菩萨说：</b>唯十方住十地的大菩萨能闻，九地以下乃至初发心者不能全闻。</p>
+        <p><b>九地乃至初地所闻：</b>各各不同，总相是一，深浅有异。</p>
+        <p><b>三藏：</b>经、律、论；佛在世时并无「三藏」之名，只有持修多罗、持毗尼、持摩多罗迦的比丘。</p>
+        <p><b>结集：</b>大迦叶等集声闻三藏；文殊、弥勒等大菩萨带阿难集摩诃衍。</p>
+      </div>
+    </details>
+    <div class="plain">一句话：同一味解脱法，因根器与容器不同，分成大小二藏；不是两种真理。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ s8 ============ -->
+<section class="chapter" id="s8">
+  <div class="sec-head"><span class="num">08</span><h2>全论收官：热金、凉水与百卷之后</h2></div>
+  <p class="sec-lead">最后这一节，把《大智度论》百卷的几个关键词收在一起。论主用「热金虽好，不可手捉」提醒不要执取般若；最后以译者记录收尾。</p>
+
+  <div class="card">
+    <h3>热金：最好的东西也不能抓</h3>
+    <div class="quote">般若波罗蜜虽毕竟清净，多所饶益，复不可取相而生着心；如热金虽好，不可手捉。<span class="src">—— 卷100原文</span></div>
+    <p>论中设问：萨陀波仑早已知道诸法空相，七年苦行见到昙无竭，到底得了什么利益？答：他先前见佛得三昧，对般若生起「贵重执著」；昙无竭为他说「一切法性自空，不是般若令它空」，破掉这份执著。说法不是为了让你轻视余法、独尊般若，而是不让你因般若又生垢着。</p>
+    <div class="plain">一句话：般若最好，但「最好的东西」一旦被抓住，也会烫手。</div>
+    <div class="analogy">刚出炉的金子，价值极高，手一抓就伤。正确的方式是用钳子、等它冷却。对法的恭敬也是如此：可以珍重，不能执取。</div>
+    <div class="case"><b>把方法论当教条：</b>小梁学了「敏捷」，逢项目就套站会、看板、迭代，不管团队只有三个人、需求还没稳定。方法没错，抓得太死就伤项目。工具要按条件用。</div>
+    <div class="case"><b>把「断舍离」变成新的囤积：</b>小陈追求极简，买了整套收纳用品、读了五本极简书，家里反而更满。他抓住的是「极简」这个形象，不是轻松生活本身。</div>
+    <div class="case"><b>把导师的话当圣旨：</b>小许把导师每句话都照做，换到新领域后处处碰壁。导师的方法有适用条件；不判断条件地照搬，就是把热金直接上手。</div>
+  </div>
+
+  <div class="card">
+    <h3>百卷留下的五句话</h3>
+    <div class="plain"><b>一、</b>般若不在诸法之外：诸法怎样，般若就怎样。</div>
+    <div class="plain"><b>二、</b>说「无」是破执，不是建立新的「无」；离有无二边，才是中道。</div>
+    <div class="plain"><b>三、</b>智慧要经过思惟与摄心，才变成三昧；听懂不等于得到。</div>
+    <div class="plain"><b>四、</b>传承靠一灯传一灯，不靠把文件锁起来；「莫作最后断种人」。</div>
+    <div class="plain"><b>五、</b>最好的法也不能执取；热金虽好，不可手捉。</div>
+    <div class="case"><b>读完一百卷之后：</b>小顾把一百卷的笔记压成一页纸，只留五个问题，每季度重读一次。他说：「不是记住所有内容，而是让这套判断在遇到事时能自动浮出来。」</div>
+    <div class="case"><b>把学习变成可传递：</b>小梁学完一个课程，固定做两件事：写一页摘要给同事、在下个项目用一次。一年后，他讲得比记得更清楚。灯点出去，自己的光也更稳。</div>
+  </div>
+
+  <div class="card">
+    <h3>译者记：一百卷的来处</h3>
+    <div class="quote">究摩罗耆婆法师，以秦弘始三年岁在辛丑十二月二十日至长安……七年十二月二十七日乃讫。<span class="src">—— 卷100原文</span></div>
+    <p>卷末记录：鸠摩罗什（究摩罗耆婆）于后秦弘始三年十二月二十日到长安，弘始四年夏在逍遥园西门阁为姚兴译此论，至弘治七年十二月二十七日完成；其间兼出经本、禅经、戒律、百论、禅法要解等近五十万言，加此释论一百五十万言。论初品三十四卷解释一品，是全论具本；二品以下为略释，得此百卷；若尽出，将十倍于此。</p>
+    <div class="plain">一句话：你今天读到的一百卷，本身就是「略本」；传承从来不是全量复制，而是择要而传、让人能接得住。</div>
+    <div class="analogy">把一座图书馆压缩成一本导读，不是丢掉书，而是先给你一张能走进去的地图。真要深入，再按图去找原书。</div>
+    <div class="case"><b>把会议纪要写成三行：</b>小宋把两小时会议压成「决定、负责人、截止日」三行发出去。信息少了，执行反而清楚；要细节的人再去看录音。略本的价值在于可用。</div>
+    <div class="case"><b>给新人一份入门路径：</b>团队把三百页手册压成「第一周做什么、第一个月懂什么、找谁问」。新人上手快了，深入时再读全本。择要，不是偷懒，是为接得住。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+</div>
+
+<footer>
+基于《大智度论》卷第100（split/100.md 原文译文对照版）制作 · 交互式学习模块<br>比喻仅作理解辅助，法义以原文为准
+</footer>
+
+<script>
+/* ===== 学习路径进度（固定，勿改） ===== */
+const STUDY_KEY='dazhidulun100-study-progress';
+function loadProgress(){try{return JSON.parse(localStorage.getItem(STUDY_KEY))||{}}catch(e){return{}}}
+function saveProgress(p){localStorage.setItem(STUDY_KEY,JSON.stringify(p))}
+function renderPath(){
+  const p=loadProgress();
+  const steps=document.querySelectorAll('#steps input');
+  let done=0;
+  steps.forEach(cb=>{
+    cb.checked=!!p[cb.dataset.step];
+    cb.closest('.step-item').classList.toggle('completed',cb.checked);
+    if(cb.checked)done++;
+    const item=cb.closest('.step-item');
+    const target=item.dataset.target;
+    if(target){
+      const link=document.querySelector('#toc a[href="'+target+'"]');
+      if(link)link.classList.toggle('done',cb.checked);
+    }
+  });
+  document.getElementById('pathBar').style.width=(steps.length?done/steps.length*100:0)+'%';
+  document.getElementById('pathText').textContent=done+' / '+steps.length;
+}
+document.querySelectorAll('#steps input').forEach(cb=>{
+  cb.addEventListener('change',()=>{
+    const p=loadProgress();p[cb.dataset.step]=cb.checked;saveProgress(p);renderPath();
+  });
+});
+
+/* ===== 流程推演组件（通用，勿改） ===== */
+function initStepper(trackId,detailId,prevId,nextId,data){
+  let idx=0;
+  const track=document.getElementById(trackId),detail=document.getElementById(detailId);
+  function render(){
+    track.innerHTML=data.map((c,i)=>'<div class="flow-node '+(i===idx?'active':i<idx?'past':'')+'">'+c.t+'</div>').join('');
+    track.querySelectorAll('.flow-node').forEach((n,i)=>n.onclick=()=>{idx=i;render();});
+    detail.innerHTML=data[idx].d;
+  }
+  if(prevId)document.getElementById(prevId).onclick=()=>{idx=Math.max(0,idx-1);render();};
+  if(nextId)document.getElementById(nextId).onclick=()=>{idx=Math.min(data.length-1,idx+1);render();};
+  render();
+}
+
+/* ===== 归类练习组件（通用，勿改） ===== */
+function initSorter(areaId,items){
+  const area=document.getElementById(areaId);
+  area.innerHTML=items.map((t,i)=>
+    '<div class="tri-row"><div style="flex:1;min-width:200px;font-size:.95rem">'+t.a+'</div>'+
+    '<div class="acts">'+t.opts.map(o=>'<button class="tri-btn" data-i="'+i+'" data-v="'+o+'">'+o+'</button>').join('')+'</div>'+
+    '<div class="tri-exp" id="triExp'+i+'">✓ 正确答案：'+t.ans+' —— '+t.exp+'</div></div>'
+  ).join('');
+  area.querySelectorAll('.tri-btn').forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.i,v=b.dataset.v,t=items[i];
+      b.closest('.tri-row').querySelectorAll('.tri-btn').forEach(x=>{
+        x.classList.remove('correct','wrong');
+        if(x.dataset.v===t.ans)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      document.getElementById('triExp'+i).classList.add('show');
+    };
+  });
+}
+
+/* ===== 本章定制交互 ===== */
+/* 般若五相：平等 → 离 → 不动 → 无念 → 无畏 */
+initStepper('flow1','flow1d','flow1p','flow1n',[
+  {t:'平等',d:'<b>诸法等故，般若亦等：</b>因果相似。初观诸法平等是因，决定心得般若为果；众生平等则怨亲平等，法平等则取相分别皆灭。'},
+  {t:'离',d:'<b>诸法离故，般若亦离：</b>怕修行人执取「平等相」，故说平等相自性本离；色等诸法自相也离。'},
+  {t:'不动',d:'<b>诸法不动故，般若亦不动：</b>得平等又于平等离，安住空中；戏论、烦恼山、无常都不能动。'},
+  {t:'无念',d:'<b>诸法无念故，般若亦无念：</b>有念就有执相的落脚处；无念是不随念取相，不是压死念头。'},
+  {t:'无畏',d:'<b>诸法无畏故，般若亦无畏：</b>深入法性、得无相、入无生法忍，知一切法不可得，所以在大众中无所畏。'}
+]);
+
+/* 嘱累三遍 */
+initStepper('flow2','flow2d','flow2p','flow2n',[
+  {t:'一嘱 · 确认',d:'<b>佛问阿难：</b>我是你大师吗？你是佛弟子吗？阿难答是。佛肯定：弟子所应作，你已作竟。'},
+  {t:'二嘱 · 转向',d:'<b>佛说：</b>我在世时你供养我；我灭度后，这一切爱敬供养应当转向般若波罗蜜。'},
+  {t:'三嘱 · 不断种',d:'<b>佛说：</b>莫忘莫失，莫作最后断种人！般若在世，则有佛在世说法；一灯传一灯，其明转多。'}
+]);
+
+/* 归类练习：三藏 / 摩诃衍 / 通于二者 */
+initSorter('sort1',[
+  {a:'四《阿鋡》中的经',opts:['三藏（声闻）','摩诃衍（大乘）','通于二者'],ans:'三藏（声闻）',exp:'四阿含是声闻藏中的修多罗。'},
+  {a:'《摩诃般若波罗蜜经》二万二千偈',opts:['三藏（声闻）','摩诃衍（大乘）','通于二者'],ans:'摩诃衍（大乘）',exp:'经大、事异，别于三藏之外结集。'},
+  {a:'二百五十戒等戒律',opts:['三藏（声闻）','摩诃衍（大乘）','通于二者'],ans:'三藏（声闻）',exp:'毗尼属于律藏，是声闻戒学。'},
+  {a:'《法华经》《华手经》等大乘经',opts:['三藏（声闻）','摩诃衍（大乘）','通于二者'],ans:'摩诃衍（大乘）',exp:'论末明说此类大经无量无边，不入三藏。'},
+  {a:'修多罗（经藏，通大小乘）',opts:['三藏（声闻）','摩诃衍（大乘）','通于二者'],ans:'通于二者',exp:'修多罗分四阿含与大乘经两部分，通于二者。'},
+  {a:'毗尼（戒律，佛所结戒）',opts:['三藏（声闻）','摩诃衍（大乘）','通于二者'],ans:'三藏（声闻）',exp:'佛在世时持毗尼比丘所守，属声闻律藏。'}
+]);
+
+/* 智慧变三昧的条件 */
+function condUpdate(){
+  const a=document.getElementById('cond1').checked;
+  const b=document.getElementById('cond2').checked;
+  const c=document.getElementById('cond3').checked;
+  const r=document.getElementById('condResult');
+  const miss=[];
+  if(!a)miss.push('从师闻法');
+  if(!b)miss.push('一心思惟');
+  if(!c)miss.push('摄心不散');
+  if(miss.length===0){
+    r.className='';
+    r.innerHTML='<b>智慧转成三昧：</b>如静室闭门，灯明遍照；如水成冰，能有所蹈。所闻诸法安住在摄心中，能破烦恼与魔民。';
+  }else{
+    r.className='fail';
+    r.innerHTML='<b>还缺：</b>'+miss.join('、')+'。<br>'+
+      (a?'':'没有可靠来源，只能靠自己猜，容易走偏。')+
+      (b?'':'听完就过，没有反复咀嚼，知识停在「听过」。')+
+      (c?'':'心随信息散乱，如风中灯，智慧照不远。');
+  }
+}
+['cond1','cond2','cond3'].forEach(function(id){
+  document.getElementById(id).addEventListener('change',condUpdate);
+});
+condUpdate();
+
+/* 翻转卡 */
+document.querySelectorAll('.fn-card').forEach(function(c){
+  c.addEventListener('click',function(){c.classList.toggle('open');});
+});
+
+renderPath();
+</script>
+</body>
+</html>

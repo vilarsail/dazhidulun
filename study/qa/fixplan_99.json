@@ -1,0 +1,1 @@
+{"volume": 99, "counts": {"CONFIRMED": 0, "NEEDS-JUDGE": 1, "REJECTED": 0}, "items": [{"id": "para:176", "type": "SHORT-PARA", "verdict": "NEEDS-JUDGE", "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定", "evidence": "《大智度论》卷第九十九", "note": "", "build_hits": [3]}]}

@@ -1,0 +1,3 @@
+[
+  {"id": "chain:21", "verdict": "applied", "change": "build_83.py:63 领读「因虚诳故果亦虚诣」→「因虚诳故果亦虚诳」，错别字更正", "evidence": "split/83.md 行352「因虚诳故，果亦虚诳”；「般若波罗蜜」，真故，心、心数法不行。」；重建后 chains=25/rounds=14 与修复前一致"}
+]
