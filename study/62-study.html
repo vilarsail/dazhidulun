@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《大智度论》卷62 · 交互式学习模块</title>
+<style>
+:root{
+  --ink:#2b2620;
+  --ink-soft:#5c5348;
+  --paper:#f7f3ec;
+  --card:#fffdf8;
+  --accent:#9a3b2e;      /* 朱红 */
+  --accent-soft:#f3e2dd;
+  --blue:#2e4a62;        /* 藏青 */
+  --blue-soft:#e2eaf1;
+  --gold:#8a6d1f;
+  --gold-soft:#f4ecd4;
+  --green:#3d6b4f;
+  --green-soft:#e0eee5;
+  --line:#e4dccc;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  background:var(--paper);color:var(--ink);line-height:1.85;
+}
+a{color:var(--blue)}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 120px}
+
+/* ===== 顶部 ===== */
+header.hero{
+  background:linear-gradient(135deg,#2e4a62 0%,#3d5f7d 60%,#5a4632 100%);
+  color:#f5efe2;text-align:center;padding:64px 20px 56px;
+}
+header.hero .kicker{letter-spacing:.35em;font-size:.85rem;opacity:.75;margin-bottom:14px}
+header.hero h1{font-size:2rem;font-weight:600;letter-spacing:.08em;margin-bottom:14px}
+header.hero p.sub{max-width:640px;margin:0 auto;opacity:.88;font-size:1.02rem}
+header.hero .tagline{
+  display:inline-block;margin-top:26px;padding:10px 26px;border:1px solid rgba(245,239,226,.4);
+  border-radius:999px;font-size:.95rem;letter-spacing:.12em;
+}
+
+/* ===== 导航 ===== */
+nav.toc{
+  position:sticky;top:0;z-index:50;background:rgba(247,243,236,.96);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(6px);
+  overflow-x:auto;white-space:nowrap;padding:10px 12px;
+}
+nav.toc a{
+  display:inline-block;padding:4px 12px;margin:0 3px;border-radius:999px;
+  font-size:.86rem;color:var(--ink-soft);text-decoration:none;
+}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+nav.toc a.done{color:var(--green)}
+
+/* ===== 学习路径 ===== */
+.path-box{
+  margin:34px 0 10px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 26px;
+}
+.path-box h2{font-size:1.15rem;margin-bottom:6px;color:var(--blue)}
+.path-box p.hint{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px}
+.step-item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.step-item:first-of-type{border-top:none}
+.step-item label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;flex:1}
+.step-item input{margin-top:8px;accent-color:var(--green);width:17px;height:17px;flex-shrink:0}
+.step-item .no{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);
+  color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:4px;
+}
+.step-item.completed .no{background:var(--green);color:#fff}
+.step-item .txt b{font-size:1rem}
+.step-item .txt span{display:block;font-size:.87rem;color:var(--ink-soft)}
+.progress-bar{height:8px;background:var(--blue-soft);border-radius:99px;overflow:hidden;margin-top:14px}
+.progress-bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--green),#6fa585);transition:width .4s}
+.progress-text{font-size:.82rem;color:var(--ink-soft);text-align:right;margin-top:4px}
+
+/* ===== 章节 ===== */
+section.chapter{margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-head .num{
+  font-size:2.4rem;font-weight:700;color:var(--accent);opacity:.25;line-height:1;
+}
+.sec-head h2{font-size:1.5rem;color:var(--ink)}
+.sec-lead{color:var(--ink-soft);font-size:.98rem;margin-bottom:22px;max-width:720px}
+.divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin-top:18px}
+
+/* ===== 卡片 ===== */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:18px;
+}
+.card h3{font-size:1.08rem;color:var(--blue);margin-bottom:10px}
+.card .quote{
+  background:var(--blue-soft);border-left:3px solid var(--blue);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.9rem;color:var(--blue);
+  margin:10px 0;
+}
+.card .quote .src{display:block;text-align:right;font-size:.78rem;opacity:.65;margin-top:4px}
+.analogy{
+  background:var(--gold-soft);border-left:3px solid var(--gold);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.93rem;margin:10px 0;
+}
+.analogy::before{content:"比喻 ";font-weight:700;color:var(--gold);font-size:.82rem;letter-spacing:.1em}
+.analogy b{color:var(--gold)}
+.plain{background:var(--green-soft);border-left:3px solid var(--green);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.95rem;margin:10px 0}
+.plain::before{content:"一句话 ";font-weight:700;color:var(--green);font-size:.82rem;letter-spacing:.1em}
+.case{
+  background:var(--accent-soft);border:1px dashed var(--accent);
+  padding:10px 16px;border-radius:10px;font-size:.93rem;margin:10px 0;
+}
+.case::before{content:"案例 · ";font-weight:700;color:var(--accent);font-size:.82rem;letter-spacing:.1em}
+
+/* 翻转卡片 */
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fn-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;
+}
+.fn-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(60,50,30,.1)}
+.fn-card .front .cn{font-size:1.15rem;font-weight:700;color:var(--accent)}
+.fn-card .front .sub{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
+.fn-card .front .tap{position:absolute;right:16px;bottom:12px;font-size:.75rem;color:#b7ab98}
+.fn-card.open{background:var(--blue-soft);border-color:var(--blue)}
+.fn-card .back{display:none;font-size:.9rem;margin-top:12px;border-top:1px dashed var(--blue);padding-top:12px}
+.fn-card.open .back{display:block}
+.fn-card .back em{display:block;color:var(--blue);font-size:.85rem;margin-top:8px}
+
+/* 演示区 */
+.demo-area{text-align:center;padding:10px 0}
+
+/* 流程推演（问答链） */
+.flow-track{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px;justify-content:center}
+.flow-node{
+  padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);
+  font-size:.9rem;color:var(--ink-soft);transition:all .25s;cursor:pointer;
+}
+.flow-node.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.flow-node.past{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.flow-detail{
+  min-height:96px;background:var(--card);border:1px dashed var(--accent);
+  border-radius:var(--radius);padding:18px 22px;font-size:.97rem;
+}
+.flow-detail b{color:var(--accent)}
+.flow-ctrl{text-align:center;margin-top:12px}
+
+/* 条件模拟器 */
+.cond-row{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 6px;border-top:1px dashed var(--line)}
+.cond-row:first-of-type{border-top:none}
+.cond-row .name{font-weight:700}
+.cond-row .name small{display:block;font-weight:400;color:var(--ink-soft);font-size:.84rem}
+.switch{position:relative;width:52px;height:28px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#cfc4b2;border-radius:99px;cursor:pointer;transition:.2s}
+.slider::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;
+  background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .slider{background:var(--green)}
+.switch input:checked + .slider::before{transform:translateX(24px)}
+#condResult{
+  margin-top:16px;padding:16px 20px;border-radius:var(--radius);
+  background:var(--blue-soft);color:var(--blue);font-size:.98rem;
+}
+#condResult.fail{background:var(--accent-soft);color:var(--accent)}
+.obstacle-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.obstacle-tags span{font-size:.83rem;background:var(--paper);border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;color:var(--ink-soft)}
+
+/* 时间轴 */
+.timeline{position:relative;margin:22px 0 6px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:6px 0 20px}
+.tl-item::before{content:"";position:absolute;left:-25px;top:14px;width:12px;height:12px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--accent)}
+.tl-item .t{font-weight:700;color:var(--accent)}
+.tl-item .d{font-size:.92rem;color:var(--ink-soft)}
+
+/* 对比卡片 */
+.yuan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.yuan-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.yuan-card h4{color:var(--blue);font-size:1.02rem;margin-bottom:6px}
+.yuan-card .y-tag{display:inline-block;font-size:.75rem;background:var(--blue-soft);color:var(--blue);
+  border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.yuan-card p{font-size:.9rem;color:var(--ink-soft)}
+.yuan-card p b{color:var(--ink)}
+
+/* 归类练习 */
+.tri-row{display:flex;gap:10px;align-items:center;justify-content:space-between;
+  padding:10px 6px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.tri-row:first-of-type{border-top:none}
+.tri-row .acts{display:flex;gap:8px}
+.tri-btn{font-family:inherit;font-size:.85rem;padding:5px 16px;border-radius:99px;cursor:pointer;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);transition:all .15s}
+.tri-btn.correct{background:var(--green);border-color:var(--green);color:#fff}
+.tri-btn.wrong{background:var(--accent);border-color:var(--accent);color:#fff}
+.tri-exp{width:100%;font-size:.86rem;color:var(--green);display:none;padding-top:4px}
+.tri-exp.show{display:block}
+
+/* 字典区 */
+details.dict{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);
+  margin-bottom:10px;overflow:hidden}
+details.dict summary{cursor:pointer;padding:15px 20px;font-weight:700;color:var(--blue);
+  list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.dict summary::after{content:"展开 ▾";font-size:.8rem;color:var(--ink-soft);font-weight:400}
+details.dict[open] summary::after{content:"收起 ▴"}
+details.dict summary .hint{font-size:.8rem;font-weight:400;color:var(--ink-soft);margin-left:10px}
+details.dict .body{padding:0 20px 18px;font-size:.92rem;color:var(--ink-soft)}
+details.dict .body p{margin-bottom:8px}
+details.dict .body p b{color:var(--ink)}
+
+/* 词源卡 */
+.ety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ety{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.ety .zi{font-size:1.9rem;font-weight:700;color:var(--accent);line-height:1}
+.ety .gc{font-size:.85rem;color:var(--ink-soft);margin:8px 0;font-style:italic}
+.ety .bhu{font-size:.9rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+
+/* 表格 */
+.table-wrap{overflow-x:auto}
+table.nine{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);
+  border-radius:var(--radius);overflow:hidden}
+table.nine th,table.nine td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+table.nine th{background:var(--blue);color:#fff;font-weight:600}
+table.nine td:nth-child(2){color:var(--accent);font-weight:600;white-space:nowrap}
+
+/* 偈颂 */
+.gatha{
+  text-align:center;background:linear-gradient(135deg,#2e4a62,#5a4632);
+  color:#f5efe2;border-radius:var(--radius);padding:34px 20px;margin:26px 0;
+}
+.gatha .lines{font-size:1.15rem;letter-spacing:.2em;line-height:2.4}
+.gatha .mean{margin-top:16px;font-size:.9rem;opacity:.8;letter-spacing:.05em}
+
+footer{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:.84rem}
+@media (max-width:640px){
+  .sec-head .num{font-size:1.8rem}
+  header.hero h1{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">大智度论 · 释照明品第四十 / 释信谤品第四十一</div>
+  <h1>卷第六十二 · 交互式学习模块</h1>
+  <p class="sub">这一卷由一场沉默者的起座赞叹开卷：前半程把般若波罗蜜（以智慧到达彼岸）是什么、如何生起、与何法相合、为何名「大」问了个底朝天；后半程用信解者的殊胜来历与谤法者的可怕果报，把全卷收进一记警钟。</p>
+  <div class="tagline">8 个主题 · 6 个学习步骤 · 26 组案例</div>
+</header>
+
+<nav class="toc" id="toc">
+<a href="#s1">① 全卷地图</a>
+<a href="#s2">② 般若赞歌</a>
+<a href="#s3">③ 供养如佛</a>
+<a href="#s4">④ 盲人喻</a>
+<a href="#s5">⑤ 生与合</a>
+<a href="#s6">⑥ 摩诃波罗蜜</a>
+<a href="#s7">⑦ 信谤两途</a>
+<a href="#s8">⑧ 收官警策</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 学习路径 ============ -->
+<div class="path-box">
+  <h2>学习路径（由易到难）</h2>
+  <p class="hint">按顺序勾选，进度会自动保存在浏览器里。每一步对应下方一个章节。</p>
+  <div id="steps">
+<div class="step-item" data-target="#s1"><label><input type="checkbox" data-step="1"><span class="no">1</span><span class="txt"><b>看懂全卷地图</b><span>两大品四幕问答，先认主干道（第①章）</span></span></label></div>
+<div class="step-item" data-target="#s2"><label><input type="checkbox" data-step="2"><span class="no">2</span><span class="txt"><b>听舍利弗的赞歌</b><span>连珠赞叹逐句拆解，弄清供养般若为何要如供佛（第②③章）</span></span></label></div>
+<div class="step-item" data-target="#s4"><label><input type="checkbox" data-step="3"><span class="no">3</span><span class="txt"><b>走通盲人喻问答链</b><span>舍利弗立论、帝释设难、论主补喻的完整攻防（第④章）</span></span></label></div>
+<div class="step-item" data-target="#s5"><label><input type="checkbox" data-step="4"><span class="no">4</span><span class="txt"><b>进深水区：生与合</b><span>「色不生故般若生」与「合而无所合」的悖论（第⑤章）</span></span></label></div>
+<div class="step-item" data-target="#s6"><label><input type="checkbox" data-step="5"><span class="no">5</span><span class="txt"><b>拆解摩诃波罗蜜</b><span>大在不作大小；连「不作大小」也不许执着（第⑥章）</span></span></label></div>
+<div class="step-item" data-target="#s7"><label><input type="checkbox" data-step="6"><span class="no">6</span><span class="txt"><b>收官：信谤两途</b><span>信者与谤者的轨迹、白性依止与全卷回顾（第⑦⑧章）</span></span></label></div>
+  </div>
+  <div class="progress-bar"><div id="pathBar"></div></div>
+  <div class="progress-text" id="pathText">0 / 0</div>
+</div>
+
+<!-- ============ ① 全卷地图 ============ -->
+<section class="chapter" id="s1">
+  <div class="sec-head"><span class="num">01</span><h2>全卷地图：一卷两大品，一条赞叹引出的连环问</h2></div>
+  <p class="sec-lead">读大智度论最怕在连珠的「问曰—答曰」里迷路。这一章先给你一张骨架图：本卷承接上一卷的「随喜回向」，由一位沉默旁听者的起座赞叹开卷，前半卷释《照明品》，后半卷释《信谤品》，总共四幕。</p>
+
+  <div class="card">
+    <h3>舍利弗为什么忽然开口</h3>
+    <p>上一卷，佛陀、弥勒（未来将成佛的大菩萨）、须菩提、释提桓因（帝释天，天界之主）共同宣说了「随喜回向」的深义——随喜（为三世诸佛与众生的善根心生欢喜）、回向（将此功德导向无上菩提）。一直在旁默听的舍利弗听到此处，再也坐不住：</p>
+    <div class="quote">能作随喜，断诸戏论，利益无量众生，令入佛道者，是般若波罗蜜<span class="src">—— 卷62原文</span></div>
+    <div class="plain">一句赞叹引出全卷：能断戏论、利益无量众生、令入佛道的，就是般若波罗蜜（以智慧到达彼岸的法门）。</div>
+    <p>帝释奇怪：这位漏尽离欲（烦恼断尽、远离贪欲）的圣者，为何像个「着法人」那样兴奋？舍利弗解释：菩萨被般若守护，以沤和拘舍罗（方便善巧）之力随喜回向而不破坏般若实相，此事希有——所以才要问：般若应当如何供养？</p>
+    <div class="analogy">像会议室里一路沉默旁听的资深专家，听到关键处终于举手发言——一开口，整个议题被拔高了一层。舍利弗这一起座，问出了接下来整整一卷。</div>
+    <div class="case"><b>先看地图再上路：</b>第一次去陌生城市，先打开地图认清主干道和几个大分区再出门，就不容易迷路——先记住本卷的四幕地图，再回头读原文的连珠问答，就不会迷路。</div>
+    <div class="case"><b>追剧先看分集梗概：</b>四十集的长剧，先花十分钟看分集介绍，知道主线在哪几集、支线在哪几集——大智度论的「经—问—答—复次」就是它的分集结构，本卷共四幕。</div>
+  </div>
+
+  <div class="card">
+    <h3>四幕地图（一格一格往前走）</h3>
+    <p>本卷由两大品组成：释<b>照明品</b>第四十（第一至三幕）与释<b>信谤品</b>第四十一（第四幕）。用推演器走一遍：</p>
+    <div class="demo-area">
+      <div class="flow-track" id="mapTrack"></div>
+      <div class="flow-detail" id="mapDetail"></div>
+      <div class="flow-ctrl"><button class="tri-btn" id="mapPrev">← 上一幕</button> <button class="tri-btn" id="mapNext">下一幕 →</button></div>
+    </div>
+    <div class="plain">一句话记住全卷：前半卷把般若「是什么、怎么生、与谁合、为何大」问了个底朝天，后半卷用信者与谤者的两条命运轨迹收束。</div>
+  </div>
+
+  <div class="card">
+    <h3>本卷音译词速查表</h3>
+    <p>大智度论的第一阅读障碍是满篇音译词。这张表收录本卷高频名相，读到不认识的随时翻回来查：</p>
+    <div class="table-wrap">
+      <table class="nine">
+        <thead><tr><th>名相</th><th>出处语境</th><th>通俗理解</th></tr></thead>
+        <tbody>
+          <tr><td>般若波罗蜜</td><td>全卷主角</td><td>以智慧到达彼岸（六度之一）</td></tr>
+          <tr><td>檀·尸罗·羼提·毗梨耶·禅</td><td>「五度如盲」段</td><td>布施·持戒·忍辱·精进·禅定</td></tr>
+          <tr><td>沤和拘舍罗</td><td>舍利弗自述问义因缘</td><td>方便善巧</td></tr>
+          <tr><td>萨婆若</td><td>帝释追问「亦不合萨婆若？」</td><td>一切智</td></tr>
+          <tr><td>阿耨多罗三藐三菩提</td><td>随喜回向之处</td><td>无上正等正觉（佛的觉悟）</td></tr>
+          <tr><td>摩诃波罗蜜</td><td>须菩提揭「大」义</td><td>大波罗蜜</td></tr>
+          <tr><td>阿僧祇</td><td>信解者发心之久</td><td>极大无可计数的数目</td></tr>
+          <tr><td>旃陀罗</td><td>谤法者余报生处</td><td>古印度种姓制度中的下贱阶层</td></tr>
+          <tr><td>阿鼻地狱</td><td>谤法者所堕</td><td>无间地狱，苦受不间断</td></tr>
+          <tr><td>阿鞞跋致</td><td>佛告诫勿亲附破法人</td><td>不退转位</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ ② 般若赞歌 ============ -->
+<section class="chapter" id="s2">
+  <div class="sec-head"><span class="num">02</span><h2>般若赞歌：舍利弗的连珠称叹</h2></div>
+  <p class="sec-lead">经文开篇，舍利弗一口气抛出十几句「世尊！般若波罗蜜……」：能照一切法、不着三界、除诸闇冥、安隐、能与光明、是菩萨母、不生不灭、具足力……这不是堆砌形容词——论主随后对每一句都给出了解释。这一章挑最重的三句细讲，其余的做成翻转卡。</p>
+
+  <div class="card">
+    <h3>第一句：为何「能照一切法」</h3>
+    <div class="quote">般若波罗蜜能照一切法，毕竟净故<span class="src">—— 卷62原文</span></div>
+    <div class="plain">般若照得见一切法，不是因为它光更强，而是因为它「毕竟清净」——诸法实相中没有戏论的垢浊，无垢的照见才是全面积的照见，能遍照过去、未来、现在、无为、不可说五种法藏。</div>
+    <div class="analogy">论主的理路像擦镜子：镜面有一粒尘，照出的像就有一块斑；戏论的垢浊全部除尽，「照」才不打折扣——先净，后照，照的广度取决于净的程度。</div>
+    <div class="case"><b>手电筒与太阳：</b>深夜停电，手电筒只能照亮墙角一块；天亮太阳一出，整条街的沟沟坎坎全都看得见——般若「毕竟净」的照是太阳式的，不是手电筒式的（对应「遍照五种法藏」）。</div>
+    <div class="case"><b>擦亮眼镜再进考场：</b>近视的考生进了考场才发现镜片花了，看哪道题都带雾；擦干净后整张卷子一目了然——问题从来不在卷子上，在镜片上的「戏论垢浊」。</div>
+  </div>
+
+  <div class="card">
+    <h3>第二句：为何是「诸菩萨母」</h3>
+    <div class="quote">般若波罗蜜诸菩萨摩诃萨母，能生诸佛法故<span class="src">—— 卷62原文</span></div>
+    <div class="plain">般若是「母亲」——十方三世无量诸佛的佛法，全部从它出生；从须陀洹（初果圣者）、斯陀含（二果）、阿那含（三果）到阿罗汉（四果），到辟支佛（无师自悟的圣者）、菩萨，无一例外。</div>
+    <div class="analogy">「母」的妙处在于：母亲不是孩子的作品之一，而是一切作品的来处——你不能把般若列为诸佛成就清单上的一项，因为整张清单都是她生的。</div>
+    <div class="case"><b>那门「母课」：</b>一所大学里许多年后各自成名的大师，接受访谈时都说「一切从我导师那门基础课开始」——般若就是那门母课：它不出现在任何人的成果清单里，所有成果都从它来。</div>
+  </div>
+
+  <div class="card">
+    <h3>第三句：为何「应礼般若」</h3>
+    <div class="quote">如梵天王守护三千大千世界，故众生皆礼<span class="src">—— 卷62原文</span></div>
+    <div class="plain">论主说，般若能守护菩萨、救诸苦恼、能满所愿，正如梵天王守护整个三千大千世界——所以众生应当礼敬它，如同礼敬那位守护者。</div>
+    <div class="analogy">这是原文自带的喻：守护者受到礼敬，不因为职位，而因为「一直在守着」这件事本身——般若值得礼，是它在一切时处护持修行人不失方向。</div>
+    <div class="case"><b>小区里守了几十年的老门卫：</b>不是物业经理，也没人给他发奖，但整条街的住户进出都会向他点头——礼敬来自日复一日的守护，而非头衔（对应「梵天王守护三千大千世界，故众生皆礼」）。</div>
+  </div>
+
+  <div class="card">
+    <h3>其余赞叹句 · 翻转卡（点击卡片翻开论释）</h3>
+    <div class="fn-grid">
+      <div class="fn-card">
+        <div class="front"><div class="cn">不着三界</div><div class="sub">三界中三毒泥所不污</div><div class="tap">点击展开 ▸</div></div>
+        <div class="back">论主释：般若在三界（众生轮回的整个范围）中，不被贪、嗔、痴三毒之泥污染，故说「不着三界」。<em>映射：像一件合格的雨衣——不是没遇到雨，而是雨水沾不住它。</em></div>
+      </div>
+      <div class="fn-card">
+        <div class="front"><div class="cn">除诸闇冥</div><div class="sub">破百八烦恼、六十二见</div><div class="tap">点击展开 ▸</div></div>
+        <div class="back">论主释：破除一切贪爱等百八烦恼、我见等六十二见，故说「破无明黑暗」。<em>映射：开灯的一瞬间，黑暗不是被赶出门的——是它本来就无处安身。</em></div>
+      </div>
+      <div class="fn-card">
+        <div class="front"><div class="cn">安隐</div><div class="sub">能断一切怖畏苦恼</div><div class="tap">点击展开 ▸</div></div>
+        <div class="back">论主释：能断除生、老、病、死等一切怖畏苦恼，故说「安隐」。<em>映射：像握着导航穿过完全陌生的机场转机通道——路还是那条路，怕的只是不知道。</em></div>
+      </div>
+      <div class="fn-card">
+        <div class="front"><div class="cn">能与光明</div><div class="sub">五眼庄严故</div><div class="tap">点击展开 ▸</div></div>
+        <div class="back">论主释：「是般若波罗蜜中摄五眼，故言能与光明」——光明不是外借的，是般若自带的。<em>映射：像出厂预装了全套镜头的设备——不用外接任何配件，拿起就能拍。</em></div>
+      </div>
+      <div class="fn-card">
+        <div class="front"><div class="cn">示导邪道众生</div><div class="sub">离二边故</div><div class="tap">点击展开 ▸</div></div>
+        <div class="back">论主释：「离有边无边等诸二边，故言能示正道」——不落「有」与「无」两端，把堕入邪道的众生从两边拉回来。<em>映射：导航不在「最左」与「最右」两条路线里逼你二选一，而是直接给出不偏的那条。</em></div>
+      </div>
+      <div class="fn-card">
+        <div class="front"><div class="cn">具足力</div><div class="sub">诸佛所不能坏</div><div class="tap">点击展开 ▸</div></div>
+        <div class="back">论主释：般若之相「乃至十方诸佛所不能坏」——因为它毕竟不可得，何况其余人！<em>映射：你无法砸碎一个「找不到」的东西——「毕竟不可得」恰恰是它无可破坏的强度。</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ ③ 供养如佛 ============ -->
+<section class="chapter" id="s3">
+  <div class="sec-head"><span class="num">03</span><h2>供养般若，如供养世尊</h2></div>
+  <p class="sec-lead">赞叹完就要供养。可般若没有形象、没有声音，怎么个供养法？佛的回答出人意料：像供养我本人一样。这一章处理全卷最著名的一组等同——佛与般若，为什么是一回事。</p>
+
+  <div class="card">
+    <h3>先承认一个难题：般若是「无相相」</h3>
+    <div class="quote">是般若波罗蜜，是无相相。有人心未淳熟，求其定相不能得，便生慢心<span class="src">—— 卷62原文</span></div>
+    <div class="plain">般若的「相」就是没有相。心不成熟的人抓不到它的样子，反而生出轻慢——轻慢无相之物，是凡夫用「看得见」这一把尺子量一切的老毛病。</div>
+    <div class="analogy">空气无形无相，没人看得见摸得着，但没人敢说空气不重要——问题从来不在空气，在那把只认「有形」的尺子。</div>
+    <div class="case"><b>鎏金佛像与旧经书：</b>有人愿意花大价钱请一尊鎏金佛像供在客厅，却把翻旧的经书当废纸处理——论主诊断得准：「以人从久远已来，深着众生相于贵法情薄」，执着看得见的像，冷落无相的法，所以佛才特意说供养般若要「如供养世尊」。</div>
+    <div class="case"><b>签名照与作品：</b>粉丝花天价拍下作家的签名照，却从没读过这个作家写的一个字——礼的是「人相」而非「法」；签名照再贵，也接不上那支笔真正传递的东西。</div>
+  </div>
+
+  <div class="card">
+    <h3>佛与般若：一组惊人的等同</h3>
+    <div class="quote">世尊即是般若波罗蜜，般若波罗蜜即是世尊<span class="src">—— 卷62原文</span></div>
+    <div class="plain">佛不异般若、般若不异佛——所以供养般若，就要像供养佛本人；礼敬般若，就要像礼敬世尊。</div>
+    <p>佛接着自说因缘：从诸佛、菩萨、辟支佛、阿罗汉，到十善道、四禅、五神通、种种空观、种种道品，乃至大慈大悲与一切种智——这一切全部「在般若波罗蜜中出生」。般若是母体，佛是母体最圆满的产出；而产出圆满之时，母与子无二无别。</p>
+    <div class="analogy">论主点破关键：「般若修集，即变为一切智」——像一个人照着乐谱苦练二十年，某天人们说「他就是这首曲子的化身」：谱练成了，人成了谱；供养那页谱子，就是供养这位演奏家本人。</div>
+  </div>
+
+  <div class="card">
+    <h3>落回日常：见经如见佛</h3>
+    <div class="quote">若见般若波罗蜜经卷，即时心生“如见佛”<span class="src">—— 卷62原文</span></div>
+    <div class="plain">论主把「供佛」落到了实处：信解深的菩萨见到般若经卷，当下的心动就是「如见佛」；展开经卷探寻义理，就是「如从佛闻」。</div>
+    <div class="analogy">经卷是纸墨，佛是觉悟本身——纸墨会旧会坏，但「法」借着它一脉相承；礼经卷，礼的是那条传递的线，不是那张纸。</div>
+    <div class="case"><b>见字如面：</b>学生收到已故导师的亲笔批注，翻到那页手迹，愣了几秒说「老师还在跟我说话」——「见字如面」是人间的版本，「见经卷如见佛」是菩萨的版本，机制一模一样：形相不在了，法的传递还在。</div>
+    <div class="plain">所以「供养」的答案不在仪式规格，而在这颗见卷如见佛的心——心到了，如供养世尊；心不到，鎏金像也只是家具。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ ④ 盲人喻 ============ -->
+<section class="chapter" id="s4">
+  <div class="sec-head"><span class="num">04</span><h2>盲人喻：五度如盲，般若作导</h2></div>
+  <p class="sec-lead">这是本卷最出名的比喻：布施、持戒、忍辱、精进、禅定这五波罗蜜，像一群有力气却看不见的盲人；般若是那个领路的明眼人。帝释当场发现这个比喻有个逻辑漏洞并发难，论主随后补了两个喻收尾。这一章把整场攻防完整走一遍。</p>
+
+  <div class="card">
+    <h3>经文本喻：盲人无导，不能入城</h3>
+    <div class="quote">譬如生盲人⑮，若百若千，若百千而无前导，不能趣道入城<span class="src">—— 卷62原文</span></div>
+    <div class="plain">五波罗蜜（布施、持戒、忍辱、精进、禅定这五种修行）无论积攒多少，离开般若的引导，就像成百上千的盲人没有向导——连路都上不了，更进不了城。反之，「若五波罗蜜得般若波罗蜜将导，是时五波罗蜜名为有眼」。</div>
+    <div class="analogy">论主亲自解码这个喻：盲人「虽有手足力，不能得随意有所至；得有眼人示导，则随意所往，皆能成办」；「道」是菩萨十地（或八圣道分，即八支圣道），「城」是一切种智等诸佛法（或涅槃）——五度是脚力，般若是眼睛，缺一不成行。</div>
+    <div class="case"><b>五个壮汉搬家没导航：</b>五个体力顶尖的搬运师傅把家具抬上车，却没有一个人认识去新家的路，在城市里绕了一整天也进不了小区门——力气再大，方向归零，全队白忙（对应「不能趣道入城」）。</div>
+    <div class="case"><b>创业团队没战略：</b>技术、销售、财务、运营个个能打，唯独没人定方向，公司苦干十年还在原地打转——论主说得狠：五度无般若示导，「尚不得二乘，何况无上道」（连声闻缘觉二乘的果位都到不了，何况佛道）。</div>
+  </div>
+
+  <div class="card">
+    <h3>问答链完整推演（一格一格往前走）</h3>
+    <p>帝释立刻发现比喻的漏洞并发难，论主在释文里又补了两轮自问自答。完整攻防如下：</p>
+    <div class="demo-area">
+      <div class="flow-track" id="blindTrack"></div>
+      <div class="flow-detail" id="blindDetail"></div>
+      <div class="flow-ctrl"><button class="tri-btn" id="blindPrev">← 上一步</button> <button class="tri-btn" id="blindNext">下一步 →</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>最难的一问：布施难道没有「眼」吗？</h3>
+    <div class="quote">布施中智慧是客来，非正体<span class="src">—— 卷62原文</span></div>
+    <div class="plain">论主自设此问：布施的人相信罪福、能破邪见，分明有点智慧，凭什么说它「无眼」？答案是：这点智慧在布施里是「客人」，不是「本体」——正主儿不在，家还是没当家人。</div>
+    <p>论主补了一层：诸波罗蜜的和合「如四大常和合，不得相离」——地水火风共生共灭，六度也互相佐助；但和合之中有主有伴，般若是当家者。</p>
+    <div class="analogy">亲戚来家里小住，把家务做得再漂亮也仍是客——「客来」的智慧解决一时，不能给整个修行当家作主。</div>
+    <div class="case"><b>外聘顾问与创始人：</b>顾问（客来的智慧）再厉害也是外人，方案落地还得等创始人（正体）拍板定方向——五度各自「有眼」的那点智慧，都是客卿；般若才是当家人。</div>
+  </div>
+
+  <div class="card">
+    <h3>收尾双喻：石散与主将</h3>
+    <div class="quote">譬如合散，虽众药各各有力，石势大故，名为石散㉔<span class="src">—— 卷62原文</span></div>
+    <div class="plain">面对帝释「互相依恃、凭什么独赞般若」的难问，论主答：和合中力势最大者得名——复方药里石药势大就叫「石散」；大军摧敌，主将力大，就以主将之名传世。六度和合互助，般若力大，五度因它得「波罗蜜」之名。</div>
+    <div class="analogy">一支交响乐团上百人齐奏，海报上印的却是指挥的名字——人人出力，力势最大者代表整体；这不是抹杀其他人，而是如实标记「谁在定调」。</div>
+  </div>
+
+  <div class="card">
+    <h3>条件模拟器：拨出你自己的「波罗蜜」</h3>
+    <p>论主在这一段埋了一个双向的告诫：五度离般若固然如盲无导；但只行般若、抛开五度，同样出问题。两个开关都拨一拨试试：</p>
+    <div id="pbSim">
+      <div class="cond-row">
+        <div class="name">修行五波罗蜜<small>布施、持戒、忍辱、精进、禅定，样样在做</small></div>
+        <label class="switch"><input type="checkbox" id="pbA"><span class="slider"></span></label>
+      </div>
+      <div class="cond-row">
+        <div class="name">般若将导<small>于诸法不作大小、合散等分别，无所得而行</small></div>
+        <label class="switch"><input type="checkbox" id="pbB"><span class="slider"></span></label>
+      </div>
+      <div id="condResult"></div>
+    </div>
+    <div class="plain">论主的原话是双保险：「一切诸善法，皆从因缘和合共生，无有一法独自生者」——和合时各各有力，只是力有大小；单拆任何一边，都成不了道。</div>
+  </div>
+
+  <details class="dict">
+    <summary>六波罗蜜名相速查<span class="hint">可跳过 · 音译词一览</span></summary>
+    <div class="body">
+      <p><b>檀波罗蜜</b>——布施度：把自己拥有的施予众生，财物乃至头目髓脑。</p>
+      <p><b>尸罗波罗蜜</b>——持戒度：守护戒行，不恼害众生。</p>
+      <p><b>羼提波罗蜜</b>——忍辱度：遇打骂毁辱而心安不动。</p>
+      <p><b>毗梨耶波罗蜜</b>——精进度：修行不懈、勇猛向前。</p>
+      <p><b>禅波罗蜜</b>——禅定度：心住一境，不散乱。</p>
+      <p><b>般若波罗蜜</b>——智慧度：照见诸法实相，本卷的主角。</p>
+      <p><b>旁注</b>——论主引《贤劫三昧》：波罗蜜其实「有八万四千种」，广说则无量；经中常说六度，是举其大纲。盲人喻说「若百若千」，正是在暗示波罗蜜之多不止于五。</p>
+    </div>
+  </details>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ ⑤ 生与合 ============ -->
+<section class="chapter" id="s5">
+  <div class="sec-head"><span class="num">05</span><h2>深水区：「生」般若与「合」的悖论</h2></div>
+  <p class="sec-lead">供养问完，舍利弗一头扎进形而上：般若怎么「生」？与什么法「合」？佛的答案一个比一个反直觉——诸法不生，般若才生；与一切法合，却无所合。这一章是全卷思辨浓度最高的地方，慢慢走。</p>
+
+  <div class="card">
+    <h3>第一问：云何应生般若波罗蜜？</h3>
+    <div class="quote">色不生故，般若波罗蜜生<span class="src">—— 卷62原文</span></div>
+    <div class="plain">般若的「生」，以万法的「不生」为条件：色（物质）、受想行识（感受、认知、造作、意识），乃至布施、空观、佛的一切智——看清它们都不生起，般若就生起了。</div>
+    <p>论主展开这条推理链：色等诸法是因缘和合而起的，行者知道色是虚妄、不让它起——「不起故不生，不生故不得，不得故不失」。四个否定步步递进，最后连「失去」都无从谈起。帝释听完这段，脱口而出「未曾有也」——般若为一切法「不起、不生、不得、不失」故而生。</p>
+    <div class="analogy">像从一场梦里醒来：梦里捡到一箱金条，狂喜；醒来那一刻，既谈不上「得到」了金条，也谈不上「失去」——因为你从未真的得到过。般若的「生」，就是这场醒来本身。</div>
+    <div class="case"><b>梦中金条：</b>有人梦里数了一夜金条，醒来怅然若失，室友笑他：「你本来就没捡到，失落什么？」——「不得故不失」，室友一句大白话，说穿了论主的整条推理链。</div>
+  </div>
+
+  <div class="card">
+    <h3>第二问：般若与何等法合？</h3>
+    <div class="quote">若菩萨摩诃萨如不取、不受、不住、不着、不断，如是合，亦无所合<span class="src">—— 卷62原文</span></div>
+    <div class="plain">佛先否定再肯定：般若不与善法合、不与不善法合，不与世间出世间、有漏无漏、有为无为任何一端合——「无所合，以是故得名般若波罗蜜」。那到底怎么合？像佛心那样合：不取、不受、不住、不着、不断——这样合，其实也无所合。</div>
+    <p>论主把「佛心合」拆开注释：一切相虚诳，故「不取」；一切法有无常等过咎，故「不受」；吾我心所缚的世间全是动相，故「不住」；能生苦恼、后又变异，故「不着」；世间颠倒、果报如幻如梦、本无可灭，故「不断」。而佛在这样的毕竟空中，深入大悲，救度众生。</p>
+    <div class="analogy">像一位不占股的顾问与公司的关系：不取股权、不受任命、不住办公室、不绑定任期、不拆散原有团队——却恰恰因此能真正「同在这件事里」。无所合，反而合于一切。</div>
+    <div class="case"><b>帝释的执念与释怀：</b>帝释追问「连萨婆若（一切智）也不合吗」，佛答「亦不合萨婆若，亦不得」——论主说破了帝释的心事：他不是没听懂，而是对「一切智」的爱着还没断。就像有人宣称看破名利，唯独舍不得「看破名利的人」这个头衔——最后一层执取，最难合也最难放。</div>
+  </div>
+
+  <div class="card">
+    <h3>两个「舍般若」的念头 + 信的悖论</h3>
+    <p>须菩提补了两刀：菩萨行般若时若琢磨「般若与一切法合还是不合」，已是舍般若、离般若；佛接着说，若听讲「无所合」便认定「是般若波罗蜜无所有、空虚、不坚固」——把空抓成新的东西，同样舍般若、离般若。</p>
+    <div class="quote">色不可得故，信般若波罗蜜，不信色<span class="src">—— 卷62原文</span></div>
+    <div class="plain">最后须菩提问「信般若是信什么法」，佛答：信般若，就不信色乃至不信一切种智——因为这一切都「自性不可得」，无可信取。信般若不是在信仰清单上多加一项，而是把清单上所有可抓之物一并松开。</div>
+    <div class="analogy">像真正信任导航的那一刻：你自然就放下了手里那张十年前的旧地图——信导航与攥着旧地图，无法同时成立；信般若与信「有一法可抓」，同样无法同时成立。</div>
+    <div class="case"><b>相亲清单：</b>有人带着十条硬性标准的清单去相亲，每见一个人都在心里打勾打叉，见了十年反而没看清过任何一个眼前人——「有所得」的心就像这张清单：清单越长，离实相越远。</div>
+    <div class="case"><b>「我都不执着了」：</b>有人学静坐后天天复盘「我是不是又执着了」，家人一句重话就自责执着了半天——用对治执着的药方制造出新的执着，正是佛说的第二种「舍般若」。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ ⑥ 摩诃波罗蜜 ============ -->
+<section class="chapter" id="s6">
+  <div class="sec-head"><span class="num">06</span><h2>摩诃波罗蜜：大，是不作大小</h2></div>
+  <p class="sec-lead">般若又名「摩诃波罗蜜」（大波罗蜜）。但它的大，不是把东西放大，而是对一切法「不作大、不作小，不作合、不作散，不作量、无量，不作广、狭，不作有力、无力」——凡夫随心分别大小，般若随法性如实观。可论主随后警告：连「不作大小」也不能执着。</p>
+
+  <div class="card">
+    <h3>「大」的定义：五对否定</h3>
+    <div class="quote">不作色大，不作色小<span class="src">—— 卷62原文</span></div>
+    <div class="plain">须菩提列出五对范畴——大小、合散、量与无量、广狭、有力无力——般若对色、受想行识、六根六尘、六度、空观、乃至诸佛，统统「不作」：不判定、不制作、不增益。这就是「大」：不被任何一对尺度框住。</div>
+    <p>论主举例说明凡夫怎么「作大小」：有人把业力、度量、数量、一异等统统算进「色」（作大）；有人只认微尘和合的假名为色（作小）；修「八背舍」这类禅定时，外色还随心显大显小——「凡夫人于色或作大、或作小，随忆想分别故，破诸法性」，而般若「随色性如实观」。</p>
+    <div class="analogy">尺子量不了「量尺子」这件事本身——能被大小框住的都有限；对一切尺度不动念的，才当得起一个「大」字。</div>
+    <div class="case"><b>同一节地铁车厢：</b>早高峰挤成沙丁鱼时，觉得这节车厢小得让人窒息；深夜空车再看，同一节车厢又空旷得能听见回声——车厢一毫米没变，变的是「随心忆念得解」的心：凡夫于色作广作狭，般若观实法相、不随心。</div>
+  </div>
+
+  <div class="card">
+    <h3>绳与墙：力在因缘，不在一法</h3>
+    <div class="quote">如合众缕以为绳，不知者谓绳有力；又如墙崩杀人，言墙有力<span class="src">—— 卷62原文</span></div>
+    <div class="plain">几十缕线搓成绳，才有「绳的力」；砖石砌成墙，崩塌才压得死人——拆散了，力就无处安放。凡夫不知和合因缘，就说「某一法有力」；般若了知和合相，不说一法有力，也不说无力。</div>
+    <div class="analogy">原文自带的喻，现代版是拔河：一根能拉动卡车的缆绳，拆成一股股细纤维，连书包都拎不起——「若各各分散，则无有力」，说绳有力，其实是在说和合有力。</div>
+    <div class="case"><b>拔河用的缆绳：</b>运动会拔河的粗缆绳拉得动一辆抛锚的轿车；赛后有人剪下一股细纤维留纪念，发现它连一串钥匙都提不稳——「力」属于和合的整体，不属于任何一股。</div>
+  </div>
+
+  <div class="card">
+    <h3>当心：执着「不作大小」也是失</h3>
+    <div class="quote">有所得相者，无阿耨多罗三藐三菩提<span class="src">—— 卷62原文</span></div>
+    <div class="plain">新发意菩萨若把「般若不作大小」当作一条知识死守，反而「不行般若波罗蜜」——因为分别大小是失，执着「不作大小」的空相同样是失。无上正等正觉（阿耨多罗三藐三菩提）是寂灭相、无所得相、毕竟清净相；「有所得相」必生戏论诤竞。</div>
+    <p>论主顺势收拢全局：「二法摄一切法：若众生、若法」——众生与法皆因缘和合、但有假名、无有定性；无定性即无生。众生不生故般若不生，众生空故般若空——连般若自己也不许被抓住。</p>
+    <div class="analogy">考前反复默背「不要紧张」四个字的学生，进考场后满脑子都是「我怎么还在紧张」——对治执着的药，被你原样吞成了新的执着。</div>
+    <div class="case"><b>「佛系」的新包袱：</b>有人学了句「都不执着」，从此连该负责的工作、该表达的爱都一句「不执着」轻轻带过，还暗暗得意境界高——先分别大小是失，今着「不大不小」的空相，亦是失；药方抓错了人。</div>
+  </div>
+
+  <div class="card">
+    <h3>归类练习：这五个念头，是有所得还是无所得？</h3>
+    <p>逐条判断——判断本身不记账，看完解释就算走过：</p>
+    <div id="gainSorter"></div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ ⑦ 信谤两途 ============ -->
+<section class="chapter" id="s7">
+  <div class="sec-head"><span class="num">07</span><h2>信谤品：信者的来历，谤者的轨迹</h2></div>
+  <p class="sec-lead">前半卷义理讲毕，卷末画风一变：龙树把镜头对准听众席。同样是听般若，有人从十方佛土远道而来、见经如见佛；有人前世听经离席、今生接着离席，一路坠入大地狱。一卷之内，两条命运轨迹并排画出。</p>
+
+  <div class="card">
+    <h3>信解者：不是新手</h3>
+    <div class="quote">若见、若闻般若波罗蜜，作是念：‘我见佛，从佛闻法。’<span class="src">—— 卷62原文</span></div>
+    <div class="plain">能信解深般若的人，来头都不小：从十方诸佛的清净世界命终而来、发心已无量无边阿僧祇（极大无可计数）劫、常行六波罗蜜、供养过无量诸佛——所以见到般若经卷的动念，就是「我见佛」。</div>
+    <div class="analogy">像老书虫在旧书堆里翻到寻觅半生的绝版书，捧在手里那一刻的心跳——那不是对纸张的心动，是几十年积累在同一秒钟的兑现。</div>
+    <div class="case"><b>老编辑认出手稿：</b>做了四十年古典文献的编辑，在拍卖会预展上一眼认出那页残稿的笔迹，当场红了眼眶——外行看是旧纸，他看到的是「作者本人」；信解者见经卷如见佛，是同一量级的心识。</div>
+  </div>
+
+  <div class="card">
+    <h3>须菩提的追问：般若可闻、可见吗？</h3>
+    <p>须菩提听着不对劲——前面刚说「见经如见佛」，这像是有个「可见可闻」的东西了。他于是发问，佛的答案掉头一百八十度：「般若波罗蜜无闻、无见，诸法钝故」——从五度到佛道，全都无闻无见。矛盾是表面的：</p>
+    <div class="quote">诸法入般若波罗蜜中，如百川归海，皆为一味<span class="src">—— 卷62原文</span></div>
+    <div class="plain">一切法汇入般若，如百川归海——入海之后，再分不出哪滴是长江哪滴是黄河；能闻所闻、能见所见的分别，在般若里全部消融为一味。说「如见佛」是就缘分说，说「无闻无见」是就实相说。</div>
+    <div class="analogy">百川归海是原文自带的喻——几条大河的水入海相遇，不会互相打招呼说「我来自长江」；分别只在入海之前成立。</div>
+    <div class="case"><b>航空公司大合并：</b>几家航司合并三年后，乘客登机时早已不再追问「这班机原来属于哪家」——品牌的水入海了，来路的分别自然消融；一切法入般若，也是如此。</div>
+  </div>
+
+  <div class="card">
+    <h3>谤法者的轨迹（时间轴）</h3>
+    <p>另一条轨迹就没这么美了。论主把谤法的因果链完整摊开：</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="t">① 闻经起去</div><div class="d">前世听深般若时，从座位上起身离去；今生再听，还是不乐便舍——「身心不和」，习气无缝续接。</div></div>
+      <div class="tl-item"><div class="t">② 种愚痴业</div><div class="d">不信不受的因缘，生出愚痴的业因缘；疑悔、恶邪之心，执着反而转增。</div></div>
+      <div class="tl-item"><div class="t">③ 当众毁呰</div><div class="d">在大众中毁谤般若——谤般若即谤三世十方诸佛的一切智、一切种智，破法之业就此成立。</div></div>
+      <div class="tl-item"><div class="t">④ 大地狱辗转</div><div class="d">堕阿鼻地狱（无间地狱），无量百千万亿岁受忧愁（心苦）与恼（身苦）；从一地狱至一地狱，火劫起时转赴他方世界，罪业未尽又还此间——「如人从会至会」。</div></div>
+      <div class="tl-item"><div class="t">⑤ 畜生与余报</div><div class="d">罪渐薄后生勤苦畜生中辗转；重罪渐薄得人身，却生盲人之家、旃陀罗（下贱种姓）家，或无舌、无耳、无手，所生之处无佛、无法、无佛弟子。</div></div>
+    </div>
+    <div class="plain">论主还细心解释了为何其中不提饿鬼道：破法者病根在瞋恚与愚痴，堕饿鬼须悭贪，此中无悭，故不说——因果对账，一丝不苟。</div>
+    <p>舍利弗追问：这受罪的身体到底多大？佛拒绝细说——因为「是破法人若闻所受身大小，便当吐热血，若死、若近死苦」；不信的人听了更不肯信，信的人会「如箭入心，渐渐干枯」。所以佛只说地狱久久无量苦，足为未来世作明诫。</p>
+    <div class="case"><b>体检报告的分寸：</b>体检科医生查出重病，先约家属单独谈、再逐步告知本人，就是怕一次性压垮病人——佛不说身量大小，与好医生的告知伦理如出一辙：信息够救人就好。</div>
+  </div>
+
+  <div class="card">
+    <h3>五逆罪，为何还比不上谤般若？</h3>
+    <div class="quote">自饮毒杀身，亦饮他人毒<span class="src">—— 卷62原文</span></div>
+    <div class="plain">舍利弗问：这与五逆罪（杀父、杀母等五种最重罪）相似吗？佛断然说「不应言相似」——出佛身血、杀阿罗汉只坏肉身不坏法身；谤般若者自失大利亦令他失，自涂邪见毒亦涂他人，罪重到「无喻」。</div>
+    <p>论主的对比令人震动：父母念子恩极一世，且「父母念子，无能以一眼与者」；行般若的菩萨于无边劫中「以头、目、髓、脑，积过须弥，以施众生」。所以「般若波罗蜜，能令人作佛，毁般若罪则无喻」——能让人成佛的法被毁，罪的量级便失去了可比项。</p>
+    <div class="analogy">毁掉一尊佛像，损失的是一件圣物；毁掉造像的方法与传承，后人连「圣物为何是圣物」都永远无从知晓——前者的损失可估量，后者不可估量，「无喻」正是这个意思。</div>
+    <p>更麻烦的是，这类破法的人往往因先世福德而广学多闻、富贵威德、又巧于谈语，还有魔眷属随逐佐助，弟子成群。论主形容他们如「衰浊」之人——「如人着衰，虽好衣美食，常无色力」；如「如浊水泥，不见面像，亦不中饮」：身口虽善、持戒布施，善法终不增长。佛法中善法名白、不善法名黑，此人常积不善，故成「黑性」。</p>
+    <div class="case"><b>劝全家停药的长文：</b>有人自己不吃降压药，还写长文劝父母亲戚统统停药，两年后进急诊的不止他一个——「自饮毒杀身，亦饮他人毒」，自误与误人叠加，责任翻倍不止。</div>
+    <div class="case"><b>粉丝百万的「老师」：</b>一位粉丝百万的「修行老师」讲得声情并茂，核心义理却处处走样——人多、会讲、有气场，都不等于法真；未得阿鞞跋致（不退转位）的菩萨连他的名字都不愿听，何况跟着学。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ============ ⑧ 收官警策 ============ -->
+<section class="chapter" id="s8">
+  <div class="sec-head"><span class="num">08</span><h2>收官：白性人的依止，与全卷回顾</h2></div>
+  <p class="sec-lead">卷末，舍利弗替未来世的我们讨了一句准话。佛给出的不是恐吓，而是一个可操作的依止处。最后，把全卷四幕再收拢一次。</p>
+
+  <div class="card">
+    <h3>白性人的依止</h3>
+    <div class="quote">宁失身命，终不破法<span class="src">—— 卷62原文</span></div>
+    <div class="plain">清净的善男子善女人，听受这些果报便足为依止——宁可失去性命，也决不破法。论主释「依止」二字：闻是受苦，更不敢作。</div>
+    <div class="analogy">论主的对照在此收拢：佛法中善法名白、不善法名黑——破法者常积不善，故成「黑性」；白性与之相违。像账户的信用记录，黑户寸步难行，清白户处处通行——「性」是长期积集的方向，不是一时的标签。</div>
+    <div class="case"><b>看过事故录像才系安全带的人：</b>新手司机嫌安全带勒得慌，直到看完碰撞测试录像，从此上车第一件事就是拉安全带——不是怕罚款，是「闻是受苦，更不敢作」：这就是「依止」的日常形状。</div>
+  </div>
+
+  <div class="card">
+    <h3>全卷四幕回顾</h3>
+    <div class="yuan-grid">
+      <div class="yuan-card"><span class="y-tag">第一幕 · 照明品</span><h4>赞与供</h4><p>般若<b>毕竟净故能照一切法</b>、是诸菩萨之母；佛与般若无二无别，故供养般若当<b>如供养世尊</b>。</p></div>
+      <div class="yuan-card"><span class="y-tag">第二幕 · 照明品</span><h4>生与合</h4><p>诸法不生故般若生；般若与一切法<b>合而无所合</b>——不取、不受、不住、不着、不断；信般若即不信一切可得之法。</p></div>
+      <div class="yuan-card"><span class="y-tag">第三幕 · 照明品</span><h4>摩诃波罗蜜</h4><p>大，是<b>不作大小合散</b>；凡夫随心作大小，般若随法性如实观；连「不作大小」的空相也不许执着。</p></div>
+      <div class="yuan-card"><span class="y-tag">第四幕 · 信谤品</span><h4>信与谤</h4><p>信解者从十方佛土来、<b>见经如见佛</b>；谤法者闻经起去、毁呰般若，堕大地狱辗转受苦——宁失身命，终不破法。</p></div>
+    </div>
+    <div class="case"><b>项目复盘会：</b>项目收尾时，团队把四个阶段的得失各写一板钉在墙上——哪一步靠协同、哪一步毁在单打独斗，一目了然；四幕回顾就是本卷的复盘板：般若与五度的关系（盲与导）、般若自身（不生、不合、不大）、般若与人的关系（信与谤）。</div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+</div>
+
+<footer>
+基于《大智度论》卷第六十二（split/62.md 原文译文对照版）制作 · 交互式学习模块<br>比喻仅作理解辅助，法义以原文为准
+</footer>
+
+<script>
+/* ===== 学习路径进度（固定，勿改） ===== */
+const STUDY_KEY='dazhidulun62-study-progress';
+function loadProgress(){try{return JSON.parse(localStorage.getItem(STUDY_KEY))||{}}catch(e){return{}}}
+function saveProgress(p){localStorage.setItem(STUDY_KEY,JSON.stringify(p))}
+function renderPath(){
+  const p=loadProgress();
+  const steps=document.querySelectorAll('#steps input');
+  let done=0;
+  steps.forEach(cb=>{
+    cb.checked=!!p[cb.dataset.step];
+    cb.closest('.step-item').classList.toggle('completed',cb.checked);
+    if(cb.checked)done++;
+    const item=cb.closest('.step-item');
+    const target=item.dataset.target;
+    if(target){
+      const link=document.querySelector('#toc a[href="'+target+'"]');
+      if(link)link.classList.toggle('done',cb.checked);
+    }
+  });
+  document.getElementById('pathBar').style.width=(steps.length?done/steps.length*100:0)+'%';
+  document.getElementById('pathText').textContent=done+' / '+steps.length;
+}
+document.querySelectorAll('#steps input').forEach(cb=>{
+  cb.addEventListener('change',()=>{
+    const p=loadProgress();p[cb.dataset.step]=cb.checked;saveProgress(p);renderPath();
+  });
+});
+
+/* ===== 流程推演组件（通用，勿改） ===== */
+function initStepper(trackId,detailId,prevId,nextId,data){
+  let idx=0;
+  const track=document.getElementById(trackId),detail=document.getElementById(detailId);
+  function render(){
+    track.innerHTML=data.map((c,i)=>'<div class="flow-node '+(i===idx?'active':i<idx?'past':'')+'">'+c.t+'</div>').join('');
+    track.querySelectorAll('.flow-node').forEach((n,i)=>n.onclick=()=>{idx=i;render();});
+    detail.innerHTML=data[idx].d;
+  }
+  if(prevId)document.getElementById(prevId).onclick=()=>{idx=Math.max(0,idx-1);render();};
+  if(nextId)document.getElementById(nextId).onclick=()=>{idx=Math.min(data.length-1,idx+1);render();};
+  render();
+}
+
+/* ===== 归类练习组件（通用，勿改） ===== */
+function initSorter(areaId,items){
+  const area=document.getElementById(areaId);
+  area.innerHTML=items.map((t,i)=>
+    '<div class="tri-row"><div style="flex:1;min-width:200px;font-size:.95rem">'+t.a+'</div>'+
+    '<div class="acts">'+t.opts.map(o=>'<button class="tri-btn" data-i="'+i+'" data-v="'+o+'">'+o+'</button>').join('')+'</div>'+
+    '<div class="tri-exp" id="triExp'+i+'">✓ 正确答案：'+t.ans+' —— '+t.exp+'</div></div>'
+  ).join('');
+  area.querySelectorAll('.tri-btn').forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.i,v=b.dataset.v,t=items[i];
+      b.closest('.tri-row').querySelectorAll('.tri-btn').forEach(x=>{
+        x.classList.remove('correct','wrong');
+        if(x.dataset.v===t.ans)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      document.getElementById('triExp'+i).classList.add('show');
+    };
+  });
+}
+
+/* ===== 本章定制交互 ===== */
+/* 全卷四幕地图 · 流程推演 */
+initStepper('mapTrack','mapDetail','mapPrev','mapNext',[
+ {t:'第一幕 赞与供',d:'<b>舍利弗连珠赞叹：</b>「能照一切法」「诸菩萨母」「不生不灭」……并问应云何供养。佛答：当如供养世尊——因为「世尊即是般若波罗蜜，般若波罗蜜即是世尊」。'},
+ {t:'第二幕 生与合',d:'<b>舍利弗连环追问：</b>云何生般若？佛：「色不生故，般若波罗蜜生。」与何法合？佛：「无所合。」帝释追问连萨婆若（一切智）也不合吗？须菩提补两刀：作「合不合」之念是失，执「空无所有」之念也是失。'},
+ {t:'第三幕 摩诃',d:'<b>须菩提揭「大」义：</b>般若名摩诃波罗蜜（大波罗蜜），因它于一切法不作大、不作小、不作合、不作散、不作量、不作广、不作有力——大，恰恰是不去定大小。'},
+ {t:'第四幕 信谤',d:'<b>信谤品收卷：</b>一面是信解者——从十方佛土来、见经如见佛；一面是谤法者——闻经起去、当众毁呰、堕大地狱辗转受苦。两相对照，全卷在一记警钟中收官。'}
+]);
+
+/* 盲人喻问答链 · 流程推演 */
+initStepper('blindTrack','blindDetail','blindPrev','blindNext',[
+ {t:'立论',d:'<b>舍利弗：</b>菩萨的般若波罗蜜胜过其余五度——譬如生来的盲人成百上千，若无向导引路，就不能上道进城；五度离了般若，如盲无导，不能得一切种智。'},
+ {t:'帝释设难',d:'<b>帝释反问：</b>六度不是互相依恃吗？若无布施，其余五度同样不得「波罗蜜」名字；若无持戒、忍辱、精进、禅定，亦然。既然如此，凭什么独赞般若？'},
+ {t:'舍利弗作答',d:'<b>舍利弗：</b>正是如此——但菩萨「住般若波罗蜜中，能具足」其余五度；般若于五度中「最上、第一、最妙、无上、无与等」，是和合中的大力者。'},
+ {t:'论问一',d:'<b>论主自设问：</b>五度该用五个盲人作喻，经文为何说「百千」？答：此处说其力势，不论多少；且只导五度不足以显般若之贵——《贤劫三昧》说波罗蜜有八万四千种，广说无量。'},
+ {t:'论问二',d:'<b>论主自设问：</b>布施也信罪福、破邪见，难道无「眼」？答：布施中智慧是客来、非正体——如四大常和合不得相离；五度各有手足之力，无般若示导，尚不得二乘，何况无上道。'},
+ {t:'论主补喻',d:'<b>两个收尾喻：</b>合散众药各有力，石势大故名「石散」；大军摧敌各有力，主将力大故以主将得名——六度和合互助，般若力大，五度因之得「波罗蜜」名。'}
+]);
+
+/* 翻转卡 */
+document.querySelectorAll('.fn-card').forEach(function(c){
+  c.addEventListener('click',function(){c.classList.toggle('open');});
+});
+
+/* 有所得 / 无所得 · 归类练习 */
+initSorter('gainSorter',[
+ {a:'打坐结束时想：「我今天的定境比昨天深，又进步了。」',opts:['有所得','无所得'],ans:'有所得',exp:'把定境当作可拥有、可比较的收获——「有所得相者，无阿耨多罗三藐三菩提」。'},
+ {a:'把「一切皆空」背得滚瓜烂熟，逢人便说「都空的，别执着」，并暗自得意境界高人一等。',opts:['有所得','无所得'],ans:'有所得',exp:'执着于空相——佛明说取「般若无所有、不坚固」之相，同样舍般若、离般若。'},
+ {a:'菩萨行布施后，不记账、不回味、不期回报，也不觉得「我在行善」。',opts:['有所得','无所得'],ans:'无所得',exp:'与「不取、不受、不住、不着」的如佛心合相应——般若将导，五度才成波罗蜜。'},
+ {a:'同事升职，真心替他高兴，同时清楚职位与喜乐都是因缘和合、无有定性。',opts:['有所得','无所得'],ans:'无所得',exp:'随顺而不执取——「二法摄一切法：若众生、若法」，众生与法皆假名无定性。'},
+ {a:'每天读经只为朋友圈打卡，认真数着自己已连续签到两百天。',opts:['有所得','无所得'],ans:'有所得',exp:'把修行变成可计数、可炫耀的资产；般若「不为得诸法故生」，一可计数便已转向有所得。'}
+]);
+
+/* 波罗蜜成就条件模拟器 */
+function updatePbSim(){
+  var a=document.getElementById('pbA').checked,b=document.getElementById('pbB').checked;
+  var r=document.getElementById('condResult');
+  if(a&&b){
+    r.className='';
+    r.innerHTML='<b>六度和合，互相佐助。</b>五度得般若将导，方得名「波罗蜜」；般若有五度同行，则「调柔不错，能成办众事」——趣道入城，一路至成佛道。';
+  }else if(a){
+    r.className='fail';
+    r.innerHTML='<b>五度如盲无导。</b>虽各各有事能，却「不能趣道，不能得一切种智」——论主说得狠：尚不得二乘，何况无上道！';
+  }else if(b){
+    r.className='fail';
+    r.innerHTML='<b>但行般若，离五波罗蜜。</b>「心散乱不调顺，多生疑悔邪见，失般若波罗蜜相」——口头「不作大小」，也成空谈。';
+  }else{
+    r.className='fail';
+    r.innerHTML='<b>脚力与方向俱无。</b>既不修行五度，也无般若引导——谈不上上路。把两个开关都拨上试试。';
+  }
+}
+document.getElementById('pbA').addEventListener('change',updatePbSim);
+document.getElementById('pbB').addEventListener('change',updatePbSim);
+updatePbSim();
+
+renderPath();
+</script>
+</body>
+</html>

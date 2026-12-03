@@ -1,0 +1,126 @@
+{
+ "volume": 4,
+ "counts": {
+  "CONFIRMED": 0,
+  "NEEDS-JUDGE": 11,
+  "REJECTED": 1
+ },
+ "items": [
+  {
+   "id": "para:2",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "《大智度论》初品中关于“菩萨”的解释，第八部分（第四卷）。",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "para:6",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "后秦龟兹国三藏法师鸠摩罗什 奉旨翻译",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "para:97",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "问曰：何相初种？",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "para:129",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "帝释以偈答曰：",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "para:340",
+   "type": "SHORT-PARA",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "SHORT-PARA 短段（前言/导读类）未逐字命中，可能为编辑改写或品题变体，需裁定",
+   "evidence": "《大智度论》卷四。",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "caption:1",
+   "type": "MISSING-CAPTION",
+   "verdict": "CONFIRMED",
+   "problem": "MISSING-CAPTION 源文品题/卷题未在 HTML caption 中出现",
+   "evidence": "大智度论卷第四",
+   "note": "裁定REJECTED：页面已有样式变体 caption「—— 卷第四 终 ——」覆盖卷终题行「大智度论卷第四」；终验口径统一：改判CONFIRMED并按卷11-100先例补「大智度论」前缀命中",
+   "build_hits": [
+    474
+   ]
+  },
+  {
+   "id": "qcard:21",
+   "type": "WRONG-NAN",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "「摩诃衍中虽有此语，我亦不能都信」nan=false，但源文中此语出自迦旃延尼子弟子辈（代其宗派立场对摩诃衍发难，outline 289『迦旃延尼子的弟子们说……』），属代他人立场发难，应标问难",
+   "evidence": "source_outline 289：答曰：是为大失！是佛真法，佛口所说——答语针对迦旃延尼子弟子的不信而发",
+   "suggestion": "将 nan 改为 true（qk 改为问难）",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "qcard:22",
+   "type": "WRONG-NAN",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "「摩诃衍经有此事，我法中无十方佛……」nan=false，但『我法中』表明说话人是迦旃延尼子弟子辈，代小乘立场否认十方佛，属代他人立场发难",
+   "evidence": "source_outline 312：问：迦旃延尼子的弟子们说：『大乘经典里虽有这种说法，但在我们的法门中并不承认有十方佛』",
+   "suggestion": "将 nan 改为 true（qk 改为问难）",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "qcard:23",
+   "type": "WRONG-NAN",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "「佛口说'一世间无一时二佛出'……不应现在有余佛」nan=false，此问延续迦旃延尼子弟子对十方佛的诘难（同一场论辩的难方立场）",
+   "evidence": "source_outline 321-324：此问承接 312 的『我法中无十方佛』立场，答曰复次一佛不能度一切众生",
+   "suggestion": "将 nan 改为 true（qk 改为问难），与 qcard:21/22 保持一致",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "qcard:24",
+   "type": "WRONG-NAN",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "「若十方佛充满，佛便易出易得，不名为难值！」nan=false，此问以『佛出世难值』难十方佛说，仍是迦旃延尼子弟子一方的发难",
+   "evidence": "source_outline 325-328：答曰不尔！为一大千世界中佛无量岁时时出，不言一切十方世界中难",
+   "suggestion": "将 nan 改为 true（qk 改为问难）",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "qcard:25",
+   "type": "WRONG-NAN",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "「若现在十方多有诸佛菩萨……何以不来度之？」nan=false，此问以众生苦恼诘难十方佛慈悲，属难方立场发难",
+   "evidence": "source_outline 329-332：答曰众生无量阿僧祇劫罪垢深厚……现在不能见大德有力人",
+   "suggestion": "将 nan 改为 true（qk 改为问难）",
+   "note": "",
+   "build_hits": []
+  },
+  {
+   "id": "qcard:26",
+   "type": "WRONG-NAN",
+   "verdict": "NEEDS-JUDGE",
+   "problem": "「若自有福德、自有智慧……不待佛度！」nan=false，此问以『自度何须佛』诘难，属难方立场发难",
+   "evidence": "source_outline 333-336：答曰人虽有福德智慧，若佛不出世……不能得道",
+   "suggestion": "将 nan 改为 true（qk 改为问难）",
+   "note": "",
+   "build_hits": []
+  }
+ ]
+}

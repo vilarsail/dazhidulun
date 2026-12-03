@@ -1,0 +1,44 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption 命中原品题"
+  },
+  {
+    "id": "para:4",
+    "verdict": "rejected",
+    "change": "该段为译者行的白话编译语，页面 caption 已呈现原文「后秦龟兹国三藏鸠摩罗什奉　诏译」，属版式自由",
+    "evidence": "norm 译者行在 15.html 命中"
+  },
+  {
+    "id": "para:30",
+    "verdict": "rejected",
+    "change": "问答合写段被拆为问卡+答声部渲染，内容均在页面中（norm 可命中问句与答文），仅 rail 序号插入致非连续，属设计允许",
+    "evidence": "norm(我的内军指什么) 命中 15.html；问卡+答声部拆分渲染"
+  },
+  {
+    "id": "para:78",
+    "verdict": "rejected",
+    "change": "问答合写段被拆为问卡+答声部渲染，内容均在页面中（norm 可命中问句与答文），仅 rail 序号插入致非连续，属设计允许",
+    "evidence": "norm(怎样观察万法的实相) 命中 15.html"
+  },
+  {
+    "id": "para:134",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释初品中毗梨耶波罗蜜义第二十六」命中"
+  },
+  {
+    "id": "para:204",
+    "verdict": "rejected",
+    "change": "该段为卷末「大智度论卷第N」的白话编译语；页面以「—— 大智度论卷第N 终 ——」caption 变体覆盖（本次已补全前缀使品题对照可命中），非正文缺失",
+    "evidence": "build_15.py:456 caption 改为「—— 大智度论卷第十五 终 ——」"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_15.py volend caption 补「大智度论」前缀",
+    "evidence": "apply_fix GATE PASS"
+  }
+]

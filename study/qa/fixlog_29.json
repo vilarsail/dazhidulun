@@ -1,0 +1,8 @@
+[
+  {"id": "para:1", "verdict": "applied", "change": "核实为真缺：品题行「大智度论初品中布施随喜心过上释论第四十四之余(卷二十九)圣者龙树造后秦龟兹国三藏鸠摩罗什译」在 caption_set 中但壹章 emit 自 i_jing0 起，从未渲染。壹章 emit_range 起点前移至 i_title，品题逐字入页", "evidence": "apply_fix GATE PASS，29.html caption 逐字命中品题整行"},
+  {"id": "para:2", "verdict": "rejected", "change": "编辑白话章节描述行，caption 分支补渲染块内 trans 后已随品题 caption 一并呈现", "evidence": "29.html 品题 caption 内 trans"},
+  {"id": "para:22", "verdict": "rejected", "change": "编辑白话小节标题行，caption 补 trans 后已随「◎大智度论初品中回向释论第四十五」caption 呈现", "evidence": "29.html 第二条 caption 内 trans"},
+  {"id": "para:76", "verdict": "rejected", "change": "白话对照中的问对结构引导句（「问：…答：」切分词），属编译对位语，非古文正文", "evidence": "split/29.md 该行为 > 白话行"},
+  {"id": "para:180", "verdict": "rejected", "change": "卷尾白话对照行，页面以「—— 大智度论卷第二十九 终 ——」变体 caption 覆盖其职能", "evidence": "29.html 卷尾 caption"},
+  {"id": "caption:1", "verdict": "applied", "change": "卷尾 caption 补「大智度论」前缀：「—— 大智度论卷第二十九 终 ——」", "evidence": "apply_fix GATE PASS"}
+]

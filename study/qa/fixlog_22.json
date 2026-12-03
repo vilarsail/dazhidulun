@@ -1,0 +1,13 @@
+[
+  {"id": "para:2", "verdict": "rejected", "change": "编辑白话章节描述行，与古典品题成对，页面以品题 caption 呈现，属编辑导读自由", "evidence": "22.html caption「大智度论释初品中八念义第三十六之余(卷二十二)」"},
+  {"id": "para:3", "verdict": "rejected", "change": "「圣者龙树造」与 > 白话注合成短段，作者/译者行属版式自由，页面 caption 已呈现译者行", "evidence": "22.html caption「后秦龟兹国三藏鸠摩罗什译」"},
+  {"id": "para:300", "verdict": "rejected", "change": "卷尾白话对照行，页面以「—— 大智度论卷第二十二 终 ——」变体 caption 覆盖其职能", "evidence": "22.html 卷尾 caption"},
+  {"id": "caption:1", "verdict": "applied", "change": "build_22.py 壹章 emit_range 起点由 i_fa 前移至 i_title，品题块随 caption_set 正常渲染", "evidence": "apply_fix GATE PASS，captions_html 首项命中"},
+  {"id": "caption:2", "verdict": "applied", "change": "卷尾 caption 补「大智度论」前缀：「—— 大智度论卷第二十二 终 ——」", "evidence": "apply_fix GATE PASS"},
+  {"id": "chain:11", "verdict": "applied", "change": "单元11轨标签「无我印：观主不可得」与寂灭印原文错置，改为「寂灭印：三毒三衰火灭」；单元12标签改为「无我印：观主不可得」", "evidence": "packet_22 chains 11/12 rail 与所锚 orig 相符"},
+  {"id": "round:0", "verdict": "applied", "change": "回合1开篇领读原为后续无热恼单元文案，改为承问转入式：「答前问：次第修行如病人随良医，无不得报……承此说无热恼」", "evidence": "packet_22 round0 lead 与弟子无所得之问相符"},
+  {"id": "round:1", "verdict": "applied", "change": "回合2开篇领读改为承时药时衣之问：「答前问：结时戒随世俗法、为佛法久住；修道得涅槃不待时……承此说能到善处」", "evidence": "packet_22 round1 lead 与时药时衣之问相符"},
+  {"id": "round:2", "verdict": "applied", "change": "回合3开篇领读改为承将去者之问：「答前问：无有将去者——诸法能将诸法去……承此说通达无碍」", "evidence": "packet_22 round2 lead 与将去者之问相符"},
+  {"id": "round:4", "verdict": "applied", "change": "回合5开篇领读改为承作法无常/一切法无我之问：「答前问：不作法不生不灭故不名无常……承此说寂灭印」", "evidence": "packet_22 round4 lead 与无常无我之问相符"},
+  {"id": "round:7", "verdict": "applied", "change": "回合8开篇领读改为承现在色无色相之问：「答前问：现在色亦无住……承此念法义：法有二种」", "evidence": "packet_22 round7 lead 与现在色之问相符"}
+]

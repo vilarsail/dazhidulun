@@ -1,0 +1,80 @@
+[
+ {
+  "id": "para:1",
+  "verdict": "applied",
+  "change": "build_2.py 章壹 bigq 前补渲染品题 caption「大智度初品总说如是我闻①释论第三(卷第二)」（blocks[i_title1]）",
+  "evidence": "static_2 复检 para:1 消失"
+ },
+ {
+  "id": "para:2",
+  "verdict": "rejected",
+  "change": "白话品题对照行（> 引语），非正文；页面以古典品题 caption 呈现，属编辑导读自由；fixplan verdict 改 REJECTED",
+  "evidence": "split/2.md 第5行为品题的白话对照"
+ },
+ {
+  "id": "para:5",
+  "verdict": "rejected",
+  "change": "译者行属版式自由：页面 masthead m-kick 已有「龙树菩萨造 · 后秦鸠摩罗什奉诏译」缩写变体",
+  "evidence": "2.html header .m-kick"
+ },
+ {
+  "id": "para:128",
+  "verdict": "rejected",
+  "change": "品题变体：页面 caption「大智度初品中婆伽婆㉘释论第四」已覆盖（仅差「论」字与引号）",
+  "evidence": "2.html sec-3 caption"
+ },
+ {
+  "id": "para:174",
+  "verdict": "rejected",
+  "change": "白话问答题行，页面已重构为问卡「问曰：云何正遍知？问：什么是正遍知？」逐字覆盖",
+  "evidence": "2.html qcard"
+ },
+ {
+  "id": "para:233",
+  "verdict": "applied",
+  "change": "build_2.py 叁节 emit_range 上界 i_end3→i_apomo（补渲染「复名阿婆磨…随德立名」整块），并加 assert 相邻",
+  "evidence": "static_2 复检 para:233 消失"
+ },
+ {
+  "id": "para:234",
+  "verdict": "applied",
+  "change": "同上，白话对照随块一并渲染（seg has-trans）",
+  "evidence": "static_2 复检 para:234 消失"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "rejected",
+  "change": "页面已有「—— 卷第二 终 ——」caption 样式变体覆盖卷终题行；fixplan verdict 改 REJECTED",
+  "evidence": "2.html 卷尾 caption"
+ },
+ {
+  "id": "caption:2",
+  "verdict": "rejected",
+  "change": "同 caption:1（源文卷终行重复两次，页面变体覆盖）",
+  "evidence": "2.html 卷尾 caption"
+ },
+ {
+  "id": "qcard:7",
+  "verdict": "applied",
+  "change": "NANnan 增补「问曰：佛能度龙」，问卡标为问难，与同型 qcard:6（女人…何以独言丈夫）一致",
+  "evidence": "2.html qcard nan class；构建回合/链数不变"
+ },
+ {
+  "id": "para:2",
+  "verdict": "applied",
+  "change": "build_2.py 章壹节头（f-string i_title1 古典品题 caption 之后）补渲染白话品题对照行 caption「大智度论初品中总说“如是我闻”之义的释论第三（卷第二）」，与源文逐字一致",
+  "evidence": "apply_fix GATE PASS；static_2 复检 para:2 消失"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "build_2.py 卷尾 caption「—— 卷第二 终 ——」补「大智度论」前缀 →「—— 大智度论卷第二 终 ——」（对齐卷11-100 先例）",
+  "evidence": "apply_fix GATE PASS；static_2 复检 caption:1/caption:2 消失"
+ },
+ {
+  "id": "caption:2",
+  "verdict": "applied",
+  "change": "同 caption:1（源文卷终行 > 引语重复两次，同一 caption 命中）",
+  "evidence": "apply_fix GATE PASS；static_2 复检 caption:2 消失"
+ }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "核实 split/44.md 第5行：该段为「> 」引注的编辑白话对照行（品题/卷题的白话编译语），与古典品题/卷题成对，页面以古典 caption 呈现同位信息，属编辑导读自由/版式自由，非正文缺失（L3 古典卷题「大智度论释幻人①无作品第十一(卷第四十四)龙树菩萨造」已在页面 caption 呈现）",
+    "evidence": "split/44.md L3/L5 成对"
+  },
+  {
+    "id": "para:110",
+    "verdict": "rejected",
+    "change": "核实 split/44.md 第221行：该段为「> 」引注的编辑白话对照行（品题/卷题的白话编译语），与古典品题/卷题成对，页面以古典 caption 呈现同位信息，属编辑导读自由/版式自由，非正文缺失（L219 古典品题「大智度论释句义㉛品第十二」已在页面 caption 呈现）",
+    "evidence": "split/44.md L219/L221 成对"
+  },
+  {
+    "id": "para:218",
+    "verdict": "rejected",
+    "change": "核实 split/44.md 第437行：该段为「> 」引注的编辑白话对照行（品题/卷题的白话编译语），与古典品题/卷题成对，页面以古典 caption 呈现同位信息，属编辑导读自由/版式自由，非正文缺失（L435 古典卷题已随本次卷尾 caption 补全串呈现）",
+    "evidence": "split/44.md L435/L437 成对"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_44.py 卷尾 caption 补「大智度论」前缀：「—— 卷第四十四 终 ——」→「—— 大智度论卷第四十四 终 ——」",
+    "evidence": "构建 OK，GATE PASS"
+  }
+]

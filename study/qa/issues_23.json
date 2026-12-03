@@ -1,0 +1,14 @@
+{
+  "caption:0": {
+    "type": "OTHER",
+    "problem": "源文品题『大智度论初品中十想释论第三十七(卷二十三)』未出现在 HTML caption 中：页面 captions 仅有『十一智释论第三十八』与卷终行，而 chains 1-44 全部是十想内容——本卷前半（十想）没有任何品题标示。静态包将 para:1 归为 SHORT-PARA 故未检出，属漏检的 MISSING-CAPTION",
+    "suggestion": "在十想部分起始处（chain 1 之前）补入品题 caption：『大智度论释初品中十想义第三十七』",
+    "evidence": "source_outline no.1 为十想品题，captions_html 仅两条且均非十想"
+  },
+  "round:16": {
+    "type": "WRONG-REF",
+    "problem": "回合「十一智之辩回合 1」领读讲世智假智（圣人于实法中知、凡夫但假名中知，栋梁名屋喻），但所锚原文是『若知他心心数法，何以故但名知他心？』之问，答在『心是主故，但名知他心；若说心，当知已说心数法』——领读是答文之后另一段（复制自单元57世智链）",
+    "suggestion": "改为：『知他心心数法，何以但名知他心？——心是主故，说心则心数法已摄』",
+    "evidence": "round 17 orig 为知他心之问，round tag 答语（心是主故）与领读内容不一致"
+  }
+}

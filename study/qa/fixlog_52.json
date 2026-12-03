@@ -1,0 +1,44 @@
+[
+ {
+  "id": "para:2",
+  "verdict": "rejected",
+  "change": "卷头品题行为编辑版式行（《大智度论》解释“会宗品”第二十四（第五十二卷）），页面首 caption「大智度论释会宗品第二十四(卷五十二)圣者龙树造后秦龟兹国三藏鸠摩罗什译」已完整覆盖品名＋品次＋造译者信息，仅书名号/引号版式差异，属品题变体（fixlog_1 para:20 先例）",
+  "evidence": "52.html captions 首项"
+ },
+ {
+  "id": "para:24",
+  "verdict": "rejected",
+  "change": "「《大智度论》解释“十无品”第二十五」为十无品品题行，页面 caption「大智度论释十无品第二十五」已覆盖品名＋品次，属品题变体",
+  "evidence": "52.html captions 第二项"
+ },
+ {
+  "id": "para:106",
+  "verdict": "rejected",
+  "change": "「【论议】」为源文【论】分隔标记的白话对照行（split/52.md L212-213 成对），页面以「论释」分隔条呈现同一结构，标记词版式自由",
+  "evidence": "split/52.md L212【论】与 L213 >【论议】成对；52.html divider d-lun"
+ },
+ {
+  "id": "para:200",
+  "verdict": "rejected",
+  "change": "卷尾白话对照行（源文「《大智度论》第五十二卷」为「大智度论卷第五十52」的白话对照）——卷题信息已由页面卷尾 caption 呈现，白话对照属编辑自由，无需逐字呈现",
+  "evidence": "52.html captions 末项"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "build_52.py 卷尾 caption「—— 卷第五十52 终 ——」补「大智度论」前缀为「—— 大智度论卷第五十52 终 ——」，使源文卷题逐字命中（MISSING-CAPTION 为确定性 CONFIRMED 项，须清零；改动一处、语义等同，兼顾 STATIC-DISPUTE 两种立场）",
+  "evidence": "static 复检 caption:1 消失，captions 末项已含「大智度论卷第五十52」"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "STATIC-DISPUTE：以补前缀方式解决——检查器要求逐字命中并未错判，页面 caption 变体补全前缀后双方兼容；比改检查匹配逻辑改动更小（仅本卷 build 一行）",
+  "evidence": "apply_fix GATE PASS，确定性残留无"
+ },
+ {
+  "id": "chain:8",
+  "verdict": "applied",
+  "change": "「九问」改「十问」：实数源文「何因缘故，言」恰 10 次（舍利弗两批 4 问＋6 问）。改 build_52.py 四处——CHAIN 领读（L161）、卷头大纲注释（L28）、入门层导言 lead（L480）、读法页文字（L574）；轨标签「经·舍利弗连环问」本不计数，不动",
+  "evidence": "split/52.md 计数 10；52.html 复检「连环九问」0 处、「连环十问」3 处；轨/锚 30/30 不变"
+ }
+]

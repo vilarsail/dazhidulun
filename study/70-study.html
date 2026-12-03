@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《大智度论》卷70 · 交互式学习模块</title>
+<style>
+:root{
+  --ink:#2b2620;
+  --ink-soft:#5c5348;
+  --paper:#f7f3ec;
+  --card:#fffdf8;
+  --accent:#9a3b2e;      /* 朱红 */
+  --accent-soft:#f3e2dd;
+  --blue:#2e4a62;        /* 藏青 */
+  --blue-soft:#e2eaf1;
+  --gold:#8a6d1f;
+  --gold-soft:#f4ecd4;
+  --green:#3d6b4f;
+  --green-soft:#e0eee5;
+  --line:#e4dccc;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  background:var(--paper);color:var(--ink);line-height:1.85;
+}
+a{color:var(--blue)}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 120px}
+
+/* ===== 顶部 ===== */
+header.hero{
+  background:linear-gradient(135deg,#2e4a62 0%,#3d5f7d 60%,#5a4632 100%);
+  color:#f5efe2;text-align:center;padding:64px 20px 56px;
+}
+header.hero .kicker{letter-spacing:.35em;font-size:.85rem;opacity:.75;margin-bottom:14px}
+header.hero h1{font-size:2rem;font-weight:600;letter-spacing:.08em;margin-bottom:14px}
+header.hero p.sub{max-width:640px;margin:0 auto;opacity:.88;font-size:1.02rem}
+header.hero .tagline{
+  display:inline-block;margin-top:26px;padding:10px 26px;border:1px solid rgba(245,239,226,.4);
+  border-radius:999px;font-size:.95rem;letter-spacing:.12em;
+}
+
+/* ===== 导航 ===== */
+nav.toc{
+  position:sticky;top:0;z-index:50;background:rgba(247,243,236,.96);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(6px);
+  overflow-x:auto;white-space:nowrap;padding:10px 12px;
+}
+nav.toc a{
+  display:inline-block;padding:4px 12px;margin:0 3px;border-radius:999px;
+  font-size:.86rem;color:var(--ink-soft);text-decoration:none;
+}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+nav.toc a.done{color:var(--green)}
+
+/* ===== 学习路径 ===== */
+.path-box{
+  margin:34px 0 10px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 26px;
+}
+.path-box h2{font-size:1.15rem;margin-bottom:6px;color:var(--blue)}
+.path-box p.hint{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px}
+.step-item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.step-item:first-of-type{border-top:none}
+.step-item label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;flex:1}
+.step-item input{margin-top:8px;accent-color:var(--green);width:17px;height:17px;flex-shrink:0}
+.step-item .no{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);
+  color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:4px;
+}
+.step-item.completed .no{background:var(--green);color:#fff}
+.step-item .txt b{font-size:1rem}
+.step-item .txt span{display:block;font-size:.87rem;color:var(--ink-soft)}
+.progress-bar{height:8px;background:var(--blue-soft);border-radius:99px;overflow:hidden;margin-top:14px}
+.progress-bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--green),#6fa585);transition:width .4s}
+.progress-text{font-size:.82rem;color:var(--ink-soft);text-align:right;margin-top:4px}
+
+/* ===== 章节 ===== */
+section.chapter{margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-head .num{
+  font-size:2.4rem;font-weight:700;color:var(--accent);opacity:.25;line-height:1;
+}
+.sec-head h2{font-size:1.5rem;color:var(--ink)}
+.sec-lead{color:var(--ink-soft);font-size:.98rem;margin-bottom:22px;max-width:720px}
+.divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin-top:18px}
+
+/* ===== 卡片 ===== */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:18px;
+}
+.card h3{font-size:1.08rem;color:var(--blue);margin-bottom:10px}
+.card .quote{
+  background:var(--blue-soft);border-left:3px solid var(--blue);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.9rem;color:var(--blue);
+  margin:10px 0;
+}
+.card .quote .src{display:block;text-align:right;font-size:.78rem;opacity:.65;margin-top:4px}
+.analogy{
+  background:var(--gold-soft);border-left:3px solid var(--gold);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.93rem;margin:10px 0;
+}
+.analogy::before{content:"比喻 ";font-weight:700;color:var(--gold);font-size:.82rem;letter-spacing:.1em}
+.analogy b{color:var(--gold)}
+.plain{background:var(--green-soft);border-left:3px solid var(--green);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.95rem;margin:10px 0}
+.plain::before{content:"一句话 ";font-weight:700;color:var(--green);font-size:.82rem;letter-spacing:.1em}
+.case{
+  background:var(--accent-soft);border:1px dashed var(--accent);
+  padding:10px 16px;border-radius:10px;font-size:.93rem;margin:10px 0;
+}
+.case::before{content:"案例 · ";font-weight:700;color:var(--accent);font-size:.82rem;letter-spacing:.1em}
+
+/* 翻转卡片 */
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fn-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;
+}
+.fn-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(60,50,30,.1)}
+.fn-card .front .cn{font-size:1.15rem;font-weight:700;color:var(--accent)}
+.fn-card .front .sub{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
+.fn-card .front .tap{position:absolute;right:16px;bottom:12px;font-size:.75rem;color:#b7ab98}
+.fn-card.open{background:var(--blue-soft);border-color:var(--blue)}
+.fn-card .back{display:none;font-size:.9rem;margin-top:12px;border-top:1px dashed var(--blue);padding-top:12px}
+.fn-card.open .back{display:block}
+.fn-card .back em{display:block;color:var(--blue);font-size:.85rem;margin-top:8px}
+
+/* 演示区 */
+.demo-area{text-align:center;padding:10px 0}
+
+/* 流程推演（问答链） */
+.flow-track{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px;justify-content:center}
+.flow-node{
+  padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);
+  font-size:.9rem;color:var(--ink-soft);transition:all .25s;cursor:pointer;
+}
+.flow-node.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.flow-node.past{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.flow-detail{
+  min-height:96px;background:var(--card);border:1px dashed var(--accent);
+  border-radius:var(--radius);padding:18px 22px;font-size:.97rem;
+}
+.flow-detail b{color:var(--accent)}
+.flow-ctrl{text-align:center;margin-top:12px}
+
+/* 条件模拟器 */
+.cond-row{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 6px;border-top:1px dashed var(--line)}
+.cond-row:first-of-type{border-top:none}
+.cond-row .name{font-weight:700}
+.cond-row .name small{display:block;font-weight:400;color:var(--ink-soft);font-size:.84rem}
+.switch{position:relative;width:52px;height:28px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#cfc4b2;border-radius:99px;cursor:pointer;transition:.2s}
+.slider::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;
+  background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .slider{background:var(--green)}
+.switch input:checked + .slider::before{transform:translateX(24px)}
+#condResult{
+  margin-top:16px;padding:16px 20px;border-radius:var(--radius);
+  background:var(--blue-soft);color:var(--blue);font-size:.98rem;
+}
+#condResult.fail{background:var(--accent-soft);color:var(--accent)}
+.obstacle-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.obstacle-tags span{font-size:.83rem;background:var(--paper);border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;color:var(--ink-soft)}
+
+/* 时间轴 */
+.timeline{position:relative;margin:22px 0 6px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:6px 0 20px}
+.tl-item::before{content:"";position:absolute;left:-25px;top:14px;width:12px;height:12px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--accent)}
+.tl-item .t{font-weight:700;color:var(--accent)}
+.tl-item .d{font-size:.92rem;color:var(--ink-soft)}
+
+/* 对比卡片 */
+.yuan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.yuan-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.yuan-card h4{color:var(--blue);font-size:1.02rem;margin-bottom:6px}
+.yuan-card .y-tag{display:inline-block;font-size:.75rem;background:var(--blue-soft);color:var(--blue);
+  border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.yuan-card p{font-size:.9rem;color:var(--ink-soft)}
+.yuan-card p b{color:var(--ink)}
+
+/* 归类练习 */
+.tri-row{display:flex;gap:10px;align-items:center;justify-content:space-between;
+  padding:10px 6px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.tri-row:first-of-type{border-top:none}
+.tri-row .acts{display:flex;gap:8px}
+.tri-btn{font-family:inherit;font-size:.85rem;padding:5px 16px;border-radius:99px;cursor:pointer;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);transition:all .15s}
+.tri-btn.correct{background:var(--green);border-color:var(--green);color:#fff}
+.tri-btn.wrong{background:var(--accent);border-color:var(--accent);color:#fff}
+.tri-exp{width:100%;font-size:.86rem;color:var(--green);display:none;padding-top:4px}
+.tri-exp.show{display:block}
+
+/* 字典区 */
+details.dict{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);
+  margin-bottom:10px;overflow:hidden}
+details.dict summary{cursor:pointer;padding:15px 20px;font-weight:700;color:var(--blue);
+  list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.dict summary::after{content:"展开 ▾";font-size:.8rem;color:var(--ink-soft);font-weight:400}
+details.dict[open] summary::after{content:"收起 ▴"}
+details.dict summary .hint{font-size:.8rem;font-weight:400;color:var(--ink-soft);margin-left:10px}
+details.dict .body{padding:0 20px 18px;font-size:.92rem;color:var(--ink-soft)}
+details.dict .body p{margin-bottom:8px}
+details.dict .body p b{color:var(--ink)}
+
+/* 词源卡 */
+.ety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ety{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.ety .zi{font-size:1.9rem;font-weight:700;color:var(--accent);line-height:1}
+.ety .gc{font-size:.85rem;color:var(--ink-soft);margin:8px 0;font-style:italic}
+.ety .bhu{font-size:.9rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+
+/* 表格 */
+.table-wrap{overflow-x:auto}
+table.nine{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);
+  border-radius:var(--radius);overflow:hidden}
+table.nine th,table.nine td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+table.nine th{background:var(--blue);color:#fff;font-weight:600}
+table.nine td:nth-child(2){color:var(--accent);font-weight:600;white-space:nowrap}
+
+/* 偈颂 */
+.gatha{
+  text-align:center;background:linear-gradient(135deg,#2e4a62,#5a4632);
+  color:#f5efe2;border-radius:var(--radius);padding:34px 20px;margin:26px 0;
+}
+.gatha .lines{font-size:1.15rem;letter-spacing:.2em;line-height:2.4}
+.gatha .mean{margin-top:16px;font-size:.9rem;opacity:.8;letter-spacing:.05em}
+
+footer{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:.84rem}
+@media (max-width:640px){
+  .sec-head .num{font-size:1.8rem}
+  header.hero h1{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">大智度论 · 释佛母品第四十八之余 · 问相品第四十九</div>
+  <h1>卷第七十 · 交互式学习模块</h1>
+  <p class="sub">这一卷先教你看懂佛眼里的众生相——心的「出、没、屈、申」与六十二见；再走一条把六度、十八空、佛十力乃至诸佛全部画上等号的「如相链」；最后回答两个大问题：般若波罗蜜（以智慧到达解脱彼岸的圆满智慧）的「相」是什么？它为什么被称作「诸佛之母」？</p>
+  <div class="tagline">6 个主题 · 6 个学习步骤 · 17 组案例</div>
+</header>
+
+<nav class="toc" id="toc">
+<a href="#s1">① 全卷地图与读法</a>
+<a href="#s2">② 佛眼观鱼与六十二见</a>
+<a href="#s3">③ 一切法如相链条</a>
+<a href="#s4">④ 问相：般若的相</a>
+<a href="#s5">⑤ 般若佛母</a>
+<a href="#s6">⑥ 大事起与收官</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 学习路径 ============ -->
+<div class="path-box">
+  <h2>学习路径（由易到难）</h2>
+  <p class="hint">按顺序勾选，进度会自动保存在浏览器里。每一步对应下方一个章节。</p>
+  <div id="steps">
+<div class="step-item" data-target="#s1"><label><input type="checkbox" data-step="1"><span class="no">1</span><span class="txt"><b>看懂全卷地图</b><span>三幕骨架与主题句「能生诸佛，能示世间相」；用一条交互问答链走完全卷主线</span></span></label></div>
+<div class="step-item" data-target="#s2"><label><input type="checkbox" data-step="2"><span class="no">2</span><span class="txt"><b>学会看佛眼观鱼</b><span>「出、没、屈、申」四个动词、六十二见的清单，以及佛「破见不破世间」的分寸</span></span></label></div>
+<div class="step-item" data-target="#s3"><label><input type="checkbox" data-step="3"><span class="no">3</span><span class="txt"><b>走通相等链条</b><span>从六波罗蜜如到诸佛如，一切法「不二不别」；这甚深之法谁有资格信解</span></span></label></div>
+<div class="step-item" data-target="#s4"><label><input type="checkbox" data-step="4"><span class="no">4</span><span class="txt"><b>掌握般若的相</b><span>空相、无相、无作的否定式说话；世谛与第一义两层；五个破相之喻</span></span></label></div>
+<div class="step-item" data-target="#s5"><label><input type="checkbox" data-step="5"><span class="no">5</span><span class="txt"><b>认识般若佛母</b><span>佛供养般若的知恩逻辑；须菩提的大难题如何翻转成「不见即示」；独空与中道</span></span></label></div>
+<div class="step-item" data-target="#s6"><label><input type="checkbox" data-step="6"><span class="no">6</span><span class="txt"><b>五事起与得道收官</b><span>大事·不可思议·不可称·无量·无等等；法会战果、贤劫受记与全卷回顾</span></span></label></div>
+  </div>
+  <div class="progress-bar"><div id="pathBar"></div></div>
+  <div class="progress-text" id="pathText">0 / 0</div>
+</div>
+
+<!-- ============ 第1章 全卷地图与读法 ============ -->
+<section class="chapter" id="s1">
+  <div class="sec-head"><span class="num">01</span><h2>全卷地图与读法</h2></div>
+  <p class="sec-lead">《大智度论》卷七十，前半继续释「佛母品」第四十八的剩余部分，后半完整释「问相品」第四十九。上场人物：须菩提（佛弟子中以「解空第一」著称的提问担当）与欲界、色界诸天子轮番发问，佛作答，龙树在「释曰」里逐段注解。全卷主线：佛凭什么「如实知」众生心 → 佛所知的一切法实相长什么样 → 这个实相怎么称呼 → 佛与般若的母子关系 → 般若为哪五种大事而兴起。</p>
+
+  <div class="card">
+    <h3>本卷的三幕骨架</h3>
+    <div class="quote">佛因般若波罗蜜得是如相，以是因缘故，般若波罗蜜能生诸佛，能示世间相<span class="src">—— 卷70原文（经）</span></div>
+    <p>整卷可折成三幕：<b>第一幕（佛母品之余）</b>——佛知众生心数的「出、没、屈、申」，内容是六十二见在五蕴上的展开；随后佛知一切法「如相」，一条从六波罗蜜画等号到诸佛的链，甚深难信。<b>第二幕（问相品）</b>——天子问「般若的相是什么」，佛以一串否定作答，并坦白「这是随顺世谛的方便说」。<b>第三幕（佛母与五事起）</b>——般若是诸佛之母，佛当众供养它；须菩提以「毕竟空」设难，佛把难题翻转成「不见即示」；末了般若为五种大事「故起」，说此品时五百比丘证阿罗汉。</p>
+    <div class="plain">一句话串起来：佛知众生心（第一幕）→ 佛知诸法如（第一幕后半）→ 般若相即空相（第二幕）→ 般若生诸佛、示世间相（第三幕）——主题句在卷中反复敲响，每次敲响都开一个新回合。</div>
+    <div class="analogy">像<b>一部三幕剧的主题句</b>：好的三幕剧会在序幕先把主题句唱一遍，之后每一幕用不同的情节把这句唱词填满——「般若波罗蜜能生诸佛，能示世间相」正是这样的主题句，你在卷七十里会与它相遇不下十次，每相遇一次，都知道剧情翻过了一页。</div>
+    <div class="case"><b>先看导览图再进园：</b>小林逛故宫前先把中轴线三大殿的位置背熟，进园后每走到一处都对得上号——读卷七十也一样：先记住「出没屈申 → 如相链 → 般若相 → 佛母 → 五事起」这条主线，再进经文，每一段问答都知道自己走到了哪一站。</div>
+    <div class="case"><b>记者会的提问清单：</b>部门新来的实习生去旁听季度发布会，先在便签上写下记者们要问的五个问题，再听 CEO 作答，条理立刻清晰——本卷正是这样一场「记者会」：须菩提、诸天子轮番发问，佛逐层作答；先看问题清单（下方问答链），佛的每段长答案就都有了归属。</div>
+  </div>
+
+  <div class="card">
+    <h3>交互：走一遍全卷问答链</h3>
+    <p>点下面的节点（或用按钮），把卷七十的主线从头走到尾——这是全卷的「导览图」，后面每一章都是它的放大：</p>
+    <div class="demo-area">
+      <div class="flow-track" id="track70a"></div>
+      <div class="flow-detail" id="detail70a"></div>
+      <div class="flow-ctrl"><button class="tri-btn" id="prev70a">← 上一步</button> <button class="tri-btn" id="next70a">下一步 →</button></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第2章 佛眼观鱼与六十二见 ============ -->
+<section class="chapter" id="s2">
+  <div class="sec-head"><span class="num">02</span><h2>佛眼观鱼：出、没、屈、申</h2></div>
+  <p class="sec-lead">经文说，佛因深般若波罗蜜，对众生「心数」（心念活动）的出、没、屈、申如实了知。这四个动词是佛眼里的众生相——一部浓缩的轮回纪实。先看佛到底在说什么，再看这些「出没」的具体内容：众生心里翻腾的六十二种终极答案。</p>
+
+  <div class="card">
+    <h3>四个动词，一部轮回纪实</h3>
+    <div class="quote">一切众生心数出、没、屈、申等，皆依色、受、想、行、识生<span class="src">—— 卷70原文（经）</span></div>
+    <p>佛先说清立足点：色、受、想、行、识即五蕴（亦称「五众」）——身体、感受、认知、意志活动、心识五类成分。众生心念的一切起落，都搭在五蕴这台机器上；五蕴之外，没有另一个「我」在指挥。龙树的「白话词典」则把四个动词一一定义：</p>
+    <div class="quote">在家者，为爱等诸烦恼所没，名为“没”<span class="src">—— 卷70原文（论）</span></div>
+    <div class="quote">“屈”者，不离欲界；“申”者，离欲界<span class="src">—— 卷70原文（论）</span></div>
+    <div class="fn-grid">
+      <div class="fn-card"><div class="front"><div class="cn">没</div><div class="sub">沉在水里</div><div class="tap">点击展开 ↻</div></div><div class="back">在家者为贪爱等诸烦恼所淹没；或「常着世乐故名为没」；或信受九十六种外道法、求出不得，「还没在世间」。<em>现代映射：深夜连刷六集剧停不下来；花大钱上灵修课，反而更焦虑。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">出</div><div class="sub">探出水面</div><div class="tap">点击展开 ↻</div></div><div class="back">出家求道者名「出」；或「或知无常，怖畏，求道，故名出」——被无常敲醒，想找出路。<em>现代映射：体检报告亮红灯，第二天戒烟、办卡、报禅修班。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">屈</div><div class="sub">被欲望压弯</div><div class="tap">点击展开 ↻</div></div><div class="back">「屈者，不离欲界」——欲界指有食、色等粗重欲望的生命层次（其上有色界、无色界）；还被欲界的欲望压弯着腰。<em>现代映射：立志自律三天，又被购物车和应酬拉回去。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">申</div><div class="sub">舒展腰身</div><div class="tap">点击展开 ↻</div></div><div class="back">「申者，离欲界」——离开了欲界欲望的束缚；色界的离与不离，也照此分别。<em>现代映射：断舍离多年，不再靠消费与点赞证明自己，像换了个人。</em></div></div>
+    </div>
+    <div class="plain">「出、没、屈、申」不是玄语，是四格连环画：沉下去叫没，冒上来叫出；被欲望压弯叫屈，挣脱舒展叫申——佛眼观十方，十方都是这四个动作。</div>
+    <div class="analogy">论自带一个绝妙的喻——<b>清池观鱼</b>：如人立清池上见鱼，有的常在水中，有的暂出还没，有的出水观四方，有的想游向对岸、近岸又沉。佛眼观十方六道众生亦如是：有常着五欲（财、色、名、食、睡等五种欲乐）不求出的；有能布施持戒却被邪疑盖心「还没」的；有修到暖法、顶法（观四谛、智慧将生未生时的善根位次）仍未得实法而沉的；有离五欲乃至修到无所有处（无色界高深定境之一）仍未证涅槃而沉的。<b>现代映射</b>：你在水族馆整面玻璃前看一池鱼，谁趴底、谁冒头、谁贴着玻璃找出口、谁冲近岸边又折返——一眼尽收；鱼浑然不觉，看的人了如指掌。</div>
+    <div class="quote">如人立清池上见鱼：或有常在水中，或有暂出还没，或有出观四方，或有出欲渡者近岸还没。佛亦如是，以佛眼观十方六道众生<span class="src">—— 卷70原文（论）</span></div>
+    <div class="case"><b>周五晚的炸鸡与剧：</b>阿强周五深夜连刷六集剧、点了三顿炸鸡，明知周一要开会还是停不下来——这就是「常着世乐故名为没」：不是他不知道该睡，是贪着把心盖住了，连「想出来」的念头都生不起来。</div>
+    <div class="case"><b>体检报告的红灯：</b>老周拿到脂肪肝与血糖双重警告，惊出一身冷汗，第二天戒了宵夜、办了健身卡、还报了禅修班——正对应「或知无常，怖畏，求道，故名出」：无常当头一棒，人就想找出路。若三周后又回去撸串，便是「出已还没」。</div>
+  </div>
+
+  <div class="card">
+    <h3>「出没」的具体内容：六十二见</h3>
+    <p>众生心里翻腾的到底是什么？经文随即摊开清单——四组终极问题：<b>①「神（我）及世间」是常、无常、亦常亦无常、还是非常非无常？②「世间」有边、无边、亦有边亦无边、非有边非无边？③「神即是身」还是「神异身异」？④死后有「如去」（死后如生前一般去往后世）还是无如去、亦有亦无、非有非无？</b>——四组合为十四事，又各各依色、受、想、行、识而起，铺成一个矩阵，传统上合称「六十二见」。</p>
+    <div class="quote">四种邪见，皆缘五众，但于五众谬计为神<span class="src">—— 卷70原文（论）</span></div>
+    <div class="plain">佛的判词一刀见血：六十二种答案再多，都只是「在五蕴上认错一个神我」的六十二种认法——答案千差万别，病根只有一个。</div>
+    <details class="dict">
+      <summary>外道世界观博览（论释原文的清单化整理）<span class="hint">可跳过 · 建议至少看「世性」与「缕丸」两条</span></summary>
+      <div class="body">
+        <p><b>神常论：</b>神我是常——为求后世果报而常修福德，或求由行道而神得解脱。</p>
+        <p><b>神无常论：</b>神我无常——既然只有今生，就为今世名利而作为。</p>
+        <p><b>常亦无常论：</b>神有二分——「细微常住」的部分常存；「现有所作」的粗分随身体死亡而坏。</p>
+        <p><b>非常非无常论：</b>两边都想躲：若神常，则苦乐不能变化，「譬如虚空，雨不能湿，风日不能干」；若无常，则苦乐随之烂坏，「譬如风雨，在牛皮中则烂坏」；于是我心不死，只好说神「非常非无常」。</p>
+        <p><b>世性论（数论派，《僧佉经》即数论外道典籍广说其义）：</b>修得禅定者以宿命智（知过去世的智力）能见八万劫事，「过是已往，不复能知」，于是推想有一法名「世性」，极微细、非五官所知。从世性生「觉」（即中阴识——死后至受生之间的识身），从觉生「我」，从我生色声香味触五种微尘，再渐生空、风、火、水、地五大，又从五大生耳、身、眼、舌、鼻五根，「如是等渐渐从细至粗」。论为其配喻：泥团捏成瓶、瓶碎改作盆，「如是转变，都无所失」——材质不增不减。</p>
+        <p><b>微尘论：</b>世间的最初源头名微尘，它是常法，「不可破、不可烧、不可烂、不可坏」，只是待罪福因缘和合而组成天身、地狱身等。</p>
+        <p><b>自然论：</b>「有人以自然为世界始，贫富、贵贱，非愿行所得」——一切自然如此，与愿力和行为无关。</p>
+        <p><b>天主论：</b>天主造作吉凶祸福与天地万物，世界坏灭时天主再收回——论判这类为「邪因」。</p>
+        <p><b>自尽论：</b>「譬如山上投缕丸，缕尽自止」——众生的罪与福终会自己耗尽，「受罪受福，会归于尽，精进、懈怠无异」：努力修行与躺平没有区别。</p>
+        <p><b>神如芥米：</b>「神在体中，如芥子、如米，或言一寸，大人则神大，小人则神小」——神我是有尺寸的色法，所以说「神有边」。</p>
+        <p><b>神遍虚空：</b>「神遍满虚空，无处不有，得身处能觉苦乐」——神我无限大，所以说「神无边」。</p>
+        <p><b>如去四句：</b>「如人来此间生，去至后世亦如是」——死后有神识如生前般去往后世，名「如去」；及其否定（先世无所从来，灭亦无所去）、双亦（身神和合为人，死后神去身不去）、双非（见「去」「不去」皆有过失，说非去非不去，却始终不肯舍「神」）。</p>
+      </div>
+    </details>
+    <div class="case"><b>八千块的能量石：</b>老刘听了几堂「宇宙能量」课，花八千块请回一块石头供在床头，说能改命——正是「受九十六种道法，不能得正道故，还没在世间」的现代版：看似在求道，走得越勤，陷得越深；论里对这类众生的判词是「欲出而没」。</div>
+    <div class="case"><b>第一因的诱惑：</b>望远镜只能看到一百三十八亿光年，有人便断言「再往前不可知，所以宇宙必有一个最初的粒子」——与论中那位得禅的外道同一款思路：宿命智见八万劫事，过了八万劫不复能知，便「忆想分别」出一个「世性」当第一因。观测的边界被误当成了存在的边界。</div>
+  </div>
+
+  <div class="card">
+    <h3>佛怎么破？——取下蛇，不拆房子</h3>
+    <div class="quote">譬如无目人得蛇以为璎珞，有目人语是蛇，非是璎珞<span class="src">—— 卷70原文（论）</span></div>
+    <div class="quote">但破于世间起常无常相，不破世间<span class="src">—— 卷70原文（论）</span></div>
+    <p>有人问：神我本来就没有，说它错倒也罢了；世间明明是有，怎么关于世间的「常／无常」之说也归入邪见？龙树答得极有分寸：佛破的不是世间，是加在世间上的「常／无常」标签——如同盲人把蛇当项链戴在脖子上，有眼人只说一句「是蛇，非是璎珞」，不必砸盲人的屋子。而且两边都不许过：现见世间无常，所以不许说常；罪福不失、过去作业有果，所以也不许拨无无常——常、无常、非常非无常，各有过失。</p>
+    <div class="plain">佛的破法是「取下认错的蛇」，不是「拆掉整个世界」——见要破，世间不破；四句标签全下架，五蕴缘起照样运转。</div>
+    <div class="analogy">论自带喻的<b>现代映射</b>：家人指出你网购的「古董」是赝品——要退的是这一笔交易，不是要清空你的家。「破」在佛这里是个精准动作：只取走那条被认成项链的蛇，项链的错觉与屋子里的生活，一码归一码。</div>
+    <div class="quote">邪见力多难解，故说常、无常等十四事<span class="src">—— 卷70原文（论）</span></div>
+    <div class="case"><b>塑料手链：</b>张阿姨戴着旅游区买的手链，坚信它开过光能保平安；儿子指出那就是染色塑料，她反而捂得更紧——「无目人得蛇以为璎珞」的难点不在指出（有眼人一句就说清了），在肯听。论说「邪见力多难解」，所以佛才不厌其烦把常、无常等十四事逐条铺开：错误的项链要一条一条地取。</div>
+  </div>
+
+  <div class="card">
+    <h3>交互：出、没、屈、申归类</h3>
+    <p>用论的白话词典判断下面五个现代场景，点你认为对的那个字：</p>
+    <div id="sort70a"></div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第3章 一切法如相链条 ============ -->
+<section class="chapter" id="s3">
+  <div class="sec-head"><span class="num">03</span><h2>一切法如相：相等链条</h2></div>
+  <p class="sec-lead">卷七十最著名的一段经文，是一条从头到尾都在画等号的链：六波罗蜜如相即三十七品如相，三十七品如相即十八空如相……一直画到诸佛如相——「皆是一如相，不二不别，不尽不坏」。「如」（真如）＝诸法本来的真实样子，这是它在卷中的重磅登场。</p>
+
+  <div class="card">
+    <h3>佛怎么知色？——知它的「如」</h3>
+    <div class="quote">如：如不坏、无分别，无相、无忆、无戏论、无得，色相亦如是<span class="src">—— 卷70原文（经）</span></div>
+    <p>佛知色相，不是比我们知道更多颜色与质感，而是知道色的「如」——那不坏、无分别、无相、无忆念、无戏论、无所得的真实面。受想行识如此，众生心数的出没屈申也如此；五众如相、诸行如相，即是一切法如相。</p>
+    <div class="plain">「佛知色相」的意思，不是佛见过所有的蓝，而是佛知道「蓝」的如——每一个相的真实底细，佛都从「如」这一面看穿了。</div>
+    <div class="analogy">像<b>老玉匠看玉</b>：新手看颜色、看水头、看证书，老玉匠一眼看的是玉性——所有指标背后那个不变的本色。凡夫见相（指标），佛见如（玉性）；证书可以造假，玉性骗不了行家。</div>
+  </div>
+
+  <div class="card">
+    <h3>相等链条：一路画等号到诸佛</h3>
+    <div class="quote">六波罗蜜⑥如相，六波罗蜜如相即是三十七品如相<span class="src">—— 卷70原文（经）</span></div>
+    <div class="quote">诸佛如相皆是一如相，不二不别，不尽不坏，是名一切诸法如⑬相<span class="src">—— 卷70原文（经）</span></div>
+    <p>经文把这条链一环一环念下来——点开时间轴，从起点走到终点：</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="t">第 1 环 · 六波罗蜜如</div><div class="d">布施、持戒、忍辱、精进、禅定、般若——六条修行路的实相，链条从此起头。</div></div>
+      <div class="tl-item"><div class="t">第 2 环 · 道品与诸空如</div><div class="d">三十七品（三十七道品：声闻乘的三十七项观修法门）、十八空（从十八个角度说「空」）、八背舍（八种舍离贪着的禅定修法）、九次第定（九层由浅入深的禅定）——观法体系的实相，与六度同一个。</div></div>
+      <div class="tl-item"><div class="t">第 3 环 · 佛功德如</div><div class="d">佛十力、四无所畏、四无碍智、大慈大悲，乃至十八不共法（以上皆为佛独有的功德名目）——即一切种智（佛遍知一切法的智慧）如。</div></div>
+      <div class="tl-item"><div class="t">第 4 环 · 善恶与染净如</div><div class="d">一切种智如即是善法不善法、世间出世间、有漏无漏法如；无漏法如即三世法如，即有为法无为法如——连善恶染净的实相都是同一个。</div></div>
+      <div class="tl-item"><div class="t">终点 · 四果至诸佛 = 一如</div><div class="d">须陀洹果（初果）如即斯陀含（二果）、阿那含（三果）、阿罗汉果（四果，烦恼断尽）如，即辟支佛道（无师自悟的觉者之道）如，即阿耨多罗三藐三菩提（无上正等正觉，佛的觉悟）如，即诸佛如——「皆是一如相，不二不别」。</div></div>
+    </div>
+    <div class="plain">从布施到成佛，一切法的实相是同一个「如」——不是「都一样」，而是都同样地「空而如实」：相状与作用千差万别，底细从不换第二套。</div>
+    <div class="analogy">像<b>百川归海</b>：每条河的源头、河道、水色、名字全不同，入的海却是同一个；万法的相与用如万河千流，「如」如大海——「不二不别，不尽不坏」，说的就是这片海。</div>
+    <div class="case"><b>物理课上的 H₂O：</b>冰块、液态水、水蒸气，形态、温度、用途全不同，老师说到底都是同一种分子——「六波罗蜜如相即三十七品如相……诸佛如相皆是一如相」同理：相状与作用可以无穷分岔，「如」从不因相多而分成两套。</div>
+  </div>
+
+  <div class="card">
+    <h3>这条链在防什么？</h3>
+    <div class="quote">善法如即是不善法如，不善法如即是善法如<span class="src">—— 卷70原文（论）</span></div>
+    <div class="quote">求诸法实，到毕竟空⑲，无复异<span class="src">—— 卷70原文（论）</span></div>
+    <div class="quote">二法摄一切法，所谓有为、无为。五众是有为法；五众如即是无为法<span class="src">—— 卷70原文（论）</span></div>
+    <p>（毕竟空＝彻底的空：推到最后，无一实体可得。）这条链的每个等号都在拆一个可能被执着的台阶：六度是台阶、道品是台阶、佛十力是台阶，连「阿耨多罗三藐三菩提」也是台阶。论说得直白：修行者不得着善法，乃至不得着佛果——因为求诸法实，到毕竟空，就再无差异可抓。龙树还给出框架：有为、无为二法摄尽一切法——五蕴是有为法，五蕴的「如」即是无为法，所以「五众如即是一切法如」；菩萨观五蕴无常、空，生三十七品、八背舍、九次第定，「是声闻道；知已直过，行十八空、十力等诸佛法」。</p>
+    <div class="plain">等号链不是抹平差别（该修的六度照修、该断的烦恼照断），而是把每个台阶上「可抓的实体感」提前拆除——防的是抓，不是差别。</div>
+    <div class="case"><b>两张成绩单：</b>班主任看班里第一名的卷子与倒数第一的卷子，分数天差地别，他看到的却是同一个东西——「知识掌握度」的两个读数。这近于「善法如即是不善法如」：善与不善的实相平等（都无独立自性）。但注意分寸：这不是说及格与挂科一个样——该学的照样学、该修的照样修，佛还特意「为说罪福」呢（见第④章世谛）。</div>
+  </div>
+
+  <div class="card">
+    <h3>谁能信得过这句话？</h3>
+    <div class="quote">谁能信解是者？唯有阿鞞跋致⑭菩萨，及具足正见人，漏尽阿罗汉<span class="src">—— 卷70原文（经）</span></div>
+    <p>须菩提听完直呼甚深：三世十方诸佛如即是诸法如——这么深的话谁能信？佛开了三位的名单，龙树补注解（阿鞞跋致＝不退转：证得此位的菩萨，菩提心不再退失；漏尽＝烦恼流尽，「漏」是烦恼的别名；阿罗汉＝断尽烦恼的第四果圣者）。点开卡片认识这三位：</p>
+    <div class="fn-grid">
+      <div class="fn-card"><div class="front"><div class="cn">阿鞞跋致菩萨</div><div class="sub">不退转者能信</div><div class="tap">点击展开 ↻</div></div><div class="back">论：「阿鞞跋致菩萨入法位受记者能信」——已入法位、得佛授记（预先记别必当成佛）的菩萨，于法亲身现见，故能信此「诸佛如相即是一如相」。<em>现代映射：上了船的人，不必再靠论证说服自己「船能浮」。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">具足正见人</div><div class="sub">论释：三道人</div><div class="tap">点击展开 ↻</div></div><div class="back">论释「具足正见人」指三道人——见地已与实相相顺、入于圣道的人；正见在先，甚深法进得去。<em>现代映射：会骑车的人听「平衡靠动态调整」，一点就透；没上过车的人听得云里雾里。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">漏尽阿罗汉</div><div class="sub">不受一切法故能信</div><div class="tap">点击展开 ↻</div></div><div class="back">论：「漏尽阿罗汉不受一切法故，能信」——两手不再抓任何法为实有，才接得住「一切法如」这个消息。<em>现代映射：手里攥满东西的人接不住新快递；两手空空的，反而稳稳接住。</em></div></div>
+    </div>
+    <div class="quote">须菩提！是如无尽相故甚深<span class="src">—— 卷70原文（经）</span></div>
+    <div class="quote">一切法无尽故，是如无尽；如无尽故，得圣道者能信<span class="src">—— 卷70原文（论）</span></div>
+    <p>为什么说甚深？佛说：这「如」以无尽为相故甚深——一切法无尽。龙树补：凡夫「着虚诳颠倒法，故不能信」。这不是保密，是容量问题。</p>
+    <div class="plain">「甚深」不是故弄玄虚：这「如」没有尽头、没有底，一切以「到头」为目标的思惟在它面前都够不着——能信的人，恰好是不再需要「到头」的人。</div>
+    <div class="analogy">像把<b>微积分教材递给小学生和大学生</b>：同一本书，一个看天书，一个读得津津有味。甚深法对根机成熟者是家，对未熟者是墙——墙不在书里，在容量上。</div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第4章 问相：般若的相 ============ -->
+<section class="chapter" id="s4">
+  <div class="sec-head"><span class="num">04</span><h2>问相：般若的相</h2></div>
+  <p class="sec-lead">「问相品」由此开始。欲界、色界天子听佛说般若甚深，忍不住问：都说它甚深——它到底长什么样？佛的回答是般若经最标志性的「否定式说话」，而龙树的注解，把「为什么要这样说话」拆给你看。</p>
+
+  <div class="card">
+    <h3>交互：问相品的完整问答链</h3>
+    <p>先把这一品的主问答走一遍——这是卷七十体裁最完整的一段「经引 → 问 → 答 → 自注 → 喻 → 结」：</p>
+    <div class="demo-area">
+      <div class="flow-track" id="track70b"></div>
+      <div class="flow-detail" id="detail70b"></div>
+      <div class="flow-ctrl"><button class="tri-btn" id="prev70b">← 上一步</button> <button class="tri-btn" id="next70b">下一步 →</button></div>
+    </div>
+    <div class="case"><b>声音是什么颜色：</b>一年级学生问音乐老师「叮的一声是什么颜色」——老师不是答不上，是问题本身问错了：声音没有颜色可说。佛举「何等是虚空相」正是这个用意：问「般若长什么样」，提问的框架先出了错——「是虚空无相可说，虚空无为无起故」。</div>
+  </div>
+
+  <div class="card">
+    <h3>初相与深相：那串否定的层次</h3>
+    <div class="quote">三解脱门㉖是初入般若波罗蜜相，三乘共有。不生不灭、不垢不净、无所依止、虚空等，是般若波罗蜜深相<span class="src">—— 卷70原文（论）</span></div>
+    <p>龙树把佛那串否定排了层次：空、无相、无作是三解脱门（空解脱门、无相解脱门、无作解脱门——三种入解脱的门径），是初入般若的相，声闻、缘觉、菩萨三乘共有。其中「无相」有粗细两重：三解脱门的「无相」指无男女、长短、好丑等外相；「无所有法」之下的「无相相」则深到无一切法相。「无作」——悟了空与无相，不再生起愿求后世身的造作。而不生不灭乃至如虚空，才是般若的深相。</p>
+    <div class="quote">若诸法空者，即是无有男女、长短、好丑等相，是名“无相相㉔”<span class="src">—— 卷70原文（论）</span></div>
+    <div class="plain">佛那串否定不是堆形容词：三解脱门是门口的初相（三乘都从这里进），虚空般的「无依止」才是展厅深处的深相——入门靠否定，深入靠更彻底的否定。</div>
+    <div class="analogy">像<b>参观一座巨大的馆</b>：先过三道闸机（空、无相、无作——门口的初相，人人必经），进去之后才发现展厅无边无际、四面无墙（不生不灭、无所依止、如虚空——深处的深相）。闸机不是馆的全部，但不过闸机，连馆都进不去。</div>
+  </div>
+
+  <div class="card">
+    <h3>相不能破相——五个比喻的连环阵</h3>
+    <div class="quote">相不能破相㉒，相不能知相，相不能知无相，无相不能知相<span class="src">—— 卷70原文（经）</span></div>
+    <div class="quote">一切世间天、人、阿修罗即是相故<span class="src">—— 卷70原文（论）</span></div>
+    <p>（阿修罗＝好斗的「非天」众生。）经说深般若之相「一切世间天、人、阿修罗不能破坏」，理由出人意料：因为破坏者自己也是相。龙树再拆三层——相为何不能知相？相为何不能知无相、无相为何不能知相？每层配一个喻，翻卡片：</p>
+    <div class="fn-grid">
+      <div class="fn-card"><div class="front"><div class="cn">问虚空相</div><div class="sub">提问的框架先错了</div><div class="tap">点击展开 ↻</div></div><div class="back">佛反问：若有人问「何等是虚空相？此人为正问不？」天子答：不正问——虚空无相可说、无为无起。般若之相同理：它不是「难描述」，是「以相提问」这个动作本身落了空。<em>现代映射：问「叮的一声是什么颜色」——不是答不出，是问错了维度。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">盲人蹈珍宝</div><div class="sub">口说非珍宝，珍宝仍是珍宝</div><div class="tap">点击展开 ↻</div></div><div class="back">「譬如盲人蹈践珍宝，口言非珍宝，竟不能令非珍宝」——想破坏它的人自己也是相，踩着珍宝喊「不是」，珍宝分毫不为所动；「口言如实欲破者，竟不能破，何况不实者」。<em>现代映射：词条被反对者反复改写「这是伪科学」，事实一分未动。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">斧析薪</div><div class="sub">分分解散，竟无所失</div><div class="tap">点击展开 ↻</div></div><div class="back">「有法能解散，诸法和合，竟无所破，无所失；如斧析薪，分分解散，竟无所失」——斧头把柴劈成两半，柴没有「少掉」任何东西。<em>现代映射：拆掉「城堡」这个名字，乐高零件一个不少。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">树无定相</div><div class="sub">根茎枝叶和合故名树</div><div class="tap">点击展开 ↻</div></div><div class="back">「如树，根、茎、枝、叶和合故名为树，树无定相故无所破」——和合而立的名字，解散时没有一个独立的「树」可供毁坏。<em>现代映射：一家公司注销，「公司」消失，员工、办公桌、客户都还在别处好好存在着。</em></div></div>
+      <div class="fn-card"><div class="front"><div class="cn">刀不能破空</div><div class="sub">有刀无物可破，有物无刀可斫</div><div class="tap">点击展开 ↻</div></div><div class="back">「譬如刀虽利，不能破空」——有相不能知无相：内在的智慧再利，外在无缘可攀，智慧无由生；「譬如无刀，虽有物，无刀可斫」——无相不能知相。<em>现代映射：拿渔网去捞 Wi-Fi 信号——工具与对象根本不在同一个维度，不是功力不够。</em></div></div>
+    </div>
+    <div class="plain">世间骂不倒般若的相：骂的人、骂的声音、被骂的对象，全在「相」里——相破不了相，如水灭火而火不自灭火。</div>
+    <div class="quote">若异法相违，则有可破；如水能灭火，火不自灭火<span class="src">—— 卷70原文（论）</span></div>
+    <div class="case"><b>词条编辑战：</b>某科普词条被匿名用户反复改成「这是伪科学」，管理员一次次改回来——不管反对者踩得多用力，条目描述的事实分毫未变。经说一切世间天、人、阿修罗不能破坏深般若之相，「亦是相故」；论补的那个妙喻正对应此景：盲人踩着珍宝喊「不是珍宝」，珍宝不会因此不是珍宝。</div>
+    <div class="case"><b>拆乐高城堡：</b>孩子把拼好的城堡拆回一盒零件，哭着说「城堡坏了」；爸爸数了数，一个零件都没少。这正是论中两喻的现代版——斧析薪「分分解散，竟无所失」，树「无定相故无所破」：和合之物拆掉的是组合名，零件本身一个不损。</div>
+  </div>
+
+  <div class="card">
+    <h3>世谛与第一义：佛的两层说话</h3>
+    <div class="quote">佛为众生用世间法故说，非第一义<span class="src">—— 卷70原文（经）</span></div>
+    <p>佛亲口坦白：我说的这串「空相」，是随顺<b>世谛</b>（世间约定层面的真实）说的，不是<b>第一义谛</b>（终极真实）。论释佛的苦心：天子心里嘀咕「若般若空无所有如虚空，云何可说？若说即是有相」——以第一义说则应难；以世谛说，则不应难。接着佛更进一步：虽说「空」，却「不以着心取相，不示法若是、若非，一切法同一相，无分别」，所以才了了地说「无所有」「如虚空相」。</p>
+    <div class="quote">佛怜愍众生，以世谛㉗故说空等诸相，非以第一义谛<span class="src">—— 卷70原文（论）</span></div>
+    <p>世谛不是「打了折扣的真话」，是给说与听搭的桥。卷末还有一次漂亮的运用——外道只说今世，堕断灭；说今世神入后世，堕常见：</p>
+    <div class="quote">般若波罗蜜离二边，说中道：虽空而不着空故，为说罪福；虽说罪福，不生常邪见，亦于空无碍<span class="src">—— 卷70原文（论）</span></div>
+    <div class="plain">「两层说话」是卷七十的方法论核心：终极处无言说（第一义），为众生则用世谛搭桥——空不妨说罪福，说罪福不妨空；难与不难，先看在哪一层。</div>
+    <div class="analogy">像<b>给孩子讲彩虹</b>：你先说「那是七彩的桥」（世谛——随他此刻能见的方式而说），不急着讲光的折射与色散（第一义——离他的语言还太远）；孩子若抬杠「桥能走吗」，你知道该在「桥」这一层答，而不是在波长层面答。<b>说错层面的不是答案，是提问。</b></div>
+    <p>练一练：判断下面五句话各是在哪一层说的——</p>
+    <div id="sort70b"></div>
+  </div>
+
+  <div class="card">
+    <h3>无碍智：凡夫见相异，佛见空相</h3>
+    <div class="quote">凡夫所知，诸相各异；佛知皆是空相，空相即是无相，佛得是无相<span class="src">—— 卷70原文（论）</span></div>
+    <div class="quote">恼坏相㉓是色相，佛得是无相<span class="src">—— 卷70原文（经）</span></div>
+    <p>佛照样说得出一一法的「各各别相」：恼坏（会恼会坏）相是色相，觉了是受相，取着是想相，起作是行相，了别是识相；能舍是檀波罗蜜（布施度）相，无热恼是尸罗波罗蜜（持戒度）相，不变异是羼提波罗蜜（忍辱度）相，不可伏是毗梨耶波罗蜜（精进度）相，摄心是禅波罗蜜（禅定度）相，舍离是般若波罗蜜（智慧度）相……说每一相，都补一句「佛得是无相」——遍知一切相，而不被任何一个相拦住，故名无碍智。论最后点题：「是诸法相，今转名般若波罗蜜故」。</p>
+    <div class="quote">是诸法相，今转名般若波罗蜜故<span class="src">—— 卷70原文（论）</span></div>
+    <div class="plain">佛「无碍」不是因为知道得更多，而是因为不站在相这边看相：凡夫一张标签一道墙，佛看每张标签的背面都是无相——所以处处通。</div>
+    <div class="analogy">像<b>读外文</b>：初学者一个词一个词地查，处处是关卡；母语者一目十行，没有哪个词能拦住他。凡夫「诸相各异」是逐词硬读，佛「皆是空相」是母语级的贯通——论说「无比遍知故名得」：无与伦比的遍知，才配叫「得」。</div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第5章 般若佛母 ============ -->
+<section class="chapter" id="s5">
+  <div class="sec-head"><span class="num">05</span><h2>般若佛母：能生诸佛，能示世间相</h2></div>
+  <p class="sec-lead">「佛母品」由此点题：般若波罗蜜是诸佛的母亲，佛当众供养、恭敬、尊重、赞叹它——一个儿子对母亲行的礼。随后须菩提用「毕竟空」设了一个漂亮的难题，佛的回答是全卷最转折的一步：正因为一切法空、无知者无见者，「示世间相」才可能。</p>
+
+  <div class="card">
+    <h3>佛为什么供养般若——知恩报恩</h3>
+    <div class="quote">般若波罗蜜是诸佛母㉙；般若波罗蜜能示世间相，是故佛依止是法住，供养、恭敬、尊重、赞叹是法<span class="src">—— 卷70原文（经）</span></div>
+    <p>有人犯嘀咕：佛「于一切世间如虚空无所著」，怎么又「贪」这个法门、行起供养来？龙树先把知恩这件事摆到台面上：一切不善法中没有超过邪见的，因为邪见连「恩」都不识——「不识恩分，我自然应尔」；而「知恩者，诸世间善法中最上」。佛自称知恩报恩中第一：我尚且知道布施、持戒之恩，何况般若！「佛知作人」（知道谁于我有恩）——佛所乘来的法、所由来的道，得成佛果，「是乘、是道，佛还恭敬供养」。</p>
+    <div class="quote">一切不善法中无过邪见，邪见故不识恩分<span class="src">—— 卷70原文（论）</span></div>
+    <div class="quote">是乘、是道，佛还恭敬供养，尊重赞叹，受持守护<span class="src">—— 卷70原文（经）</span></div>
+    <div class="plain">佛供养般若不是贪着法门，是知恩：他是从这条道上走过来的——母亲还在，儿子行礼，天经地义；诸佛依止般若住，也正是这个道理。</div>
+    <div class="analogy">论自配了喻：「<b>譬如人行安稳道，免诸患难，常念此道，以示于人</b>」——走过安全路的人感念这条路，不是对路起了贪心，是想让后来人也找到它。<b>现代映射</b>：病愈的人把康复的路线图一遍遍讲给病友听，讲了十年也不厌烦——念道、示人，皆出于恩，不出于贪。</div>
+    <div class="case"><b>回母校的工程师：</b>老郑毕业二十年了，每年回实验室给学弟学妹讲当年的设计课，还把启蒙老师的讲义印成册子送给图书馆——不是他「贪着」旧物，是知恩，且知道这条路对后来人有用。佛供养般若正是如此：行的是「知恩报恩中第一」的礼，走的还是当年成佛的那条道。</div>
+  </div>
+
+  <div class="card">
+    <h3>须菩提的难题与佛的翻转</h3>
+    <div class="quote">若一切法无知者、无见者，云何般若波罗蜜能生诸佛，能示世间相<span class="src">—— 卷70原文（经）</span></div>
+    <p>须菩提问得毫不客气：既然一切法没有能知者、没有能见者，般若凭什么还能「生诸佛」「示世间相」？——这正是我们最想问的：「都是空的，那还修什么？」佛的答法是把难题推得更彻底：</p>
+    <div class="quote">一切法空，虚诳、不坚固，是故一切法无知者，无见者<span class="src">—— 卷70原文（经）</span></div>
+    <div class="quote">一切法无依止、无所系，以是故，一切法无知者、无见者<span class="src">—— 卷70原文（经）</span></div>
+    <p>一切法空虚诳、不坚固，所以没有坚固的知者见者；一切法无依止、无所系，所以连「依止而立的知见者」也立不住——「如是，须菩提！般若波罗蜜能生诸佛，能示世间相」。接着佛给出「示」的谜底：</p>
+    <div class="quote">若不缘色生识，是名不见色相故示；不缘受、想、行、识生识，乃至不缘一切种智生识，是名不见一切种智相故示<span class="src">—— 卷70原文（经）</span></div>
+    <div class="plain">「示世间相」不是有个东西去看世界，而是「不见」：不缘色生识，乃至不缘一切种智生识——把能见者与所见者一起放下，实相反而自己显现。难倒须菩提的「无知者无见者」，恰恰是「能示世间」的原因。</div>
+    <div class="case"><b>不被红点牵着走：</b>手机角标 99+，以前阿 May 见红点必点，点进去又被带货直播牵着走一路下单；练习正念之后，红点还挂在那儿，念头不再自动弹出来——近于「若不缘色生识，是名不见色相」：不是屏幕变了，是「缘色起识」那条自动反应链松开了。</div>
+  </div>
+
+  <div class="card">
+    <h3>交互实验：凑齐「能生诸佛」的因缘</h3>
+    <p>依经与论，把「般若波罗蜜能生诸佛，能示世间相」需要的因缘一件件拨开，看须菩提的难题在哪一步被解开：</p>
+    <div class="cond-row"><div class="name">一切法空，虚诳、不坚固<small>佛亲证的底层事实：万法无一坚固可得</small></div><label class="switch"><input type="checkbox" id="c70-a"><span class="slider"></span></label></div>
+    <div class="cond-row"><div class="name">一切法无依止、无所系<small>万法无处挂靠、无可攀缘</small></div><label class="switch"><input type="checkbox" id="c70-b"><span class="slider"></span></label></div>
+    <div class="cond-row"><div class="name">不缘色生识，乃至不缘一切种智生识<small>连「能见」的动作也放下</small></div><label class="switch"><input type="checkbox" id="c70-c"><span class="slider"></span></label></div>
+    <div class="cond-row"><div class="name">佛以内心觉、知、思惟、分别<small>不是读来的、听来的——般若是现证</small></div><label class="switch"><input type="checkbox" id="c70-d"><span class="slider"></span></label></div>
+    <div id="condResult">拨动开关，把论中给出的因缘一件件凑齐 ——</div>
+  </div>
+
+  <div class="card">
+    <h3>「示世间空」——一张照到底的清单</h3>
+    <div class="quote">观是法若大若小、若内若外，无不空者<span class="src">—— 卷70原文（论）</span></div>
+    <p>经文从五众（五蕴）、十二入（眼耳鼻舌身意六根与色声香味触法六尘，共十二处）、十八界（根尘识相配的十八个界域）、十二因缘（无明缘行……生缘老死的十二支链条）、我见根本的六十二见，一路「示空」到十善道、四禅、三十七品、六波罗蜜、诸空、有为无为、佛十力、十八不共法（佛独有的十八种功德）乃至一切种智。龙树还转述了佛的心里话——不是听来的、读来的：</p>
+    <div class="quote">我非但读诵、从他闻故说，我以内心觉、知、思惟、分别，故说“示世间空”<span class="src">—— 卷70原文（论）</span></div>
+    <details class="dict">
+      <summary>「示世间空」清单（经文的分组整理）<span class="hint">可跳过</span></summary>
+      <div class="body">
+        <p><b>构成类：</b>五众世间空、十二入世间空、十八界世间空、十二因缘世间空、我见根本六十二见世间空。</p>
+        <p><b>善法禅定类：</b>十善道（不杀、不盗、不邪淫、不妄语等十种善行）世间空、四禅（色界四层禅定）四无量心（慈、悲、喜、舍四种广大心）四无色定（无色界四层定境）世间空、三十七品世间空、六波罗蜜世间空。</p>
+        <p><b>诸空类：</b>内空、外空、内外空、无法空、有法空、无法有法空（依不同角度安立的六种空名）；有为性、无为性世间空。</p>
+        <p><b>佛德类：</b>佛十力世间空、十八不共法世间空，乃至一切种智世间空。</p>
+        <p><b>更深的九重（示佛世间）：</b>空 → 不可思议 → 离 → 寂灭 → 毕竟空 → 性空 → 无法空 → 无法有法空 → 独空，一层比一层深。论释「不可思议」：毕竟空亦不可得；「毕竟空或名离，或名寂灭」——知毕竟空已，无心数法、无语言，故名寂灭。</p>
+      </div>
+    </details>
+    <div class="plain">「示世间空」的覆盖面没有死角：从你的身体（五蕴）一路照到佛的智慧（一切种智），中间无论大小内外，照出的都是同一层底色。</div>
+    <div class="analogy">像<b>安检的 X 光机</b>：行李箱里的东西千差万别——衣服、充电宝、水杯，屏幕上一律照出轮廓与密度这一层「底相」；般若观一切法，从五蕴照到一切种智，照出的都是「空」这层底相。照见空，不等于箱子不存在——箱中物照样要过检。</div>
+  </div>
+
+  <div class="card">
+    <h3>独空与中道——两个收官级概念</h3>
+    <p>清单的末尾落在「独空」上——十八空之中唯一不靠对待成立的空。龙树给了它一张词源卡式的说明：</p>
+    <div class="ety-grid">
+      <div class="ety"><div class="zi">独空</div><div class="gc">十八空皆因缘相待：如内空因内法故名内空，若无内法，则无内空</div><div class="bhu">十八种空全是「相对命名」：先有「内法」才安立「内空」，拆掉对照物，名字就立不住。独空不然——「是独空无因无待，故名独空」，论把它与虚空、如、法性、实际、涅槃（烦恼止息、解脱生死的境界）并列：它空得连参照系都不需要。</div></div>
+    </div>
+    <div class="quote">是独空无因无待，故名独空<span class="src">—— 卷70原文（论）</span></div>
+    <div class="quote">复次，独空者，如虚空、如、法性、实际、涅槃<span class="src">—— 卷70原文（论）</span></div>
+    <p>经卷末还有一次「离二边」的总收——外道只说今世，堕断灭；说今世神入后世，堕常见：</p>
+    <div class="quote">有诸外道但说今世，不说后世；是人邪见，堕断灭中<span class="src">—— 卷70原文（论）</span></div>
+    <div class="quote">般若波罗蜜离二边，说中道：虽空而不着空故，为说罪福；虽说罪福，不生常邪见，亦于空无碍<span class="src">—— 卷70原文（论）</span></div>
+    <div class="plain">「空」不是把因果抹平：该讲的罪福照讲（不因空而废事），该空的常见照空（不因事而立我）——两头不粘，事事照办；毕竟空中，今世后世的断常之见根本无处落脚。</div>
+    <div class="analogy">像一个<b>会说「钱只是纸」却照样按价付款的人</b>：付款时不觉得亏了灵魂，说「只是纸」时也不觉得世界崩塌——他两头都不粘着，账照结，日子照过。这就是「虽空而不着空……亦于空无碍」的日常版。</div>
+    <div class="case"><b>两个极端：</b>有人读到「大脑产生意识」，宣布「既然没有我，造业也不怕」——堕入断灭，对应外道「但说今世，不说后世」；有人坚信有个不变的灵魂住在脑子里、身体坏掉它还继续——堕入常见，对应「今世神入后世」。般若两边都不站：该负的责任照样负（说罪福），只是两头都不立实体（于空无碍）。</div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第6章 大事起与收官 ============ -->
+<section class="chapter" id="s6">
+  <div class="sec-head"><span class="num">06</span><h2>为大事起与得道收官</h2></div>
+  <p class="sec-lead">卷末，须菩提连用五个「为……故起」赞叹般若，佛逐条印可。这一品说完，现场五百位比丘证阿罗汉果、九万位居士得法眼、二十位菩萨得无生法忍。收官这一站，把五事、四法名、法会战果与全卷回顾一次看完。</p>
+
+  <div class="card">
+    <h3>五事起：般若为哪五种事而来</h3>
+    <div class="quote">般若波罗蜜为大事起，为不可思议事起，为不可称事起，为无量事起，为无等等事起<span class="src">—— 卷70原文（经）</span></div>
+    <div class="yuan-grid">
+      <div class="yuan-card"><h4>大事</h4><span class="y-tag">救一切众生</span><p>「诸佛大事者，所谓救一切众生，不舍一切众生。」诸佛以十力等法，欲尽救多于十方恒河沙界微尘的众生；成佛后为此甘受<b>五事</b>（见下方）。</p></div>
+      <div class="yuan-card"><h4>不可思议</h4><span class="y-tag">过思议相</span><p>指<b>诸佛法、如来法、自然人法、一切智人法</b>——四法无有人能思惟称量；「不可思议」是因为<b>超越了可思可议的相状</b>，不是难懂，是框架装不下。</p></div>
+      <div class="yuan-card"><h4>不可称</h4><span class="y-tag">称不动</span><p>「称」即称量：般若所定的实相<b>甚深极重，智慧轻薄，是故不能称</b>——是常是无常、是实是虚、是有是无，一切称量的秤都够不着。</p></div>
+      <div class="yuan-card"><h4>无量</h4><span class="y-tag">量不尽</span><p>取相名为「量」，般若不可取相，故名无量；凡夫、二乘（声闻与辟支佛：闻法修行的弟子与无师自悟的觉者）、菩萨的智慧，<b>无能量般若得边者</b>。</p></div>
+      <div class="yuan-card"><h4>无等等</h4><span class="y-tag">无与等</span><p>「无等」名涅槃——一切有为法无有与涅槃等者；<b>般若能与大乘涅槃</b>，故名无等等。佛亦名无等：一切众生无与佛等，「何况过」；般若却利益众生，令与佛相似。</p></div>
+    </div>
+    <div class="quote">般若波罗蜜利益众生，令与佛相似，故名“无等等”<span class="src">—— 卷70原文（论）</span></div>
+    <div class="plain">五个头衔是同一件事的五种放大：大，是它救的对象大；不可思议、不可称、无量，是它的体量超出一切衡量工具；无等等，是它给的东西贵重到没有对价——把「无等」的佛果，变成了众生可及的「等等」。</div>
+    <div class="quote">佛深得离欲乐，而为众生故，甘受是五事等种种疲苦，如受功德<span class="src">—— 卷70原文（论）</span></div>
+    <p>论释「大事」最动人的一笔：菩萨得佛道时，为众生领受五事——「受诸劳苦、舍寂定乐、与恶人共事、与人接对、入大众会」，佛本已深得离欲之乐，却把这五件辛苦事「如受功德」地领下来——像把苦差当作领奖。</p>
+    <div class="case"><b>援助热线医生：</b>震后十年，心理医生老杨仍在灾区做援助：深夜接热线（受诸劳苦）、放下安静的研究生活（舍寂定乐）、与曾闹事的当事人打交道（与恶人共事）、一场场接待来访者（与人接对）、四处讲课筹款（入大众会）——论说菩萨成佛后为众生「受五事」，佛的「大事」不是口号，是五件辛苦事全领了。</div>
+  </div>
+
+  <div class="card">
+    <h3>四法名——论末的释名词典</h3>
+    <p>佛说「不可思议事」时用了四个名相。龙树在论末逐一定义，堪称一页释名词典：</p>
+    <div class="ety-grid">
+      <div class="ety"><div class="zi">佛</div><div class="gc">“佛”名为觉，于一切无明睡眠中最初觉故，名为觉</div><div class="bhu">佛＝觉者：在无明的大梦里第一个醒来的人。这里取「觉」字本义而释。</div></div>
+      <div class="ety"><div class="zi">如来</div><div class="gc">如过去诸佛行六波罗蜜得诸法如相，来至佛道</div><div class="bhu">如来＝顺着「如」而来：过去诸佛走六波罗蜜这条路、证得诸法如相而到佛道；现在的佛走的是同一条路。与第③章「得是如相故，佛名如来」互为注脚。</div></div>
+      <div class="ety"><div class="zi">自然人</div><div class="gc">声闻人亦有觉，亦有知，而从他闻，是弟子法</div><div class="bhu">声闻（听闻教法修行的弟子）有觉有知，但都是听来的——弟子法；佛是无师自悟、「不从他闻」，故名自然人。</div></div>
+      <div class="ety"><div class="zi">一切智人</div><div class="gc">辟支佛亦自然得，不从他闻，而无一切智</div><div class="bhu">辟支佛（无师自悟的觉者）虽然也不从他闻，却没有遍知一切的智慧；佛不但无师自悟，而且一切智具足——这是佛与辟支佛的分界线。</div></div>
+    </div>
+    <p>须菩提起身追问：只有这四法不可思议吗？——论点破他的用心：「恐新学菩萨着是四法」，怕人把这四法又执成新的宝贝。佛答：色亦不可思议乃至无等等，乃至一切种智、法性、法相皆然，理由是：</p>
+    <div class="quote">色量不可得故，受、想、行、识量不可得故，乃至一切种智量不可得故<span class="src">—— 卷70原文（经）</span></div>
+    <div class="quote">不可思议，如虚空不可思议；不可称，如虚空不可称<span class="src">—— 卷70原文（经）</span></div>
+    <div class="plain">「不可思议」不是四法的专利：一切法都不可思议——义趣上（终极义理上）涅槃法不可思议，名字上因世谛故可思议：说得出名字，量不出实体。</div>
+  </div>
+
+  <div class="card">
+    <h3>法会战果：谁当场得了什么</h3>
+    <div class="quote">五百比丘一切法不受故，漏尽心得解脱，得阿罗汉；二十比丘尼亦不受一切法故，漏尽得阿罗汉；六万优婆塞㊳、三万优婆夷诸法中远尘离垢，诸法中法眼生㊴；二十菩萨摩诃萨得无生法忍㊵，于是贤劫中当受记<span class="src">—— 卷70原文（经）</span></div>
+    <p>（比丘＝受具足戒的出家男众，比丘尼＝出家女众；优婆塞、优婆夷＝在家修行的男、女居士；法眼生＝远尘离垢、亲见法之真相的见道位；无生法忍＝对「诸法不生不灭」的实相安忍不动摇的智慧；受记＝佛预先记别「你将来必定成佛」的正式保证。）战果清点：</p>
+    <div class="table-wrap">
+      <table class="nine">
+        <tr><th>现场听众</th><th>人数</th><th>所证</th><th>论释的解读</th></tr>
+        <tr><td>比丘（出家男众）</td><td>五百</td><td>一切法不受故，漏尽心得解脱，证阿罗汉果</td><td>「诸比丘信、慧诸根等，一心求道故，漏尽者多」</td></tr>
+        <tr><td>比丘尼（出家女众）</td><td>二十</td><td>不受一切法故，漏尽证阿罗汉</td><td>「比丘尼智慧少故」得漏尽者少；得初道者虽多，不尽漏故不记数</td></tr>
+        <tr><td>优婆塞（在家男居士）</td><td>六万</td><td>诸法中远尘离垢，法眼生</td><td>此品多赞叹诸佛法，「闻者多增益信根故，是故白衣得道者多」</td></tr>
+        <tr><td>优婆夷（在家女居士）</td><td>三万</td><td>诸法中远尘离垢，法眼生</td><td>同上；「女人虽复信多，智慧少故，得道者亦少」</td></tr>
+        <tr><td>菩萨摩诃萨（大菩萨）</td><td>二十</td><td>得无生法忍，于是贤劫中当受记</td><td>「入无生忍法，甚深难得故少；又以于此法种因缘者少」</td></tr>
+      </table>
+    </div>
+    <div class="quote">诸比丘信、慧诸根等，一心求道故，漏尽者多<span class="src">—— 卷70原文（论）</span></div>
+    <p>龙树还回答了一个八卦式的问题：为什么比丘尼与菩萨得道的这么少？——白衣（在家人）贪着世事、智慧浅薄，不能尽漏，但此品多赞叹诸佛法，闻者增益信根，所以得法眼的多；女人信多慧少；唯比丘信慧诸根均等、一心求道，漏尽者多。贤劫＝我们现在所处、将有千佛出世的大劫；「当受记」有两种旧解：贤劫千佛中除已出的四佛外当与授记，或释迦文佛亲与授记、于余世界作佛。</p>
+    <div class="case"><b>拿到主办权之后：</b>城市申办成功，距开幕式还有八年——成功已成定局，但场馆、交通还要一砖一瓦地建。「二十菩萨得无生法忍，于是贤劫中当受记」同理：受记是「必当成佛」的保证先到，成佛的事还要按次第修——保证书不是落成典礼。</div>
+  </div>
+
+  <div class="card">
+    <h3>合卷：全卷回顾</h3>
+    <p>走到这里，把卷七十折成一张收据：</p>
+    <p><b>① 佛知众生心：</b>出、没、屈、申皆依五蕴，内容是六十二见；佛破见不破世间（蛇璎珞喻）——见要取下，世界不拆。<b>② 佛知诸法如：</b>六波罗蜜如即诸佛如，皆是一如相，「不二不别，不尽不坏」；得是如相故，佛名如来；甚深处，唯不退者、正见者、漏尽者能信。<b>③ 般若的相：</b>空相、无相、无作……如虚空相——佛为众生以世谛说，非第一义；问「般若长什么样」如问「虚空长什么样」，问框架先错；相不能破相，五个比喻连环设防。<b>④ 般若是诸佛母：</b>能生诸佛、能示世间相；示的方式恰是「不见」——不缘色生识乃至不缘一切种智生识；从示世间空到独空，从独空到离二边的中道。<b>⑤ 般若为五事故起：</b>大事、不可思议、不可称、无量、无等等——大事者，救一切众生，不舍一切众生；说毕，五百人漏尽，二十人得无生法忍。</p>
+    <div class="quote">般若波罗蜜能生诸佛，能示世间相<span class="src">—— 卷70原文（经）</span></div>
+    <div class="plain">若只带走一句话，带走这句：佛之所以是佛，不是因为「拥有」了什么，而是因为「得诸法如」——从佛眼到佛名，从佛母到五事，全部挂在这一句上。</div>
+    <div class="case"><b>合上剧本：</b>看完一场三幕剧的观众合上节目册：第一幕佛眼观鱼（佛知众生），第二幕万法画上等号（佛知诸法如），第三幕儿子供养母亲（佛供养般若佛母）。现在翻回开头的导览图（第①章），把三幕与六个学习步骤核对一遍——卷七十就完整地收进你的地图了。</div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+</div>
+
+<footer>
+基于《大智度论》卷第七十（split/70.md 原文译文对照版）制作 · 交互式学习模块<br>比喻仅作理解辅助，法义以原文为准
+</footer>
+
+<script>
+/* ===== 学习路径进度（固定，勿改） ===== */
+const STUDY_KEY='dazhidulun70-study-progress';
+function loadProgress(){try{return JSON.parse(localStorage.getItem(STUDY_KEY))||{}}catch(e){return{}}}
+function saveProgress(p){localStorage.setItem(STUDY_KEY,JSON.stringify(p))}
+function renderPath(){
+  const p=loadProgress();
+  const steps=document.querySelectorAll('#steps input');
+  let done=0;
+  steps.forEach(cb=>{
+    cb.checked=!!p[cb.dataset.step];
+    cb.closest('.step-item').classList.toggle('completed',cb.checked);
+    if(cb.checked)done++;
+    const item=cb.closest('.step-item');
+    const target=item.dataset.target;
+    if(target){
+      const link=document.querySelector('#toc a[href="'+target+'"]');
+      if(link)link.classList.toggle('done',cb.checked);
+    }
+  });
+  document.getElementById('pathBar').style.width=(steps.length?done/steps.length*100:0)+'%';
+  document.getElementById('pathText').textContent=done+' / '+steps.length;
+}
+document.querySelectorAll('#steps input').forEach(cb=>{
+  cb.addEventListener('change',()=>{
+    const p=loadProgress();p[cb.dataset.step]=cb.checked;saveProgress(p);renderPath();
+  });
+});
+
+/* ===== 流程推演组件（通用，勿改） ===== */
+function initStepper(trackId,detailId,prevId,nextId,data){
+  let idx=0;
+  const track=document.getElementById(trackId),detail=document.getElementById(detailId);
+  function render(){
+    track.innerHTML=data.map((c,i)=>'<div class="flow-node '+(i===idx?'active':i<idx?'past':'')+'">'+c.t+'</div>').join('');
+    track.querySelectorAll('.flow-node').forEach((n,i)=>n.onclick=()=>{idx=i;render();});
+    detail.innerHTML=data[idx].d;
+  }
+  if(prevId)document.getElementById(prevId).onclick=()=>{idx=Math.max(0,idx-1);render();};
+  if(nextId)document.getElementById(nextId).onclick=()=>{idx=Math.min(data.length-1,idx+1);render();};
+  render();
+}
+
+/* ===== 归类练习组件（通用，勿改） ===== */
+function initSorter(areaId,items){
+  const area=document.getElementById(areaId);
+  area.innerHTML=items.map((t,i)=>
+    '<div class="tri-row"><div style="flex:1;min-width:200px;font-size:.95rem">'+t.a+'</div>'+
+    '<div class="acts">'+t.opts.map(o=>'<button class="tri-btn" data-i="'+i+'" data-v="'+o+'">'+o+'</button>').join('')+'</div>'+
+    '<div class="tri-exp" id="triExp'+i+'">✓ 正确答案：'+t.ans+' —— '+t.exp+'</div></div>'
+  ).join('');
+  area.querySelectorAll('.tri-btn').forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.i,v=b.dataset.v,t=items[i];
+      b.closest('.tri-row').querySelectorAll('.tri-btn').forEach(x=>{
+        x.classList.remove('correct','wrong');
+        if(x.dataset.v===t.ans)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      document.getElementById('triExp'+i).classList.add('show');
+    };
+  });
+}
+
+/* ===== 本章定制交互 ===== */
+/* 翻转卡（fn-card）全局初始化 */
+(function(){
+  document.querySelectorAll('.fn-card').forEach(function(c){
+    c.addEventListener('click',function(){c.classList.toggle('open');});
+  });
+})();
+
+/* 第①章 stepper：全卷问答链 */
+initStepper('track70a','detail70a','prev70a','next70a',[
+{t:'经·佛所知',d:'<b>要点：</b>经文开场：「佛因深般若波罗蜜，众生心数出、没、屈、申①，如实知」——佛凭般若，把众生心念的起落收在眼底。全卷由此立题：佛到底「如实知」了什么、怎么知的。'},
+{t:'问·何谓出没屈申',d:'<b>要点：</b>须菩提（佛弟子中解空第一的提问担当）代我们发问。龙树的白话词典：在家者为爱等烦恼所「没」，出家求道者名「出」；不离欲界为「屈」，离欲界为「申」——其内容正是六十二见等邪见烦恼（→ 第②章细看）。'},
+{t:'经·如相链条',d:'<b>要点：</b>佛知色相乃至一切法如相：六波罗蜜（布施、持戒、忍辱、精进、禅定、般若六条修行路）如相即三十七品如相……诸佛如相皆是一如相，「不二不别，不尽不坏」。得是如相故，佛名如来（→ 第③章细看）。'},
+{t:'问·般若的相',d:'<b>要点：</b>欲界、色界天子问：何等是深般若波罗蜜相？佛答：空相、无相、无作、无生无灭、无垢无净……虚空相——并自注「佛为众生用世间法故说，非第一义」：连「空相」这句也是世谛方便（→ 第④章细看）。'},
+{t:'经·佛母',d:'<b>要点：</b>般若波罗蜜是诸佛母，能生诸佛、能示世间相，佛当众供养恭敬它。须菩提及毕竟空设难：一切法无知者、无见者，云何般若能生诸佛？佛答：正因一切法空、虚诳不坚固，无依止、无所系；般若示世间空乃至独空、非今世后世相（→ 第⑤章细看）。'},
+{t:'结·五事起',d:'<b>要点：</b>须菩提连叹般若为大事、不可思议、不可称、无量、无等等五事故起，佛逐条印可。说此品时：五百比丘漏尽证阿罗汉，九万居士法眼生，二十菩萨得无生法忍、贤劫中当受记（→ 第⑥章收官）。'}
+]);
+
+/* 第④章 stepper：问相品问答链 */
+initStepper('track70b','detail70b','prev70b','next70b',[
+{t:'天子问',d:'<b>要点：</b>三千大千世界的欲界、色界天子遥散华香来问：所说般若甚深，「何等是深般若波罗蜜相？」论释此时才问的缘由：佛前文说法不定，「或说空等，或说有，或说果报，或说罪福」；般若「如幻化，如似可得，而无定相可取」，唯佛正遍知其相；也许还有后来才到的天子没听过前文。'},
+{t:'佛答·否定式',d:'<b>要点：</b>「空相是深般若波罗蜜相，无相、无作、无起、无生无灭、无垢无净、无所有法、无相、无依止、虚空相」——清一色的「无」与「不」：般若的相，就是把一切可描述的相逐个拿掉之后，剩下的那个「没法描述」。'},
+{t:'自注·世谛说',d:'<b>要点：</b>佛知道天子心里犯嘀咕：既然空无所有，怎么能开口说？「诸天子以佛威德大故，不敢致难，是故佛自为说」——以世谛（世间约定层面的真实）说空等诸相，非第一义谛（终极真实）。以第一义说则应难；以世谛说，则不应难。'},
+{t:'喻·问虚空',d:'<b>要点：</b>佛反问：若有人问「何等是虚空相？此人为正问不？」天子答：不正问——「是虚空无相可说，虚空无为无起故」。问般若之相与问虚空之相同类：不是难答，是提问的框架先错了。'},
+{t:'证·相常住',d:'<b>要点：</b>「有佛、无佛，相性常住；佛得如实相性故，名为如来」——实相不因佛出世与否而有无；佛之所以是佛，只是如实知见了这本来自在的相。'},
+{t:'结·无碍智',d:'<b>要点：</b>天子领悟：佛得是相故，于一切法得无碍智；若分别诸法有定相，则是有碍智。佛逐条印可：恼坏相是色相，佛得是无相……乃至「现了知者，是一切种智相——佛得是无相」。论总结：「凡夫所知，诸相各异；佛知皆是空相，空相即是无相」。'}
+]);
+
+/* 第②章 sorter：出、没、屈、申 */
+initSorter('sort70a',[
+{a:'老陈退休后每天打牌钓鱼，儿孙的事一概不问，觉得日子舒坦得很',opts:['没','出','屈','申'],ans:'没',exp:'「常着世乐故名为没」——贪着世间快乐，连出离的念头都生不起来。'},
+{a:'小李体检报告亮了红灯，惊出一身冷汗，戒烟戒酒还报了禅修班',opts:['没','出','屈','申'],ans:'出',exp:'「或知无常，怖畏，求道，故名出」——被无常敲醒，生怖畏心而找出路。'},
+{a:'小王想升职加薪，白天拼业绩晚上刷购物车，欲望清单越拉越长',opts:['没','出','屈','申'],ans:'屈',exp:'「屈者，不离欲界」——还被欲界（有食色之欲的生命层次）的欲望压弯着腰。'},
+{a:'阿芳断舍离三年，不再靠购物与点赞证明自己，同事说她像换了个人',opts:['没','出','屈','申'],ans:'申',exp:'「申者，离欲界」——离开了欲望的束缚，腰身舒展开了。'},
+{a:'老刘听了几堂灵修课，花八千块请回一块「能量石」，供在床头说能改命',opts:['没','出','屈','申'],ans:'没',exp:'「受九十六种道法，不能得正道故，还没在世间」——看似在求道，走的不是正路，反而沉得更深。这一条最值得警惕。'}
+]);
+
+/* 第④章 sorter：世谛 / 第一义 / 不正之问 */
+initSorter('sort70b',[
+{a:'佛对天子说：「空相是深般若波罗蜜相……虚空相」',opts:['世谛方便说','第一义','此问不正'],ans:'世谛方便说',exp:'论释：「佛怜愍众生，以世谛故说空等诸相，非以第一义谛」——连「空相」也是随顺言说的方便，何况其余。'},
+{a:'经文说：「有佛、无佛，相性常住」',opts:['世谛方便说','第一义','此问不正'],ans:'第一义',exp:'法的实相不因佛出世与否而改变——这是第一义层面的事实陈述。'},
+{a:'有人提问：「虚空到底长什么样、是什么颜色？」',opts:['世谛方便说','第一义','此问不正'],ans:'此问不正',exp:'天子自己回答的：「是虚空无相可说，虚空无为无起故」——提问的框架先错了，这不是该答的问题。'},
+{a:'佛说布施得福、罪福不失，苦乐宛然有因果',opts:['世谛方便说','第一义','此问不正'],ans:'世谛方便说',exp:'「虽空而不着空故，为说罪福」——空不妨碍讲因果，这正是世谛的用处。'},
+{a:'「凡夫所知，诸相各异；佛知皆是空相，空相即是无相」',opts:['世谛方便说','第一义','此问不正'],ans:'第一义',exp:'这是佛所见的层面——同一批法，凡夫见万般差异，佛见皆是空相；论补一句「是诸法相，今转名般若波罗蜜」。'}
+]);
+
+/* 第⑤章 条件模拟器：般若何以生诸佛 */
+(function(){
+  var ids=['c70-a','c70-b','c70-c','c70-d'];
+  var box=document.getElementById('condResult');
+  function upd(){
+    var st=ids.map(function(i){return document.getElementById(i).checked;});
+    if(st.every(function(x){return x;})){
+      box.classList.remove('fail');
+      box.innerHTML='<b>因缘具足——「般若波罗蜜能生诸佛，能示世间相」成立。</b><br>正因为没有一个坚固的「能知者／能见者」立在中间，「示世间相」才不是有个东西去看世界，而是「不见色」「不见受想行识」乃至「不见一切种智」——把「见者」也放下，实相反而自现。佛成佛后的示世间空、知世间空、觉世间空、思惟世间空、分别世间空，全是这条路的延伸。';
+      return;
+    }
+    box.classList.add('fail');
+    var miss=[
+      '<b>缺「一切法空，虚诳不坚固」：</b>只要还剩一法被当作坚固不虚，就会重新立起一个实在的「能知者」——须菩提的难题原样回来：既然无知者无见者，般若怎么生佛、怎么示相？',
+      '<b>缺「无依止、无所系」：</b>心有所依止、有所系，般若就被拉低成「众多可攀缘法门之一」——佛母降格成了儿孙辈。',
+      '<b>缺「不缘色生识，乃至不缘一切种智生识」：</b>就还在攀缘链里打转——「若不缘色生识，是名不见色相故示」，「不见」恰恰是「示」的方式。',
+      '<b>缺「内心觉、知、思惟、分别」：</b>佛特意声明「我非但读诵、从他闻故说」——般若是现证的，不是二手知识；缺了现证这一环，对佛母的供养就只剩仪式。'
+    ];
+    var k=st.findIndex(function(x){return !x;});
+    if(k<0){k=0;}
+    box.innerHTML=miss[k]+'<br><span style="font-size:.85rem;opacity:.75">已就位 '+st.filter(function(x){return x;}).length+' / 4 —— 继续按论中次第拨开其余开关。</span>';
+  }
+  ids.forEach(function(i){document.getElementById(i).addEventListener('change',upd);});
+  upd();
+})();
+
+renderPath();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "para:1",
+  "verdict": "rejected",
+  "change": "《摩诃般若波罗蜜经释论》序为序卷标题（版式行），页面壹节「僧睿序」整节呈现序文主旨，属编辑自由",
+  "evidence": "1.html sec-0 壹 僧睿序"
+ },
+ {
+  "id": "para:3",
+  "verdict": "rejected",
+  "change": "「长安僧人僧睿 撰述」为撰者署名白话行（古典行「长安释僧睿①述」已被检查器 FRONT 规则豁免），署名属版式自由",
+  "evidence": "split/1.md 署名行与白话对照成对"
+ },
+ {
+  "id": "para:20",
+  "verdict": "rejected",
+  "change": "此为「## 大智度初序品中缘起义释论第一(卷第一)」标题的白话对照引语行；古典标题行本身是 markdown 标题（检查器按结构性跳过），页面以「叁 全书第一大问·二十二重因缘」节呈现该品内容，品题白话属编辑导读自由",
+  "evidence": "split/1.md L43-L45；1.html sec-2"
+ },
+ {
+  "id": "para:152",
+  "verdict": "rejected",
+  "change": "品题变体：页面已有 caption「摩诃般若波罗蜜初品如是我闻一时释论第二」覆盖（仅差引号），此行为其白话对照",
+  "evidence": "1.html caption 列表"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "build_1.py 卷尾 emit_range 上界 len(blocks)-2→len(blocks)-1，补渲染漏块 166「大智度论卷第一」caption",
+  "evidence": "static_1 复检 caption:1/2 消失，captions 增至 5"
+ },
+ {
+  "id": "caption:2",
+  "verdict": "applied",
+  "change": "同 caption:1（源文卷终题行两处，同一 caption 命中）",
+  "evidence": "static_1 复检 caption:2 消失"
+ }
+]

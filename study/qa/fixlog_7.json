@@ -1,0 +1,44 @@
+[
+ {
+  "id": "para:121",
+  "verdict": "applied",
+  "change": "build_7.py 柒节头补渲染放光分界品题 caption「◎大智度初品中放光释论第十四」（原 emit 区间 i_j6..i_sec7-1 与 i_m1.. 之间漏块 i_sec7）；另为 build_7.py 增加无参默认路径（apply_fix 门以无参调用）",
+  "evidence": "复检 static_7 para:121 消失；构建链/回合数不变"
+ },
+ {
+  "id": "para:122",
+  "verdict": "rejected",
+  "change": "品题白话对照行（> 引语），页面以古典品题 caption 呈现（本次补渲染），白话题行属编辑导读自由",
+  "evidence": "split/7.md 品题与白话成对"
+ },
+ {
+  "id": "para:2",
+  "verdict": "rejected",
+  "change": "编辑白话章节描述行，页面 caption「大智度初品中佛土愿释论第十三(卷第七)龙树菩萨造」覆盖",
+  "evidence": "7.html caption"
+ },
+ {
+  "id": "para:4",
+  "verdict": "rejected",
+  "change": "译者行白话对照；古典译者行页面 caption 逐字渲染，署名属版式自由",
+  "evidence": "7.html caption 列表第2项"
+ },
+ {
+  "id": "para:258",
+  "verdict": "rejected",
+  "change": "「《大智度论》第七卷。」为卷尾题行白话对照，页面「—— 卷第七 终 ——」覆盖其职能",
+  "evidence": "7.html 卷尾 caption"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "rejected",
+  "change": "页面已有样式变体「—— 卷第七 终 ——」caption 覆盖卷终题行；fixplan verdict 改 REJECTED",
+  "evidence": "7.html 卷尾 caption"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "build_7.py 卷尾 caption「—— 卷第七 终 ——」补「大智度论」前缀 →「—— 大智度论卷第七 终 ——」（对齐卷11-100 先例，使卷终题行命中）",
+  "evidence": "apply_fix GATE PASS；static 复检 caption 残留清零"
+ }
+]

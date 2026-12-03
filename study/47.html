@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大智度论 · 卷四十七 · 对话流剧场</title>
+<style>
+/* ============ 大智度论·卷一：纸面排印风 ============
+   底色近纸，正文以字排为主；声部以左侧章型小签区分，
+   大色块仅保留给「问」（极浅水痕），其余尽量素纸。 */
+:root{
+  --paper:#f8f4ea; --paper2:#f1ebdc; --card:#fdfaf2;
+  --ink:#26221c; --ink2:#7d7362; --line:#ded4bf; --line2:#ece4d2;
+  --cinnabar:#a63a28;            /* 朱：路标与答签 */
+  --indigo:#3d5062;              /* 靛：问 */
+  --plum:#5a4c68;                /* 紫：偈与回合 */
+  --moss:#57683f;                /* 苔：缘（故事） */
+  --bronze:#7d6428;              /* 铜：经文 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  background:var(--paper);color:var(--ink);line-height:1.95;font-size:16.5px}
+::selection{background:#ead9ac}
+a{color:var(--cinnabar)}
+#pbar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--cinnabar);z-index:99}
+
+/* ---- 扉页 ---- */
+header.mast{max-width:1080px;margin:0 auto;padding:56px 20px 26px;text-align:center}
+.mast .m-kick{font-size:.82rem;letter-spacing:.45em;color:var(--ink2);margin-bottom:18px}
+.mast h1{font-size:1.95rem;font-weight:600;letter-spacing:.22em;display:inline-block;position:relative}
+.mast h1 .vol{font-size:1rem;letter-spacing:.2em;color:var(--cinnabar);margin-left:16px;vertical-align:4px}
+.mast .seal{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  background:var(--cinnabar);color:#f8f4ea;border-radius:6px;font-size:.82rem;line-height:1.25;
+  letter-spacing:.1em;vertical-align:middle;margin-left:22px;transform:rotate(3deg);
+  box-shadow:1px 2px 0 rgba(90,40,20,.25)}
+.mast .m-sub{margin-top:14px;font-size:.92rem;color:var(--ink2);letter-spacing:.06em}
+.mast .m-rule{max-width:520px;margin:26px auto 0;border-top:1px solid var(--ink);position:relative}
+.mast .m-rule::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--line)}
+
+/* ---- 工具栏 ---- */
+.hbar{position:sticky;top:0;z-index:60;background:rgba(248,244,234,.94);backdrop-filter:blur(5px);
+  border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px;
+  padding:7px 16px;font-size:.82rem;color:var(--ink2)}
+.hbar .sp{flex:1}
+.hbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 15px;
+  font-size:.82rem;color:var(--ink2);cursor:pointer;font-family:inherit;letter-spacing:.05em}
+.hbtn.on{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+#ol-btn{display:none}
+
+/* ---- 百卷地图：细签条 ---- */
+.mapwrap{max-width:1080px;margin:22px auto 0;padding:0 20px}
+.map-head{font-size:.85rem;color:var(--ink2);letter-spacing:.08em;margin-bottom:8px}
+.map-head b{color:var(--cinnabar)}
+.ticks{display:flex;flex-wrap:wrap;gap:2px;align-items:flex-end}
+.tk{width:8px;height:20px;border-radius:2px;display:block;cursor:default}
+.tk.z0{background:#a63a28}.tk.z1{background:#3d5062}.tk.z2{background:#57683f}.tk.z3{background:#7d6428
+  ;opacity:.85}
+.tk.z1,.tk.z2{opacity:.55}
+.tk.here{background:var(--cinnabar);height:30px;width:12px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.tk.on{background:var(--cinnabar);height:30px;width:12px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--ink2);margin-top:8px}
+.map-legend .lg{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.lg.z0{background:#a63a28}.lg.z1{background:#3d5062}.lg.z2{background:#57683f}.lg.z3{background:#7d6428}
+
+/* ---- 布局 ---- */
+.layout{max-width:1080px;margin:0 auto;padding:0 20px 60px;display:flex;gap:34px;align-items:flex-start}
+main{flex:1;min-width:0;max-width:660px}
+
+/* ---- 入门层 ---- */
+details.intro{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);
+  margin:26px 0 6px;background:transparent}
+details.intro summary{cursor:pointer;padding:13px 2px;font-size:.95rem;letter-spacing:.12em;color:var(--ink)}
+details.intro summary span{float:right;font-size:.74rem;color:var(--ink2);letter-spacing:.05em}
+.intro-bd{padding:2px 2px 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.icard{font-size:.94rem;line-height:1.95;color:#4b4437}
+.icard h3{font-size:.98rem;color:var(--cinnabar);margin-bottom:5px;letter-spacing:.1em}
+.icard p{margin:0}
+.fu-demo{color:var(--cinnabar);font-weight:700}
+.vlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;margin-bottom:4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
+.sw-q{background:var(--indigo)}.sw-a{background:var(--cinnabar)}.sw-lun{background:#9a8f7c}
+.sw-verse{background:var(--plum)}.sw-story{background:var(--moss)}.sw-cue{background:#b3a6c4}
+.term-demo{color:var(--cinnabar);border:1px solid var(--cinnabar);border-radius:50%;padding:0 3px;font-size:.7rem}
+
+/* ---- 章节 ---- */
+section.chapter{margin-top:58px}
+.ch-head{display:flex;align-items:baseline;gap:14px;padding-bottom:9px;margin-bottom:16px;
+  border-bottom:1px solid var(--ink);position:relative}
+.ch-head::after{content:"";position:absolute;left:0;right:0;bottom:2px;border-bottom:1px solid var(--line)}
+.ch-head .num{font-size:.92rem;color:var(--cinnabar);letter-spacing:.1em}
+.ch-head h2{font-size:1.16rem;font-weight:600;letter-spacing:.08em}
+.ch-head .meta{margin-left:auto;font-size:.8rem;color:var(--ink2);white-space:nowrap;letter-spacing:.05em}
+.lead{color:var(--ink2);font-size:.95rem;margin-bottom:20px}
+.caption{text-align:center;color:var(--ink2);font-size:.92rem;margin:12px 0;letter-spacing:.12em}
+.chain-note{text-align:center;color:var(--ink2);font-size:.85rem;letter-spacing:.25em;margin:20px 0 14px}
+.lemma-card{border:1px solid var(--bronze);outline:1px solid var(--bronze);outline-offset:3px;
+  background:var(--card);padding:20px 24px;margin:22px 8px;text-align:center;position:relative}
+.lemma-card .lk{display:inline-block;color:var(--bronze);font-size:.74rem;letter-spacing:.4em;
+  border:1px solid var(--bronze);padding:1px 8px 1px 12px;margin-bottom:10px}
+.lemma-card .orig{font-size:1.2rem;font-weight:700;letter-spacing:.2em}
+.lemma-card .trans{font-size:.92rem;color:var(--ink2);margin-top:6px}
+/* 经→论交替（逐段注释型卷） */
+.divider{display:flex;align-items:center;gap:12px;margin:26px 0 12px;font-size:.76rem;letter-spacing:.28em}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.divider span{padding:1px 10px 1px 14px;border-radius:999px;border:1px solid}
+.divider.d-jing span{color:var(--bronze);border-color:var(--bronze)}
+.divider.d-lun span{color:var(--cinnabar);border-color:var(--cinnabar)}
+.v-jing .who{background:var(--bronze);color:#fdfaf2}
+.v-jing{background:#f6f1df;border-left:2px solid var(--bronze);padding-left:13px}
+.qcard.nan{border-top-style:dashed}
+.qcard.nan .qk{letter-spacing:.12em}
+.bigq{border:1px solid var(--indigo);border-top:3px solid var(--indigo);background:var(--card);
+  padding:22px 24px 18px;margin:4px 0 20px;position:relative}
+.bigq .bq-tag{position:absolute;top:-13px;left:16px;background:var(--indigo);color:#f8f4ea;
+  border-radius:3px;padding:1px 13px;font-size:.8rem;letter-spacing:.3em}
+.bigq p{font-size:1.02rem;font-weight:600;color:var(--indigo)}
+.bigq .trans{font-size:.92rem;font-weight:400;color:var(--ink2);margin-top:8px}
+/* ---- 小问卡：与大问卡同族的细粒度问题卡 ---- */
+.qcard{border:1px solid var(--indigo);border-top:2.5px solid var(--indigo);background:var(--card);
+  padding:13px 18px 12px;margin:10px 0 12px;position:relative}
+.qcard .qk{position:absolute;top:-11px;left:14px;background:var(--indigo);color:#f8f4ea;
+  border-radius:3px;padding:0 11px;font-size:.78rem;letter-spacing:.25em}
+.qcard .orig{color:var(--indigo)}
+.qcard.has-trans .orig{cursor:pointer}
+.qcard.has-trans .orig::after{content:"译";display:inline-block;margin-left:9px;font-size:.66rem;
+  color:#b6ab96;border:1px solid var(--line);border-radius:50%;width:16px;height:16px;
+  line-height:15px;text-align:center;vertical-align:3px}
+.qcard .trans{display:none;margin-top:7px;padding:8px 14px;background:var(--paper2);
+  border-left:2px solid #c4b48c;font-size:.93rem;color:#554c40;line-height:1.85;white-space:pre-line}
+body.show-trans .qcard .trans,.qcard.open .trans{display:block}
+
+.subsec{margin-top:38px}
+.sub-head{display:inline-block;font-size:1.05rem;letter-spacing:.15em;color:var(--ink);
+  border-bottom:2px solid var(--cinnabar);padding-bottom:2px;margin-bottom:10px}
+.subsec .lead{margin-top:6px}
+
+/* ---- 领读注 ---- */
+.leadnote{font-size:.93rem;line-height:1.75;color:#6a6152;margin:0 0 4px;padding-left:10px;
+  border-left:2px solid var(--cinnabar)}
+.leadnote::before{content:"领读 · ";color:var(--cinnabar);letter-spacing:.08em}
+
+/* ---- 段落（声部）：章型边签 + 素纸 ---- */
+.seg{position:relative;display:flex;gap:11px;padding:11px 4px 11px 0;margin:6px 0;border-radius:2px}
+.seg .who{flex-shrink:0;width:22px;height:22px;margin-top:7px;border-radius:3px;font-size:.74rem;
+  display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.seg .bd{flex:1;min-width:0}
+.seg .orig{white-space:pre-wrap}
+.seg.has-trans .orig{cursor:pointer}
+.seg.has-trans .orig::after{content:"译";display:inline-block;margin-left:9px;font-size:.66rem;
+  color:#b6ab96;border:1px solid var(--line);border-radius:50%;width:16px;height:16px;
+  line-height:15px;text-align:center;vertical-align:3px}
+.seg .trans{display:none;margin-top:7px;padding:8px 14px;background:var(--paper2);
+  border-left:2px solid #c4b48c;font-size:.93rem;color:#554c40;line-height:1.85;white-space:pre-line}
+body.show-trans .seg .trans{display:block}
+.seg.open .trans{display:block}
+
+.v-a .who{background:var(--cinnabar);color:#f8f4ea}
+.v-a{border-left:2px solid #d9a79b;padding-left:13px}
+.v-lun .who{background:#9a8f7c;color:#fdfaf2}
+.v-lun{padding-left:32px}
+.v-q{background:#eef1f4;border-left:2px solid var(--indigo);padding-left:13px}
+.v-q .who{background:var(--indigo);color:#f8f4ea}
+.v-q.nan .who{width:auto;padding:0 4px;font-size:.66rem;letter-spacing:.02em}
+.v-q .orig{color:#2e3c49}
+.v-q.nan{border-left-style:dashed}
+.v-story{background:#f2f0e2;border-left:2px solid var(--moss);padding-left:13px}
+.v-story .who{background:var(--moss);color:#f8f4ea}
+.v-cue{padding:2px 0 2px 34px;display:block}
+.v-cue .who{display:none}
+.v-cue .orig{color:#8b7ca0;font-size:.95rem;letter-spacing:.12em;text-align:center}
+.v-verse{display:block;padding:18px 8px;text-align:center}
+.v-verse .who{display:none}
+.v-verse .orig{color:var(--plum);font-size:1em;line-height:2.05;letter-spacing:.12em;font-weight:600;white-space:normal}
+.v-verse .trans{text-align:center}
+
+.mk{font-weight:700}
+.v-q .mk-q{color:#26333f}
+.v-a .mk-a,.v-lun .mk-a{color:var(--cinnabar)}
+.fu{color:var(--cinnabar);font-weight:700}
+.signpost{display:inline-block;background:#efe8d3;border:1px solid var(--line);color:var(--bronze);
+  border-radius:3px;padding:0 7px;margin:0 2px;font-size:.92em;letter-spacing:.06em}
+
+/* 因缘轨 */
+.rail{position:absolute;left:-13px;top:13px;z-index:2}
+.rail i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;font-style:normal;
+  border-radius:50%;border:1.5px solid var(--cinnabar);color:var(--cinnabar);font-size:.78rem;font-weight:700;
+  background:var(--paper)}
+.rail.on i{background:var(--cinnabar);color:#f8f4ea}
+.rail.on::after{content:"";position:absolute;left:11px;bottom:-8px;width:2px;height:8px;background:var(--cinnabar)}
+
+/* ---- 回合 ---- */
+.round{margin:18px 0 18px 6px;border-left:2px solid #cfc3d6;padding-left:18px}
+.rtag{font-size:.92rem;line-height:1.75;margin-bottom:4px}
+.rtag .rg{color:#f8f4ea;background:var(--plum);border-radius:3px;padding:1px 9px;margin-right:8px;letter-spacing:.1em;font-size:.85rem}
+.rtag .rl{color:var(--plum);letter-spacing:.04em}
+.rtag .rn{display:block;font-style:normal;color:#6a6152;font-size:.93rem}
+.rtag .rn::before{content:"— ";color:var(--plum)}
+
+/* ---- 读毕 ---- */
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:18px 0}
+.fn-card{border:1px solid var(--line);background:var(--card);padding:16px 18px;cursor:pointer;position:relative}
+.fn-card:hover{border-color:var(--cinnabar)}
+.fn-card .cn{font-size:1rem;font-weight:700;color:var(--cinnabar);letter-spacing:.04em}
+.fn-card .sub{font-size:.8rem;color:var(--ink2);margin-top:3px}
+.fn-card .tap{position:absolute;right:12px;bottom:9px;font-size:.68rem;color:#b6ab96}
+.fn-card .back{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;
+  font-size:.93rem;color:#4b4437;line-height:1.9}
+.fn-card.open .back{display:block}
+.quiz{border:1px solid var(--line);background:var(--card);padding:20px 22px;margin:20px 0}
+.quiz h3{font-size:.98rem;color:var(--ink);letter-spacing:.12em;margin-bottom:10px}
+.qz{padding:11px 14px;border-bottom:1px dashed var(--line);cursor:pointer;font-size:.94rem}
+.qz:last-child{border-bottom:none}
+.qz b{color:var(--cinnabar);margin-right:10px;letter-spacing:.1em}
+.qz .ans{margin-top:8px;font-size:.93rem;color:var(--moss);border-top:1px dashed var(--line);padding-top:8px;line-height:1.9}
+.nextv{border:1px solid var(--line);border-left:3px solid var(--indigo);padding:15px 20px;font-size:.93rem;background:var(--card)}
+
+/* ---- 侧栏 ---- */
+.outline{position:sticky;top:46px;width:252px;flex-shrink:0;font-size:.87rem;
+  max-height:calc(100vh - 64px);overflow:auto;padding:4px 0}
+.ol-head{font-weight:700;letter-spacing:.3em;padding:0 8px 8px;margin-bottom:6px;
+  border-bottom:1px solid var(--ink)}
+.outline a{display:block;color:var(--ink2);text-decoration:none;padding:3.5px 8px;line-height:1.55}
+.outline a:hover{color:var(--cinnabar)}
+.outline a.ol-sub{padding-left:22px;font-size:.85rem}
+.outline a.ol-ch{padding-left:22px;font-size:.85rem;color:#9a8f7c}
+.outline a.act{color:var(--cinnabar)}
+.outline a.act::before{content:"▪ ";color:var(--cinnabar)}
+
+/* 术语弹卡 */
+#tpop{display:none;position:absolute;z-index:80;max-width:270px;background:var(--card);
+  border:1px solid var(--ink);border-top:2px solid var(--cinnabar);color:#3c352a;
+  padding:10px 14px;font-size:.9rem;line-height:1.75;box-shadow:3px 4px 0 rgba(60,50,30,.12)}
+#tpop b{color:var(--cinnabar);display:block;margin-bottom:3px;letter-spacing:.05em}
+.term{color:var(--cinnabar);cursor:pointer;font-weight:700;margin-left:1px}
+.credits{text-align:center;color:#b6ab96;font-size:.8rem;padding:34px 10px;letter-spacing:.05em}
+
+/* ---- 响应式 ---- */
+@media (max-width:880px){
+  .layout{display:block}
+  #ol-btn{display:inline-block}
+  .outline{display:none;position:fixed;left:12px;right:12px;top:54px;bottom:12px;z-index:70;
+    max-height:none;width:auto;background:var(--paper);border:1px solid var(--line);padding:12px}
+  .outline.show{display:block}
+  .intro-bd{grid-template-columns:1fr}
+  .ch-head .meta{display:none}
+  .rail{left:-4px}
+  body{font-size:16px}
+  .mast h1{font-size:1.8rem;letter-spacing:.18em}
+}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<header class="mast">
+  <div class="m-kick">龙树菩萨造 · 后秦鸠摩罗什奉诏译</div>
+  <h1>大智度论<span class="vol">卷第四十七</span><span class="seal">对话<br>剧场</span></h1>
+  <div class="m-sub">百八三昧总列 — 三昧义释 — 有人言异解 — 金刚名义之辩 — 用无所得</div>
+  <div class="m-rule"></div>
+</header>
+<div class="hbar">
+  <button class="hbtn" id="btn-trans">白话对照</button>
+  <button class="hbtn" id="ol-btn">本卷骨架</button>
+  <span class="sp"></span>
+  <span style="letter-spacing:.03em">术语角标可点击 · 段末「译」可展开</span>
+</div>
+<div class="layout">
+<main>
+
+<div class="mapwrap">
+  <div class="map-head">《大智度论》百卷 · 你在这里 → <b>卷四十七</b>（摩诃衍品之余）</div>
+  <div class="ticks"><i class="tk z0" title="卷1 · 序·缘起义"></i><i class="tk z1" title="卷2 · 如是我闻总说"></i><i class="tk z1" title="卷3 · 住王舍城"></i><i class="tk z1" title="卷4 · 菩萨义"></i><i class="tk z1" title="卷5 · 摩诃萨埵"></i><i class="tk z1" title="卷6 · 十喻"></i><i class="tk z1" title="卷7 · 佛土愿"></i><i class="tk z1" title="卷8 · 放光"></i><i class="tk z1" title="卷9 · 放光(余)"></i><i class="tk z1" title="卷10 · 十方菩萨来"></i><i class="tk z1" title="卷11 · 舍利弗因缘"></i><i class="tk z1" title="卷12 · 檀·法施(余)"></i><i class="tk z1" title="卷13 · 尸罗波罗蜜"></i><i class="tk z1" title="卷14 · 尸罗(余)"></i><i class="tk z1" title="卷15 · 羼提·忍辱"></i><i class="tk z1" title="卷16 · 毗梨耶·精进"></i><i class="tk z1" title="卷17 · 禅波罗蜜"></i><i class="tk z1" title="卷18 · 般若波罗蜜"></i><i class="tk z1" title="卷19 · 三十七品"></i><i class="tk z1" title="卷20 · 三十七品(余)"></i><i class="tk z1" title="卷21 · 八背舍"></i><i class="tk z1" title="卷22 · 八念(余)"></i><i class="tk z1" title="卷23 · 十想"></i><i class="tk z1" title="卷24 · 十力"></i><i class="tk z1" title="卷25 · 四无所畏"></i><i class="tk z1" title="卷26 · 十八不共法"></i><i class="tk z1" title="卷27 · 大慈大悲"></i><i class="tk z1" title="卷28 · 六神通"></i><i class="tk z1" title="卷29 · 布施随喜"></i><i class="tk z1" title="卷30 · 善根供养"></i><i class="tk z1" title="卷31 · 十八空"></i><i class="tk z1" title="卷32 · 四缘"></i><i class="tk z1" title="卷33 · 到彼岸"></i><i class="tk z1" title="卷34 · 见一切佛世界"></i><i class="tk z2" title="卷35 · 报应品"></i><i class="tk z2" title="卷36 · 习相应品"></i><i class="tk z2" title="卷37 · 习相应品(余)"></i><i class="tk z2" title="卷38 · 往生品(上)"></i><i class="tk z2" title="卷39 · 往生品(中)"></i><i class="tk z2" title="卷40 · 往生品(下)"></i><i class="tk z2" title="卷41 · 三假品"></i><i class="tk z2" title="卷42 · 集散品(上)"></i><i class="tk z2" title="卷43 · 集散品(下)"></i><i class="tk z2" title="卷44 · 幻人无作品"></i><i class="tk z2" title="卷45 · 摩诃萨品"></i><i class="tk z2" title="卷46 · 乘乘品"></i><i class="tk z2 on" title="卷47 · 摩诃衍品(余)"></i><i class="tk z2" title="卷48 · 四念处品"></i><i class="tk z2" title="卷49 · 发趣品"></i><i class="tk z2" title="卷50 · 发趣品(余)"></i><i class="tk z2" title="卷51 · 胜出品"></i><i class="tk z2" title="卷52 · 会宗品"></i><i class="tk z2" title="卷53 · 无生品"></i><i class="tk z2" title="卷54 · 天主品"></i><i class="tk z2" title="卷55 · 幻人听法品"></i><i class="tk z2" title="卷56 · 顾视品"></i><i class="tk z2" title="卷57 · 宝塔校量品"></i><i class="tk z2" title="卷58 · 劝受持品"></i><i class="tk z2" title="卷59 · 校量舍利品"></i><i class="tk z2" title="卷60 · 挍量法施品"></i><i class="tk z2" title="卷61 · 随喜回向品"></i><i class="tk z2" title="卷62 · 照明品"></i><i class="tk z2" title="卷63 · 信谤品(余)"></i><i class="tk z2" title="卷64 · 叹净品(余)"></i><i class="tk z2" title="卷65 · 无作实相品(余)"></i><i class="tk z2" title="卷66 · 叹信行品"></i><i class="tk z2" title="卷67 · 叹信行品(余)"></i><i class="tk z2" title="卷68 · 魔事品"></i><i class="tk z2" title="卷69 · 两不和合品(余)"></i><i class="tk z2" title="卷70 · 佛母品(余)"></i><i class="tk z3" title="卷71 · 大事起品"></i><i class="tk z3" title="卷72 · 大如品"></i><i class="tk z3" title="卷73 · 阿毗跋致品"></i><i class="tk z3" title="卷74 · 转不转品(余)"></i><i class="tk z3" title="卷75 · 灯喻品(余)"></i><i class="tk z3" title="卷76 · 学空不证品"></i><i class="tk z3" title="卷77 · 梦中不证品(余)"></i><i class="tk z3" title="卷78 · 愿乐品"></i><i class="tk z3" title="卷79 · 称扬品(余)"></i><i class="tk z3" title="卷80 · 无尽方便品"></i><i class="tk z3" title="卷81 · 六度品(余)"></i><i class="tk z3" title="卷82 · 大方便品"></i><i class="tk z3" title="卷83 · 大方便品(余)"></i><i class="tk z3" title="卷84 · 三慧品(余)"></i><i class="tk z3" title="卷85 · 道树品"></i><i class="tk z3" title="卷86 · 遍学品"></i><i class="tk z3" title="卷87 · 次第学品(余)"></i><i class="tk z3" title="卷88 · 六喻品"></i><i class="tk z3" title="卷89 · 四摄品(余)"></i><i class="tk z3" title="卷90 · 实际品"></i><i class="tk z3" title="卷91 · 照明品(余)"></i><i class="tk z3" title="卷92 · 净佛土品"></i><i class="tk z3" title="卷93 · 净佛土品(余)"></i><i class="tk z3" title="卷94 · 毕定品(余)"></i><i class="tk z3" title="卷95 · 七喻品"></i><i class="tk z3" title="卷96 · 涅槃如化品"></i><i class="tk z3" title="卷97 · 萨陀波仑品"></i><i class="tk z3" title="卷98 · 萨陀波仑品(余)"></i><i class="tk z3" title="卷99 · 昙无竭品"></i><i class="tk z3" title="卷100 · 昙无竭品(终)"></i></div>
+  <div class="map-legend"><span><i class="lg z0"></i>卷一 · 纲领</span><span><i class="lg z1"></i>卷2–34 · 初品：大乘义理大厦</span><span><i class="lg z2"></i>卷35–70 · 般若正说：逐品释（你在卷四十七）</span><span><i class="lg z3"></i>卷71–100 · 深行与付嘱</span><span class="you"><i class="lg z0 here"></i>当前</span></div>
+</div>
+<details class="intro" id="intro" open>
+<summary>入门层 · 先读我<span>零基础可读 · 有基础可跳过</span></summary>
+<div class="intro-bd">
+  <div class="icard">
+    <h3>本卷在全书哪里？</h3>
+    <p>般若正说地带、摩诃衍品之余：上卷以六度与十八空说摩诃衍，本卷以<b>百八三昧</b>说禅波罗蜜——一百零八个三昧的名号与释义，是大乘禅定的完整清单。经文先列名自释，论主再逐一重释。</p>
+  </div>
+  <div class="icard">
+    <h3>本卷特色：清单与「有人言」</h3>
+    <p>清点名单不必逐一精读，看进度轨挑有故事的条目即可：<b>不动三昧四家异解</b>存而不判、<b>金刚三昧名义之辩</b>、<b>不堕常边之问</b>最见论议本色；末句「<b>用无所得</b>」把禅定归还般若。</p>
+  </div>
+  <div class="icard">
+    <h3>六种声部</h3>
+    <p class="vlegend">
+      <span><i class="sw sw-q"></i>问 · 发问／问难</span><span><i class="sw sw-a"></i>答 · 论主作答</span>
+      <span><i class="sw sw-lun"></i>论 · 论主述释</span><span><i class="sw sw-verse"></i>偈 · 诗体颂文</span>
+      <span><i class="sw sw-story"></i>缘 · 故事叙事</span><span><i class="sw sw-cue"></i>对 · 对话引文</span>
+    </p>
+    <p>正文右侧的<sup class="term-demo">①</sup>术语角标可点击查看释义；点段落末的「译」字或顶部开关可展开<b>白话对照</b>。本卷一组【经】/【论】；两处真疑难标「问·难」。</p>
+  </div>
+  <div class="icard">
+    <h3>本卷建议路线（60–90 分钟）</h3>
+    <p>① 壹章名单总览（10 分钟）→ ② 贰章前十三昧精读（20 分钟）→ ③ 叁章挑不动、金刚、净明三目（15 分钟）→ ④ 肆章挑断缘、一行、无尽相（15 分钟）→ ⑤ 伍章结归（10 分钟）。</p>
+  </div>
+</div>
+</details><section class="chapter" id="sec-1">
+    <div class="ch-head"><span class="num">壹</span><h2>经 · 百八三昧</h2>
+    <span class="meta">三目 · 约3千字</span></div>
+    <p class="lead">【经】佛列百八三昧之名，并一一自释「云何名某三昧」，末句「是名菩萨摩诃萨摩诃衍」。当时人利根，闻名即得信解；论者于是重释其义。</p><div class="caption">大智度论释摩诃衍品第十八之余(卷四十七)龙树菩萨造后秦龟兹国三藏鸠摩罗什译</div><div class="divider d-jing"><span>经文</span></div><div class="seg v-jing has-trans" id="ch-1"><span class="rail" title="单元 1/26 · 经·三昧名单总列"><i>1</i></span><span class="who">经</span><div class="bd"><div class="leadnote">经列百八三昧之名——从首楞严到离着虚空不染，一百零八个名号，是大乘禅门的总目录。</div><p class="orig">“复次，须菩提！菩萨摩诃萨摩诃衍，所谓名：首楞严三昧<sup class="term" data-t="首楞严三昧" data-g="百八三昧之首。秦言「健相」，谓分别了知诸三昧行相多少深浅，如大将知诸兵力多少；得此三昧则烦恼魔与魔人不能坏。">①</sup>，宝印三昧<sup class="term" data-t="宝印三昧" data-g="能印诸三昧。法宝为实宝，今世后世乃至涅槃能为利益；法印即宝印，亦即三解脱门。或谓三法印（无我、无常、寂灭涅槃）。">②</sup>，师子游戏三昧<sup class="term" data-t="师子游戏三昧" data-g="于一切三昧中出入迟速皆自在，如师子戏时无所畏难；于外道强者破之、信者度之。">③</sup>，妙月三昧<sup class="term" data-t="妙月三昧" data-g="如月满清净无翳障，能除夜闇；菩萨入此三昧能除诸法邪见、无明闇蔽。">④</sup>，月幢相三昧<sup class="term" data-t="月幢相三昧" data-g="如大军将幢以宝作月像，见者皆随从；入此三昧诸法通达无碍皆悉随从。">⑤</sup>，出诸法三昧<sup class="term" data-t="出诸法三昧" data-g="令诸三昧增长，譬如时雨林木茂盛。">⑥</sup>，观顶三昧<sup class="term" data-t="观顶三昧" data-g="能遍见诸三昧，如住山顶悉见众物。">⑦</sup>，毕法性三昧<sup class="term" data-t="毕法性三昧" data-g="法性无量无二难可执持，入此三昧必能得定相，譬如虚空得神足力则能处之。">⑧</sup>，毕幢相三昧，金刚三昧<sup class="term" data-t="金刚三昧" data-g="如金刚无物不陷，于诸法无不通达，令诸三昧各得其用；能破一切诸法入无余涅槃，更不受有。">⑨</sup>，入法印三昧<sup class="term" data-t="入法印三昧" data-g="如人入安隐国有印得入，菩萨得此三昧能入诸法实相中，所谓诸法毕竟空。">⑩</sup>，三昧王安立三昧<sup class="term" data-t="三昧王安立三昧" data-g="譬如大王安住正殿召群臣皆从命；菩萨入三昧王放大光明请召十方，又遣化佛遍至十方。安立即安处正殿身心坦然无所畏惧。">⑪</sup>，放光三昧<sup class="term" data-t="放光三昧" data-g="常修火一切入故生神通力，随意放种种色光，随众生所乐若热若冷；光明有色光与智慧光二种。">⑫</sup>，力进三昧<sup class="term" data-t="力进三昧" data-g="先于诸法中得信等五力，然后于诸三昧中得自在力；虽住三昧而常能神通变化度诸众生。">⑬</sup>，高出三昧，必入辩才三昧<sup class="term" data-t="必入辩才三昧" data-g="四无碍中辞、辩相应三昧；得此悉知众生语言次第及经书名字等，悉能分别无碍。">⑭</sup>，释名字三昧<sup class="term" data-t="释名字三昧" data-g="诸法虽空，以名字辩诸法义令人得解。">⑮</sup>，观方三昧<sup class="term" data-t="观方三昧" data-g="于十方众生以慈悲怜愍平等心观；方者循道理名为得方，于诸三昧出入自在无碍。">⑯</sup>，陀罗尼印三昧<sup class="term" data-t="陀罗尼印三昧" data-g="得此三昧能分别诸三昧，皆有陀罗尼。">⑰</sup>，无诳三昧<sup class="term" data-t="无诳三昧" data-g="有三昧生爱恚无明邪见等，此三昧于诸三昧都无迷闷之事。">⑱</sup>，摄诸法海三昧<sup class="term" data-t="摄诸法海三昧" data-g="如一切众流皆归于海，三乘法皆入此三昧；四禅四无色中摄诸解脱九次第等皆入其中。">⑲</sup>，遍覆虚空三昧<sup class="term" data-t="遍覆虚空三昧" data-g="虚空无量无边，此三昧力悉能遍覆，或结加趺坐、或放光明、或以音声充满其中。">⑳</sup>，金刚轮三昧<sup class="term" data-t="金刚轮三昧" data-g="如真金刚轮所往无碍，于诸法中所至无碍；轮义为分界，能分别诸三昧分界；破一切诸法无遮无碍，如轮转无所不破。">㉑</sup>，断宝三昧<sup class="term" data-t="断宝三昧" data-g="如有宝能净治诸宝，此三昧能除诸三昧烦恼垢；五欲垢易遣，诸三昧垢难却。">㉒</sup>，能照三昧<sup class="term" data-t="能照三昧" data-g="得此三昧能以十种智慧照了诸法，譬如日出照阎浮提事皆显了。">㉓</sup>，不求三昧<sup class="term" data-t="不求三昧" data-g="观诸法如幻化，三界爱断故都无所求。">㉔</sup>，无住三昧<sup class="term" data-t="无住三昧" data-g="住此三昧中观诸法念念无常无有住时。">㉕</sup>，无心三昧<sup class="term" data-t="无心三昧" data-g="即是灭尽定或无想定，佛自说因缘：入此三昧中诸心心数法不行。">㉖</sup>，净灯三昧<sup class="term" data-t="净灯三昧" data-g="灯名智慧灯，诸烦恼名垢，离是垢则慧清净。">㉗</sup>，无边明三昧<sup class="term" data-t="无边明三昧" data-g="无边名无量无数；明有二种，一者度众生故身放光明，二者分别诸法总相别相故智慧光明；能照十方无边世界及无边诸法。">㉘</sup>，能作明三昧，普照明三昧<sup class="term" data-t="普照明三昧" data-g="如转轮圣王宝珠于军众外四边各照一由旬，菩萨得此三昧普照诸法种种门。">㉙</sup>，坚净诸三昧三昧，无垢明三昧<sup class="term" data-t="无垢明三昧" data-g="三解脱门相应三昧；离一切三昧垢及无明爱等，亦能照一切诸三昧。">㉚</sup>，欢喜三昧<sup class="term" data-t="欢喜三昧" data-g="于诸法生欢喜乐；或谓初禅是，如佛说四修定之一即得现在欢喜乐；亦生无量无边法欢喜乐。">㉛</sup>，电光三昧<sup class="term" data-t="电光三昧" data-g="如电暂现行者得路，得此三昧者无始世界来失道还得。">㉜</sup>，无尽三昧<sup class="term" data-t="无尽三昧" data-g="灭诸法无常等相，即入不生不灭。">㉝</sup>，威德三昧<sup class="term" data-t="威德三昧" data-g="菩萨得此三昧威德庄严。">㉞</sup>，离尽三昧<sup class="term" data-t="离尽三昧" data-g="无量阿僧祇劫善本功德必得，果报不失故。">㉟</sup>，不动三昧<sup class="term" data-t="不动三昧" data-g="有四解：第四禅（离出入息无动相）、四无色定（离色）、灭尽定（离心心数）、实相毕竟空智慧相应；得已于一切三昧一切法都不戏论。">㊱</sup>，不退三昧<sup class="term" data-t="不退三昧" data-g="住此不见诸三昧退；论者言菩萨住此常不退转，即阿鞞跋致智慧相应三昧，不堕顶。">㊲</sup>，日灯三昧，月净三昧<sup class="term" data-t="月净三昧" data-g="如月十六至三十渐减凡夫善根亦如是堕三恶道，如月一日至十五日光明清净菩萨亦如是世世渐增善根乃至得无生法忍授记；又能破诸三昧中无明。">㊳</sup>，净明三昧<sup class="term" data-t="净明三昧" data-g="明名慧垢为碍，得此于诸法无障碍，故佛于此说住此三昧中得四无碍智。">㊴</sup>，能作明三昧，作行三昧，知相三昧，如金刚三昧<sup class="term" data-t="如金刚三昧" data-g="以智慧能通达一切诸法亦不见通达，用无所得故；论者言能破一切烦恼结使无遗余，如释提桓因执金刚破阿修罗军，即学人末后心，从此出声闻、辟支佛、佛无上三菩提。">㊵</sup>，心住三昧<sup class="term" data-t="心住三昧" data-g="心相轻疾远逝无形难制难持常是动相如猕猴子又如掣电亦如蛇舌，得此三昧能摄令住，乃至天欲心不动转。">㊶</sup>，普明三昧<sup class="term" data-t="普明三昧" data-g="于一切法见光明相无黑闇相，如昼所见夜亦如是；修此得天眼通普见光明，善修得成慧眼普照诸法。">㊷</sup>，安立三昧<sup class="term" data-t="安立三昧" data-g="一切诸功德善法中安立牢固，如须弥山在大海安立不动。">㊸</sup>，宝聚三昧<sup class="term" data-t="宝聚三昧" data-g="得此三昧所有国土悉成七宝；天眼肉眼皆能见，以外六尘不定故行者常修禅定能转本相。">㊹</sup>，妙法印三昧<sup class="term" data-t="妙法印三昧" data-g="妙法名诸佛菩萨深功德智慧，得此三昧得诸深妙功德智慧。">㊺</sup>，法等三昧，断喜三昧，到法顶三昧，能散三昧，分别诸法句三昧，字等相三昧，离字三昧，断缘三昧，不坏三昧，无种相三昧，无处行三昧，离曚昧三昧，无去三昧，不变异三昧，度缘三昧，集诸功德三昧，住无心三昧，妙净华三昧，觉意三昧，无量辩三昧，无等等三昧，度诸法三昧，分别诸法三昧，散疑三昧，无住处三昧，一庄严三昧，生行三昧，一行三昧，不一行三昧，妙行三昧，达一切有底散三昧，入名语三昧，离音声字语三昧，然炬三昧，净相三昧，破相三昧，一切种妙足三昧，不喜苦乐三昧，无尽相三昧，陀罗尼三昧，摄诸邪正相三昧，灭憎爱三昧，逆顺三昧，净光三昧，坚固三昧，满月净光三昧，大庄严三昧，能照一切世三昧，三昧等三昧，摄一切有诤无诤三昧，不乐一切住处三昧，如住定三昧，坏身衰三昧，坏语如虚空三昧，离着虚空不染三昧。</p><p class="trans">“此外，须菩提！菩萨摩诃萨的摩诃衍，是指以下名称的三昧：首楞严三昧、宝印三昧、师子游戏三昧、妙月三昧、月幢相三昧、出诸法三昧、观顶三昧、毕法性三昧、毕幢相三昧、金刚三昧、入法印三昧、三昧王安立三昧、放光三昧、力进三昧、高出三昧、必入辩才三昧、释名字三昧、观方三昧、陀罗尼印三昧、无诳三昧、摄诸法海三昧、遍覆虚空三昧、金刚轮三昧、断宝三昧、能照三昧、不求三昧、无住三昧、无心三昧、净灯三昧、无边明三昧、能作明三昧、普照明三昧、坚净诸三昧三昧、无垢明三昧、欢喜三昧、电光三昧、无尽三昧、威德三昧、离尽三昧、不动三昧、不退三昧、日灯三昧、月净三昧、净明三昧、能作明三昧、作行三昧、知相三昧、如金刚三昧、心住三昧、普明三昧、安立三昧、宝聚三昧、妙法印三昧、法等三昧、断喜三昧、到法顶三昧、能散三昧、分别诸法句三昧、字等相三昧、离字三昧、断缘三昧、不坏三昧、无种相三昧、无处行三昧、离曚昧三昧、无去三昧、不变异三昧、度缘三昧、集诸功德三昧、住无心三昧、妙净华三昧、觉意三昧、无量辩三昧、无等等三昧、度诸法三昧、分别诸法三昧、散疑三昧、无住处三昧、一庄严三昧、生行三昧、一行三昧、不一行三昧、妙行三昧、达一切有底散三昧、入名语三昧、离音声字语三昧、然炬三昧、净相三昧、破相三昧、一切种妙足三昧、不喜苦乐三昧、无尽相三昧、陀罗尼三昧、摄诸邪正相三昧、灭憎爱三昧、逆顺三昧、净光三昧、坚固三昧、满月净光三昧、大庄严三昧、能照一切世三昧、三昧等三昧、摄一切有诤无诤三昧、不乐一切住处三昧、如住定三昧、坏身衰三昧、坏语如虚空三昧、离着虚空不染三昧。”</p></div></div><div class="seg v-jing has-trans" id="ch-2"><span class="rail" title="单元 2/26 · 经·云何名一一自释"><i>2</i></span><span class="who">经</span><div class="bd"><div class="leadnote">佛自问自答，每个三昧一句「住是三昧能…」——当时人利根，闻名即解。</div><p class="orig">“云何名首楞严三昧？知诸三昧行处，是名首楞严三昧。云何名宝印三昧？住是三昧能印诸三昧，是名宝印三昧。云何名师子游戏三昧？住是三昧能游戏诸三昧中如师子，是名师子游戏三昧。云何名妙月三昧？住是三昧能照诸三昧如净月，是名妙月三昧。云何名月幢相三昧？住是三昧能持诸三昧相，是名月幢相三昧。云何名出诸法三昧？住是三昧能出生诸三昧，是名出诸法三昧。云何名观顶三昧？住是三昧能观诸三昧顶，是名观顶三昧。云何名毕法性三昧？住是三昧决定知法性，是名毕法性三昧。云何名毕幢相三昧？住是三昧能持诸三昧幢，是名毕幢相三昧。云何名金刚三昧？住是三昧能破诸三昧，是名金刚三昧。云何名入法印三昧？住是三昧入诸法印，是名入法印三昧。云何名三昧王安立三昧？住是三昧一切诸三昧中安立住如王，是名三昧王安立三昧。云何名放光三昧？住是三昧，能放光照诸三昧，是名放光三昧。云何名力进三昧？住是三昧于诸三昧能作力势，是名力进三昧。云何名高出三昧？住是三昧能增长诸三昧，是名高出三昧。云何名必入辩才三昧？住是三昧能辩说诸三昧，是名必入辩才三昧。云何名释名字三昧？住是三昧能释诸三昧名字，是名释名字三昧。云何名观方三昧？住是三昧能观诸三昧方，是名观方三昧。云何名陀罗尼印三昧？住是三昧持诸三昧印，是名陀罗尼印三昧。云何名无诳三昧？住是三昧于诸三昧不欺诳，是名无诳三昧。云何名摄诸法海三昧？住是三昧能摄诸三昧如大海水，是名摄诸法海三昧。云何名遍覆虚空三昧？住是三昧遍覆诸三昧如虚空，是名遍覆虚空三昧。云何名金刚轮三昧？住是三昧能持诸三昧分，是名金刚轮三昧。云何名断宝三昧？住是三昧断诸三昧烦恼垢，是名断宝三昧。云何名能照三昧？住是三昧能以光明显照诸三昧，是名能照三昧。云何名不求三昧？住是三昧无法可求，是名不求三昧。云何名无住三昧？住是三昧一切三昧中不见法住，是名无住三昧。云何名无心三昧？住是三昧心心数法不行，是名无心三昧。云何名净灯三昧？住是三昧于诸三昧中作明如灯，是名净灯三昧。云何名无边明三昧？住是三昧与诸三昧作无边明，是名无边明三昧。云何名能作明三昧？住是三昧即时能为诸三昧作明，是名能作明三昧。云何名普照明三昧？住是三昧即能照诸三昧门，是名普照明三昧。云何名坚净诸三昧三昧？住是三昧能坚净诸三昧相，是名坚净诸三昧三昧。云何名无垢明三昧？住是三昧能除诸三昧垢，亦能照一切三昧，是名无垢明三昧。云何名欢喜三昧？住是三昧能受诸三昧喜，是名欢喜三昧。云何名电光三昧？住是三昧照诸三昧如电光，是名电光三昧。云何名无尽三昧？住是三昧于诸三昧不见尽，是名无尽三昧。云何名威德三昧？住是三昧于诸三昧威德照然，是名威德三昧。云何名离尽三昧？住是三昧不见诸三昧尽，是名离尽三昧。云何名不动三昧？住是三昧令诸三昧不动不戏，是名不动三昧。云何名不退三昧？住是三昧能不见诸三昧退，是名不退三昧。云何名日灯三昧？住是三昧放光照诸三昧门，是名日灯三昧。云何名月净三昧？住是三昧能除诸三昧闇，是名月净三昧。云何名净明三昧？住是三昧于诸三昧得四无碍智，是名净明三昧。云何名能作明三昧？住是三昧于诸三昧门能作明，是名能作明三昧。云何名作行三昧？住是三昧能令诸三昧各有所作，是名作行三昧。云何名知相三昧？住是三昧见诸三昧知相，是名知相三昧。云何名如金刚三昧？住是三昧能贯达诸法，亦不见达，是名如金刚三昧。云何名心住三昧？住是三昧心不动不转不恼，亦不念有是心，是名心住三昧。云何名普明三昧？住是三昧普见诸三昧明，是名普明三昧。云何名安立三昧？住是三昧于诸三昧安立不动，是名安立三昧。云何名宝聚三昧？住是三昧普见诸三昧如见宝聚，是名宝聚三昧。云何名妙法印三昧？住是三昧能印诸三昧，以无印印故，是名妙法印三昧。云何名法等三昧？住是三昧观诸法等、无法不等，是名法等三昧。云何名断喜三昧？住是三昧断一切法中喜，是名断喜三昧。云何名到法顶三昧？住是三昧灭诸法闇，亦在诸三昧上，是名到法顶三昧。云何名能散三昧？住是三昧中能破散诸法，是名能散三昧。云何名分别诸法句三昧？住是三昧能分别诸三昧诸法句，是名分别诸法句三昧。云何名字等相三昧？住是三昧得诸三昧字等，是名字等相三昧。云何名离字三昧？住是三昧诸三昧中乃至不见一字，是名离字三昧。云何名断缘三昧？住是三昧断诸三昧缘，是名断缘三昧。云何名不坏三昧？住是三昧不得诸法变异，是名不坏三昧。云何名无种相三昧？住是三昧不见诸法种种，是名无种相三昧。云何名无处行三昧？住是三昧不见诸三昧处，是名无处行三昧。云何名离曚昧三昧？住是三昧离诸三昧微闇，是名离曚昧三昧。云何名无去三昧？住是三昧不见一切三昧去相，是名无去三昧。云何名不变异三昧？住是三昧不见诸三昧变异相，是名不变异三昧。云何名度缘三昧？住是三昧度一切三昧缘境界，是名度缘三昧。云何名集诸功德三昧？住是三昧集诸三昧功德，是名集诸功德三昧。云何名住无心三昧？住是三昧于诸三昧心不入，是名住无心三昧。云何名净妙华三昧？住是三昧令诸三昧得净妙如华，是名净妙华三昧。云何名觉意三昧？住是三昧诸三昧中得七觉分，是名觉意三昧。云何名无量辩三昧？住是三昧于诸法中得无量辩，是名无量辩三昧。云何名无等等三昧？住是三昧诸三昧中得无等等相，是名无等等三昧。云何名度诸法三昧？住是三昧度一切三昧，是名度诸法三昧。云何名分别诸法三昧？住是三昧诸三昧及诸法分别见，是名分别诸法三昧。云何名散疑三昧？住是三昧得散诸法疑，是名散疑三昧。云何名无住处三昧？住是三昧不见诸法住处，是名无住处三昧。云何名一庄严三昧？住是三昧终不见诸法二相，是名一庄严三昧。云何名生行三昧？住是三昧不见诸行生，是名生行三昧。云何名一行三昧？住是三昧不见诸三昧此岸、彼岸，是名一行三昧。云何名不一行三昧？住是三昧不见诸三昧一相，是名不一行三昧。云何名妙行三昧？住是三昧不见诸三昧二相，是名妙行三昧。云何名达一切有底散三昧？住是三昧入一切有一切三昧，智慧通达亦无所达，是名达一切有底散三昧。云何名入名语三昧？住是三昧入一切三昧名语，是名入名语三昧。云何名离音声字语三昧？住是三昧不见诸三昧音声字语，是名离音声字语三昧。云何名然炬三昧？住是三昧威德照明如炬，是名然炬三昧。云何名净相三昧？住是三昧净诸三昧相，是名净相三昧。云何名破相三昧？住是三昧不见诸三昧相，是名破相三昧。云何名一切种妙足三昧？住是三昧一切诸三昧种皆具足，是名一切种妙足三昧。云何名不喜苦乐三昧？住是三昧不见诸三昧苦乐，是名不喜苦乐三昧。云何名无尽相三昧？住是三昧不见诸三昧尽，是名无尽相三昧。云何名陀罗尼三昧？住是三昧能持诸三昧，是名陀罗尼三昧。云何名摄诸邪正相三昧？住是三昧于诸三昧不见邪正相，是名摄诸邪正相三昧。云何名灭憎爱三昧？住是三昧不见诸三昧憎爱，是名灭憎爱三昧。云何名逆顺三昧？住是三昧不见诸法诸三昧逆顺，是名逆顺三昧。云何名净光三昧？住是三昧不得诸三昧明垢，是名净光三昧。云何名坚固三昧？住是三昧不得诸三昧不坚固，是名坚固三昧。云何名满月净光三昧？住是三昧诸三昧满足如月十五日，是名满月净光三昧。云何名大庄严三昧？住是三昧大庄严成就诸三昧，是名大庄严三昧。云何名能照一切世三昧？住是三昧诸三昧及一切法能照，是名能照一切世三昧。云何名三昧等三昧？住是三昧于诸三昧不得定乱相，是名三昧等三昧。云何名摄一切有诤无诤三昧？住是三昧能使诸三昧不分别有诤无诤，是名摄一切有诤无诤三昧。云何名不乐一切住处三昧？住是三昧不见诸三昧依处，是名不乐一切住处三昧。云何名如住定三昧？住是三昧不过诸三昧如相，是名如住定三昧。云何名坏身衰三昧？住是三昧不得身相，是名坏身衰三昧。云何名坏语如虚空三昧？住是三昧不见诸三昧语业如虚空，是名坏语如虚空三昧。云何名离着虚空不染三昧？住是三昧见诸法如虚空无碍亦不染，是名离着虚空不染三昧。</p><p class="trans">“什么叫首楞严三昧？能够知道所有三昧的修行之处，就叫首楞严三昧。什么叫宝印三昧？处于此三昧中能印证所有三昧，就叫宝印三昧。什么叫师子游戏三昧？处于此三昧中，能在所有三昧中像狮子一样自在游戏，就叫师子游戏三昧。什么叫妙月三昧？处于此三昧中，能像纯净的月亮一样照亮所有三昧，就叫妙月三昧。什么叫月幢相三昧？处于此三昧中，能持守所有三昧的相状，就叫月幢相三昧。什么叫出诸法三昧？处于此三昧中，能产生所有三昧，就叫出诸法三昧。什么叫观顶三昧？处于此三昧中，能观察所有三昧的顶端，就叫观顶三昧。什么叫毕法性三昧？处于此三昧中，能决定地知道法性，就叫毕法性三昧。什么叫毕幢相三昧？处于此三昧中，能持守所有三昧的幢相，就叫毕幢相三昧。什么叫金刚三昧？处于此三昧中，能破除所有三昧，就叫金刚三昧。什么叫入法印三昧？处于此三昧中，能进入所有法印，就叫入法印三昧。什么叫三昧王安立三昧？处于此三昧中，在所有三昧中能像国王一样安稳地住持，就叫三昧王安立三昧。什么叫放光三昧？处于此三昧中，能放射光芒照亮所有三昧，就叫放光三昧。什么叫力进三昧？处于此三昧中，在所有三昧中能展现力量与威势，就叫力进三昧。什么叫高出三昧？处于此三昧中，能增长所有三昧，就叫高出三昧。什么叫必入辩才三昧？处于此三昧中，能辩说所有三昧，就叫必入辩才三昧。什么叫释名字三昧？处于此三昧中，能解释所有三昧的名字，就叫释名字三昧。什么叫观方三昧？处于此三昧中，能观察所有三昧的方位，就叫观方三昧。什么叫陀罗尼印三昧？处于此三昧中，能持守所有三昧的印相，就叫陀罗尼印三昧。什么叫无诳三昧？处于此三昧中，在所有三昧中不欺骗诳妄，就叫无诳三昧。什么叫摄诸法海三昧？处于此三昧中，能像大海之水一样摄受所有三昧，就叫摄诸法海三昧。什么叫遍覆虚空三昧？处于此三昧中，能像虚空一样遍覆所有三昧，就叫遍覆虚空三昧。什么叫金刚轮三昧？处于此三昧中，能持守所有三昧的分量，就叫金刚轮三昧。什么叫断宝三昧？处于此三昧中，能断除所有三昧中的烦恼垢染，就叫断宝三昧。什么叫能照三昧？处于此三昧中，能以光明明显地照亮所有三昧，就叫能照三昧。什么叫不求三昧？处于此三昧中，没有可以追求的法，就叫不求三昧。什么叫无住三昧？处于此三昧中，在所有三昧中不见法在住持，就叫无住三昧。什么叫无心三昧？处于此三昧中，心心相续的法不再运行，就叫无心三昧。什么叫净灯三昧？处于此三昧中，在所有三昧中像灯一样产生光明，就叫净灯三昧。什么叫无边明三昧？处于此三昧中，为所有三昧提供无边的光明，就叫无边明三昧。什么叫能作明三昧？处于此三昧中，能立即为所有三昧产生光明，就叫能作明三昧。什么叫普照明三昧？处于此三昧中，能照亮所有三昧之门，就叫普照明三昧。什么叫坚净诸三昧三昧？处于此三昧中，能使所有三昧的相状坚固纯净，就叫坚净诸三昧三昧。什么叫无垢明三昧？处于此三昧中，能除去所有三昧的垢染，且能照亮一切三昧，就叫无垢明三昧。什么叫欢喜三昧？处于此三昧中，能承受所有三昧的喜悦，就叫欢喜三昧。什么叫电光三昧？处于此三昧中，照亮所有三昧如同电光之快，就叫电光三昧。什么叫无尽三昧？处于此三昧中，在所有三昧中不见尽头，就叫无尽三昧。什么叫威德三昧？处于此三昧中，在所有三昧中威德照耀，就叫威德三昧。什么叫离尽三昧？处于此三昧中，不见所有三昧的尽头，就叫离尽三昧。什么叫不动三昧？处于此三昧中，令所有三昧不动摇也不戏论，就叫不动三昧。什么叫不退三昧？处于此三昧中，不见所有三昧有退转，就叫不退三昧。什么叫日灯三昧？处于此三昧中，放射光芒照亮所有三昧之门，就叫日灯三昧。什么叫月净三昧？处于此三昧中，能除去所有三昧的黑暗，就叫月净三昧。什么叫净明三昧？处于此三昧中，在所有三昧中获得四无碍智，就叫净明三昧。什么叫能作明三昧？处于此三昧中，在所有三昧之门能产生光明，就叫能作明三昧。什么叫作行三昧？处于此三昧中，能令所有三昧各自有所作为，就叫作行三昧。什么叫知相三昧？处于此三昧中，见到所有三昧并知道其相状，就叫知相三昧。什么叫如金刚三昧？处于此三昧中，能贯通所有法，且不见到贯通，就叫如金刚三昧。什么叫心住三昧？处于此三昧中，心不动摇、不转动、不恼怒，且不认为有这个心，就叫心住三昧。什么叫普明三昧？处于此三昧中，普遍见到所有三昧的光明，就叫普明三昧。什么叫安立三昧？处于此三昧中，在所有三昧中安稳不动，就叫安立三昧。什么叫宝聚三昧？处于此三昧中，普遍见到所有三昧如同见到宝藏聚集，就叫宝聚三昧。什么叫妙法印三昧？处于此三昧中，能印证所有三昧，是以无印之印来印证，就叫妙法印三昧。什么叫法等三昧？处于此三昧中，观察所有法都是平等的，没有不平等的法，就叫法等三昧。什么叫断喜三昧？处于此三昧中，断除一切法中的喜悦，就叫断喜三昧。什么叫到法顶三昧？处于此三昧中，灭除所有法的黑暗，且处于所有三昧之上，就叫到法顶三昧。什么叫能散三昧？处于此三昧中，能破散所有法，就叫能散三昧。什么叫分别诸法句三昧？处于此三昧中，能分别所有三昧中的诸法句，就叫分别诸法句三昧。什么叫字等相三昧？处于此三昧中，获得所有三昧的文字平等，就叫字等相三昧。什么叫离字三昧？处于此三昧中，在所有三昧中甚至不见一个字，就叫离字三昧。什么叫断缘三昧？处于此三昧中，断除对所有三昧的攀缘（所缘条件），就叫断缘三昧。什么叫不坏三昧？处于此三昧中，所有法不发生变异，就叫不坏三昧。什么叫无种相三昧？处于此三昧中，不见所有法的种种相状，就叫无种相三昧。什么叫无处行三昧？处于此三昧中，不见所有三昧的所在之处，就叫无处行三昧。什么叫离曚昧三昧？处于此三昧中，离开所有三昧的微小黑暗，就叫离曚昧三昧。什么叫无去三昧？处于此三昧中，不见所有三昧的去相，就叫无去三昧。什么叫不变异三昧？处于此三昧中，不见所有三昧的变异相，就叫不变异三昧。什么叫度缘三昧？处于此三昧中，超越所有三昧的所缘境界，就叫度缘三昧。什么叫集诸功德三昧？处于此三昧中，聚集所有三昧的功德，就叫集诸功德三昧。什么叫住无心三昧？处于此三昧中，心不进入所有三昧，就叫住无心三昧。什么叫净妙华三昧？处于此三昧中，令所有三昧获得如花般纯净妙好，就叫净妙华三昧。什么叫觉意三昧？处于此三昧中，在所有三昧中获得七觉分，就叫觉意三昧。什么叫无量辩三昧？处于此三昧中，在所有法中获得无量的辩才，就叫无量辩三昧。什么叫无等等三昧？处于此三昧中，在所有三昧中获得无等等相，就叫无等等三昧。什么叫度诸法三昧？处于此三昧中，度过所有三昧，就叫度诸法三昧。什么叫分别诸法三昧？处于此三昧中，能分别见到所有三昧及所有法，就叫分别诸法三昧。什么叫散疑三昧？处于此三昧中，能消除所有法中的疑惑，就叫散疑三昧。什么叫无住处三昧？处于此三昧中，不见所有法的住处，就叫无住处三昧。什么叫一庄严三昧？处于此三昧中，最终不见所有法的二相，就叫一庄严三昧。什么叫生行三昧？处于此三昧中，不见所有行的产生，就叫生行三昧。什么叫一行三昧？处于此三昧中，不见所有三昧的此岸与彼岸，就叫一行三昧。什么叫不一行三昧？处于此三昧中，不见所有三昧的一相，就叫不一行三昧。什么叫妙行三昧？处于此三昧中，不见所有三昧的二相，就叫妙行三昧。什么叫达一切有底散三昧？处于此三昧中，进入一切有及一切三昧，智慧通达但又无所通达，就叫达一切有底散三昧。什么叫入名语三昧？处于此三昧中，进入所有三昧的名词语言，就叫入名语三昧。什么叫离音声字语三昧？处于此三昧中，不见所有三昧的音声与文字语言，就叫离音声字语三昧。什么叫然炬三昧？处于此三昧中，威德照明如同点燃的火炬，就叫然炬三昧。什么叫净相三昧？处于此三昧中，净化所有三昧的相状，就叫净相三昧。什么叫破相三昧？处于此三昧中，不见所有三昧的相状，就叫破相三昧。什么叫一切种妙足三昧？处于此三昧中，所有三昧的种子皆具足，就叫一切种妙足三昧。什么叫不喜苦乐三昧？处于此三昧中，不见所有三昧的苦与乐，就叫不喜苦乐三昧。什么叫无尽相三昧？处于此三昧中，不见所有三昧的尽头，就叫无尽相三昧。什么叫陀罗尼三昧？处于此三昧中，能持守所有三昧，就叫陀罗尼三昧。什么叫摄诸邪正相三昧？处于此三昧中，在所有三昧中不见邪正之相，就叫摄诸邪正相三昧。什么叫灭憎爱三昧？处于此三昧中，不见所有三昧中的憎恨与爱染，就叫灭憎爱三昧。什么叫逆顺三昧？处于此三昧中，不见所有法及所有三昧的逆与顺，就叫逆顺三昧。什么叫净光三昧？处于此三昧中，不被所有三昧的光明或垢染所影响，就叫净光三昧。什么叫坚固三昧？处于此三昧中，不陷入所有三昧的不坚固状态，就叫坚固三昧。什么叫满月净光三昧？处于此三昧中，所有三昧圆满如同十五日的满月，就叫满月净光三昧。什么叫大庄严三昧？处于此三昧中，以大庄严成就所有三昧，就叫大庄严三昧。什么叫能照一切世三昧？处于此三昧中，能照亮所有三昧及一切法，就叫能照一切世三昧。什么叫三昧等三昧？处于此三昧中，在所有三昧中不出现安定或混乱之相，就叫三昧等三昧。什么叫摄一切有诤无诤三昧？处于此三昧中，能使所有三昧不再分别有争执或无争执，就叫摄一切有诤无诤三昧。什么叫不乐一切住处三昧？处于此三昧中，不见所有三昧的依处，就叫不乐一切住处三昧。什么叫如住定三昧？处于此三昧中，不违越所有三昧的真如之相（如相），就叫如住定三昧。什么叫坏身衰三昧？处于此三昧中，不再获得身体的相状，就叫坏身衰三昧。什么叫坏语如虚空三昧？处于此三昧中，不见所有三昧的语言业，如同虚空般空无，就叫坏语如虚空三昧。什么叫离着虚空不染三昧？处于此三昧中，见所有法如同虚空般无碍且不染污，就叫离着虚空不染三昧。”</p></div></div><div class="lemma-card" id="ch-3"><span class="rail" title="单元 3/26 · 经·是名摩诃衍"><i>3</i></span><span class="lk">经文</span><div class="leadnote">结句：这一百八种三昧和合，才叫摩诃衍。</div><p class="orig">“须菩提！是名菩萨摩诃萨摩诃衍。”</p><p class="trans">“须菩提！这就是菩萨摩诃萨的摩诃衍。”</p></div></section><section class="chapter" id="sec-2">
+    <div class="ch-head"><span class="num">贰</span><h2>论 · 总起与三昧前释</h2>
+    <span class="meta">七目 · 约0千字</span></div>
+    <p class="lead">【论】释曰总起：上十八空释般若波罗蜜，今百八三昧释禅波罗蜜。前十三昧义最详——首楞严如大将知兵，宝印即三法印，师子游戏强弱异度，金刚无物不陷，三昧王如王召臣。</p><div class="divider d-lun"><span>论释</span></div><div class="seg v-lun has-trans" id="ch-4"><span class="rail" title="单元 4/26 · 论·百八三昧重释之意"><i>4</i></span><span class="who">论</span><div class="bd"><div class="leadnote">上卷以十八空释般若波罗蜜，本卷以百八三昧释禅波罗蜜——佛自说义，论者重释令易解。</div><p class="orig">释曰：上以十八空释般若波罗蜜，今以百八三昧释禅波罗蜜。百八三昧，佛自说其义，是时人利根故，皆得信解；今则不然，论者重释其义，令得易解。</p><p class="trans">释论说：以上用十八空来解释般若波罗蜜，现在用一百零八种三昧来解释禅波罗蜜。这一百零八种三昧，佛陀亲自说明了其义理，当时的人根基利索，都能信受并理解；现在则不然，因此论者重新解释其义理，以便人们更容易理解。</p></div></div><div class="seg v-lun has-trans" id="ch-5"><span class="rail" title="单元 5/26 · 首楞严：秦言健相"><i>5</i></span><span class="who">论</span><div class="bd"><div class="leadnote">百八三昧之首：分别知诸三昧行相多少深浅如大将知诸兵力；得此则魔不能坏。</div><p class="orig">首楞严三昧者，秦言健相，分别知诸三昧行相多少深浅，如大将知诸兵力多少。复次，菩萨得是三昧，诸烦恼魔及魔人，无能坏者，譬如转轮圣王主兵宝将，所往至处无不降伏。</p><p class="trans">首楞严三昧，秦译为“健相”，是指能够分别知道所有三昧的行相之多少、深浅，就像大将知道各路兵力的多少一样。此外，菩萨获得此三昧后，一切烦恼魔及魔人都不能破坏他，譬如转轮圣王的主兵宝将（统领兵众的将军宝），所到之处没有不降伏的。</p></div></div><div class="seg v-lun has-trans" id="ch-6"><span class="rail" title="单元 6/26 · 宝印：法宝与三法印"><i>6</i></span><span class="who">论</span><div class="bd"><div class="leadnote">法宝是实宝；法印即宝印即三解脱门——或说三法印为宝印，人天无能坏者。</div><p class="orig">宝印三昧者，能印诸三昧。于诸宝中法宝是实宝，今世后世乃至涅槃，能为利益。如《经》中说：“佛语比丘：‘为汝说法，所说法者，所谓法印。’”法印，即是宝印，宝印即是三解脱门。复次，有人言：三法印名为宝印三昧：一切法无我，一切作法无常，寂灭涅槃；是三法印，一切人天无能如法坏者。入是三昧，能三种观诸法，是名宝印。复次，般若波罗蜜是宝，是相应三昧名印，是名宝印。</p><p class="trans">宝印三昧，是指能印证所有三昧。在所有宝物中，法宝才是真正的宝，无论今世、后世乃至涅槃，都能带来利益。如《经》中所说：“佛对比丘说：‘我为你们说法，所说之法，就叫法印。’”法印即是宝印，宝印即是三解脱门。此外，有人说：三法印被称为宝印三昧，即：一切法无我，一切作法无常，以及寂灭涅槃；这三法印，一切人天都没有能力按照法理去破坏。进入此三昧，能以三种方式观察诸法，这就叫宝印。此外，般若波罗蜜是宝，与之相应的三昧名为印，这就叫作宝印三昧。</p></div></div><div class="seg v-lun has-trans" id="ch-7"><span class="rail" title="单元 7/26 · 师子游戏：强弱异度"><i>7</i></span><span class="who">论</span><div class="bd"><div class="leadnote">出入三昧皆自在如师子戏；于外道强者破之、信者度之；入此三昧地六反震动。</div><p class="orig">师子游戏三昧者，菩萨得是三昧，于一切三昧中，出入迟速皆得自在。譬如众兽戏时，若见师子，率皆怖慑；师子戏时，自在无所畏难。复次，师子戏时，于诸群兽，强者则杀，伏者则放；菩萨亦如是，得是三昧，于诸外道，强者破之，信者度之。复次，师子游戏者，如初品中说：菩萨入是三昧中，地为六反震动；令一切十方世界地狱汤冷，盲者得视，聋者得听等。</p><p class="trans">师子游戏三昧，是指菩萨证得此三昧后，在一切三昧中，进入和退出的快慢都能随心自在。就像众兽嬉戏时，如果见到狮子，全都惊恐慑服；而狮子嬉戏时，则自在无畏，没有任何困难。此外，狮子嬉戏时，对于群兽中的强者就杀掉，对已降伏的就放过；菩萨也是如此，证得此三昧后，对于各种外道，顽固强大的就破除其邪见，对有信心的就度化他们。此外，关于师子游戏三昧，如初品中所说：菩萨进入此三昧中，大地会发生六种震动；使一切十方世界地狱中的沸水变冷，使盲人能看见，聋人能听见等等。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">妙月三昧者，如月满清净，无诸翳障，能除夜闇；此三昧亦如是，菩萨入是三昧，能除诸法邪见、无明闇蔽等。</p><p class="trans">妙月三昧，就像满月清净无垢，没有各种云翳障碍，能消除夜间的黑暗；此三昧也是如此，菩萨进入此三昧，能消除对诸法的邪见、无明黑暗覆盖等。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">月幢相三昧者，如大军将幢以宝作月像，见此幢相，人皆随从；菩萨入是三昧中，诸法通达无碍，皆悉随从。</p><p class="trans">月幢相三昧，就像大将军的幢幡用珍宝制作成月亮的形状，见到这幢幡的相状，人们都会跟随顺从；菩萨进入此三昧中，对一切法通达无碍，万法也都随顺听从。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">出诸法三昧者，菩萨得是三昧，令诸三昧增长；譬如时雨，林木茂盛。</p><p class="trans">出诸法三昧，是指菩萨证得此三昧，能令各种三昧增长；就像及时的雨水，使林木茂盛一样。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">观顶三昧者，入是三昧中，能遍见诸三昧；如住山顶，悉见众物。</p><p class="trans">观顶三昧，是指进入此三昧中，能普遍见到各种三昧；就像站在山顶上，能完全看见万物一样。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">毕法性三昧者，法性无量无二，难可执持；入是三昧，必能得定相；譬如虚空无能住者，得神足力，则能处之。</p><p class="trans">毕法性三昧，是指法性无量无边、没有分别，很难把握；进入此三昧，必定能获得安定的相状；就像虚空本身无法让人停留，但获得神足通的力量后，就能安住其中。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">毕幢相三昧者，入是三昧，则于诸三昧最为尊长；譬如军将得幢，表其大相。</p><p class="trans">毕幢相三昧，是指进入此三昧，就在各种三昧中最为尊贵崇高；就像将军获得幢幡，以此显示他伟大的身份。</p></div></div><div class="seg v-lun has-trans" id="ch-8"><span class="rail" title="单元 8/26 · 金刚：无物不陷"><i>8</i></span><span class="who">论</span><div class="bd"><div class="leadnote">于诸法无不通达，令诸三昧各得其用——如车磲玛瑙琉璃，唯金刚能穿。</div><p class="orig">金刚三昧者，譬如金刚，无物不陷；此三昧亦如是，于诸法无不通达，令诸三昧各得其用；如车磲、玛瑙、琉璃，唯金刚能穿。</p><p class="trans">金刚三昧，就像金刚一样，没有东西不能穿透；此三昧也是如此，对一切法没有不通达的，能使各种三昧各自发挥其作用；就像车磲、玛瑙、琉璃，只有金刚能穿透它们。</p></div></div><div class="seg v-lun has-trans" id="ch-9"><span class="rail" title="单元 9/26 · 入法印：印入实相"><i>9</i></span><span class="who">论</span><div class="bd"><div class="leadnote">如入安隐国须印信——得此三昧入诸法实相，所谓毕竟空。</div><p class="orig">入法印三昧者，如人入安隐国，有印得入，无印不得入。菩萨得是三昧，能入诸法实相中，所谓诸法毕竟空。</p><p class="trans">入法印三昧，就像人要进入安稳的国家，有印信才能进入，没有印信就不能进入。菩萨证得此三昧，就能进入诸法的实相之中，这就是所谓的诸法毕竟空。</p></div></div><div class="seg v-lun has-trans" id="ch-10"><span class="rail" title="单元 10/26 · 三昧王：如王召臣"><i>10</i></span><span class="who">论</span><div class="bd"><div class="leadnote">放大光明请召十方无不悉集，又遣化佛遍至十方；安立即身心坦然无所畏。</div><p class="orig">三昧王安立三昧者，譬如大王安住正殿，召诸群臣，皆悉从命；菩萨入三昧王，放大光明，请召十方，无不悉集；又遣化佛，遍至十方。安立者，譬如国王安处正殿，身心坦然，无所畏惧。</p><p class="trans">三昧王安立三昧，就像大王安坐在正殿上，召见各位大臣，全都听从命令；菩萨进入三昧王，放大光明，请召十方众生，没有不全部聚集的；又派遣化身佛，遍往十方世界。所谓“安立”，就像国王安坐在正殿，身心坦然，无所畏惧。</p></div></div></section><section class="chapter" id="sec-3">
+    <div class="ch-head"><span class="num">叁</span><h2>论 · 中段三十昧</h2>
+    <span class="meta">八目 · 约2千字</span></div>
+    <p class="lead">中段三十昧：放光有色光智慧光，无心即灭尽定，欢喜引四修定，<b>不动三昧四家异解</b>存而不判，净明四无碍之难——末以<b>金刚三昧名义之辩</b>收。</p><div class="seg v-lun has-trans" id="ch-11"><span class="rail" title="单元 11/26 · 放光：色光与智慧光"><i>11</i></span><span class="who">论</span><div class="bd"><div class="leadnote">常修火一切入生神通力，随众生所乐放光；光明有二：色光度生，智慧光照法。</div><p class="orig">放光三昧者，常修火一切入故，生神通力，随意放种种色光；随众生所乐，若热、若冷、若不热不冷。照诸三昧者，光明有二种：一者、色光；二者、智慧光。住是三昧中，照诸三昧，无有邪见、无明等。</p><p class="trans">放光三昧，是因为常修“火一切入”的缘故，产生神通力，能随意放出各种颜色的光；随众生所喜欢的，或是热、或是冷、或是不热不冷。所谓“照诸三昧”，光明有两种：一是色光（物理之光），二是智慧光。安住在此三昧中，照耀各种三昧，就没有邪见、无明等烦恼。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">力进三昧者，先于诸法中，得信等五种力；然后于诸三昧中，得自在力。又虽住三昧，而常能神通变化，度诸众生。</p><p class="trans">力进三昧，是指先在一切法中，获得信等五种力；然后在各种三昧中，获得自在的力量。此外，虽然安住在三昧中，却能常作神通变化，以此度化众生。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">高出三昧者，菩萨入是三昧，所有福德智慧，皆悉增长；诸三昧性，从心而出。</p><p class="trans">所谓高出三昧，是指菩萨进入这种三昧时，所有的福德与智慧都会完全增长；各种三昧的本性，都是从心而生发出来的。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">必入辩才三昧者，四无碍中，辞、辩相应三昧；菩萨得是三昧，悉知众生语言次第，及经书名字等，悉能分别无碍。</p><p class="trans">所谓必入辩才三昧，是指在“四无碍”中，与“辞无碍”和“辩无碍”相应的三昧；菩萨得到这种三昧，能完全知晓众生语言的次第顺序，以及经书典籍的名称等，都能毫无障碍地分别清楚。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">释名字三昧者，诸法虽空，以名字辩诸法义，令人得解。</p><p class="trans">所谓释名字三昧，是指虽然万法本性皆空，但能利用名字来辩明诸法的义理，使众生能够获得理解。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">观方三昧者，于十方众生，以慈悲怜愍，平等心观。复次，方者，循道理名为得方；是三昧力故，于诸三昧得其道理，出入自在无碍。</p><p class="trans">所谓观方三昧，是指对于十方众生，怀着慈悲怜愍之心，以平等心进行观照。再者，“方”的意思，就是遵循道理称为得方；由于这种三昧的力量，能在各种三昧中得其道理，出入自在而无障碍。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">陀罗尼印三昧者，得是三昧者，能得分别诸三昧，皆有陀罗尼。</p><p class="trans">所谓陀罗尼印三昧，是指得到这种三昧的人，能够分别各种三昧，知道它们都含有陀罗尼（总持）。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">无诳三昧者，有三昧生爱、恚、无明、邪见等，是三昧于诸三昧都无迷闷之事。</p><p class="trans">所谓无诳三昧，是指有些三昧会生起贪爱、嗔恚、愚痴、邪见等，但这种三昧在所有三昧中，完全没有迷乱昏暗之事。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">摄诸法海三昧者，如一切众流皆归于海，三乘法皆入是三昧中亦如是。又诸余三昧，皆入是三昧中；如四禅、四无色中摄诸解脱九次第等，皆入其中。</p><p class="trans">所谓摄诸法海三昧，就像一切河流都归入大海一样，声闻、缘觉、菩萨这三乘佛法也都归入这种三昧之中。此外，其余的各种三昧，也都归入这种三昧中；就像四禅、四无色定中摄持的各种解脱、九次第定等，全都包含在其中。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">遍覆虚空三昧者，是虚空无量无边，是三昧力，悉能遍覆虚空；或结加趺坐，或放光明，或以音声充满其中。</p><p class="trans">所谓遍覆虚空三昧，是指虚空无量无边，凭借这种三昧的力量，能够完全遍覆整个虚空；或者结跏趺坐，或者放射光明，或者用音声充满其中。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">金刚轮三昧者，如真金刚轮，所往无碍；得是三昧者，于诸法中，所至无碍。复次，能分别诸三昧分界，故名轮；轮，分界也。</p><p class="trans">所谓金刚轮三昧，就像真实的金刚轮一样，所到之处毫无障碍；得到这种三昧的人，在一切万法之中，所到之处也都毫无障碍。再者，因为它能分别各种三昧的界限，所以名叫“轮”；“轮”就是分界的意思。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">断宝三昧者，如有宝能净治诸宝；是三昧亦如是，能除诸三昧烦恼垢。五欲垢易遣，诸三昧垢难却。</p><p class="trans">所谓断宝三昧，就像有一种宝物能净化整治其他宝物一样；这种三昧也是如此，能除去各种三昧中的烦恼垢染。五欲的垢染容易遣除，但三昧中的垢染却很难去除。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">能照三昧者，得是三昧，能以十种智慧，照了诸法；譬如日出照阎浮提，事皆显了。</p><p class="trans">所谓能照三昧，是指得到这种三昧，能运用十种智慧，照见明了诸法；就像太阳升起照耀阎浮提（人世间），万事万物都显露无遗。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">不求三昧者，观诸法如幻化，三界爱断故，都无所求。</p><p class="trans">所谓不求三昧，是指观察万法如幻术化现一般，因为断除了对三界的贪爱，所以便无所希求。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">无住三昧者，是三昧名无住三昧；住是三昧中，观诸法念念无常，无有住时。</p><p class="trans">所谓无住三昧，这种三昧的名字就叫无住三昧；安住在这种三昧中，观察万法念念生灭无常，没有停住的时候。</p></div></div><div class="seg v-lun has-trans" id="ch-12"><span class="rail" title="单元 12/26 · 无心：灭尽定或无想定"><i>12</i></span><span class="who">论</span><div class="bd"><div class="leadnote">即灭尽定或无想定——佛自说因缘：入此三昧诸心心数法不行。</div><p class="orig">无心三昧者，即是灭尽定，或无想定。何以故？佛自说因缘：“入是三昧中，诸心心数法不行。”</p><p class="trans">所谓“无心三昧”，就是灭尽定，或者无想定。为什么呢？佛陀自己解释过其中的因缘：“进入这种三昧状态时，所有的心法和心所法都不再运作。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">净灯三昧者，灯名智慧灯，诸烦恼名垢；离是垢，慧则清净。</p><p class="trans">所谓“净灯三昧”，这里的“灯”指的是智慧之灯，各种烦恼被称为污垢；远离了这些污垢，智慧就会变得清净。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">无边明三昧者，无边，名无量无数。明有二种：一者、度众生故，身放光明；二者、分别诸法总相、别相故，智慧光明。得是三昧，能照十方无边世界，及无边诸法。</p><p class="trans">所谓“无边明三昧”，“无边”是指不可计量、没有数量。“明”有两种：第一，为了度化众生，身体发出光明；第二，为了分别诸法的总相和别相，发出智慧的光明。证得这种三昧，能够照亮十方无边无际的世界，以及无边无际的诸法。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">能作明三昧者，于诸法能为作明，如闇中然炬。</p><p class="trans">所谓“能作明三昧”，是指对于各种法能够产生光明，就像在黑暗中点燃火炬一样。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">普照明三昧者，如转轮圣王宝珠，于军众外，四边各照一由旬；菩萨得是三昧，普照诸法种种门。</p><p class="trans">所谓“普照明三昧”，就像转轮圣王的宝珠，在军队之外，四方各照亮一由旬的距离；菩萨证得这种三昧，就能普遍照亮诸法的各种法门。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">坚净诸三昧三昧者，菩萨得是三昧力故，令诸三昧清净坚牢。</p><p class="trans">所谓“坚净诸三昧三昧”，是指菩萨因为获得这种三昧的力量，能使各种三昧变得清净且坚固牢靠。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">无垢明三昧者，三解脱门相应三昧；得是三昧，离一切三昧垢，离一切无明、爱等，亦能照一切诸三昧。</p><p class="trans">所谓“无垢明三昧”，是与三种解脱门（空、无相、无愿）相对应的三昧；证得这种三昧，就能远离一切三昧的污垢，远离一切无明、贪爱等，也能照亮一切其他的三昧。</p></div></div><div class="seg v-lun has-trans" id="ch-13"><span class="rail" title="单元 13/26 · 欢喜：佛说四修定"><i>13</i></span><span class="who">论</span><div class="bd"><div class="leadnote">或谓即初禅；佛说四修定——现法欢喜乐、得知见、得智慧分别、得漏尽。</div><p class="orig">欢喜三昧者，得是三昧，于诸法生欢喜乐。何者是？有人言：初禅是。如佛说有四修定：一者、修是三昧，得现在欢喜乐；二者、修定得知见，见众生生死；三者、修定得智慧分别；四者、修定得漏尽。复次，得是三昧，生无量无边法欢喜乐。</p><p class="trans">所谓“欢喜三昧”，是指证得这种三昧后，会对诸法产生欢喜和快乐。具体是指什么呢？有人说：这是指初禅。正如佛陀所说的四种修习禅定：第一，修习这种三昧，获得现在的欢喜和快乐；第二，修习禅定获得知见，能看见众生的生死流转；第三，修习禅定获得分别的智慧；第四，修习禅定得漏尽通。此外，证得这种三昧，会对无量无边的法产生欢喜和快乐。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">电光三昧者，如电暂现，行者得路；得是三昧者，无始世界来失道还得。</p><p class="trans">所谓“电光三昧”，就像闪电短暂显现，让修行者看清道路；证得这种三昧的人，能从无始世界以来迷失的道路中重新找回正道。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">无尽三昧者，得是三昧，灭诸法无常等相，即入不生不灭。</p><p class="trans">所谓“无尽三昧”，是指证得这种三昧，灭除诸法无常等相状，即刻进入不生不灭的境界。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">威德三昧者，菩萨得是三昧，威德庄严。</p><p class="trans">所谓“威德三昧”，是指菩萨证得这种三昧后，具足威严和德行的庄严。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">离尽三昧者，菩萨得是三昧，无量阿僧祇劫善本功德必得，果报不失故。</p><p class="trans">所谓“离尽三昧”，是指菩萨证得这种三昧后，无量阿僧祇劫所修的善本功德必定能获得，因为果报不会散失的缘故。</p></div></div><div class="seg v-lun has-trans" id="ch-14"><span class="rail" title="单元 14/26 · 不动：四家异解"><i>14</i></span><span class="who">论</span><div class="bd"><div class="leadnote">本卷「有人言」体的代表：四禅、四无色、灭尽定、实相智慧四解并存，论主不判。</div><p class="orig">不动三昧者，有人言：第四禅是不动；欲界中五欲故动，初禅中觉观故动，二禅中喜多故动，三禅中乐多故动，四禅离出入息，无诸动相故不动。有人言：四无色定是不动，离诸色故。有人言：灭尽定是不动，离心心数法故。有人言：知诸法实相，毕竟空智慧相应三昧故不动；得是三昧已，于一切三昧，一切法，都不戏论。</p><p class="trans">所谓“不动三昧”，有人说：第四禅就是不动；欲界因为五欲的缘故而动摇，初禅因为有觉观的缘故而动摇，二禅因为喜多的缘故而动摇，三禅因为乐多的缘故而动摇，第四禅因为离开了呼吸，没有各种动摇的相状，所以是不动。有人说：四无色定是不动三昧，因为已经离开了各种色相。有人说：灭尽定是不动三昧，因为已经离开了心法和心数法。有人说：了知诸法实相、与毕竟空智慧相应的三昧才是不动；得到这个三昧之后，对于一切三昧、一切法，都不再有任何戏论。</p></div></div><div class="seg v-lun has-trans" id="ch-15"><span class="rail" title="单元 15/26 · 不退：阿鞞跋致相应"><i>15</i></span><span class="who">论</span><div class="bd"><div class="leadnote">论者言：住此常不退转，即阿鞞跋致智慧相应三昧——不堕顶。</div><p class="orig">不退三昧者，住是三昧，不见诸三昧退。论者言：菩萨住是三昧常不退转，即是阿鞞跋致智慧相应三昧。不退者，不堕顶，如“不堕顶”义中说。</p><p class="trans">所谓不退三昧，就是安住在这个三昧中，看不到各种三昧有退转。论者说：菩萨安住在这个三昧中常常不退转，这就是与阿鞞跋致智慧相应的三昧。不退转就是不会堕落到顶位，关于“不堕顶”的含义，如前面所说。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">日灯三昧者，得是三昧，能照一切诸法种种门及诸三昧；譬如日出能照一切阎浮提。</p><p class="trans">所谓日灯三昧，得到这个三昧后，能够照亮一切诸法的各种门径以及各种三昧；就像太阳升起能够照亮整个阎浮提一样。</p></div></div><div class="seg v-lun has-trans" id="ch-16"><span class="rail" title="单元 16/26 · 月净：增减两喻"><i>16</i></span><span class="who">论</span><div class="bd"><div class="leadnote">月减喻凡夫善根渐损堕三恶道；月增喻菩萨世世渐增善根乃至无生法忍授记。</div><p class="orig">月净三昧者，如月从十六日，渐减至三十日都尽；凡夫人亦如是，诸善功德渐渐减尽，堕三恶道。如月从一日渐渐增长，至十五日光明清净；菩萨亦如是，得是三昧，从发心来，世世渐增善根，乃至得无生法忍，授记，智慧清净，利益众生。又能破诸三昧中无明。</p><p class="trans">所谓月净三昧，就像月亮从十六日开始逐渐减损直到三十日完全消失；凡夫也是这样，各种善根功德逐渐减损耗尽，堕入三恶道。月亮从初一逐渐增长，到十五日光明清净；菩萨也是这样，得到这个三昧后，从发心开始，世代逐渐增长善根，直到证得无生法忍、获得授记、智慧清净、利益众生，还能破除各种三昧中的无明。</p></div></div><div class="seg v-lun has-trans" id="ch-17"><span class="rail" title="单元 17/26 · 净明：定中四无碍之难"><i>17</i></span><span class="who">论</span><div class="bd"><div class="leadnote">定中无觉观心，何能可乐说？——以此三昧力故得四无碍智，正显其难。</div><p class="orig">净明三昧者，明名慧，垢为碍。得是三昧者，于诸法无障碍；以是故，佛于此说：“住是三昧中，得四无碍智。”</p><p class="trans">所谓净明三昧，“明”指的是智慧，“垢”指的是障碍。得到这个三昧的人，对于一切法都没有障碍；因此佛在这里说：“安住在这个三昧中，能获得四无碍智。”</p></div></div><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>佛何以独于此中说四无碍智？</p><p class="trans">问道：佛为什么偏偏在这里说四无碍智？答道：在三昧中没有觉观心的情况下，宣说众生喜闻乐见的法门，与定境相违，这是很难的事！依靠这个三昧的力量，才能获得四无碍智。“四无碍智”的含义，如前所说。</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>于三昧中无觉观心，所可乐说，与定相违，是事为难！此三昧力故，得四无碍智。“四无碍智”义，如先说。</p><p class="trans">问道：佛为什么偏偏在这里说四无碍智？答道：在三昧中没有觉观心的情况下，宣说众生喜闻乐见的法门，与定境相违，这是很难的事！依靠这个三昧的力量，才能获得四无碍智。“四无碍智”的含义，如前所说。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">能作明三昧者，明即是智慧，诸智慧中，般若智慧最第一；是般若相应三昧能作明。作行三昧者，得是三昧力，能发起先所得诸三昧。</p><p class="trans">能作明三昧中，“明”就是智慧，在所有智慧中，般若智慧最为第一；与般若相应的三昧能够产生光明。作行三昧是指获得这个三昧的力量后，能够发起先前所证得的各种三昧。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">知相三昧者，得是三昧，见一切诸三昧中，有实智慧相。</p><p class="trans">知相三昧是指获得这个三昧后，能够洞察一切三昧中的真实智慧相状。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">如金刚三昧者，得是三昧，以智慧能通达一切诸法，亦不见通达，用无所得故。</p><p class="trans">金刚三昧是指获得这个三昧后，凭借智慧能够通达一切诸法，同时也看不到通达的存在，因为一切法都无所得。</p></div></div><div class="qcard has-trans" id="ch-18"><span class="rail" title="单元 18/26 · 问·三种何以皆言金刚"><i>18</i></span><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>三种三昧，何以皆言“金刚”？</p><p class="trans">问：这三种三昧，为什么都称作‘金刚’？回答说：最初称作‘金刚’，中间称作‘金刚轮’，最后称作‘如金刚’。‘如金刚三昧’，佛陀说它能贯穿一切诸法，却又不觉得是这金刚三昧在通达各种三昧。‘金刚轮三昧’，得到这种三昧，就能统摄运作各种三昧之轮。这些都是佛陀自己宣说的义理。</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>初言“金刚”，中言“金刚轮”，后言“如金刚”。“如金刚三昧”，佛说能贯穿一切诸法，亦不见是金刚三昧能通达诸三昧。“金刚轮三昧”者，得是三昧，即能持诸三昧轮。是皆佛自说义。</p><p class="trans">问：这三种三昧，为什么都称作‘金刚’？回答说：最初称作‘金刚’，中间称作‘金刚轮’，最后称作‘如金刚’。‘如金刚三昧’，佛陀说它能贯穿一切诸法，却又不觉得是这金刚三昧在通达各种三昧。‘金刚轮三昧’，得到这种三昧，就能统摄运作各种三昧之轮。这些都是佛陀自己宣说的义理。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">论者言：“如金刚三昧”者，能破一切诸烦恼结使，无有遗余。譬如释提桓因，手执金刚破阿修罗军，即是学人末后心；从是心次第得三种菩提；声闻菩提、辟支佛菩提、佛无上菩提。“金刚三昧”者，能破一切诸法，入无余涅槃，更不受有；譬如真金刚，能破诸山，令灭尽无余。“金刚轮”者，此三昧能破一切诸法，无遮无碍；譬如金刚轮转时，无所不破，无所障碍。</p><p class="trans">论师说：‘如金刚三昧’，能破除一切烦恼结使，没有遗漏。就像释提桓因（帝释天）手持金刚杵击破阿修罗军队一样，这指的是修行人（有学人）的最后心；从这心依次获得三种菩提：声闻菩提、辟支佛菩提、佛无上菩提。‘金刚三昧’，能破除一切诸法，证入无余涅槃，不再受生；就像真金刚能击碎群山，使其灭尽无余。‘金刚轮’，这种三昧能破除一切诸法，没有遮蔽和障碍；就像金刚轮转动时，没有什么不能击破，没有什么能阻挡。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig"><span class="fu">复次，</span>初“金刚”，二“金刚轮”，三“如金刚”，名字分别，佛说其义亦异；论者释其因缘亦异，不应致难。</p><p class="trans">此外，最初是‘金刚’，其次是‘金刚轮’，最后是‘如金刚’，名称既然有分别，佛陀解释的义理也不同；论师解释的因缘也不同，所以不应提出诘难。</p></div></div></section><section class="chapter" id="sec-4">
+    <div class="ch-head"><span class="num">肆</span><h2>论 · 后段空义诸三昧</h2>
+    <span class="meta">六目 · 约3千字</span></div>
+    <p class="lead">后段诸昧偏空义：心住摄猕猴心，宝聚转秽为宝，断缘心灭缘断，一行不见此彼岸；<b>无尽相不堕常边之问</b>最见般若本色——为罪福不失故言常，离着故言无常。</p><div class="seg v-lun has-trans" id="ch-19"><span class="rail" title="单元 19/26 · 心住：摄猕猴心"><i>19</i></span><span class="who">论</span><div class="bd"><div class="leadnote">心轻疾如猕猴、掣电、蛇舌——得此三昧能摄令住，天欲尚不动，何况人欲。</div><p class="orig">心住三昧者，心相轻疾，远逝无形，难制难持，常是动相，如猕猴子；又如掣电，亦如蛇舌。得是三昧故，能摄令住，乃至天欲心不动转，何况人欲！</p><p class="trans">‘心住三昧’，心的体性轻躁迅疾，远逝无形，难以制约难以把持，常处于躁动之相，就像猕猴一样；又像闪电，又像蛇的舌头。得到这种三昧，就能摄持心念令其安住，甚至连天界的欲望心都不再动摇，更何况人间的欲望！</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">普明三昧者，得是三昧，于一切法见光明相，无黑闇相。如昼所见，夜亦如是；如见前，见后亦尔；如见上，见下亦尔，心中无碍。修是三昧故，得天眼通，普见光明，了了无碍。善修是神通故，得成慧眼，普照诸法，所见无碍。</p><p class="trans">‘普明三昧’，得到这种三昧，在一切法中都能见到光明之相，没有黑暗之相。就像白天所见到的，夜晚也是如此；像看见前面，看见后面也是这样；像看见上面，看见下面也是这样，心中没有障碍。修习这种三昧的缘故，能得到天眼通，普遍见到光明，了了分明没有障碍。善于修习这种神通的缘故，能成就慧眼，普遍照耀一切诸法，所见没有障碍。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">安立三昧者，得是三昧者，一切诸功德善法中，安立牢固；如须弥山在大海，安立不动。</p><p class="trans">‘安立三昧’，得到这种三昧的人，在一切功德善法中，都能安立得牢固；就像须弥山处于大海之中，安立而不动摇。</p></div></div><div class="seg v-lun has-trans" id="ch-20"><span class="rail" title="单元 20/26 · 宝聚：转国土为七宝"><i>20</i></span><span class="who">论</span><div class="bd"><div class="leadnote">所有国土悉成七宝——天眼肉眼皆能见，外六尘不定，常修禅定能转本相。</div><p class="orig">宝聚三昧者，得是三昧，所有国土，悉成七宝。</p><p class="trans">‘宝聚三昧’，得到这种三昧，所有的国土，全都变成七宝所成。</p></div></div><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>此是肉眼所见？禅定所见？</p><p class="trans">问：这是肉眼所见的？还是禅定中见到的？回答说：天眼和肉眼都能看见，为什么呢？因为外界的六尘（色声香味触法）不是固定的；修行人经常修习禅定，所以能转变原本的相状。</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>天眼、肉眼皆能见，何以故？外六尘不定故；行者常修习禅定，是故能转本相。</p><p class="trans">问：这是肉眼所见的？还是禅定中见到的？回答说：天眼和肉眼都能看见，为什么呢？因为外界的六尘（色声香味触法）不是固定的；修行人经常修习禅定，所以能转变原本的相状。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">妙法印三昧者，妙法名诸佛菩萨深功德智慧；得是三昧，得诸深妙功德智慧。</p><p class="trans">妙法印三昧，所谓的“妙法”，是指诸佛菩萨深奥的功德与智慧；证得此三昧，便能获得各种深奥微妙的功德与智慧。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">法等三昧者，等有二种：众生等，法等。法等相应三昧，名为法等。</p><p class="trans">法等三昧，这里的“等”有两种含义：一是众生平等，二是诸法平等。与诸法平等相应的三昧，就名为法等三昧。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">断喜三昧者，得是三昧，观诸法无常、苦、空、无我、不净等，心生厌离；十想中，一切世间不可乐想相应三昧是。</p><p class="trans">断喜三昧，证得此三昧，能观察诸法无常、苦、空、无我、不净等相，从而心生厌离；在“十想”中，这是与“一切世间不可乐想”相应的三昧。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">到法顶三昧者，法名菩萨法，所谓六波罗蜜，到般若波罗蜜中；得方便力，到法山顶。得是三昧，能住是法山顶，诸无明烦恼不能动摇。</p><p class="trans">到法顶三昧，这里的“法”是指菩萨法，即所谓的六波罗蜜，到达般若波罗蜜之中；获得方便力，到达佛法的山顶。证得此三昧，便能安住于这法山的顶峰，各种无明烦恼都无法动摇。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">能散三昧者，得是三昧，能破散诸法；散空相应三昧是。</p><p class="trans">能散三昧，证得此三昧，能够破散一切诸法；这是与“散空”相应的三昧。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">分别诸法句三昧者，得是三昧，能分别一切诸法语言字句，为众生说辞无滞碍、乐说相应三昧是。</p><p class="trans">分别诸法句三昧，证得此三昧，能够分别一切诸法的语言文字和句义，为众生说法时言辞无有滞碍；这是与“乐说”相应的三昧。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">字等相三昧者，得是三昧，观诸字诸语，皆悉平等；呵詈赞叹，无有憎爱。</p><p class="trans">字等相三昧，证得此三昧，观察一切文字语言，都是平等的；对于呵责辱骂或赞叹称誉，心中不生憎恨或贪爱。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">离字三昧者，得是三昧，不见字在义中，亦不见义在字中。</p><p class="trans">离字三昧，证得此三昧，不见文字存在于义理之中，也不见义理存在于文字之中。</p></div></div><div class="seg v-lun has-trans" id="ch-21"><span class="rail" title="单元 21/26 · 断缘：心灭缘断"><i>21</i></span><span class="who">论</span><div class="bd"><div class="leadnote">三受远离不着一心归灭，心若灭缘亦断；不坏三昧戏论不能破——先已坏故。</div><p class="orig">断缘三昧者，得是三昧，若内若外，乐中不生喜，苦中不生瞋，不苦不乐中，不生舍心。于此三受远离不着，心则归灭；心若灭，缘亦断。</p><p class="trans">断缘三昧，证得此三昧，无论对内还是对外，在乐受中不生起贪喜，在苦受中不生起瞋恚，在不苦不乐受中不生起舍心。对于这三种受远离而不执着，心便归于寂灭；心若寂灭，攀缘也就断绝了。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">不坏三昧者，缘法性毕竟空相应三昧，戏论不能破，无常不能转，先已坏故。</p><p class="trans">不坏三昧，这是与诸法毕竟空性相应的三昧，戏论不能破坏它，无常不能转变它，因为（那些可坏可变的）早已坏灭的缘故。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">无种三昧者，得是三昧，不见诸法种种相，但见一相，所谓无相。</p><p class="trans">无种三昧，证得此三昧，不见诸法的种种差别之相，只见一相，即所谓的“无相”。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">无处行三昧者，得是三昧，知三毒火然三界故，心不依止，涅槃毕竟空故，亦不依止。</p><p class="trans">无处行三昧，证得此三昧，了知贪嗔痴三毒之火燃烧三界，所以心不依止于三界；又了知涅槃毕竟性空，所以心也不依止于涅槃。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">离曚昧三昧者，得是三昧，于诸三昧中，微翳无明等悉皆除尽。</p><p class="trans">离曚昧三昧，证得此三昧，在一切三昧中，微细的障翳和无明等全都除尽。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">无去三昧者，得是三昧，不见一切法来去相。</p><p class="trans">无去三昧，证得此三昧，不见一切法有来去之相。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">不变异三昧者，得是三昧，观一切诸法，因不变为果；如乳不变作酪，诸法皆住自相，不动故。</p><p class="trans">不变异三昧，证得此三昧，观察一切诸法，因不会转变为果；就像牛奶不会直接变成奶酪一样，诸法都安住于各自的体性，不会变动。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">度缘三昧者，得是三昧，于六尘中诸烦恼尽灭，度六尘大海；亦能过一切三昧缘生智慧。</p><p class="trans">所谓“度缘三昧”，是指得到这种三昧，在六尘中所有的烦恼都完全灭除，渡过六尘的大海；也能超越一切三昧，从而生出智慧。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">集诸功德三昧者，得是三昧，集诸功德，从信至智慧。初夜、后夜、修习不息；如日月运转，初不休息。</p><p class="trans">所谓“集诸功德三昧”，是指得到这种三昧，积集各种功德，从信心一直修到智慧。在初夜和后夜精进修习从不停止；就像日月的运转，始终不曾休息。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">住无心三昧者，入是三昧中，不随心，但随智慧，至诸法实相中住。</p><p class="trans">所谓“住无心三昧”，是指进入这种三昧中，不随顺妄心，只随顺智慧，安住在一切法的真实相状之中。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">净妙华三昧者，如树华敷开，令树严饰；得是三昧，诸三昧中，开诸功德华以自庄严。</p><p class="trans">所谓“净妙华三昧”，就像树木开花，使树木得到庄严装饰；得到这种三昧，能在各种三昧中，开启各种功德之花来庄严自己。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">觉意三昧者，得是三昧令诸三昧变成无漏，与七觉相应；譬如石汁一斤，能变千斤铜为金。</p><p class="trans">所谓“觉意三昧”，是指得到这种三昧能让各种三昧转变为无漏状态，与七觉支相应；就像一斤石汁，能将千斤铜变为金子。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">无量辩三昧者，即是乐说辩。得是三昧力故，乃至乐说一句，无量劫而不穷尽。</p><p class="trans">所谓“无量辩三昧”，就是乐说无碍的辩才。因为得到这种三昧力的缘故，哪怕只是乐说一句法，在无量劫中也不会穷尽。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">无等等三昧者，得是三昧，观一切众生皆如佛，观一切法皆同佛法；无等等般若波罗蜜相应是。</p><p class="trans">所谓“无等等三昧”，是指得到这种三昧，观察一切众生都像佛一样，观察一切法都与佛法相同；这是与无等等般若波罗蜜相应的三昧。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">度诸法三昧者，得是三昧，入三解脱门；过出三界，度三乘众生。</p><p class="trans">所谓“度诸法三昧”，是指得到这种三昧，进入三种解脱门；超越出三界，度脱三乘众生。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">分别诸法三昧者，即是分别慧相应三昧。得是三昧，分别诸法善、不善，有漏、无漏，有为、无为等相。</p><p class="trans">所谓“分别诸法三昧”，就是与分别智慧相应的三昧。得到这种三昧，能分别一切法是善、不善，有漏、无漏，有为、无为等相状。</p></div></div><div class="seg v-lun has-trans" id="ch-22"><span class="rail" title="单元 22/26 · 散疑：三解并存"><i>22</i></span><span class="who">论</span><div class="bd"><div class="leadnote">或谓见谛道无相三昧，或谓无生法忍相应、无碍解脱相应——于诸法无疑，如观掌中。</div><p class="orig">散疑三昧者。有人言：即是见谛道中无相三昧；疑结，见谛智相应三昧断故。有人言：菩萨无生法忍相应三昧是；时一切法中疑网悉断，见十方诸佛，得一切诸法实相。</p><p class="trans">所谓“散疑三昧”。有人说：这就是见谛道中的无相三昧；因为疑结正是由与见谛智相应的三昧所断除的。有人说：这是与菩萨无生法忍相应的三昧；此时一切法中的疑网全部断除，得见十方诸佛，证得一切诸法的真实相。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">有人言：无碍解脱相应三昧是；诸佛得是三昧，已于诸法中无疑，无近无远，皆如观掌中。</p><p class="trans">有人说：这是与无碍解脱相应的三昧；诸佛得到这种三昧，已经在一切法中没有疑惑，无论远近，都像看手掌中的东西一样清楚。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">无住处三昧者，即是无受智慧相应三昧。得是三昧，不见一切诸法定有住处。</p><p class="trans">所谓“无住处三昧”，就是与无受智慧相应的三昧。得到这种三昧，看不见一切诸法有固定的住处。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">一庄严三昧者，得是三昧，观诸法皆一；或一切法有相故一，或一切法无故一，或一切法空故一，如是等无量皆一；以一相智慧，庄严是三昧，故言一庄严。</p><p class="trans">所谓“一庄严三昧”，是指得到这种三昧，观察一切法都是一；或者因为一切法有相所以是一，或者因为一切法无（不存在）所以是一，或者因为一切法空所以是一，如此等等无量的道理都归结为一；用一相的智慧来庄严这种三昧，所以叫作一庄严。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">生行三昧者，行名观，得是三昧，能观种种行相、入相、住相、出相。又是行皆空，亦不可见。</p><p class="trans">所谓生行三昧，‘行’就是观照的意思。证得此三昧，能观照各种行相、入相、住相、出相。而且这些行都是空的，也是看不见的。</p></div></div><div class="seg v-lun has-trans" id="ch-23"><span class="rail" title="单元 23/26 · 一行：不见此彼岸"><i>23</i></span><span class="who">论</span><div class="bd"><div class="leadnote">毕竟空相应更无余行次第；入相为此岸出相为彼岸——此中俱不可见。</div><p class="orig">一行三昧者，是三昧常一行，毕竟空相应三昧中，更无余行次第；如无常行中次有苦行，苦行中次有无我行。又菩萨于是三昧，不见此岸，不见彼岸。诸三昧入相为此岸，出相为彼岸；初得相为此岸，灭相为彼岸。</p><p class="trans">所谓一行三昧，这种三昧始终只有一种行，是与毕竟空相应的三昧，其中再没有其余修行的次第；不像在观无常行中接着有观苦行，在观苦行中接着有无我行这样的次第。此外，菩萨在此三昧中，不见此岸，也不见彼岸。各种三昧的入相是此岸，出相是彼岸；初得相是此岸，灭相是彼岸。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">不一行三昧者，与上一行相违者是，所谓诸余观行。</p><p class="trans">所谓不一行三昧，就是与上述一行三昧相违的，即指其余的各种观行。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">妙行三昧者，即是毕竟空相应三昧，乃至不见不二相，一切戏论不能破。</p><p class="trans">所谓妙行三昧，就是毕竟空相应的三昧，甚至不见‘不二’之相，一切戏论都不能破坏它。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">达一切有底散三昧者，有名三有；“底”者，非有想非无想，以难到故名底。“达”者，以无漏智慧，乃至离非有想非无想，入无余涅槃，三界、五众散灭。复次，菩萨得是不生不灭智慧，一切诸有通达散坏，皆无所有。</p><p class="trans">所谓达一切有底散三昧，‘一切有’是指三有（三界）；‘底’是指非有想非无想处，因为难以到达所以称为底；‘达’是指用无漏智慧，乃至远离非有想非无想处，进入无余涅槃，使三界、五众（五蕴）散灭。此外，菩萨证得这不生不灭的智慧，通达一切有（存在）都散灭败坏，都无所有。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">入名语三昧者，得是三昧，识一切众生、一切物、一切法名字，亦能以此名字语化人；一切语言，无不解了，皆有次第。</p><p class="trans">所谓入名语三昧，证得此三昧，能识别一切众生、一切事物、一切法的名字，也能用这些名字语言去教化众生；对于一切语言，没有不理解的了，而且都有次第。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">离音声字语三昧者，得是三昧，观一切诸法，皆无音声语言，常寂灭相。然炬三昧者，如捉炬夜行，不堕险处；菩萨得是三昧，以智慧炬，于诸法中无错、无著。</p><p class="trans">所谓离音声字语三昧，证得此三昧，观照一切诸法，都没有音声语言，常是寂灭之相。所谓然炬三昧，就像拿着火炬夜行，不会堕落到危险的地方；菩萨证得此三昧，用智慧的火炬，在一切法中无错谬、无执着。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">净相三昧者，得是三昧，能清净具足，庄严三十二相。又能如法观诸法总相、别相，亦能观诸法无相清净，所谓空、无相、无作，如〈相品〉是中广说。</p><p class="trans">所谓净相三昧，证得此三昧，能清净具足，庄严三十二相。又能如法观照诸法的总相、别相，也能观照诸法无相的清净，即所谓空、无相、无作，如《相品》中广说。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">破相三昧者，得是三昧，不见一切法相，何况诸三昧相！得是无相三昧。</p><p class="trans">所谓破相三昧，证得此三昧，不见一切法的相，何况诸三昧的相！这就是证得了无相三昧。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">一切种妙足三昧者，得是三昧，以诸功德具足庄严，所谓好姓、好家、好身、好眷属，禅定、智慧，皆悉具足清净。</p><p class="trans">所谓一切种妙足三昧，证得此三昧，以各种功德具足庄严，所谓好种姓、好家庭、好身体、好眷属，以及禅定、智慧，都完全具足清净。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">不喜苦乐三昧者，得是三昧，观世间乐，多过多患，虚妄颠倒，非可爱乐；观世间苦如病，如箭入身，心不喜乐。以一切法虚诳故，不求其乐，何以故？异时变为苦；乐尚不喜，何况于苦！</p><p class="trans">所谓不喜苦乐三昧，证得此三昧，观照世间的快乐，多是过患，虚妄颠倒，不值得喜爱；观照世间的痛苦如同生病，如同毒箭入身，心中不生喜乐。因为一切法都是虚妄欺诳的，所以不求世间的乐，为什么呢？因为以后它会变成苦；乐尚且不喜，何况是苦！</p></div></div><div class="seg v-lun has-trans" id="ch-24"><span class="rail" title="单元 24/26 · 无尽相：不堕常边之难"><i>24</i></span><span class="who">论</span><div class="bd"><div class="leadnote">观法无坏无尽岂堕常见？——如观无常不堕灭；为罪福不失故言常，离着故言无常。</div><p class="orig">无尽相三昧者，得是三昧，观一切法无坏无尽。</p><p class="trans">所谓无尽相三昧，证得此三昧，观照一切法无坏无尽。</p></div></div><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>若尔者，云何不堕常边？</p><p class="trans">问：如果这样，为什么不会堕入‘常见’的极端呢？回答说：就像菩萨虽然观察万法无常，却不会堕入断灭之中；如果观察万法无尽，也不会堕入常见之中；这两种相状在一切法中都是不可得的。因为有因缘的缘故所以修行，所谓为了说明罪福不会消失所以说是‘常’，为了让人离于执着所以说是‘无常’。</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>如菩萨虽观无常，不堕灭中，若观不尽，不堕常中；此二相于诸法中皆不可得。有因缘故修行，所谓为罪福不失故言常，离着故言无常。</p><p class="trans">问：如果这样，为什么不会堕入‘常见’的极端呢？回答说：就像菩萨虽然观察万法无常，却不会堕入断灭之中；如果观察万法无尽，也不会堕入常见之中；这两种相状在一切法中都是不可得的。因为有因缘的缘故所以修行，所谓为了说明罪福不会消失所以说是‘常’，为了让人离于执着所以说是‘无常’。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">陀罗尼三昧者，得是三昧力故，闻持等诸陀罗尼，皆自然得。</p><p class="trans">所谓陀罗尼三昧，得到这种三昧力的缘故，听闻并受持等各种陀罗尼，都能自然获得。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">摄诸邪正相三昧者，得是三昧，不见三聚众生，所谓正定、邪定、不定，都无所弃，一心摄取。又于诸法不见定正相，定邪相，诸法无定相故。</p><p class="trans">所谓摄诸邪正相三昧，得到这种三昧，就看不见三聚众生（即正定、邪定、不定这三种众生），完全没有舍弃的，一心摄取度化。又对于一切法，看不见固定的正相，也不看见固定的邪相，因为一切法没有固定相状的缘故。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">灭憎爱三昧者，得是三昧，可喜法中不生爱，可憎法中不生瞋。</p><p class="trans">所谓灭憎爱三昧，得到这种三昧，在令人喜爱的事物中不产生贪爱，在令人憎恶的事物中不产生嗔恚。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">逆顺三昧者，得是三昧，于诸法中逆顺自在；能破诸邪逆众生，能顺可化众生。又离着故，破一切法；善根增长故，成一切法；亦不见诸法逆顺，是事亦不见，以无所有故。净光三昧者，得是三昧，一切法中诸烦恼垢不可得；不可得故，诸三昧皆清净。</p><p class="trans">所谓逆顺三昧，得到这种三昧，在一切法中逆行或顺行都自在无碍；能破除各种邪逆的众生，能顺应可度化的众生。又因为离于执着的缘故，破除对一切法的执着；因为善根增长的缘故，成就一切法；也不见诸法有逆顺之别，连这件事也不见，因为本性空无所有的缘故。所谓净光三昧，得到这种三昧，在一切法中各种烦恼垢染都不可得；因为不可得的缘故，各种三昧都清净。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">坚固三昧者，有人言：金刚三昧是；坚固不坏故。有人言：金刚非，所以者何？金刚亦易破故；是诸法实相智相应三昧，不可破如虚空，以是故言牢固。</p><p class="trans">所谓坚固三昧，有人说：这就是金刚三昧；因为它坚固不可坏的缘故。有人说：不是金刚三昧，为什么呢？因为金刚也是容易被打破的；这是与诸法实相智慧相应的三昧，像虚空一样不可破坏，因此说它牢固。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">满月净光三昧者，得是三昧，所言清净，无诸错谬；如秋时虚空，清净、月满、光明、凉乐、可乐，无诸可恶。菩萨亦如是，修诸功德故，如月满；破无明闇故，净智光明具足；灭爱恚等火故，清凉功德具足；大利益众生故，可乐。</p><p class="trans">所谓满月净光三昧，得到这种三昧，所说的清净，没有任何错谬；就像秋天的虚空，清净、月亮圆满、充满光明、凉爽快乐、令人喜爱，没有任何可厌恶之处。菩萨也是如此，因为修集各种功德的缘故，像月亮圆满；因为破除无明黑暗的缘故，清净智慧的光明具足；因为灭除贪爱嗔恚等火的缘故，清凉的功德具足；因为能大利益众生的缘故，令人喜爱。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">大庄严三昧者，见十方如恒河沙等世界，以七宝华香庄严，佛处其中。如是等清净庄严，得是三昧故，一时庄严诸功德；又观此庄严，空无所有，心无所著。</p><p class="trans">所谓大庄严三昧，得此三昧者，能看见十方如恒河沙数那样多的世界，用七宝、鲜花、香来庄严，佛陀安住在其中。像这样的清净庄严，得到这种三昧的缘故，能一时之间庄严各种功德；又观察这种庄严，其实是空无所有的，心没有任何执着。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">能照一切世间三昧者，得是三昧故，能照三种世间；众生世间，住处世间，五众世间。</p><p class="trans">所谓能照一切世间三昧，得到这种三昧的缘故，能照亮三种世间；即众生世间、住处世间、五众世间。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">三昧等三昧者，得是三昧，观诸三昧皆一等，所谓摄心相。是三昧皆得因缘生，有为作法无深浅；得是三昧，皆悉平等，是名为等。与余法亦等无异，以是故义中说，一切法中定乱相不可得。</p><p class="trans">所谓三昧等三昧，得到这种三昧，观察各种三昧都是一味的平等，所谓摄心的相状。这些三昧都是因缘所生，是有为造作之法，没有深浅之分；得到这种三昧，看它们全都平等，这叫做‘等’。与其他法也平等没有差异，因此在义理中说，在一切法中，定相与乱相都是不可得的。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">摄一切有诤无诤三昧者，得是三昧，不见是法如是相，是法不如是相；不分别诸法有诤无诤，于一切法中通达无碍；于众生中亦无好丑诤论，但随众生心行而度脱之。得是三昧故，于诸三昧皆随顺不逆。</p><p class="trans">所谓摄一切有诤无诤三昧，得到这种三昧，不见这法是这样的相状，也不见那法不是这样的相状；不分别诸法是有诤还是无诤，在一切法中通达无碍；在众生中也没有好坏的争论，只是随顺众生的心念行径而度脱他们。得到这种三昧的缘故，对于各种三昧都随顺而不违逆。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">不乐一切住处三昧者，得是三昧，不乐住世间，不乐住非世间。以世间无常过故不乐；非世间中无一切法，是大可畏处，不应生乐。</p><p class="trans">所谓不乐一切住处三昧，得到这种三昧，不乐意住在世间，也不乐意住在非世间（指涅槃）。因为世间有过失且无常的缘故所以不乐；在非世间中如果认为没有一切法，那是大可怖畏之处，不应生起乐心。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">如住定三昧者，得是三昧，故知一切法如实相，不见有法过是如者。“如”义，如先说。</p><p class="trans">所谓“如住定三昧”，是指得到这种三昧，所以能知晓一切法的真实相状，看不见有任何法能超越这个“如”的境界。“如”的含义，如前文所说。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">坏身衰三昧者，血肉、筋骨等和合故名为身，是身多患，常与饥、寒、冷、热等诤，是名身衰。得是三昧故，以智慧力，分分破坏身衰相，乃至不见不可得相。</p><p class="trans">所谓“坏身衰三昧”，是因为血肉、筋骨等和合而称为身体，这个身体多病患，常与饥饿、寒冷、燥热等相争斗，这叫作身衰。得到这种三昧，就能运用智慧的力量，一点一点地破坏身衰的相状，乃至最后看不见它，证得它不可得的相状。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">坏语如虚空三昧者，语名内有风发，触七处故有声，依声故有语。观如是语言因缘故，能坏语言，不生我相及以爱、憎。</p><p class="trans">所谓“坏语如虚空三昧”，语言是指体内有风发出，触到七个部位所以有声音，依凭声音所以有语言。观察这样语言的因缘，就能破坏语言，不生起我相以及喜爱、憎恶。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">有人言：二禅无觉观，是坏语三昧，贤圣默然故。有人言：无色定三昧，彼中无身，离一切色故。有人言：但是诸菩萨三昧，能破先世结业因缘不净身而受法身，随可度众生，种种现形。</p><p class="trans">有人说：二禅没有觉观，这就是坏语三昧，因为贤圣者在此禅定中默然不语的缘故。有人说：无色定三昧，那里没有身体，因为远离了一切色相的缘故。有人说：这只是诸菩萨的三昧，能破坏由过去世结业因缘所成的污秽之身，而受用法身，随着所度化的众生，示现各种身形。</p></div></div></section><section class="chapter" id="sec-5">
+    <div class="ch-head"><span class="num">伍</span><h2>结归 · 用无所得</h2>
+    <span class="meta">二目 · 约0千字</span></div>
+    <p class="lead">结卷：离着虚空不染——离着虚空亦自离着；「<b>是诸三昧末后，皆应言用无所得</b>」——禅波罗蜜终归般若。</p><div class="seg v-lun has-trans" id="ch-25"><span class="rail" title="单元 25/26 · 离着虚空亦不染着"><i>25</i></span><span class="who">论</span><div class="bd"><div class="leadnote">百八三昧之终：钝根着虚空如没泥挽出复锁脚为奴——此三昧离着虚空亦自离着。</div><p class="orig">离着虚空不染三昧者，菩萨行般若波罗蜜，观诸法毕竟空，不生不灭，如虚空无物可喻。钝根菩萨着此虚空，得此三昧故，离着虚空等诸法，亦不染着是三昧，如人没在泥中有人挽出，锁脚为奴；如有三昧能离着虚空，而复着此三昧亦如是。今是三昧能离着虚空，亦自离着。</p><p class="trans">所谓“离着虚空不染三昧”，是指菩萨修行般若波罗蜜，观察一切法毕竟空寂，不生不灭，像虚空一样没有任何事物可以比喻。钝根的菩萨会执着于这个虚空，得到这种三昧后，就能离开对虚空等诸法的执着，也不染着于这个三昧。就像人陷在泥中，有人把他拉出来，却又锁住他的脚做奴隶；如果有三昧能让人离开对虚空的执着，却又执着于这个三昧，也是这样。现在这个三昧能让人离开对虚空的执着，也能让自己离开执着。</p></div></div><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>佛多说“诸三昧”，汝何以但说“诸法”？</p><p class="trans">问：佛多讲“各种三昧”，你为什么只讲“各种法”？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>佛多说果报，论者合因缘果报说。譬如人观身不净，得不净三昧；身是因缘，三昧是果。又如人观五众无常、苦、空等，得七觉意三昧，能生八圣道、四沙门果。复次，佛应适众生故，但说一法；论者广说，分别诸事。譬如一切有漏，皆是苦因，而佛但说爱；一切烦恼灭，名灭谛，佛但说爱尽。是菩萨于诸观行中必不疑，于诸三昧未了故，佛但说三昧；论者说诸法，一切三昧皆已在中。</p><p class="trans">答：佛多讲果报，论师则将因缘和果报合起来讲。例如人观察身体不净，得到不净三昧；身体是因缘，三昧是果报。又例如人观察五众无常、苦、空等，得到七觉意三昧，能生出八圣道、四沙门果。其次，佛为了适应众生的缘故，只说一种法；论师则广为解说，分别各种事相。例如一切有漏法，都是苦的因，但佛只说“爱”；一切烦恼灭，名为灭谛，佛只说“爱尽”。这些菩萨在各种观行中必定没有疑惑，但因为对各种三昧还未完全了知，所以佛只说三昧；论师说各种法，一切三昧都已经包含在其中了。</p></div></div><div class="seg v-lun has-trans" id="ch-26"><span class="rail" title="单元 26/26 · 结·用无所得"><i>26</i></span><span class="who">论</span><div class="bd"><div class="leadnote">百八三昧末后皆应言「用无所得」以同般若——无量三昧和合，名摩诃衍。</div><p class="orig">是诸三昧末后，皆应言“用无所得”，以同般若故。如是等无量无边三昧和合，名为“摩诃衍”。</p><p class="trans">这一切三昧的最后，都应当说“运用无所得”，因为要与般若相同的缘故。像这样无量无边的三昧和合在一起，就叫作“大乘”（摩诃衍）。</p></div></div><div class="caption">—— 大智度论卷第四十七 终 ——</div></section>
+<section class="chapter" id="sec-end">
+<div class="ch-head"><span class="num">✦</span><h2>读毕 · 带走三件事 & 自测三问</h2></div>
+<div class="fn-grid">
+  <div class="fn-card"><div class="front"><div class="cn">三昧归般若</div><div class="sub">用无所得</div><div class="tap">点击展开</div></div>
+    <div class="back">是诸三昧末后，皆应言「用无所得」，以同般若故；如是等无量无边三昧和合，名为摩诃衍。禅波罗蜜不是一百零八门技术，而是般若的一百零八种面相。</div></div>
+  <div class="fn-card"><div class="front"><div class="cn">「有人言」体</div><div class="sub">异解并存，存而不判</div><div class="tap">点击展开</div></div>
+    <div class="back">不动三昧四解（四禅、四无色、灭尽定、实相智慧），坚固三昧两解，散疑三昧三解——论主并存异说；佛自说义与论者释义各安其位，「不应致难」。</div></div>
+  <div class="fn-card"><div class="front"><div class="cn">五欲垢易遣，三昧垢难却</div><div class="sub">定中亦有可着处</div><div class="tap">点击展开</div></div>
+    <div class="back">断宝三昧能除诸三昧烦恼垢；定中悦乐、光明、境界皆可成着——离着虚空不染三昧连「离着」本身也不染着，如人没泥挽出，不再锁脚为奴。</div></div>
+</div>
+<div class="quiz">
+  <h3>自测三问（点击亮答案）</h3>
+  <div class="qz" data-a="秦言「健相」：分别知诸三昧行相多少深浅，如大将知诸兵力；得此三昧，诸烦恼魔及魔人无能坏者——如转轮圣王主兵宝将，所往无不降伏。"><b>问一</b>首楞严三昧是什么意思？</div>
+  <div class="qz" data-a="如金刚三昧破一切烦恼结使（学人末后心）；金刚三昧破一切诸法入无余涅槃；金刚轮三昧破一切诸法无遮无碍。名字分别，佛说其义亦异，论者释其因缘亦异，不应致难。"><b>问二</b>三种「金刚」三昧有何分别？</div>
+  <div class="qz" data-a="佛应适众生故但说一法，论者广说分别诸事；如观身不净得不净三昧——身是因缘，三昧是果。佛多说果报，论者合因缘果报说；说诸法则一切三昧皆已在中。"><b>问三</b>佛多说三昧，论者何以偏说诸法？</div>
+</div>
+<div class="nextv">
+  <b>下一卷预告 · 卷四十八</b>　释四念处品第十九：摩诃衍从禅定转向正念——四念处、四正勤、四如意足、五根五力、七觉八圣道，三十七品次第登场，末以四十二字门收束。
+</div>
+</section>
+</main>
+<aside class="outline" id="outline">
+  <div class="ol-head">本卷骨架</div>
+  <a class="ol-sec" href="#intro">入门层</a><a class="ol-sec" href="#sec-1">壹 经·百八三昧</a><a class="ol-ch" href="#ch-1">1　经·三昧名单总列</a><a class="ol-ch" href="#ch-2">2　经·云何名一一自释</a><a class="ol-ch" href="#ch-3">3　经·是名摩诃衍</a><a class="ol-sec" href="#sec-2">贰 总起与三昧前释</a><a class="ol-ch" href="#ch-4">4　论·百八三昧重释之意</a><a class="ol-ch" href="#ch-5">5　首楞严：秦言健相</a><a class="ol-ch" href="#ch-6">6　宝印：法宝与三法印</a><a class="ol-ch" href="#ch-7">7　师子游戏：强弱异度</a><a class="ol-ch" href="#ch-8">8　金刚：无物不陷</a><a class="ol-ch" href="#ch-9">9　入法印：印入实相</a><a class="ol-ch" href="#ch-10">10　三昧王：如王召臣</a><a class="ol-sec" href="#sec-3">叁 中段三十昧</a><a class="ol-ch" href="#ch-11">11　放光：色光与智慧光</a><a class="ol-ch" href="#ch-12">12　无心：灭尽定或无想定</a><a class="ol-ch" href="#ch-13">13　欢喜：佛说四修定</a><a class="ol-ch" href="#ch-14">14　不动：四家异解</a><a class="ol-ch" href="#ch-15">15　不退：阿鞞跋致相应</a><a class="ol-ch" href="#ch-16">16　月净：增减两喻</a><a class="ol-ch" href="#ch-17">17　净明：定中四无碍之难</a><a class="ol-ch" href="#ch-18">18　问·三种何以皆言金刚</a><a class="ol-sec" href="#sec-4">肆 后段空义诸三昧</a><a class="ol-ch" href="#ch-19">19　心住：摄猕猴心</a><a class="ol-ch" href="#ch-20">20　宝聚：转国土为七宝</a><a class="ol-ch" href="#ch-21">21　断缘：心灭缘断</a><a class="ol-ch" href="#ch-22">22　散疑：三解并存</a><a class="ol-ch" href="#ch-23">23　一行：不见此彼岸</a><a class="ol-ch" href="#ch-24">24　无尽相：不堕常边之难</a><a class="ol-sec" href="#sec-5">伍 结归·用无所得</a><a class="ol-ch" href="#ch-25">25　离着虚空亦不染着</a><a class="ol-ch" href="#ch-26">26　结·用无所得</a><a class="ol-sec" href="#sec-end">✦ 读毕与自测</a>
+</aside>
+</div>
+<div id="tpop"></div>
+<div class="credits">生成自 split/47.md 双语对勘版与 split/47.notes.md 词语注释 · 对话流剧场教学页 v2 · 卷四十七（依 dialogue-theater-page skill）</div>
+<script>
+(function(){
+  var bt=document.getElementById('btn-trans');
+  function setTrans(on){document.body.classList.toggle('show-trans',on);bt.classList.toggle('on',on);
+    try{localStorage.setItem('d47-trans',on?'1':'0')}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('d47-trans')}catch(e){}
+  setTrans(saved==='1');
+  bt.addEventListener('click',function(){setTrans(!document.body.classList.contains('show-trans'))});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.term'))return;  // 术语角标只弹注释，不切换段落译文
+    var seg=e.target.closest('.seg,.qcard');
+    if(seg&&seg.classList.contains('has-trans')&&(e.target.closest('.orig')||e.target.closest('.who')))
+      seg.classList.toggle('open');
+  });
+  var pop=document.getElementById('tpop');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.term');
+    if(t){e.stopPropagation();
+      pop.innerHTML='<b>'+t.dataset.t+'</b>'+t.dataset.g;
+      pop.style.display='block';
+      var r=t.getBoundingClientRect();
+      pop.style.left=Math.min(Math.max(10,r.left+window.scrollX-120),window.scrollX+document.documentElement.clientWidth-280)+'px';
+      pop.style.top=(r.bottom+window.scrollY+8)+'px';return;}
+    pop.style.display='none';
+  });
+  document.querySelectorAll('.fn-card').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open')})});
+  document.querySelectorAll('.qz').forEach(function(q){q.addEventListener('click',function(){
+    if(q.classList.contains('shown')){q.classList.remove('shown');q.querySelector('.ans')&&q.querySelector('.ans').remove();return;}
+    q.classList.add('shown');var a=document.createElement('div');a.className='ans';a.textContent=q.dataset.a;q.appendChild(a);})});
+  var olBtn=document.getElementById('ol-btn');
+  if(olBtn)olBtn.addEventListener('click',function(){document.getElementById('outline').classList.toggle('show')});
+  var secs=[].slice.call(document.querySelectorAll('.chapter,.subsec'));
+  var links=[].slice.call(document.querySelectorAll('.outline a'));
+  var chainLinks={};document.querySelectorAll('.outline a.ol-ch').forEach(function(a){chainLinks[a.getAttribute('href').slice(1)]=a});
+  var segs=[].slice.call(document.querySelectorAll('.seg[id^="ch-"],.qcard[id^="ch-"],.lemma-card[id^="ch-"]'));
+  function spy(){
+    var y=window.scrollY+140,cur=null;
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
+    links.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+cur)});
+    var curCh=null;
+    segs.forEach(function(s){if(s.offsetTop<=y)curCh=s.id});
+    for(var k in chainLinks)chainLinks[k].classList.toggle('act',k===curCh);
+    var rail=document.querySelector('.rail.on');rail&&rail.classList.remove('on');
+    var el=curCh&&document.getElementById(curCh);if(el){var r=el.querySelector('.rail');r&&r.classList.add('on')}
+  }
+  window.addEventListener('scroll',spy);spy();
+  var pb=document.getElementById('pbar');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    pb.style.width=(p*100).toFixed(2)+'%';
+  });
+})();
+</script>
+</body>
+</html>

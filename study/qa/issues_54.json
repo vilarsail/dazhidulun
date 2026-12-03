@@ -1,0 +1,8 @@
+{
+  "caption:1": {
+    "type": "STATIC-DISPUTE",
+    "problem": "确定性检查判「大智度论卷第五十四」未在 caption 中出现，属误判：HTML caption「—— 卷第五十四 终 ——」即该卷题的呈现形式。",
+    "suggestion": "可忽略；建议匹配逻辑将「卷第五十四 终」识别为卷题等价形式。",
+    "evidence": "captions_html 第二项为「—— 卷第五十四 终 ——」，与源文卷题语义等同。"
+  }
+}

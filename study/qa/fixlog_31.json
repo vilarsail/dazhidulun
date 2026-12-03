@@ -1,0 +1,26 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注，EDITORIAL 类）；页面以原品题/卷题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释初品中十八空义第四十八(卷三十一)」已呈现原品题"
+  },
+  {
+    "id": "para:124",
+    "verdict": "rejected",
+    "change": "问答合写段被拆为问卡+答声部渲染，内容均在页面中（norm 可命中），仅 rail 序号/问难签插入致非连续，属设计允许",
+    "evidence": "norm「空与空空有什么区别」命中 31.html 问卡+答声部"
+  },
+  {
+    "id": "para:550",
+    "verdict": "rejected",
+    "change": "该段为卷末「大智度论卷第N完」白话编译语；页面以「—— 大智度论卷第N 终 ——」caption 变体覆盖（本次已补「大智度论」前缀使品题对照命中），非正文缺失",
+    "evidence": "build_31.py volend caption 已改为「—— 大智度论卷第三十一 终 ——」"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_31.py:703 volend caption「—— 卷第三十一 终 ——」→「—— 大智度论卷第三十一 终 ——」，使源卷题「大智度论卷第三十一」可命中",
+    "evidence": "apply_fix GATE PASS，确定性残留无"
+  }
+]

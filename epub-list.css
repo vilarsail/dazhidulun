@@ -1,0 +1,49 @@
+/* 显式指定列表样式，确保各类 EPUB 阅读器都正确显示列表（项目符号/编号与缩进），
+   避免因默认样式被重置而导致列表被压成一行。 */
+ul, ol {
+  margin: 0.6em 0 0.8em 0;
+  padding-left: 1.6em;
+}
+li {
+  margin: 0.3em 0;
+}
+li > ul, li > ol {
+  margin-top: 0.3em;
+}
+ul {
+  list-style: disc;
+}
+ul ul {
+  list-style: circle;
+}
+ul ul ul {
+  list-style: square;
+}
+ol {
+  list-style: decimal;
+}
+ol ol {
+  list-style: lower-alpha;
+}
+ul li {
+  display: list-item;
+}
+ol li {
+  display: list-item;
+}
+
+/* 引用块样式：紧凑边距 + 左侧竖线 + 灰色，避免默认 margin 产生大片空白 */
+blockquote {
+  margin: 0.8em 0 0.8em 0.2em;
+  padding: 0.1em 0 0.1em 0.9em;
+  border-left: 3px solid #aaaaaa;
+  color: #555555;
+}
+blockquote p {
+  margin: 0.3em 0;
+}
+
+/* 链接统一去掉下划线，保持版面干净 */
+a {
+  text-decoration: none;
+}

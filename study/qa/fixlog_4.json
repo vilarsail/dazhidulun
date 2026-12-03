@@ -1,0 +1,80 @@
+[
+ {
+  "id": "qcard:21",
+  "verdict": "applied",
+  "change": "build_4.py qcard_html 原先硬编码「问」且不加 nan（与 build_2 模板不一致）；改为按 NANnan 前缀标记，「问曰：摩诃衍中虽有此语…」现标问难",
+  "evidence": "复检 packet_4 qcard nan=true；源文 line 621 确为迦旃延尼子弟子辈发难（答曰：是为大失！…汝从摩诃衍中出生）"
+ },
+ {
+  "id": "qcard:22",
+  "verdict": "applied",
+  "change": "同上 qcard_html 修复，「问曰：摩诃衍经有此事，我法中无十方佛…」标问难",
+  "evidence": "复检 nan=true；『我法中』为声闻宗派立场口吻"
+ },
+ {
+  "id": "qcard:23",
+  "verdict": "applied",
+  "change": "同上，「问曰：佛口说'一世间无一时二佛出'…」标问难",
+  "evidence": "复检 nan=true；承接十方佛之辩难方立场"
+ },
+ {
+  "id": "qcard:24",
+  "verdict": "applied",
+  "change": "同上，「问曰：如经中说：无量岁中佛时时出…易出易得，不名为难值！」标问难",
+  "evidence": "复检 nan=true"
+ },
+ {
+  "id": "qcard:25",
+  "verdict": "applied",
+  "change": "同上，「问曰：若现在十方多有诸佛菩萨…何以不来度之？」标问难",
+  "evidence": "复检 nan=true"
+ },
+ {
+  "id": "qcard:26",
+  "verdict": "applied",
+  "change": "同上，「问曰：若自有福德、自有智慧…不待佛度！」标问难",
+  "evidence": "复检 nan=true；仅此六卡翻转，链26/回合15/问卡27 数量与修复前一致"
+ },
+ {
+  "id": "para:2",
+  "verdict": "rejected",
+  "change": "编辑白话章节描述行，页面以古典品题 caption「大智度初品中菩萨释论第八(卷第四)」呈现",
+  "evidence": "4.html caption"
+ },
+ {
+  "id": "para:6",
+  "verdict": "rejected",
+  "change": "译者行白话对照；古典译者行页面 caption 逐字渲染，署名属版式自由",
+  "evidence": "4.html caption 列表第3项"
+ },
+ {
+  "id": "para:97",
+  "verdict": "rejected",
+  "change": "「问曰：何相初种？」已重构为问卡（原白话问答头行），页面逐字含该问",
+  "evidence": "4.html qcard 文本含「问曰：何相初种？」"
+ },
+ {
+  "id": "para:129",
+  "verdict": "rejected",
+  "change": "「帝释以偈答曰：」为过渡行，页面以「缘」轨+答段呈现（帝释以偈+答曰偈文均在）",
+  "evidence": "4.html 割肉贸鸽缘段"
+ },
+ {
+  "id": "para:340",
+  "verdict": "rejected",
+  "change": "「《大智度论》卷四。」为卷尾题行白话对照，页面「—— 卷第四 终 ——」覆盖其职能",
+  "evidence": "4.html 卷尾 caption"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "rejected",
+  "change": "页面已有样式变体「—— 卷第四 终 ——」caption 覆盖卷终题行；fixplan verdict 改 REJECTED",
+  "evidence": "4.html 卷尾 caption"
+ },
+ {
+  "id": "caption:1",
+  "verdict": "applied",
+  "change": "build_4.py 卷尾 caption「—— 卷第四 终 ——」补「大智度论」前缀 →「—— 大智度论卷第四 终 ——」（对齐卷11-100 先例，使卷终题行命中）",
+  "evidence": "apply_fix GATE PASS；static 复检 caption 残留清零"
+ }
+]

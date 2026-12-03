@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大智度论 · 卷五十七 · 对话流剧场</title>
+<style>
+/* ============ 大智度论·卷一：纸面排印风 ============
+   底色近纸，正文以字排为主；声部以左侧章型小签区分，
+   大色块仅保留给「问」（极浅水痕），其余尽量素纸。 */
+:root{
+  --paper:#f8f4ea; --paper2:#f1ebdc; --card:#fdfaf2;
+  --ink:#26221c; --ink2:#7d7362; --line:#ded4bf; --line2:#ece4d2;
+  --cinnabar:#a63a28;            /* 朱：路标与答签 */
+  --indigo:#3d5062;              /* 靛：问 */
+  --plum:#5a4c68;                /* 紫：偈与回合 */
+  --moss:#57683f;                /* 苔：缘（故事） */
+  --bronze:#7d6428;              /* 铜：经文 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  background:var(--paper);color:var(--ink);line-height:1.95;font-size:16.5px}
+::selection{background:#ead9ac}
+a{color:var(--cinnabar)}
+#pbar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--cinnabar);z-index:99}
+
+/* ---- 扉页 ---- */
+header.mast{max-width:1080px;margin:0 auto;padding:56px 20px 26px;text-align:center}
+.mast .m-kick{font-size:.82rem;letter-spacing:.45em;color:var(--ink2);margin-bottom:18px}
+.mast h1{font-size:1.95rem;font-weight:600;letter-spacing:.22em;display:inline-block;position:relative}
+.mast h1 .vol{font-size:1rem;letter-spacing:.2em;color:var(--cinnabar);margin-left:16px;vertical-align:4px}
+.mast .seal{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  background:var(--cinnabar);color:#f8f4ea;border-radius:6px;font-size:.82rem;line-height:1.25;
+  letter-spacing:.1em;vertical-align:middle;margin-left:22px;transform:rotate(3deg);
+  box-shadow:1px 2px 0 rgba(90,40,20,.25)}
+.mast .m-sub{margin-top:14px;font-size:.92rem;color:var(--ink2);letter-spacing:.06em}
+.mast .m-rule{max-width:520px;margin:26px auto 0;border-top:1px solid var(--ink);position:relative}
+.mast .m-rule::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--line)}
+
+/* ---- 工具栏 ---- */
+.hbar{position:sticky;top:0;z-index:60;background:rgba(248,244,234,.94);backdrop-filter:blur(5px);
+  border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px;
+  padding:7px 16px;font-size:.82rem;color:var(--ink2)}
+.hbar .sp{flex:1}
+.hbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 15px;
+  font-size:.82rem;color:var(--ink2);cursor:pointer;font-family:inherit;letter-spacing:.05em}
+.hbtn.on{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+#ol-btn{display:none}
+
+/* ---- 百卷地图：细签条 ---- */
+.mapwrap{max-width:1080px;margin:22px auto 0;padding:0 20px}
+.map-head{font-size:.85rem;color:var(--ink2);letter-spacing:.08em;margin-bottom:8px}
+.map-head b{color:var(--cinnabar)}
+.ticks{display:flex;flex-wrap:wrap;gap:2px;align-items:flex-end}
+.tk{width:8px;height:20px;border-radius:2px;display:block;cursor:default}
+.tk.z0{background:#a63a28}.tk.z1{background:#3d5062}.tk.z2{background:#57683f}.tk.z3{background:#7d6428
+  ;opacity:.85}
+.tk.z1,.tk.z2{opacity:.55}
+.tk.here{background:var(--cinnabar);height:30px;width:12px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.tk.on{background:var(--cinnabar);height:30px;width:12px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--ink2);margin-top:8px}
+.map-legend .lg{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.lg.z0{background:#a63a28}.lg.z1{background:#3d5062}.lg.z2{background:#57683f}.lg.z3{background:#7d6428}
+
+/* ---- 布局 ---- */
+.layout{max-width:1080px;margin:0 auto;padding:0 20px 60px;display:flex;gap:34px;align-items:flex-start}
+main{flex:1;min-width:0;max-width:660px}
+
+/* ---- 入门层 ---- */
+details.intro{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);
+  margin:26px 0 6px;background:transparent}
+details.intro summary{cursor:pointer;padding:13px 2px;font-size:.95rem;letter-spacing:.12em;color:var(--ink)}
+details.intro summary span{float:right;font-size:.74rem;color:var(--ink2);letter-spacing:.05em}
+.intro-bd{padding:2px 2px 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.icard{font-size:.94rem;line-height:1.95;color:#4b4437}
+.icard h3{font-size:.98rem;color:var(--cinnabar);margin-bottom:5px;letter-spacing:.1em}
+.icard p{margin:0}
+.fu-demo{color:var(--cinnabar);font-weight:700}
+.vlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;margin-bottom:4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
+.sw-q{background:var(--indigo)}.sw-a{background:var(--cinnabar)}.sw-lun{background:#9a8f7c}
+.sw-verse{background:var(--plum)}.sw-story{background:var(--moss)}.sw-cue{background:#b3a6c4}
+.sw-jing{background:var(--bronze)}
+.term-demo{color:var(--cinnabar);border:1px solid var(--cinnabar);border-radius:50%;padding:0 3px;font-size:.7rem}
+
+/* ---- 章节 ---- */
+section.chapter{margin-top:58px}
+.ch-head{display:flex;align-items:baseline;gap:14px;padding-bottom:9px;margin-bottom:16px;
+  border-bottom:1px solid var(--ink);position:relative}
+.ch-head::after{content:"";position:absolute;left:0;right:0;bottom:2px;border-bottom:1px solid var(--line)}
+.ch-head .num{font-size:.92rem;color:var(--cinnabar);letter-spacing:.1em}
+.ch-head h2{font-size:1.16rem;font-weight:600;letter-spacing:.08em}
+.ch-head .meta{margin-left:auto;font-size:.8rem;color:var(--ink2);white-space:nowrap;letter-spacing:.05em}
+.lead{color:var(--ink2);font-size:.95rem;margin-bottom:20px}
+.caption{text-align:center;color:var(--ink2);font-size:.92rem;margin:12px 0;letter-spacing:.12em}
+.chain-note{text-align:center;color:var(--ink2);font-size:.85rem;letter-spacing:.25em;margin:20px 0 14px}
+.lemma-card{border:1px solid var(--bronze);outline:1px solid var(--bronze);outline-offset:3px;
+  background:var(--card);padding:20px 24px;margin:22px 8px;text-align:center}
+.lemma-card .lk{display:inline-block;color:var(--bronze);font-size:.74rem;letter-spacing:.4em;
+  border:1px solid var(--bronze);padding:1px 8px 1px 12px;margin-bottom:10px}
+.lemma-card .orig{font-size:1.2rem;font-weight:700;letter-spacing:.2em}
+.lemma-card .trans{font-size:.92rem;color:var(--ink2);margin-top:6px}
+/* 经→论交替（逐段注释型卷） */
+.divider{display:flex;align-items:center;gap:12px;margin:26px 0 12px;font-size:.76rem;letter-spacing:.28em}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.divider span{padding:1px 10px 1px 14px;border-radius:999px;border:1px solid}
+.divider.d-jing span{color:var(--bronze);border-color:var(--bronze)}
+.divider.d-lun span{color:var(--cinnabar);border-color:var(--cinnabar)}
+.v-jing .who{background:var(--bronze);color:#fdfaf2}
+.v-jing{background:#f6f1df;border-left:2px solid var(--bronze);padding-left:13px}
+.qcard.nan{border-top-style:dashed}
+.qcard.nan .qk{letter-spacing:.12em}
+.bigq{border:1px solid var(--indigo);border-top:3px solid var(--indigo);background:var(--card);
+  padding:22px 24px 18px;margin:4px 0 20px;position:relative}
+.bigq .bq-tag{position:absolute;top:-13px;left:16px;background:var(--indigo);color:#f8f4ea;
+  border-radius:3px;padding:1px 13px;font-size:.8rem;letter-spacing:.3em}
+.bigq p{font-size:1.02rem;font-weight:600;color:var(--indigo)}
+.bigq .trans{font-size:.92rem;font-weight:400;color:var(--ink2);margin-top:8px}
+/* ---- 小问卡：与大问卡同族的细粒度问题卡 ---- */
+.qcard{border:1px solid var(--indigo);border-top:2.5px solid var(--indigo);background:var(--card);
+  padding:13px 18px 12px;margin:10px 0 12px;position:relative}
+.qcard .qk{position:absolute;top:-11px;left:14px;background:var(--indigo);color:#f8f4ea;
+  border-radius:3px;padding:0 11px;font-size:.78rem;letter-spacing:.25em}
+.qcard .orig{color:var(--indigo)}
+.qcard.has-trans .orig{cursor:pointer}
+.qcard.has-trans .orig::after{content:"译";display:inline-block;margin-left:9px;font-size:.66rem;
+  color:#b6ab96;border:1px solid var(--line);border-radius:50%;width:16px;height:16px;
+  line-height:15px;text-align:center;vertical-align:3px}
+.qcard .trans{display:none;margin-top:7px;padding:8px 14px;background:var(--paper2);
+  border-left:2px solid #c4b48c;font-size:.93rem;color:#554c40;line-height:1.85;white-space:pre-line}
+body.show-trans .qcard .trans,.qcard.open .trans{display:block}
+
+.subsec{margin-top:38px}
+.sub-head{display:inline-block;font-size:1.05rem;letter-spacing:.15em;color:var(--ink);
+  border-bottom:2px solid var(--cinnabar);padding-bottom:2px;margin-bottom:10px}
+.subsec .lead{margin-top:6px}
+
+/* ---- 领读注 ---- */
+.leadnote{font-size:.93rem;line-height:1.75;color:#6a6152;margin:0 0 4px;padding-left:10px;
+  border-left:2px solid var(--cinnabar)}
+.leadnote::before{content:"领读 · ";color:var(--cinnabar);letter-spacing:.08em}
+
+/* ---- 段落（声部）：章型边签 + 素纸 ---- */
+.seg{position:relative;display:flex;gap:11px;padding:11px 4px 11px 0;margin:6px 0;border-radius:2px}
+.seg .who{flex-shrink:0;width:22px;height:22px;margin-top:7px;border-radius:3px;font-size:.74rem;
+  display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.seg .bd{flex:1;min-width:0}
+.seg .orig{white-space:pre-wrap}
+.seg.has-trans .orig{cursor:pointer}
+.seg.has-trans .orig::after{content:"译";display:inline-block;margin-left:9px;font-size:.66rem;
+  color:#b6ab96;border:1px solid var(--line);border-radius:50%;width:16px;height:16px;
+  line-height:15px;text-align:center;vertical-align:3px}
+.seg .trans{display:none;margin-top:7px;padding:8px 14px;background:var(--paper2);
+  border-left:2px solid #c4b48c;font-size:.93rem;color:#554c40;line-height:1.85;white-space:pre-line}
+body.show-trans .seg .trans{display:block}
+.seg.open .trans{display:block}
+
+.v-a .who{background:var(--cinnabar);color:#f8f4ea}
+.v-a{border-left:2px solid #d9a79b;padding-left:13px}
+.v-lun .who{background:#9a8f7c;color:#fdfaf2}
+.v-lun{padding-left:32px}
+.v-q{background:#eef1f4;border-left:2px solid var(--indigo);padding-left:13px}
+.v-q .who{background:var(--indigo);color:#f8f4ea}
+.v-q.nan .who{width:auto;padding:0 4px;font-size:.66rem;letter-spacing:.02em}
+.v-q .orig{color:#2e3c49}
+.v-q.nan{border-left-style:dashed}
+.v-story{background:#f2f0e2;border-left:2px solid var(--moss);padding-left:13px}
+.v-story .who{background:var(--moss);color:#f8f4ea}
+.v-cue{padding:2px 0 2px 34px;display:block}
+.v-cue .who{display:none}
+.v-cue .orig{color:#8b7ca0;font-size:.95rem;letter-spacing:.12em;text-align:center}
+.v-verse{display:block;padding:18px 8px;text-align:center}
+.v-verse .who{display:none}
+.v-verse .orig{color:var(--plum);font-size:1em;line-height:2.05;letter-spacing:.12em;font-weight:600;white-space:normal}
+.v-verse .trans{text-align:center}
+
+.mk{font-weight:700}
+.v-q .mk-q{color:#26333f}
+.v-a .mk-a,.v-lun .mk-a{color:var(--cinnabar)}
+.fu{color:var(--cinnabar);font-weight:700}
+.signpost{display:inline-block;background:#efe8d3;border:1px solid var(--line);color:var(--bronze);
+  border-radius:3px;padding:0 7px;margin:0 2px;font-size:.92em;letter-spacing:.06em}
+
+/* 因缘轨 */
+.rail{position:absolute;left:-13px;top:13px;z-index:2}
+.rail i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;font-style:normal;
+  border-radius:50%;border:1.5px solid var(--cinnabar);color:var(--cinnabar);font-size:.78rem;font-weight:700;
+  background:var(--paper)}
+.rail.on i{background:var(--cinnabar);color:#f8f4ea}
+.rail.on::after{content:"";position:absolute;left:11px;bottom:-8px;width:2px;height:8px;background:var(--cinnabar)}
+
+/* ---- 回合 ---- */
+.round{margin:18px 0 18px 6px;border-left:2px solid #cfc3d6;padding-left:18px}
+.rtag{font-size:.92rem;line-height:1.75;margin-bottom:4px}
+.rtag .rg{color:#f8f4ea;background:var(--plum);border-radius:3px;padding:1px 9px;margin-right:8px;letter-spacing:.1em;font-size:.85rem}
+.rtag .rl{color:var(--plum);letter-spacing:.04em}
+.rtag .rn{display:block;font-style:normal;color:#6a6152;font-size:.93rem}
+.rtag .rn::before{content:"— ";color:var(--plum)}
+
+/* ---- 读毕 ---- */
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:18px 0}
+.fn-card{border:1px solid var(--line);background:var(--card);padding:16px 18px;cursor:pointer;position:relative}
+.fn-card:hover{border-color:var(--cinnabar)}
+.fn-card .cn{font-size:1rem;font-weight:700;color:var(--cinnabar);letter-spacing:.04em}
+.fn-card .sub{font-size:.8rem;color:var(--ink2);margin-top:3px}
+.fn-card .tap{position:absolute;right:12px;bottom:9px;font-size:.68rem;color:#b6ab96}
+.fn-card .back{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;
+  font-size:.93rem;color:#4b4437;line-height:1.9}
+.fn-card.open .back{display:block}
+.quiz{border:1px solid var(--line);background:var(--card);padding:20px 22px;margin:20px 0}
+.quiz h3{font-size:.98rem;color:var(--ink);letter-spacing:.12em;margin-bottom:10px}
+.qz{padding:11px 14px;border-bottom:1px dashed var(--line);cursor:pointer;font-size:.94rem}
+.qz:last-child{border-bottom:none}
+.qz b{color:var(--cinnabar);margin-right:10px;letter-spacing:.1em}
+.qz .ans{margin-top:8px;font-size:.93rem;color:var(--moss);border-top:1px dashed var(--line);padding-top:8px;line-height:1.9}
+.nextv{border:1px solid var(--line);border-left:3px solid var(--indigo);padding:15px 20px;font-size:.93rem;background:var(--card)}
+
+/* ---- 侧栏 ---- */
+.outline{position:sticky;top:46px;width:252px;flex-shrink:0;font-size:.87rem;
+  max-height:calc(100vh - 64px);overflow:auto;padding:4px 0}
+.ol-head{font-weight:700;letter-spacing:.3em;padding:0 8px 8px;margin-bottom:6px;
+  border-bottom:1px solid var(--ink)}
+.outline a{display:block;color:var(--ink2);text-decoration:none;padding:3.5px 8px;line-height:1.55}
+.outline a:hover{color:var(--cinnabar)}
+.outline a.ol-sub{padding-left:22px;font-size:.85rem}
+.outline a.ol-ch{padding-left:22px;font-size:.85rem;color:#9a8f7c}
+.outline a.act{color:var(--cinnabar)}
+.outline a.act::before{content:"▪ ";color:var(--cinnabar)}
+
+/* 术语弹卡 */
+#tpop{display:none;position:absolute;z-index:80;max-width:270px;background:var(--card);
+  border:1px solid var(--ink);border-top:2px solid var(--cinnabar);color:#3c352a;
+  padding:10px 14px;font-size:.9rem;line-height:1.75;box-shadow:3px 4px 0 rgba(60,50,30,.12)}
+#tpop b{color:var(--cinnabar);display:block;margin-bottom:3px;letter-spacing:.05em}
+.term{color:var(--cinnabar);cursor:pointer;font-weight:700;margin-left:1px}
+.credits{text-align:center;color:#b6ab96;font-size:.8rem;padding:34px 10px;letter-spacing:.05em}
+
+/* ---- 响应式 ---- */
+@media (max-width:880px){
+  .layout{display:block}
+  #ol-btn{display:inline-block}
+  .outline{display:none;position:fixed;left:12px;right:12px;top:54px;bottom:12px;z-index:70;
+    max-height:none;width:auto;background:var(--paper);border:1px solid var(--line);padding:12px}
+  .outline.show{display:block}
+  .intro-bd{grid-template-columns:1fr}
+  .ch-head .meta{display:none}
+  .rail{left:-4px}
+  body{font-size:16px}
+  .mast h1{font-size:1.8rem;letter-spacing:.18em}
+}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<header class="mast">
+  <div class="m-kick">龙树菩萨造 · 后秦鸠摩罗什奉诏译</div>
+  <h1>大智度论<span class="vol">卷第五十七</span><span class="seal">对话<br>剧场</span></h1>
+  <div class="m-sub">宝塔校量品——供般若与供舍利孰福多 · 刀兵不伤之辩 — 述诚品——般若在世三宝不灭</div>
+  <div class="m-rule"></div>
+</header>
+<div class="hbar">
+  <button class="hbtn" id="btn-trans">白话对照</button>
+  <button class="hbtn" id="ol-btn">本卷骨架</button>
+  <span class="sp"></span>
+  <span style="letter-spacing:.03em">术语角标可点击 · 段末「译」可展开</span>
+</div>
+<div class="layout">
+<main>
+
+<div class="mapwrap">
+  <div class="map-head">《大智度论》百卷 · 你在这里 → <b>卷五十七</b>（宝塔校量品·述诚品）</div>
+  <div class="ticks"><i class="tk z0" title="卷1 · 序·缘起义"></i><i class="tk z1" title="卷2 · 如是我闻总说"></i><i class="tk z1" title="卷3 · 住王舍城"></i><i class="tk z1" title="卷4 · 菩萨义"></i><i class="tk z1" title="卷5 · 摩诃萨埵"></i><i class="tk z1" title="卷6 · 十喻"></i><i class="tk z1" title="卷7 · 佛土愿"></i><i class="tk z1" title="卷8 · 放光"></i><i class="tk z1" title="卷9 · 放光(余)"></i><i class="tk z1" title="卷10 · 十方菩萨来"></i><i class="tk z1" title="卷11 · 舍利弗因缘"></i><i class="tk z1" title="卷12 · 檀·法施(余)"></i><i class="tk z1" title="卷13 · 尸罗波罗蜜"></i><i class="tk z1" title="卷14 · 尸罗(余)"></i><i class="tk z1" title="卷15 · 羼提·忍辱"></i><i class="tk z1" title="卷16 · 毗梨耶·精进"></i><i class="tk z1" title="卷17 · 禅波罗蜜"></i><i class="tk z1" title="卷18 · 般若波罗蜜"></i><i class="tk z1" title="卷19 · 三十七品"></i><i class="tk z1" title="卷20 · 三十七品(余)"></i><i class="tk z1" title="卷21 · 八背舍"></i><i class="tk z1" title="卷22 · 八念(余)"></i><i class="tk z1" title="卷23 · 十想"></i><i class="tk z1" title="卷24 · 十力"></i><i class="tk z1" title="卷25 · 四无所畏"></i><i class="tk z1" title="卷26 · 十八不共法"></i><i class="tk z1" title="卷27 · 大慈大悲"></i><i class="tk z1" title="卷28 · 六神通"></i><i class="tk z1" title="卷29 · 布施随喜"></i><i class="tk z1" title="卷30 · 善根供养"></i><i class="tk z1" title="卷31 · 十八空"></i><i class="tk z1" title="卷32 · 四缘"></i><i class="tk z1" title="卷33 · 到彼岸"></i><i class="tk z1" title="卷34 · 见一切佛世界"></i><i class="tk z2" title="卷35 · 报应品"></i><i class="tk z2" title="卷36 · 习相应品"></i><i class="tk z2" title="卷37 · 习相应品(余)"></i><i class="tk z2" title="卷38 · 往生品(上)"></i><i class="tk z2" title="卷39 · 往生品(中)"></i><i class="tk z2" title="卷40 · 往生品(下)"></i><i class="tk z2" title="卷41 · 三假品"></i><i class="tk z2" title="卷42 · 集散品(上)"></i><i class="tk z2" title="卷43 · 集散品(下)"></i><i class="tk z2" title="卷44 · 幻人无作品"></i><i class="tk z2" title="卷45 · 摩诃萨品"></i><i class="tk z2" title="卷46 · 乘乘品"></i><i class="tk z2" title="卷47 · 摩诃衍品(余)"></i><i class="tk z2" title="卷48 · 四念处品"></i><i class="tk z2" title="卷49 · 发趣品"></i><i class="tk z2" title="卷50 · 发趣品(余)"></i><i class="tk z2" title="卷51 · 胜出品"></i><i class="tk z2" title="卷52 · 会宗品"></i><i class="tk z2" title="卷53 · 无生品"></i><i class="tk z2" title="卷54 · 天主品"></i><i class="tk z2" title="卷55 · 幻人听法品"></i><i class="tk z2" title="卷56 · 顾视品"></i><i class="tk z2 on" title="卷57 · 宝塔校量品"></i><i class="tk z2" title="卷58 · 劝受持品"></i><i class="tk z2" title="卷59 · 校量舍利品"></i><i class="tk z2" title="卷60 · 挍量法施品"></i><i class="tk z2" title="卷61 · 随喜回向品"></i><i class="tk z2" title="卷62 · 照明品"></i><i class="tk z2" title="卷63 · 信谤品(余)"></i><i class="tk z2" title="卷64 · 叹净品(余)"></i><i class="tk z2" title="卷65 · 无作实相品(余)"></i><i class="tk z2" title="卷66 · 叹信行品"></i><i class="tk z2" title="卷67 · 叹信行品(余)"></i><i class="tk z2" title="卷68 · 魔事品"></i><i class="tk z2" title="卷69 · 两不和合品(余)"></i><i class="tk z2" title="卷70 · 佛母品(余)"></i><i class="tk z3" title="卷71 · 大事起品"></i><i class="tk z3" title="卷72 · 大如品"></i><i class="tk z3" title="卷73 · 阿毗跋致品"></i><i class="tk z3" title="卷74 · 转不转品(余)"></i><i class="tk z3" title="卷75 · 灯喻品(余)"></i><i class="tk z3" title="卷76 · 学空不证品"></i><i class="tk z3" title="卷77 · 梦中不证品(余)"></i><i class="tk z3" title="卷78 · 愿乐品"></i><i class="tk z3" title="卷79 · 称扬品(余)"></i><i class="tk z3" title="卷80 · 无尽方便品"></i><i class="tk z3" title="卷81 · 六度品(余)"></i><i class="tk z3" title="卷82 · 大方便品"></i><i class="tk z3" title="卷83 · 大方便品(余)"></i><i class="tk z3" title="卷84 · 三慧品(余)"></i><i class="tk z3" title="卷85 · 道树品"></i><i class="tk z3" title="卷86 · 遍学品"></i><i class="tk z3" title="卷87 · 次第学品(余)"></i><i class="tk z3" title="卷88 · 六喻品"></i><i class="tk z3" title="卷89 · 四摄品(余)"></i><i class="tk z3" title="卷90 · 实际品"></i><i class="tk z3" title="卷91 · 照明品(余)"></i><i class="tk z3" title="卷92 · 净佛土品"></i><i class="tk z3" title="卷93 · 净佛土品(余)"></i><i class="tk z3" title="卷94 · 毕定品(余)"></i><i class="tk z3" title="卷95 · 七喻品"></i><i class="tk z3" title="卷96 · 涅槃如化品"></i><i class="tk z3" title="卷97 · 萨陀波仑品"></i><i class="tk z3" title="卷98 · 萨陀波仑品(余)"></i><i class="tk z3" title="卷99 · 昙无竭品"></i><i class="tk z3" title="卷100 · 昙无竭品(终)"></i></div>
+  <div class="map-legend"><span><i class="lg z0"></i>卷一 · 纲领</span><span><i class="lg z1"></i>卷2–34 · 初品：大乘义理大厦</span><span><i class="lg z2"></i>卷35–70 · 般若正说：逐品释</span><span><i class="lg z3"></i>卷71–100 · 深行与付嘱</span><span class="you"><i class="lg z0 here"></i>当前</span></div>
+</div>
+<details class="intro" id="intro" open>
+<summary>入门层 · 先读我<span>零基础可读 · 有基础可跳过</span></summary>
+<div class="intro-bd">
+  <div class="icard">
+    <h3>这是一部什么书？</h3>
+    <p>《大智度论》是<b>龙树</b>（约二三世纪）为《摩诃般若波罗蜜经》（大品般若经，90 品）所写的<b>注释</b>，后秦时由<b>鸠摩罗什</b>在长安逍遥园译出。梵本十万偈，罗什「三分除二」译为一百卷——本页为卷五十七，释「宝塔校量品」并「述诚品」。</p>
+  </div>
+  <div class="icard">
+    <h3>怎么读「问答体」？</h3>
+    <p><b>问曰</b>是发问——多数是龙树<b>自设</b>的引导性问题，标注为「问」；少数是代外人发出的<b>问难</b>（如「现见诵般若者死于刀兵」），标注为「问·难」。<b>答曰</b>是论主的回答。<span class="fu-demo">校量</span>是本卷的骨架：从一座塔递进到满三千大千世界之塔，步步与般若校量。</p>
+  </div>
+  <div class="icard">
+    <h3>六种声部</h3>
+    <p class="vlegend">
+      <span><i class="sw sw-q"></i>问 · 发问／问难</span><span><i class="sw sw-a"></i>答 · 论主作答</span>
+      <span><i class="sw sw-lun"></i>论 · 论主述释</span><span><i class="sw sw-jing"></i>经 · 经文</span>
+      <span><i class="sw sw-verse"></i>偈 · 诗体颂文</span><span><i class="sw sw-story"></i>缘 · 故事叙事</span>
+    </p>
+    <p>正文右侧的<sup class="term-demo">①</sup>术语角标可点击查看释义；点段落末的「译」字或顶部开关可展开<b>白话对照</b>。本卷【经】/【论】交替四组。</p>
+  </div>
+  <div class="icard">
+    <h3>本卷建议路线（45–70 分钟）</h3>
+    <p>① 壹贰章读威神护持与刀兵之辩（10 分钟）→ ② 叁章精读<b>舍利校量大问</b>——全卷核心（15 分钟）→ ③ 肆章选读信解之辩渡水喻（10 分钟）→ ④ 伍章看七宝塔七级递进（5 分钟）→ ⑤ 陆章深井之喻＋读毕自测（10 分钟）。</p>
+  </div>
+</div>
+</details><section class="chapter" id="sec-1">
+    <div class="ch-head"><span class="num">壹</span><h2>宝塔校量品 · 经——威神护持</h2>
+    <span class="meta">五目 · 约0千字</span></div>
+    <p class="lead">【经】佛告帝释：受持般若者两阵战时诵之，刀箭不伤；毒蛊火水不能害——般若是大明咒；不受不读但书写供养，人非人亦不能得便，如菩提树下三世诸佛成道处。四重护持，下章论释逐一受难。</p><div class="caption">大智度论释宝塔校量品第三十二(卷五十七)</div><div class="caption">圣者龙树造</div><div class="caption">后秦龟兹国三藏鸠摩罗什译</div><div class="divider d-jing"><span>经文</span></div><div class="seg v-jing has-trans" id="ch-1"><span class="rail" title="单元 1/36 · 经·两阵诵般若刀箭不伤"><i>1</i></span><span class="who">经</span><div class="bd"><div class="leadnote">两阵战时诵般若，入阵不失命、刀箭不伤——长夜行六度，自除亦除他三毒刀箭。</div><p class="orig">尔时佛告释提桓因<sup class="term" data-t="释提桓因" data-g="即忉利天主帝释天，本卷主要对告众，佛多呼其本姓「憍尸迦」。">①</sup>：“若有善男子、善女人，闻是深般若波罗蜜<sup class="term" data-t="般若波罗蜜" data-g="到彼岸之智慧，本卷立为一切善法、一切种智、三乘圣果之所从生，诸佛之母。">②</sup>，受持、亲近、读诵，正忆念，不离萨婆若心<sup class="term" data-t="萨婆若心" data-g="即一切智心、佛智心。受持般若时「不离萨婆若心」，谓念念趣向佛一切智，以此为根本所依。">③</sup>，两阵战时，是善男子善女人，诵般若波罗蜜故，入军阵中终不失命，刀箭不伤。何以故？是善男子、善女人，长夜修行六波罗蜜<sup class="term" data-t="六波罗蜜" data-g="檀、尸罗、羼提、毗梨耶、禅、般若六度。论中判五波罗蜜为福德、般若为智慧，福慧二事具足故刀兵不伤、命不中断。">④</sup>，自除淫欲刀箭，亦除他人淫欲刀箭；自除瞋恚刀箭，亦除他人瞋恚刀箭；自除愚痴刀箭，亦除他人愚痴刀箭；自除邪见刀箭，亦除他人邪见刀箭；自除缠垢刀箭，亦除他人缠垢刀箭；自除诸结使刀箭，亦除他人结使刀箭。憍尸迦！以是因缘，是善男子、善女人，不为刀箭所伤。</p><p class="trans">那时，佛陀告诉释提桓因：“如果有善男子、善女人，听闻这深奥的般若波罗蜜，接受并持守、亲近、读诵，正确地忆念，心不离一切智（萨婆若），当两军交战时，这位善男子、善女人因为诵念般若波罗蜜的缘故，进入军阵中终究不会丧失性命，刀箭也无法伤害他。为什么呢？这位善男子、善女人，在漫漫长夜中修行六波罗蜜，自己除去了淫欲的刀箭，也除去了他人的淫欲刀箭；自己除去了瞋恚的刀箭，也除去了他人的瞋恚刀箭；自己除去了愚痴的刀箭，也除去了他人的愚痴刀箭；自己除去了邪见的刀箭，也除去了他人的邪见刀箭；自己除去了缠缚垢秽的刀箭，也除去了他人的缠缚垢秽刀箭；自己除去了各种结使的刀箭，也除去了他人的结使刀箭。憍尸迦！因为这个因缘，这位善男子、善女人，不会被刀箭所伤害。”</p></div></div><div class="seg v-jing has-trans" id="ch-2"><span class="rail" title="单元 2/36 · 经·毒蛊火水不能伤"><i>2</i></span><span class="who">经</span><div class="bd"><div class="leadnote">毒药蛊道火坑深水刀杀皆不能伤——般若是大明咒；学咒者不得我、不得诸法，以不可得故不恼自他。</div><p class="orig">“复次，憍尸迦！是善男子、善女人，闻是深般若波罗蜜，受持、亲近、读诵、正忆念，不离萨婆若心，若以毒药薰、若以蛊道、若以火坑、若以深水、若欲刀杀、若与毒，如是众恶皆不能伤。何以故？是般若波罗蜜，是大明咒<sup class="term" data-t="大明咒" data-g="般若波罗蜜之异名，谓其破暗如大明咒、无能过者，诸佛皆由学此咒得阿耨菩提。">⑤</sup>、是无上咒。若善男子、善女人，于是明咒中学，自不恼身、亦不恼他、亦不两恼。何以故？是善男子、善女人不得我、不得众生、不得寿命，乃至知者、见者，皆不可得，不得色，受、想、行、识，乃至一切种智<sup class="term" data-t="一切种智" data-g="佛智之一种，知一切道相、一切种相，即佛智。本卷核心论旨：一切种智从般若波罗蜜中生，供般若即供一切种智。">⑥</sup>亦不可得；以不可得故，不自恼身、亦不恼他、亦不两恼。</p><p class="trans">“再者，憍尸迦！这位善男子、善女人，听闻这深奥的般若波罗蜜，接受并持守、亲近、读诵、正确地忆念，心不离一切智，如果有人用毒药熏害、用蛊毒邪术、用火坑、用深水、想用刀杀他、给他下毒，像这般的各种恶事都不能伤害他。为什么呢？这般若波罗蜜，是大明咒、是无上咒。如果善男子、善女人，在这明咒中修学，就不会恼害自己、也不会恼害他人、也不会恼害自他两者。为什么呢？这位善男子、善女人无法证得‘我’、无法证得‘众生’、无法证得‘寿命’，乃至‘知者’、‘见者’，都不可得，无法证得‘色’，也无法证得‘受、想、行、识’，乃至‘一切种智’也不可得；因为不可得的缘故，所以不恼害自己、也不恼害他人、也不恼害自他两者。”</p></div></div><div class="seg v-jing has-trans" id="ch-3"><span class="rail" title="单元 3/36 · 经·大明咒与三世诸佛"><i>3</i></span><span class="who">经</span><div class="bd"><div class="leadnote">三世诸佛皆学此大明咒得阿耨菩提；得已观一切众生心，随意说法。</div><p class="orig">“学是大明咒故，得阿耨多罗三藐三菩提<sup class="term" data-t="阿耨多罗三藐三菩提" data-g="无上正等正觉，佛所证之究竟果。本卷反复言过去、未来、现在诸佛皆学般若大明咒得此果。">⑦</sup>；观一切众生心，随意说法。何以故？过去诸佛学是大明咒，得阿耨多罗三藐三菩提；当来诸佛学是大明咒，当得阿耨多罗三藐三菩提；今现在诸佛学是大明咒，得阿耨多罗三藐三菩提。</p><p class="trans">“因为修学这大明咒的缘故，证得无上正等正觉；能观察一切众生的心，随顺意乐而说法。为什么呢？过去的诸佛修学这大明咒，证得无上正等正觉；未来的诸佛修学这大明咒，将会证得无上正等正觉；现在的诸佛修学这大明咒，证得无上正等正觉。”</p></div></div><div class="seg v-jing has-trans" id="ch-4"><span class="rail" title="单元 4/36 · 经·但书写亦蒙守护"><i>4</i></span><span class="who">经</span><div class="bd"><div class="leadnote">不受不读、但书写供养，人非人亦不能得便——诸天皆来供养礼拜，今世即得此功德。</div><p class="orig">“复次，憍尸迦！般若波罗蜜，若有但书写经卷，于舍供养，不受、不读，不诵、不说、不正忆念，是处若人、若非人不能得其便。何以故？是般若波罗蜜，为三千大千世界<sup class="term" data-t="三千大千世界" data-g="百亿四天下之广大佛土，一佛所化之境。经以满此界七宝塔校量般若功德。">⑧</sup>中，四天王<sup class="term" data-t="四天王" data-g="欲界第一天，护世四王。经言三千大千世界中四天王诸天乃至阿迦尼吒诸天皆守护般若所止处。">⑨</sup>诸天，乃至阿迦尼吒<sup class="term" data-t="阿迦尼吒" data-g="即色界顶五净居天（阿迦腻吒天/色究竟天）之音译，诸天守护般若中列名至「阿迦尼吒诸天」为止，示自下至上尽色界。">⑩</sup>诸天子，及十方无量阿僧祇<sup class="term" data-t="阿僧祇" data-g="梵语asaṃkhyeya，意为无数、无央数，极大数名。经论屡言「无量阿僧祇世界」「无量阿僧祇众生」。">⑪</sup>世界中诸四天王天，乃至阿迦尼吒诸天所守护故。是般若波罗蜜所止处，诸天皆来供养恭敬，尊重赞叹，礼拜已去。是善男子、善女人，是般若波罗蜜但书写经卷于舍供养，不受、不读，不诵、不说、不正忆念，今世得如是功德。</p><p class="trans">“再者，憍尸迦！关于般若波罗蜜，如果有人只是书写经卷，在房舍中供养，没有接受、没有阅读，没有诵读、没有讲说、没有正确忆念，在这个地方，无论是人还是非人都不能找到机会加害。为什么呢？因为这般若波罗蜜，受到三千大千世界中，四大天王等诸天，乃至阿迦尼吒天的诸位天子，以及十方无量阿僧祇世界中所有的四大天王天，乃至阿迦尼吒天的诸天所守护的缘故。般若波罗蜜所停留的地方，诸天都会前来供养、恭敬、尊重、赞叹，礼拜之后才离开。这位善男子、善女人，对于这般若波罗蜜只是书写经卷在房舍中供养，没有接受、没有阅读，没有诵读、没有讲说、没有正确忆念，在今生就能获得像这样的功德。”</p></div></div><div class="seg v-jing has-trans" id="ch-5"><span class="rail" title="单元 5/36 · 经·菩提树喻"><i>5</i></span><span class="who">经</span><div class="bd"><div class="leadnote">菩提树下三世诸佛成道处，威德所被众恶不入——况般若是诸佛之母，尽心供养岂无功德。</div><p class="orig">“譬如若人、若畜生来入菩提树下，诸边内外，设人、非人来，不能得其便。何以故？是处，过去诸佛于中得阿耨多罗三藐三菩提，未来诸佛、现在诸佛，亦于中得阿耨多罗三藐三菩提。得佛已，施一切众生无恐无畏，令无量阿僧祇众生受天上、人中福乐，亦令无量阿僧祇众生得须陀洹<sup class="term" data-t="须陀洹" data-g="初果，断三结（身见、疑、戒取）者。经言阎浮提中断三结得须陀洹道者少，亦学般若乃至一切智度彼岸。">⑫</sup>果，乃至得阿耨多罗三藐三菩提。以般若波罗蜜力故，是处得恭敬礼拜，华香、璎珞、捣香、泽香、幢盖、伎乐供养。”</p><p class="trans">“譬如如果有人、或者畜生来到菩提树下，在这周边内外，假设有人、非人前来，也不能找到机会加害。为什么呢？在这个地方，过去的诸佛在其中证得无上正等正觉，未来的诸佛、现在的诸佛，也都在其中证得无上正等正觉。成佛之后，布施给一切众生无所恐惧、无所畏惧，让无量阿僧祇众生享受天上、人中的福报快乐，也让无量阿僧祇众生证得须陀洹果，乃至证得无上正等正觉。因为般若波罗蜜威力的缘故，这个地方能得到恭敬礼拜，用鲜花、妙香、璎珞、捣香、涂香、幢幡、宝盖、音乐伎乐来供养。”</p></div></div></section><section class="chapter" id="sec-2">
+    <div class="ch-head"><span class="num">贰</span><h2>论释 · 刀兵之辩</h2>
+    <span class="meta">五目 · 两回合 · 约0千字</span></div>
+    <p class="lead">【论】现见诵般若者死于刀兵，佛语岂虚？——业有必受、不必受二种：重罪不可免，轻罪可救，如大逆重罪与轻罪当死之别。不受不读但书写供养，云何得福？——先闻师说深入爱乐，意与读诵者同。</p><div class="divider d-lun"><span>论释</span></div><div class="round"><div class="rtag"><span class="rg">刀兵之辩</span><span class="rl">回合 1 · 现见诵般若死于刀兵？</span><em class="rn">答：业有必受、不必受二种——《法句》为必受者说，此为不必受者说。</em></div><div class="rbody"><div class="qcard nan has-trans" id="ch-6"><span class="rail" title="单元 6/36 · 业有必受不必受"><i>6</i></span><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>现有受持、读诵，入于军阵，为刀兵所伤，或至失命。又佛说业因缘，非空非海中，无有得免者。是中佛何以故言读诵般若者，入军阵中兵刃不伤，亦不失命？</p><p class="trans">问：现在有受持、读诵的人，进入军阵，被兵器所伤，甚至丧失性命。而且佛陀宣说过业的因缘：即使在虚空中、大海里，也没有人能逃脱（业报）。在这里佛陀为什么说读诵般若波罗蜜的人，进入军阵中兵器不能伤害，也不会丧失性命？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>有二种业因缘：一者、必应受报，二者、不必受报。为必应受报故，《法句》中如是说；此中为不必受报故，说：“读诵般若，兵刃不伤。”</p><p class="trans">答：有两种业报因缘：第一种、是必然要受报的，第二种、是不必受报的。因为针对必然受报的情况，《法句》中那样说；而这里针对不必受报的情况，所以说：‘读诵般若波罗蜜，兵器不能伤害。’</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">譬如大逆重罪应死之人，虽有强力、财宝，不可得免；有人罪轻，虽入死科，理在可救，用力势、财物，便得济命，不救则死。善男子亦如是，若无必受报罪，虽有死事来，至读诵般若波罗蜜，则得济度；若不读诵，则不免死，是故不得言般若波罗蜜无有力势。</p><p class="trans">比如犯了极重叛逆大罪应当处死的人，即使有权势、财宝，也无法免死；有人罪业较轻，虽然列入死刑条款，但在理上还有可救之处，利用权势、财物，便能保住性命，若不施救就会死。善男子也是如此，如果没有必定要受报的罪业，虽然有致死的事发生，只要读诵般若波罗蜜，就能得救度；如果不读诵，就难免一死，所以不能说般若波罗蜜没有威神力势。</p></div></div><div class="seg v-lun has-trans" id="ch-7"><span class="rail" title="单元 7/36 · 释·福慧二事具足"><i>7</i></span><span class="who">论</span><div class="bd"><div class="leadnote">远离恶法调伏其心，广集福德（五度）与智慧（般若）二事故，不中失命。</div><p class="orig"><span class="fu">复次，</span>善男子、善女人，若远离恶法，调伏其心，烦恼折减，一心直信善法，无有疑悔；从久远已来，修集福德、智慧，于一切众生有慈悲心，教化众生，除去恶心。如是善男子，刀兵不伤，命不中断。如佛自说因缘：“长夜行六波罗蜜，除己身及他身三毒刀箭。”五波罗蜜是福德，般若波罗蜜是智慧；以广集此二事故，不中失命。毒药、水、火等，亦如是。</p><p class="trans">此外，善男子、善女人，如果远离恶法，调伏内心，减少烦恼，一心正直信受善法，没有疑虑和悔恨；从久远以来，修集福德和智慧，对一切众生怀有慈悲心，教化众生，除去恶心。像这样的善男子，刀兵不会伤害他，性命不会中断。正如佛自己说的因缘：‘在漫漫长夜中修行六波罗蜜，除去自身和他身的贪嗔痴三毒刀箭。’五波罗蜜属于福德，般若波罗蜜属于智慧；因为广泛积集了这两件事的缘故，所以不会中途丧命。毒药、水、火等灾害，也是如此（不能伤害）。</p></div></div><div class="seg v-lun has-trans" id="ch-8"><span class="rail" title="单元 8/36 · 外道咒术况般若"><i>8</i></span><span class="who">论</span><div class="bd"><div class="leadnote">外道咒术入水不溺入火不热，况般若是十方诸佛所因成就的咒术。</div><p class="orig"><span class="fu">复次，</span>如外道神仙咒术力故，入水不溺，入火不热，毒虫不螫，何况般若波罗蜜是十方诸佛所因成就咒术！</p><p class="trans">此外，就像外道神仙因为咒术的力量，入水不淹死，入火不烧灼，毒虫不螫咬，更何况般若波罗蜜是十方诸佛因此成就的咒术呢！</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">刀兵之辩</span><span class="rl">回合 2 · 不受不读，但书写云何得福？</span><em class="rn">答：先闻师说深入爱乐，雇人书写尽心供养——意与读诵者同。</em></div><div class="rbody"><div class="qcard nan has-trans" id="ch-9"><span class="rail" title="单元 9/36 · 但书写云何得福"><i>9</i></span><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>如上所说，是事可信；今此中不能受持、读诵、念般若等，但书写、供养，云何得是功德？</p><p class="trans">问：像上面所说的，这事可信；但此处如果有人不能受持、读诵、忆念般若等，只是书写、供养，为什么能得到这种功德呢？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>是人所得功德，亦同于上。何以故？有人先已闻师说般若义，深入爱乐，然不识文字，违离师故，不能读诵；而不惜财宝，雇人书写，尽心种种供养，意与读诵者同，故亦得功德。</p><p class="trans">答：这人所得的功德，也与上面相同。为什么呢？有人先前已经听闻师父解说般若的义理，深深爱乐，然而不认识文字，或者违背离别了师父的缘故，不能读诵；但他不惜财宝，雇人书写，尽心尽力做种种供养，心意与读诵的人相同，所以也能得到功德。</p></div></div><div class="seg v-lun has-trans" id="ch-10"><span class="rail" title="单元 10/36 · 菩提树威德喻"><i>10</i></span><span class="who">论</span><div class="bd"><div class="leadnote">诸天守护难信，故佛以菩提树为喻：树尚有威德，况诸佛母般若所在之处。</div><p class="orig">“人不能得便”者，诸天守护，是事难信，故佛以菩提树为喻。佛以般若力故，于菩提树下成无上道，无上道气势故，其处犹有威德，众生入中，众恶不得其便；何况般若波罗蜜是诸佛之母，善男子尽心供养而无功德？</p><p class="trans">所谓‘恶人不能得便’，是指有诸天神守护，这件事难以置信，所以佛用菩提树作比喻。佛因为般若力的缘故，在菩提树下成就无上道，因为无上道的气势，那个地方仍有威德，众生进入其中，众恶便不能侵害；更何况般若波罗蜜是诸佛之母，善男子尽心供养怎么会没有功德呢？</p></div></div></div></div></section><section class="chapter" id="sec-3">
+    <div class="ch-head"><span class="num">叁</span><h2>宝塔校量品 · 经——舍利校量大问</h2>
+    <span class="meta">七目 · 约2千字</span></div>
+    <p class="lead">【经】全卷大问登场：书持供养般若，与涅槃后起塔供舍利，何者福多？佛反问「佛一切种智从何道学」——从般若中得，故身是智所依处、供智则福多；万法从般若生；帝释问阎浮提人何以不供，佛眼观离般若方便力者多堕二乘。</p>
+    <div class="bigq"><span class="bq-tag">问</span><p>书写般若波罗蜜以花香伎乐供养，与佛般涅槃后供养舍利、起塔供养——是二何者得福多？</p>
+    <p class="trans">帝释之问贯穿全卷：供般若与供舍利、起塔，两种供养哪一种福报更多？佛以反问作答：佛的一切种智从哪条道修学而来？——从般若波罗蜜中得，故供养般若即是供养一切种智。</p></div><div class="divider d-jing"><span>经文</span></div><div class="seg v-jing has-trans" id="ch-11"><span class="rail" title="单元 11/36 · 大问·供般若与供舍利孰福多"><i>11</i></span><span class="who">经</span><div class="bd"><div class="leadnote">帝释问：书持供般若与涅槃后起塔供舍利，何者福多？佛反问：佛一切种智从何道学？——从般若中得，身是智所依处。</div><p class="orig">释提桓因白佛言：“世尊！若善男子、善女人书写般若波罗蜜，华香、璎珞乃至伎乐供养；若有人，佛般涅槃后，若供养舍利<sup class="term" data-t="舍利" data-g="佛及圣者荼毗后之遗骨。论判为无记法，以是诸善法依止处故后能与人果报，故供塔亦生福，然不及供般若。">⑬</sup>，若起塔供养，恭敬、尊重、赞叹，华香、璎珞乃至伎乐供养——是二何者得福多？”佛告释提桓因：“我还问汝，随汝意答我。于汝意云何？如佛得一切种智、及得是身，从何道学，得是一切种智、得是身？”释提桓因白佛言：“佛从般若波罗蜜中学，得一切种智及相好身。”佛告释提桓因：“如是！如是！憍尸迦！佛从般若波罗蜜中学，得一切种智。憍尸迦！不以是身名为佛，得一切种智故名为佛。憍尸迦！是佛一切种智，从般若波罗蜜中生。以是故，憍尸迦！是佛身，一切种智所依处，佛因是身得一切种智。善男子当作是思惟：是身，一切种智所依处，是故我涅槃后舍利，当得供养。”</p><p class="trans">释提桓因对佛说：‘世尊！如果有善男子、善女人书写般若波罗蜜，并用鲜花、香、璎珞乃至音乐伎乐来供养；如果有另外的人，在佛般涅槃后，供养佛舍利，或者建塔供养，恭敬、尊重、赞叹，用鲜花、香、璎珞乃至音乐伎乐来供养——这两种人哪一种得到的福报多？’佛告诉释提桓因：‘我来问你，随你的心意回答我。你认为呢？比如佛证得一切种智、以及得到这尊佛身，是修学什么道，才证得这一切种智、得到这尊佛身的？’释提桓因对佛说：‘佛是从般若波罗蜜中修学，证得一切种智以及具足相好的佛身。’佛告诉释提桓因：‘是这样！是这样！憍尸迦！佛是从般若波罗蜜中修学，证得一切种智。憍尸迦！不是因为这尊身体才名为佛，是因为证得一切种智所以才名为佛。憍尸迦！这佛的一切种智，是从般若波罗蜜中产生的。因此之故，憍尸迦！这尊佛身，是一切种智的所依之处，佛因为这尊身体而证得一切种智。善男子应当作这样的思惟：这尊身体，是一切种智的所依之处，所以我涅槃后的舍利，应当得到供养。’</p></div></div><div class="seg v-jing has-trans" id="ch-12"><span class="rail" title="单元 12/36 · 经·供般若即供一切种智"><i>12</i></span><span class="who">经</span><div class="bd"><div class="leadnote">供养般若即为供养一切种智——以万法皆从般若生。</div><p class="orig">“复次，憍尸迦！善男子、善女人，若闻是般若波罗蜜，书写、受持、亲近、读诵、正忆念，华香、璎珞、捣香、泽香、幢盖、伎乐，恭敬、供养、尊重、赞叹，是善男子、善女人则为供养一切种智。</p><p class="trans">‘此外，憍尸迦！善男子、善女人，如果听闻这般若波罗蜜，书写、受持、亲近、读诵、正忆念，并用鲜花、香、璎珞、捣香、泽香、幢盖、伎乐，恭敬、供养、尊重、赞叹，那么这位善男子、善女人就是在供养一切种智。’</p></div></div><div class="seg v-jing has-trans" id="ch-13"><span class="rail" title="单元 13/36 · 经·万法从般若生"><i>13</i></span><span class="who">经</span><div class="bd"><div class="leadnote">五度十八空、成就众生净佛世界、三乘圣果乃至诸佛——皆从般若生，故供般若福多。</div><p class="orig">“以是故，憍尸迦！若有善男子、善女人，书是般若波罗蜜，若受持、亲近、读诵、说、正忆念，供养、恭敬、尊重、赞叹，华香、璎珞乃至伎乐；若复有善男子、善女人，佛般涅槃后，供养舍利，起塔，恭敬、尊重、赞叹，华香乃至伎乐——若有善男子、善女人，是般若波罗蜜，书、持，供养、恭敬、尊重、赞叹，华香、璎珞乃至伎乐；是人得福多！“何以故？是般若波罗蜜中，生五波罗蜜，生内空<sup class="term" data-t="内空" data-g="十八空之首，观内六根（眼耳鼻舌身意）无实我我所。经言般若中生内空乃至无法有法空。">⑭</sup>乃至无法有法空<sup class="term" data-t="无法有法空" data-g="十八空之末，即「无法空」与「有法空」并称，泛指一切法毕竟空。">⑮</sup>；四念处<sup class="term" data-t="四念处" data-g="三十七道品之首：身、受、心、法四念处，观身不净、受是苦、心无常、法无我。">⑯</sup>乃至十八不共法<sup class="term" data-t="十八不共法" data-g="唯佛独具、不共二乘之十八种功德（如身无失、口无失等）。经言四念处乃至十八不共法皆从般若生。">⑰</sup>，一切三昧，一切禅定，一切陀罗尼，皆从般若波罗蜜中生；成就众生、净佛世界，皆从般若波罗蜜中生；菩萨家成就、色成就、资生之物成就、眷属成就、大慈大悲成就，皆从般若波罗蜜中生；刹利大姓、婆罗门大姓、居士大家，皆从是般若波罗蜜中生；四天王天乃至阿迦尼吒天、须陀洹乃至阿罗汉<sup class="term" data-t="阿罗汉" data-g="四果，断五上分结（色无色界烦恼）尽烦恼者，声闻极果。">⑱</sup>、辟支佛<sup class="term" data-t="辟支佛" data-g="观因缘悟道、无师自悟之圣者，出于无佛世。经言阎浮提求辟支佛者少，亦学般若度彼岸。">⑲</sup>、诸菩萨摩诃萨、诸佛，诸佛一切种智，皆从是般若波罗蜜中生。”</p><p class="trans">因此，憍尸迦！如果善男子、善女人书写般若波罗蜜，或者受持、亲近、读诵、讲解、正忆念，供养、恭敬、尊重、赞叹，用花香、璎珞乃至伎乐供养；如果又有善男子、善女人，在佛般涅槃后，供养舍利，建造塔庙，恭敬、尊重、赞叹，用花香乃至伎乐供养——若有善男子、善女人，对于般若波罗蜜，书写、受持，供养、恭敬、尊重、赞叹，用花香、璎珞乃至伎乐供养，这个人所得的福报更多！为什么呢？因为在这般若波罗蜜中，出生五波罗蜜，出生内空乃至无法有法空；四念处乃至十八不共法，一切三昧，一切禅定，一切陀罗尼，都从般若波罗蜜中出生；成就众生、净佛世界，都从般若波罗蜜中出生；菩萨家成就、色成就、资生之物成就、眷属成就、大慈大悲成就，都从般若波罗蜜中出生；刹帝利大姓、婆罗门大姓、居士大家，都从这般若波罗蜜中出生；四天王天乃至阿迦尼吒天、须陀洹乃至阿罗汉、辟支佛、诸菩萨摩诃萨、诸佛，诸佛的一切种智，都从这般若波罗蜜中出生。</p></div></div><div class="seg v-jing has-trans" id="ch-14"><span class="rail" title="单元 14/36 · 经·阎浮提何以不供般若"><i>14</i></span><span class="who">经</span><div class="bd"><div class="leadnote">阎浮提人不知供养般若之利？佛反问：几所人信三宝不坏、无疑、决了？</div><p class="orig">尔时，释提桓因白佛言：“世尊！阎浮提<sup class="term" data-t="阎浮提" data-g="南赡部洲，吾人所居之洲。经言阎浮提人信三宝不坏者少，供般若者少，如盲者不识金宝。">⑳</sup>人不供养般若波罗蜜，不恭敬、不尊重、不赞叹，为不知供养多所利益耶？”佛告释提桓因：“憍尸迦！于汝意云何？阎浮提中几所人信佛不坏？信法、信僧不坏？几所人于佛无疑？于法、于僧无疑？几所人于佛决了？于法、于僧决了？”释提桓因白佛言：“世尊！阎浮提人于佛、法、僧不坏信少，于佛、法、僧无疑、决了亦少。”</p><p class="trans">那时，释提桓因对佛说：“世尊！阎浮提人不供养般若波罗蜜，不恭敬、不尊重、不赞叹，是因为不知道供养能获得很多利益吗？”佛告诉释提桓因：“憍尸迦！你怎么认为呢？阎浮提中有多少人信佛而不坏？信法、信僧而不坏？有多少人对佛没有疑惑？对法、对僧没有疑惑？有多少人对佛完全明了？对法、对僧完全明了？”释提桓因对佛说：“世尊！阎浮提人中对佛、法、僧不坏信的人很少，对佛、法、僧无疑、决了的人也很少。”</p></div></div><div class="seg v-jing has-trans" id="ch-15"><span class="rail" title="单元 15/36 · 经·几所人得圣道"><i>15</i></span><span class="who">经</span><div class="bd"><div class="leadnote">得三十七品乃至发菩提心者几何？——帝释自答：少所人。</div><p class="orig">“憍尸迦！于汝意云何？阎浮提几所人得三十七品<sup class="term" data-t="三十七品" data-g="即三十七道品：四念处、四正勤、四如意足、五根、五力、七觉支、八正道，三乘共修。">㉑</sup>、三解脱门<sup class="term" data-t="三解脱门" data-g="空、无相、无作（无愿）三解脱门，入涅槃之要门。">㉒</sup>、八解脱<sup class="term" data-t="八解脱" data-g="八种背舍烦恼之禅定：内有色观外色解脱乃至灭受想身作证解脱。">㉓</sup>、九次第定<sup class="term" data-t="九次第定" data-g="四禅、四无色定及灭受想定，依次第而入之九种禅定。">㉔</sup>、四无碍智<sup class="term" data-t="四无碍智" data-g="法、义、辞、乐说四无碍辩智，佛及大菩萨所具。">㉕</sup>、六神通<sup class="term" data-t="六神通" data-g="天眼、天耳、他心、宿命、神足、漏尽六通。">㉖</sup>？阎浮提几所人断三结<sup class="term" data-t="三结" data-g="初果所断之三种烦恼：身见（我见）、疑、戒取（戒禁取见）。">㉗</sup>故，得须陀洹道？几所人断三结，亦淫瞋痴薄故，得斯陀含<sup class="term" data-t="斯陀含" data-g="二果，断三结已淫瞋痴薄者。">㉘</sup>道？几所人断五下分结<sup class="term" data-t="五下分结" data-g="束缚欲界之五种烦恼：身见、戒取、疑、欲贪、瞋。断之得阿那含。">㉙</sup>，得阿那含<sup class="term" data-t="阿那含" data-g="三果，断五下分结（欲界烦恼）不还欲界者。">㉚</sup>道？几所人断五上分结<sup class="term" data-t="五上分结" data-g="束缚色、无色界之五种烦恼：色贪、无色贪、掉举、慢、无明。断之得阿罗汉。">㉛</sup>，得阿罗汉？阎浮提几所人求辟支佛？几所人发阿耨多罗三藐三菩提心？”释提桓因白佛言：“世尊！阎浮提中少所人得三十七品，乃至少所人发阿耨多罗三藐三菩提心。”</p><p class="trans">“憍尸迦！你怎么认为呢？阎浮提中有多少人得三十七品、三解脱门、八解脱、九次第定、四无碍智、六神通？阎浮提中有多少人断三结，而得须陀洹道？有多少人断三结，也淫欲嗔恚愚痴淡薄，而得斯陀含道？有多少人断五下分结，而得阿那含道？有多少人断五上分结，而得阿罗汉？阎浮提中有多少人求辟支佛？有多少人发阿耨多罗三藐三菩提心？”释提桓因对佛说：“世尊！阎浮提中很少有人得三十七品，乃至很少有人发阿耨多罗三藐三菩提心。”</p></div></div><div class="seg v-jing has-trans" id="ch-16"><span class="rail" title="单元 16/36 · 经·佛印证·少所人行菩萨道"><i>16</i></span><span class="who">经</span><div class="bd"><div class="leadnote">佛印证：少所人发心，发心中少所人行菩萨道——前世不闻三宝名乃至一切种智名故。</div><p class="orig">佛告释提桓因：“如是！如是！憍尸迦！少所人信佛不坏，信法不坏，信僧不坏；少所人于佛无疑，于法无疑，于僧无疑；少所人于佛决了，于法决了，于僧决了。憍尸迦！亦少所人得三十七品、三解脱门、八解脱、九次第定、四无碍智、六神通。憍尸迦！亦少所人断三结得须陀洹，断三结亦淫瞋痴薄得斯陀含，断五下分结得阿那含，断五上分结得阿罗汉，少所人求辟支佛。于是中亦少所人发阿耨多罗三藐三菩提心；于发心中亦少所人行菩萨道。</p><p class="trans">佛告诉释提桓因：“正是如此！正是如此！憍尸迦！很少有人信佛而不坏，信法而不坏，信僧而不坏；很少有人对佛无疑，对法无疑，对僧无疑；很少有人对佛决了，对法决了，对僧决了。憍尸迦！也很少有人得三十七品、三解脱门、八解脱、九次第定、四无碍智、六神通。憍尸迦！也很少有人断除三结而证得须陀洹果，断除三结且贪欲、嗔恚、愚痴已淡薄而证得斯陀含果，断除五下分结而证得阿那含果，断除五上分结而证得阿罗汉果，很少有人求辟支佛道。在这些人中也很少有人发阿耨多罗三藐三菩提心；在发心中也很少有人行菩萨道。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“何以故？是众生前世不见佛，不闻法，不供养比丘僧；不布施，不持戒，不忍辱，不精进，不禅定，无智慧；不闻内空、外空乃至无法有法空；亦不闻、不修四念处乃至十八不共法；亦不闻、不修诸三昧门<sup class="term" data-t="三昧门" data-g="种种禅定门径之总称，与陀罗尼门并列。般若中出生诸三昧门。">㉜</sup>、诸陀罗尼门<sup class="term" data-t="陀罗尼门" data-g="总持法门，持善不失、遮恶不生。经言般若中生诸陀罗尼门，菩萨得之能起满三千大千世界七宝塔。">㉝</sup>；亦不闻、不修一切智<sup class="term" data-t="一切智" data-g="知诸法总相（共相）之智，三智之一，配声闻辟支佛；与道种智、一切种智合称三智。">㉞</sup>、一切种智。“憍尸迦！以是因缘故，当知少所众生信佛不坏，信法不坏，信僧不坏，乃至少所众生求辟支佛道，于是中少所众生发阿耨多罗三藐三菩提心，于发心中少所众生行菩萨道，于是中亦少所众生得阿耨多罗三藐三菩提。</p><p class="trans">为什么呢？因为这些众生前世不见佛，不闻法，不供养比丘僧；不布施，不持戒，不忍辱，不精进，不禅定，没有智慧；不闻内空、外空乃至无法有法空；也不闻、不修四念处乃至十八不共法；也不闻、不修诸三昧门、诸陀罗尼门；也不闻、不修一切智、一切种智。憍尸迦！因此应当知道，很少有众生信佛而不坏，信法而不坏，信僧而不坏，乃至少有众生求辟支佛道，在这些人中很少有众生发阿耨多罗三藐三菩提心，在发心中很少有众生行菩萨道，在这些人中也很少有众生得阿耨多罗三藐三菩提。</p></div></div><div class="seg v-jing has-trans" id="ch-17"><span class="rail" title="单元 17/36 · 经·佛眼观离般若堕二乘"><i>17</i></span><span class="who">经</span><div class="bd"><div class="leadnote">东方无量众生发心，离般若方便力，若一若二住不退转，多堕二乘——故应受持书写、依止般若。</div><p class="orig">“憍尸迦！我以佛眼见东方无量阿僧祇众生发心，行阿耨多罗三藐三菩提心，行菩萨道；是众生远离般若波罗蜜方便力故，若一、若二住阿鞞跋致<sup class="term" data-t="阿鞞跋致" data-g="即阿毗跋致，意为不退转。经言发心众生离般若方便力故，若一若二住不退转地，多堕声闻、辟支佛地。">㉟</sup>地，多堕声闻、辟支佛地。南、西、北方，四维，上下，亦如是。“以是故，憍尸迦！善男子、善女人，发心求阿耨多罗三藐三菩提者，应闻般若波罗蜜，应受持、亲近，读诵、说、正忆念；受持、亲近，读诵、说、正忆念已，应书经卷，恭敬、供养、尊重、赞叹，香华、璎珞乃至伎乐。</p><p class="trans">憍尸迦！我以佛眼看见东方无量阿僧祇众生发心，行阿耨多罗三藐三菩提心，行菩萨道；这些众生因为远离般若波罗蜜方便力的缘故，只有一、两人能安住于阿鞞跋致（不退转）地，大多堕入声闻、辟支佛地。南方、西方、北方，四维，上下，也是如此。因此，憍尸迦！善男子、善女人，发心求阿耨多罗三藐三菩提的，应当听闻般若波罗蜜，应当受持、亲近，读诵、讲解、正忆念；受持、亲近，读诵、讲解、正忆念以后，应当书写经卷，恭敬、供养、尊重、赞叹，香花、璎珞乃至伎乐供养。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“诸余善法，入般若波罗蜜中者，亦应闻、受持乃至正忆念。何等是诸余善法？所谓檀波罗蜜<sup class="term" data-t="檀波罗蜜" data-g="布施度。论引「无方便智慧布施回向不名檀波罗蜜」，明五波罗蜜皆从般若生、以般若为导。">㊱</sup>、尸罗波罗蜜<sup class="term" data-t="尸罗波罗蜜" data-g="持戒度，六度之一。">㊲</sup>、羼提波罗蜜<sup class="term" data-t="羼提波罗蜜" data-g="忍辱度，六度之一。">㊳</sup>、毗梨耶波罗蜜<sup class="term" data-t="毗梨耶波罗蜜" data-g="精进度，六度之一。">㊴</sup>、禅波罗蜜<sup class="term" data-t="禅波罗蜜" data-g="禅定度，六度之一。">㊵</sup>；内空、外空乃至无法有法空；诸三昧门，诸陀罗尼门；四念处乃至十八不共法，大慈大悲。如是等无量诸善法，皆入般若波罗蜜中，是亦应闻、受持乃至正忆念。</p><p class="trans">其他各种善法，属于般若波罗蜜所含摄的，也应当听闻、受持乃至正忆念。什么是其他各种善法？就是檀波罗蜜、尸罗波罗蜜、羼提波罗蜜、毗梨耶波罗蜜、禅波罗蜜；内空、外空乃至无法有法空；诸三昧门，诸陀罗尼门；四念处乃至十八不共法，大慈大悲。像这样等无量的各种善法，都入般若波罗蜜中，这些也应当听闻、受持乃至正忆念。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“何以故？是善男子、善女人当如是念：‘佛本为菩萨时，如是行，如是学，所谓般若波罗蜜、禅波罗蜜、毗梨耶波罗蜜、羼提波罗蜜、尸罗波罗蜜、檀波罗蜜；内空、乃至无法有法空；诸三昧门，诸陀罗尼门；四念处，乃至十八不共法，大慈大悲。如是等无量佛法，我等亦应随学。何以故？般若波罗蜜，是我等所尊；禅波罗蜜乃至无量诸余善法，亦是我等所尊。此是诸佛法印，诸辟支佛、阿罗汉、阿那含、斯陀含、须陀洹法印。诸佛学是般若波罗蜜，乃至一切种智，得度彼岸。诸辟支佛、阿罗汉、阿那含、斯陀含、须陀洹、亦学是般若波罗蜜，乃至一切智，得度彼岸。’</p><p class="trans">为什么呢？这些善男子、善女人应当这样忆念：‘佛陀从前作菩萨的时候，就是这样修行、这样学习，也就是般若波罗蜜、禅波罗蜜、毗梨耶波罗蜜、羼提波罗蜜、尸罗波罗蜜、檀波罗蜜；内空、乃至无法有法空；诸三昧门，诸陀罗尼门；四念处，乃至十八不共法，大慈大悲。像这样无量的佛法，我们也应当随学。为什么呢？般若波罗蜜是我们所尊崇的；禅波罗蜜乃至无量的其他各种善法，也是我们所尊崇的。这是诸佛的法印，也是诸辟支佛、阿罗汉、阿那含、斯陀含、须陀洹的法印。诸佛修学这般若波罗蜜，乃至一切种智，得度彼岸。诸辟支佛、阿罗汉、阿那含、斯陀含、须陀洹，也修学这般若波罗蜜，乃至一切智，得度彼岸。’</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“以是故，憍尸迦！若善男子、善女人，若佛在世、若般涅槃后，应依止般若波罗蜜；禅波罗蜜、毗梨耶波罗蜜、羼提波罗蜜、尸罗波罗蜜、檀波罗蜜乃至一切种智亦应依止。何以故？是般若波罗蜜乃至一切种智，是诸声闻、辟支佛、菩萨摩诃萨、及一切世间天、人、阿修罗所可依止。”</p><p class="trans">因此，憍尸迦！善男子、善女人，无论佛在世时，还是佛般涅槃后，都应当依止般若波罗蜜；禅波罗蜜、毗梨耶波罗蜜、羼提波罗蜜、尸罗波罗蜜、檀波罗蜜乃至一切种智，也应当依止。为什么呢？因为这般若波罗蜜乃至一切种智，是诸声闻、辟支佛、菩萨摩诃萨以及一切世间天、人、阿修罗都可以依止的。”</p></div></div></section><section class="chapter" id="sec-4">
+    <div class="ch-head"><span class="num">肆</span><h2>论释 · 校量与信解之辩</h2>
+    <span class="meta">十目 · 五回合 · 约1千字</span></div>
+    <p class="lead">【论】何以以舍利校量？——信根多者喜供舍利，慧根多者好读诵，对机设问。世人贪利何以不供般若？——智人少，如金宝盲者不识。「不坏信、无疑、决了」三义连环两问，以渡水喻分判；末答须陀洹亦学般若——三乘共有，各随分学。</p><div class="divider d-lun"><span>论释</span></div><div class="round"><div class="rtag"><span class="rg">校量之辩</span><span class="rl">回合 1 · 何以以舍利校量般若？</span><em class="rn">答：信根多者喜供养舍利，慧根多者好读诵——对机设问。</em></div><div class="rbody"><div class="qcard has-trans" id="ch-18"><span class="rail" title="单元 18/36 · 论·何以舍利校量"><i>18</i></span><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>佛已种种赞般若功德，今释提桓因何故以舍利校般若功德多少？</p><p class="trans">问：佛陀已经用各种方式赞叹了般若波罗蜜的功德，现在释提桓因为什么要用佛舍利来比较般若波罗蜜功德的多少呢？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>信根多者，喜供养舍利；慧根多者，好读诵经法。是故问：“有人书经供养，有人供养舍利，何所为多？”</p><p class="trans">答：信根深厚的人，喜欢供养佛舍利；慧根深厚的人，喜好读诵经典佛法。因此（释提桓因）问道：“有人书写经典进行供养，有人供养佛舍利，哪一种获得的功德更多？”</p></div></div><div class="seg v-lun has-trans" id="ch-19"><span class="rail" title="单元 19/36 · 论·反问与不定答"><i>19</i></span><span class="who">论</span><div class="bd"><div class="leadnote">「于汝意云何」是四答中之反问答：随人心异，佛不定答，故反问令帝释自说。</div><p class="orig">“华香、璎珞”等义，如先说。“于汝意云何”者，四事答中，此是反问答。是故佛即反问释提桓因；或有人供养舍利得福德多，或有人供养般若波罗蜜得福德亦多，随人心故，佛不得一定答，是故反问。</p><p class="trans">关于“花、香、璎珞”等的含义，如前文所说。所谓“于汝意云何”（你认为怎么样），在四种回答方式中，这是反问式的回答。所以佛陀立刻反问释提桓因；或许有人供养舍利获得的福德多，或许有人供养般若波罗蜜获得的福德也多，这随顺各人的心念而定，佛陀不能给出确定的回答，所以采用反问。</p></div></div><div class="seg v-lun has-trans" id="ch-20"><span class="rail" title="单元 20/36 · 论·五度从般若生"><i>20</i></span><span class="who">论</span><div class="bd"><div class="leadnote">无方便智布施回向不名檀波罗蜜；十八空即智慧，性同故以智慧为主——言从般若生。</div><p class="orig">“从般若波罗蜜中生五波罗蜜”者，后品中佛自说：“无方便智慧布施回向，不名檀波罗蜜。”十八空即是智慧，智慧因缘故，生四念处，乃至一切种智；虽非尽是智慧，以性同故，以智慧为主，是故言“从般若生”。</p><p class="trans">所谓“从般若波罗蜜中产生五波罗蜜”，在后文中佛陀自己说过：“没有方便智慧的布施以及回向，就不能叫作檀波罗蜜（布施波罗蜜）。”十八空就是智慧，因为智慧的缘故，生出四念处，乃至一切种智；虽然不全是智慧，但因为体性相同，且以智慧为主导，所以说“从般若中生出”。</p></div></div><div class="seg v-lun has-trans" id="ch-21"><span class="rail" title="单元 21/36 · 论·空与戒施相成"><i>21</i></span><span class="who">论</span><div class="bd"><div class="leadnote">若一切法空则无罪无福、何用施戒？——得实相不堕二边，用中道通达布施持戒，果报故有三乘。</div><p class="orig">行般若波罗蜜，得诸法实相，于布施、持戒等通达；若不得般若实相，不能通达布施、持戒。何以故？若一切法空，则无罪无福，何用布施、持戒？若诸法实有相，不应从因缘生，先已有故。若众生是常，则譬如虚空，亦无死者；若无常，神则随身灭，亦无后世罪福。若无众生，何有杀罪？如是亦无不杀生戒等。若得是般若波罗蜜实相法，则不堕有无二边，用中道通达布施、持戒等；以此布施、持戒等果报故，有刹利大姓乃至诸佛。</p><p class="trans">修行般若波罗蜜，能证得诸法的实相，从而通达布施、持戒等法；如果不能证得般若实相，就不能通达布施、持戒。为什么呢？如果一切法都是空的，那就没有罪也没有福，何必还要布施、持戒？如果诸法实有其相，就不应该从因缘而生，因为（如果是实有的话）早就已经存在了。如果众生是常有的，那就譬如虚空一样，也没有死这回事；如果众生是无常的，那么神识就会随着身体灭亡，也就没有后世的罪福。如果没有众生，哪里还有杀生的罪过？像这样也就没有不杀生的戒律等等。如果证得了这种般若波罗蜜的实相法，就不会堕入“有”和“无”的两边，运用中道来通达布施、持戒等法；因为这些布施、持戒等的果报，所以才有刹帝利大姓乃至诸佛的出现。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">校量之辩</span><span class="rl">回合 2 · 世人贪利，何以不供般若？</span><em class="rn">答：智人少故，不知供般若无咎——譬如金宝，盲者不识。</em></div><div class="rbody"><div class="qcard has-trans" id="ch-22"><span class="rail" title="单元 22/36 · 论·盲者不识金宝"><i>22</i></span><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>阎浮提人多贪利福德，何以不供养般若波罗蜜？</p><p class="trans">问：阎浮提（指我们这个世界）的人大多贪图利益和福德，为什么他们不供养般若波罗蜜呢？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>智人少故，不知供养般若无咎；譬如金宝，盲者不识。以阎浮提人，但信三尊者少，何况知而能行？</p><p class="trans">答：因为有智慧的人很少，人们不知道供养般若（智慧），这不算是有过错；这就好比金银财宝，盲人是无法识别的。因为阎浮提（人世间）的人，仅仅相信三宝（佛、法、僧）的人就很少，更何况是明白道理并能付诸实行的呢？</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛欲令释提桓因自说，故反问：“有几许人于三尊得不坏信”等。</p><p class="trans">佛陀想要让释提桓因（帝释天）自己说出来，所以反问道：“有多少人对于三宝获得了不坏信？”等等。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">信解之辩</span><span class="rl">回合 1 · 三事有何差别？</span><em class="rn">答：或言无差；或言以无疑知不坏、以决了知无疑。</em></div><div class="rbody"><div class="qcard has-trans" id="ch-23"><span class="rail" title="单元 23/36 · 论·不坏信无疑决了"><i>23</i></span><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>不坏信、无疑、决了，有何差别？</p><p class="trans">问：不坏信、无疑、决了，这三者有什么差别？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>有人言：无有差别；佛庄严种种说，开悟人心故。有人言：于三宝中得不坏信；何以知之？以无疑故；何以知无疑？以决了故。</p><p class="trans">答：有人说：这三者没有差别；这是佛陀为了庄严言辞，用各种方式宣说，以此来开导众生的心的缘故。有人说：在三宝中获得了不坏信；怎么知道是获得了不坏信呢？因为无疑惑；怎么知道无疑惑呢？因为决了（彻底明了）。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">信解之辩</span><span class="rl">回合 2 · 无疑与决了何异？</span><em class="rn">答：渡水喻——初入是无疑，出彼岸是决了；见谛·修道·无学道分判。</em></div><div class="rbody"><div class="qcard has-trans" id="ch-24"><span class="rail" title="单元 24/36 · 论·无疑与决了"><i>24</i></span><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>无疑、决了有何异？</p><p class="trans">问：无疑和决了有什么不同？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>初信三宝故是无疑，智慧究竟故是决了；譬如渡水，初入是无疑，出彼岸是决了。三分圣戒力故信不坏，四分力故是无疑，正见分力故是决了。复次，见谛道中是不坏信，思惟道中是无疑，无学道中是决了。如是等种种分别。</p><p class="trans">答：最初相信三宝所以叫作无疑，智慧达到究竟所以叫作决了；这就好比渡水，刚下水时是无疑，到达彼岸时是决了。依靠三分圣戒的力量所以信不坏，依靠四分的力量所以是无疑，依靠正见分的力量所以是决了。此外，在见谛道（见道位）中是不坏信，在思惟道（修道位）中是无疑，在无学道（阿罗汉果位）中是决了。像这样有种种的分别。</p></div></div><div class="seg v-lun has-trans" id="ch-25"><span class="rail" title="单元 25/36 · 论·三事果报与帝释能知"><i>25</i></span><span class="who">论</span><div class="bd"><div class="leadnote">有为果无为果分别；帝释报生他心通、入观众生心三昧故知诸道少——佛眼所见为证。</div><p class="orig">是三事，得何果报？从三十七品至六神通，是有为果；三结尽乃至烦恼及习尽，是无为果——得如是等果报。</p><p class="trans">这三件事能获得什么果报？从三十七道品到六神通，是有为果；三结断尽乃至烦恼及习气断尽，是无为果——获得像这样等的果报。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">释提桓因有报生知他心，亦曾以天耳闻诸道差别，又以是大菩萨利根，入观众生心三昧故，得知诸道差别，是故答佛：深信者少。从须陀洹乃至初发心求佛道转少，转少故不知供养般若。何以故少？前世生死中，不闻三宝名，乃至不闻一切种智名。</p><p class="trans">释提桓因拥有报得的他心通，也曾用天耳听闻诸道的差别，又因为他是大菩萨，根机利，进入观众生心的三昧，所以得知诸道的差别，因此回答佛说：深信的人少。从须陀洹果乃至初发心求佛道的人逐渐减少，逐渐减少所以不知道供养般若。为什么少呢？在前世的生死流转中，没听过三宝的名号，甚至没听过一切种智的名号。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛欲证上事故说：“我今以佛眼观十方无量阿僧祇众生发无上道，离般若方便力故，若一、若二住阿毗跋致地。”</p><p class="trans">佛为了证明上述事情所以这样说：‘我现在用佛眼观察十方无量阿僧祇众生发无上道心，因为离开了般若的方便力，若是一个、或是两个能安住在阿毗跋致地。’</p></div></div><div class="seg v-lun has-trans" id="ch-26"><span class="rail" title="单元 26/36 · 论·法华密迹义同般若"><i>26</i></span><span class="who">论</span><div class="bd"><div class="leadnote">《法华经》《密迹经》等，十二部经中义同般若者，虽不名般若经，其义即同。</div><p class="orig">“诸余善法入般若波罗蜜”者，是诸余经，所谓《法华经<sup class="term" data-t="法华经" data-g="《妙法莲华经》。论言「诸余善法入般若波罗蜜者，是诸余经，所谓《法华经》《密迹经》等」，谓十二部经中义同般若者即同般若。">㊶</sup>》、《密迹经<sup class="term" data-t="密迹经" data-g="《密迹金刚力士经》，说菩萨密行。论与《法华经》并举为义同般若之余经。">㊷</sup>》等。十二部经<sup class="term" data-t="十二部经" data-g="佛经依文体与内容所分之十二类（契经、重颂、孤起等）。论言十二部经中义理同般若者，虽不名般若经，其义即同。">㊸</sup>中义同般若者，虽不名为般若波罗蜜经，然义理即同般若波罗蜜。</p><p class="trans">所谓‘其余善法入般若波罗蜜’，是指其他的经典，例如《法华经》、《密迹经》等。十二部经中义理同于般若的，虽然不叫作般若波罗蜜经，但义理就是同于般若波罗蜜。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">信解之辩</span><span class="rl">回合 3 · 初果何以亦学般若？</span><em class="rn">答：六度三十七品乃至一切种智三乘共有，各随分学。</em></div><div class="rbody"><div class="qcard has-trans" id="ch-27"><span class="rail" title="单元 27/36 · 论·须陀洹亦学般若"><i>27</i></span><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>云何须陀洹亦学般若波罗蜜，乃至一切种智得到彼岸？</p><p class="trans">问：为什么须陀洹也要修学般若波罗蜜，乃至修学一切种智而到达彼岸？答道：这里的六波罗蜜、三解脱门、三十七道品等，乃至一切种智，这些不单单是菩萨的法，是三乘共有的，各自随分修学。</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>此中六波罗蜜、三解脱门、三十七品等，乃至一切种智，此非独菩萨法，三乘共有，各随分学。</p><p class="trans">问：为什么须陀洹也要修学般若波罗蜜，乃至修学一切种智而到达彼岸？答道：这里的六波罗蜜、三解脱门、三十七道品等，乃至一切种智，这些不单单是菩萨的法，是三乘共有的，各自随分修学。</p></div></div></div></div></section><section class="chapter" id="sec-5">
+    <div class="ch-head"><span class="num">伍</span><h2>宝塔校量品 · 经论——七宝塔递进校量</h2>
+    <span class="meta">三目 · 约1千字</span></div>
+    <p class="lead">【经】七宝塔从高一由旬、满阎浮提、满四天下、满小千世界，递进至满三千大千世界、一一众生各起塔——皆不如书持供养般若。【论】塔为实为假？不应问虚实——吉梨姞王塔、德主转轮王五百塔史有先例；舍利是无记法，行般若即时得果。</p><div class="divider d-jing"><span>经文</span></div><div class="seg v-jing has-trans" id="ch-28"><span class="rail" title="单元 28/36 · 经·七宝塔递进不如供般若"><i>28</i></span><span class="who">经</span><div class="bd"><div class="leadnote">塔从一由旬递进至满三千大千世界、一一众生各起——皆不如书持供养般若；供般若即供三世佛。</div><p class="orig">“憍尸迦！若有善男子、善女人，佛般涅槃后，为供养佛故，作七宝塔，高一由旬<sup class="term" data-t="由旬" data-g="梵语yojana，印度里程单位。经设譬喻：七宝塔高一由旬，递进至满三千大千世界、满恒河沙等世界各起塔。">㊹</sup>，天香、天华、天璎珞、天捣香、天泽香、天衣、天幢盖，天伎乐，供养、恭敬、尊重、赞叹。憍尸迦！于汝意云何？是善男子、善女人，从是因缘得福多不？”释提桓因言：“世尊！甚多！甚多！”佛言：“不如是善男子、善女人，闻是般若波罗蜜，书写、受持，亲近，正忆念，不离萨婆若心；亦供养恭敬、尊重、赞叹，若花香、璎珞，捣香、泽香、幢盖、伎乐供养。是善男子、善女人，福德多。”</p><p class="trans">‘憍尸迦！如果有善男子、善女人，在佛般涅槃后，为了供养佛的缘故，建造七宝塔，高一由旬，用天香、天花、天璎珞、天捣香、天泽香、天衣、天幢盖，天伎乐，来供养、恭敬、尊重、赞叹。憍尸迦！在你看来如何？这位善男子、善女人，因为这个因缘得到的福报多不多？’释提桓因说：‘世尊！非常多！非常多！’佛说：‘不如那位善男子、善女人，听闻这部般若波罗蜜，书写、受持，亲近，正忆念，不背离萨婆若心；并且也供养、恭敬、尊重、赞叹，或者用花香、璎珞，捣香、泽香、幢盖、伎乐来供养。这位善男子、善女人的福德更多。’</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">佛告释提桓因憍尸迦：“置一七宝塔，若善男子、善女人供养佛故；佛般涅槃后，起七宝塔，满阎浮提，皆高一由旬，恭敬、尊重、赞叹，华香、璎珞、幢盖、伎乐供养。憍尸迦！于汝意云何？是善男子、善女人，得福多不？”释提桓因言：“世尊！其福甚多！”佛言：“不如是善男子、善女人，如前供养般若波罗蜜，其福甚多。”</p><p class="trans">佛告诉释提桓因憍尸迦：‘暂且不说那一座七宝塔，如果善男子、善女人为了供养佛的缘故；在佛般涅槃后，建造七宝塔，布满阎浮提，都高一由旬，恭敬、尊重、赞叹，用花香、璎珞、幢盖、伎乐供养。憍尸迦！在你看来如何？这位善男子、善女人，得到的福报多不多？’释提桓因答：“世尊！这样的福德非常多！”佛陀说：“比不上这位善男子、善女人，如前所述那样供养般若波罗蜜，所获得的福德非常多。”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“憍尸迦！复置一阎浮提满中七宝塔；有善男子、善女人，供养佛故，佛般涅槃后，起七宝塔，满四天下，皆高一由旬，供养如前。憍尸迦！于汝意云何？是善男子、善女人，其福多不？”释提桓因言：“甚多！甚多！”佛言：“不如是善男子、善女人，书持般若波罗蜜，恭敬、尊重、赞叹，华香乃至伎乐供养，其福甚多。”</p><p class="trans">“憍尸迦！暂且放置一个阎浮提都充满七宝塔的情况；若有善男子、善女人，为供养佛陀的缘故，在佛陀般涅槃后，建造七宝塔，充满四大部洲，每座都高一由旬，像前面那样供养。憍尸迦！你认为如何？这位善男子、善女人，所获的福德多不多？”释提桓因答：“非常多！非常多！”佛陀说：“比不上这位善男子、善女人，书写受持般若波罗蜜，恭敬、尊重、赞叹，以花香乃至伎乐供养，所获的福德非常多。”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“憍尸迦！复置四天下满中七宝塔；若有善男子、善女人，供养佛故，佛般涅槃后，起七宝塔，满小千世界<sup class="term" data-t="小千世界" data-g="一千个四天下（日月须弥等）为一小千世界；一千小千为中千；一千中千为三千大千世界，即一佛化土。">㊺</sup>，皆高一由旬，供养如前。憍尸迦！于汝意云何？是善男子、善女人其福多不？”释提桓因言：“甚多！甚多！”佛言：“不如是善男子、善女人，书是般若波罗蜜，受持、恭敬、尊重、赞叹，华香乃至伎乐供养，其福甚多。”</p><p class="trans">“憍尸迦！暂且再放下四天下充满七宝塔的情况；若有善男子、善女人，为供养佛陀的缘故，在佛陀般涅槃后，建造七宝塔，充满小千世界，每座都高一由旬，像前面那样供养。憍尸迦！你认为如何？这位善男子、善女人，所获的福德多不多？”释提桓因答：“非常多！非常多！”佛陀说：“比不上这位善男子、善女人，书写这部般若波罗蜜，受持、恭敬、尊重、赞叹，以花香乃至伎乐供养，所获的福德非常多。”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“憍尸迦！复置小千世界满中七宝塔；若有善男子、善女人，供养佛故，佛般涅槃后，起七宝塔，满二千中世界，皆高一由旬，供养如前，不如供养般若波罗蜜其福甚多。</p><p class="trans">“憍尸迦！暂且放置小千世界充满七宝塔的情况；若有善男子、善女人，为供养佛陀的缘故，在佛陀般涅槃后，建造七宝塔，充满二千中世界，每座都高一由旬，像前面那样供养，都比不上供养般若波罗蜜所获的福德非常多。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“复置二千中世界七宝塔；若有善男子、善女人，供养佛故，佛般涅槃后，起七宝塔，满三千大千世界，皆高一由旬，尽形寿供养，天华、天香、天璎珞乃至天伎乐。于汝意云何？是善男子、善女人得福多不？”释提桓因言：“世尊！甚多！甚多！”佛言：“不如是善男子、善女人书、持是般若波罗蜜，恭敬、尊重、赞叹，华香乃至伎乐供养，其福甚多。”</p><p class="trans">“暂且放置二千中世界七宝塔的情况；若有善男子、善女人，为供养佛陀的缘故，在佛陀般涅槃后，建造七宝塔，充满三千大千世界，每座都高一由旬，尽其寿命长期供养，以天花、天香、天璎珞乃至天伎乐供养。你认为如何？这位善男子、善女人所获的福德多不多？”释提桓因答：“世尊！非常多！非常多！”佛陀说：“比不上这位善男子、善女人，书写、受持这部般若波罗蜜，恭敬、尊重、赞叹，以花香乃至伎乐供养，所获的福德非常多。”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“复置三千大千世界中七宝塔；若三千大千世界中众生，一一众生供养佛故，佛般涅槃后，各起七宝塔，恭敬尊重赞叹，花香乃至伎乐供养。若有善男子、善女人书持般若波罗蜜，乃至正忆念，不离萨婆若心，亦恭敬、尊重、赞叹，华香、璎珞乃至伎乐供养，是人得福甚多。”释提桓因白佛言：“如是！如是！世尊！是人供养、恭敬、尊重、赞叹是般若波罗蜜，则为供养过去、未来、现在佛！</p><p class="trans">“暂且放置三千大千世界中七宝塔的情况；如果三千大千世界中的众生，每一个众生都为供养佛陀的缘故，在佛陀般涅槃后，各自建造七宝塔，恭敬、尊重、赞叹，以花香乃至伎乐供养。若有善男子、善女人，书写受持般若波罗蜜，乃至正确忆念，不离一切智心，也恭敬、尊重、赞叹，以花香、璎珞乃至伎乐供养，这个人所获的福德非常多。”释提桓因对佛陀说：“正是如此！正是如此！世尊！这个人供养、恭敬、尊重、赞叹这部般若波罗蜜，就等于供养了过去、未来、现在的一切佛！</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“世尊！若十方如恒河沙等世界众生，一一众生供养佛故，佛般涅槃后，各起七宝塔，高一由旬，是人若一劫，若减一劫，恭敬、尊重、赞叹，华香乃至伎乐供养。世尊！是善男子、善女人得福多不？”佛言：“甚多！”释提桓因言：“若有善男子、善女人，书持是般若波罗蜜，乃至正忆念，亦恭敬、尊重、赞叹，华香乃至伎乐供养，其福大多！何以故？世尊！一切善法皆入般若波罗蜜中，所谓十善道，四禅、四无量心、四无色定，三十七品，三解脱门：空、无相、无作，四谛<sup class="term" data-t="四谛" data-g="苦、集、灭、道四圣谛。论中释法宝即「第三谛所谓涅槃」。">㊻</sup>：苦谛、集谛、灭谛、道谛，六神通、八解脱、九次第定，檀波罗蜜、尸罗波罗蜜、羼提波罗蜜、毗梨耶波罗蜜、禅波罗蜜、般若波罗蜜，内空乃至无法有法空，诸三昧门、诸陀罗尼门，佛十力、四无所畏、四无碍智、大慈大悲、十八不共法，一切智、道种智<sup class="term" data-t="道种智" data-g="知诸法别相、种种道差别之智，菩萨所修。">㊼</sup>、一切种智。</p><p class="trans">“世尊！如果十方如恒河沙数等世界的众生，每一个众生都为供养佛陀的缘故，在佛陀般涅槃后，各自建造七宝塔，高一由旬，这个人如果经过一劫，或者不足一劫的时间，恭敬、尊重、赞叹，以花香乃至伎乐供养。世尊！这位善男子、善女人所获的福德多不多？”佛说：“非常多！”释提桓因说：“如果有善男子、善女人，书写、受持这部般若波罗蜜经，乃至做到正忆念，并且恭敬、尊重、赞叹，用鲜花、妙香乃至音乐伎乐来供养，他的福德大多了！为什么呢？世尊！一切善法都包含在般若波罗蜜中，也就是所谓的十善道、四禅、四无量心、四无色定、三十七道品、三解脱门（空、无相、无作）、四圣谛（苦谛、集谛、灭谛、道谛）、六神通、八解脱、九次第定、布施波罗蜜、持戒波罗蜜、忍辱波罗蜜、精进波罗蜜、禅定波罗蜜、般若波罗蜜、内空乃至无法有法空、各种三昧门、各种陀罗尼门、佛十力、四无所畏、四无碍智、大慈大悲、十八不共法、一切智、道种智、一切种智。”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“世尊！是名一切诸佛法印，是法中一切声闻及辟支佛，过去、未来、现在诸佛，学是法印得度彼岸。”</p><p class="trans">“世尊！这叫做一切诸佛的法印，在这法中，一切声闻和辟支佛，以及过去、未来、现在的诸佛，都是修学这个法印而得以度脱到彼岸的。”</p></div></div><div class="divider d-lun"><span>论释</span></div><div class="seg v-lun has-trans" id="ch-29"><span class="rail" title="单元 29/36 · 论·塔为譬喻"><i>29</i></span><span class="who">论</span><div class="bd"><div class="leadnote">般若功德欲更说，以现事为证：人见土塔高大即谓塔主福德极大，况七宝塔满三千大千世界。</div><p class="orig">释曰：般若波罗蜜，若闻、受持、诵读等，有无量功德。更欲说故，以现事譬喻证之：人见土塔高大，即时生心，谓是塔主福德极大，何况七宝起塔，高一由旬！是故佛以塔为喻。</p><p class="trans">论释说：般若波罗蜜，如果听闻、受持、诵读等，会有无量的功德。为了进一步说明这个道理，所以用现成的事物作为譬喻来证明：人们见到土塔高大，就会立即生起心念，认为这塔主的福德极大，何况是用七宝建造的塔，高有一由旬！所以佛用塔来作比喻。</p></div></div><div class="seg v-q has-trans" id="ch-30"><span class="rail" title="单元 30/36 · 论·塔实与假·塔史"><i>30</i></span><span class="who">问</span><div class="bd"><div class="leadnote">答：为分别福德多小，不应问虚实——迦叶佛后吉梨姞王塔高五十里、德主转轮王一日起五百塔，史有先例。</div><p class="orig"><span class="mk mk-q">问曰：</span>是塔为实、为假？</p><p class="trans">问：这座塔是真实的，还是假设的？</p></div></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>佛欲使人解知分别福德多小故，作是譬喻，不应问其虚实！</p><p class="trans">答：佛想要让人理解并分辨福德的大小，所以作了这个譬喻，不应该去问它是真实还是假设！</p></div></div><div class="seg v-story has-trans"><span class="who">缘</span><div class="bd"><p class="orig">有人言：有实、有假。如迦叶佛般涅槃后，有国王名吉梨姞，尔时，人寿二万岁；是王为供养舍利故，起七宝塔，高五十里。又过去世有转轮王<sup class="term" data-t="转轮王" data-g="以正法治世之圣王，具七宝。论中引德主转轮王一日起五百塔、五百由旬高等事证塔喻非尽假。">㊽</sup>，名德主，一日起五百塔，高五百由旬。此言“满三千大千世界”，是事假喻。有人言：皆是实有。如小国王随力起七宝塔；大王能起一由旬七宝塔，或过一由旬；小转轮王能起七宝塔满四天下；大转轮王能起七宝塔过四天下；梵天王主三千大千世界，是佛弟子，能心生变化，起塔高至梵天，满三千大千世界；或有菩萨得陀罗尼门、诸三昧门，深行六波罗蜜故，佛灭度后，能起七宝塔满三千大千世界。</p><p class="trans">有人说：有真实的，也有假设的。比如迦叶佛涅槃后，有位国王名叫吉梨姞，那时，人的寿命是二万岁；这位国王为了供养佛舍利的缘故，建造了七宝塔，高五十里。又过去世有位转轮圣王，名叫德主，一天建造五百座塔，高五百由旬。这里说的“满三千大千世界”，这件事是假设的比喻。有人说：都是真实存在的。比如小国王随自己的能力建造七宝塔；大王能建造高一由旬的七宝塔，或者超过一由旬；小转轮王能建造七宝塔布满四天下；大转轮王能建造七宝塔超过四天下；梵天王统领三千大千世界，他是佛的弟子，能心生变化，建造高至梵天的塔，布满三千大千世界；或者有菩萨证得陀罗尼门、各种三昧门，因为深修六波罗蜜的缘故，在佛灭度后，能建造七宝塔布满三千大千世界。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“满”者，举其多故，不言间不容间。后言“一一众生”者，施主多故福德多。</p><p class="trans">所谓“满”，是举出数量多的缘故，并不是说中间没有一点空隙。后来说“一一众生”，是因为施主多所以福德多。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛是中自说得福因缘：“十善道乃至一切种智，皆摄在般若波罗蜜中。”和合是法，名为般若波罗蜜。是般若中，但出生佛，尚应当供养，何况出生三乘及人天中乐，皆因般若波罗蜜有而不供养！</p><p class="trans">佛在这里自己说出了得福德的因缘：“从十善道乃至一切种智，都包含在般若波罗蜜中。”将这些法集合起来，就叫做般若波罗蜜。在这般若波罗蜜中，仅仅因为它能出生佛，尚且应当供养，何况它还能出生三乘以及人天中的快乐，这些都是因为般若波罗蜜才有的，竟然不供养！</p></div></div><div class="seg v-lun has-trans" id="ch-31"><span class="rail" title="单元 31/36 · 论·舍利是无记法"><i>31</i></span><span class="who">论</span><div class="bd"><div class="leadnote">般若摄一切善法，出生佛尚应供养，况出生三乘人天乐；舍利无记法后乃与果，行般若即时得果。</div><p class="orig">舍利是无记法，是诸善法所依止处故，后乃能与人果报；行般若波罗蜜，即时得果，后亦得报。</p><p class="trans">舍利是无记法，因为是诸善法所依止的处所，所以以后才能给人果报；修行般若波罗蜜，当下就能得到果报，以后也能得到福报。</p></div></div></section><section class="chapter" id="sec-6">
+    <div class="ch-head"><span class="num">陆</span><h2>述诚品 · 经论——般若在世，三宝不灭</h2>
+    <span class="meta">五目 · 两回合 · 约0千字</span></div>
+    <p class="lead">【经】换题述诚品：五眼三乘皆从般若生；般若在世则三宝不灭、一切善法现于世。【论】般若不生不灭如虚空，何以言「在世」？——体性常住，「在世」指经卷可修习者：深井绠短，非井失也。</p><div class="caption">大智度论释述诚品第三十三</div><div class="divider d-jing"><span>经文</span></div><div class="seg v-jing has-trans" id="ch-32"><span class="rail" title="单元 32/36 · 经·五眼三乘皆从般若生"><i>32</i></span><span class="who">经</span><div class="bd"><div class="leadnote">佛印可：一切智种智、五眼、三乘——皆从般若生，故供般若过供七宝塔百千万倍。</div><p class="orig">尔时，佛告释提桓因：“如是！如是！憍尸迦！是诸善男子、善女人，书是般若波罗蜜，持经卷受学，亲近、读诵、说、正忆念，加复供养华香、璎珞、捣香、泽香、幢盖、伎乐，当得无量无数、不可思议、不可称量、无边福德！何以故？诸佛一切智、一切种智，皆从般若波罗蜜中生；诸菩萨摩诃萨禅波罗蜜、毗梨耶波罗蜜、羼提波罗蜜、尸罗波罗蜜、檀波罗蜜，皆从般若波罗蜜中生；内空乃至无法有法空，四念处乃至十八不共法，皆从般若波罗蜜中生；诸佛五眼<sup class="term" data-t="五眼" data-g="肉眼、天眼、慧眼、法眼、佛眼。经言诸佛五眼皆从般若波罗蜜中生。">㊾</sup>，皆从般若波罗蜜中生；成就众生、净佛世界，道种智，一切种智诸佛法，皆从般若波罗蜜中生；声闻乘、辟支佛乘、佛乘，皆从般若波罗蜜中生。</p><p class="trans">那时，佛告诉释提桓因：“是这样！是这样！憍尸迦！这些善男子、善女人，书写这部般若波罗蜜，受持经卷并修学，亲近、读诵、解说、正确忆念，并且用花、香、璎珞、捣香、泽香、幢、盖、伎乐来供养，将会得到无量无数、不可思议、不可称量、无边的福德！为什么呢？因为诸佛的一切智、一切种智，都是从般若波罗蜜中产生的；诸菩萨摩诃萨的禅波罗蜜、毗梨耶波罗蜜、羼提波罗蜜、尸罗波罗蜜、檀波罗蜜，都是从般若波罗蜜中产生的；内空乃至无法有法空，四念处乃至十八不共法，都是从般若波罗蜜中产生的；诸佛的五眼，都是从般若波罗蜜中产生的；成就众生、清净佛世界，道种智，一切种智等诸佛法，都是从般若波罗蜜中产生的；声闻乘、辟支佛乘、佛乘，都是从般若波罗蜜中产生的。”</p></div></div><div class="seg v-jing has-trans" id="ch-33"><span class="rail" title="单元 33/36 · 经·般若在世三宝不灭"><i>33</i></span><span class="who">经</span><div class="bd"><div class="leadnote">般若在世则三宝不灭、一切善法现于世——世间便有圣种、诸天、佛道转法轮。</div><p class="orig">“以是故，憍尸迦！善男子、善女人书是般若波罗蜜，受持经卷，亲近、读诵、说、正忆念，加复供养华香乃至伎乐，过出前供养七宝塔，百分、千分、千亿万分，乃至算数譬喻所不能及！“何以故？憍尸迦！若般若波罗蜜在于世者，佛宝、法宝、比丘僧宝，终不灭；若般若波罗蜜在于世者，十善道，四禅、四无量心、四无色定，檀波罗蜜乃至般若波罗蜜，四念处乃至十八不共法，一切智、一切种智，皆现于世；若般若波罗蜜在于世者，世间便有刹利大姓、婆罗门大姓、居士大家，四天王天乃至阿迦尼吒诸天，须陀洹果乃至阿罗汉果、辟支佛道、菩萨摩诃萨、无上佛道、转法轮、成就众生、净佛世界。”</p><p class="trans">“因此之故，憍尸迦！善男子、善女人书写这部般若波罗蜜，受持经卷，亲近、读诵、解说、正确忆念，并且用花、香乃至伎乐来供养，其功德超过前面所说的供养七宝塔，百倍、千倍、千亿万亿倍，乃至算数和譬喻都无法企及！”“为什么呢？憍尸迦！如果般若波罗蜜存在于世间，佛宝、法宝、比丘僧宝，终究不会灭绝；如果般若波罗蜜存在于世间，十善道，四禅、四无量心、四无色定，檀波罗蜜乃至般若波罗蜜，四念处乃至十八不共法，一切智、一切种智，都会显现于世间；如果般若波罗蜜存在于世间，世间就会有刹帝利大姓、婆罗门大姓、居士大家，四天王天乃至阿迦尼吒天，须陀洹果乃至阿罗汉果、辟支佛道、菩萨摩诃萨、无上佛道、转法轮、成就众生、清净佛世界。”</p></div></div><div class="divider d-lun"><span>论释</span></div><div class="seg v-lun has-trans" id="ch-34"><span class="rail" title="单元 34/36 · 论·佛印可帝释"><i>34</i></span><span class="who">论</span><div class="bd"><div class="leadnote">帝释非一切智人，所说或错——故佛印可「如是！如是」。</div><p class="orig">释曰：上帝释答佛，言：“供养般若，福德甚多。”更有大天，以帝释非一切智人故，所说或错，是以佛印可所说，言：“如是！如是！”</p><p class="trans">解释说：帝释天回答佛说：“供养般若，福德非常多。”还有大天（指佛），因为帝释天不是具有一切智的人，所说的或许会有错误，所以佛印证认可他的话，说：“是这样！是这样！”</p></div></div><div class="round"><div class="rtag"><span class="rg">在世之辩</span><span class="rl">回合 1 · 不生不灭，何以言在世？</span><em class="rn">答：体性常住；「在世」指经卷可修习者——深井绠短，非井失也。</em></div><div class="rbody"><div class="qcard nan has-trans" id="ch-35"><span class="rail" title="单元 35/36 · 论·深井绠短喻"><i>35</i></span><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>若般若波罗蜜相，一切诸观灭，语言道断，不生不灭，如虚空相；今何以说：“般若在世者，三宝不灭”？</p><p class="trans">问：如果般若波罗蜜的实相，是一切观想都灭除，言语道断，不生不灭，如同虚空的相状；现在为什么说：“般若若在世间，三宝就不灭”呢？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>般若波罗蜜体性，有佛、无佛，常住不灭。此言“在世”者，所谓般若经卷，可修习读诵者，是因中说果。譬如井深，绠短不及，便言失井，井实不失；般若波罗蜜实相如深井，经卷名为绠，行者不能书写、修习故言灭。</p><p class="trans">答：般若波罗蜜的体性，无论有佛出世还是无佛出世，都是常住不灭的。这里所说的“在世”，是指般若经卷，即那些可以修习读诵的经文，这是在因位中宣说果位。譬如井很深，井绳太短够不到水，便说失去了井，实际上井并没有失去；般若波罗蜜的实相如同深井，经卷名为井绳，修行者不能书写、修习的缘故，所以说它灭失了。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">在世之辩</span><span class="rl">回合 2 · 三宝已摄一切，何须别说？</span><em class="rn">答：诸法诸道皆广解三宝中义；十善四禅是道方便门，故别说。</em></div><div class="rbody"><div class="qcard has-trans" id="ch-36"><span class="rail" title="单元 36/36 · 论·三宝摄义·方便门"><i>36</i></span><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>若说三宝，尽摄一切善人善法，何以复言：“般若在世者，世间有十善道，乃至一切种智”？</p><p class="trans">问：如果说到三宝，就已经完全摄受了一切善人和善法，为什么还要说：“般若在世的话，世间就有十善道，乃至一切种智”呢？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>此诸法及诸道，皆广解三宝中义。佛宝者，佛法所摄无学五众；法宝者，第三谛，所谓涅槃，除四沙门所摄学、无学功德，余残辟支佛功德，菩萨功德；僧宝者，四向、四果，学、无学五众。余十善道、四禅、四无量等，皆是道方便门，是故别说。</p><p class="trans">答：这些法和道，都是广泛解释三宝中的义理。佛宝，是指佛法所摄的无学五蕴；法宝，是指第三谛，也就是涅槃，除去四沙门果所摄的学法与无学法功德外，其余的辟支佛功德、菩萨功德；僧宝，是指四向、四果，以及有学、无学的五蕴。其余的十善道、四禅、四无量心等，都是道的方便法门，所以另外单独说。</p></div></div></div></div><div class="caption">—— 大智度论卷第五十七 终 ——</div></section>
+<section class="chapter" id="sec-end">
+<div class="ch-head"><span class="num">✦</span><h2>读毕 · 带走三件事 & 自测三问</h2></div>
+<div class="fn-grid">
+  <div class="fn-card"><div class="front"><div class="cn">万法从般若生</div><div class="sub">五度·十八空·三乘·诸佛——皆般若生</div><div class="tap">点击展开</div></div>
+    <div class="back">无方便智布施回向，不名檀波罗蜜；十八空即智慧，性同故以智慧为主。供般若即供一切种智，故七宝塔从一由旬递进至满三千大千世界，皆不如书持供养般若。</div></div>
+  <div class="fn-card"><div class="front"><div class="cn">供养在心，不取相则福大</div><div class="sub">取人相福田虽大功德薄</div><div class="tap">点击展开</div></div>
+    <div class="back">供养佛时若取人相，人毕竟不可得，福田虽大而功德薄少；供养般若则如所闻——不取人相、不取法相，用是心供养故福德大。般若是诸佛母、诸佛师，胜供十方佛非不敬佛。</div></div>
+  <div class="fn-card"><div class="front"><div class="cn">深井绠短，非井失也</div><div class="sub">般若体性常住·「在世」指经卷</div><div class="tap">点击展开</div></div>
+    <div class="back">般若不生不灭如虚空，何以言「般若在世三宝不灭」？——在世指经卷可修习读诵者，是因中说果。井深绠短便言失井，井实不失；行者不能书写修习故言灭。</div></div>
+</div>
+<div class="quiz">
+  <h3>自测三问（点击亮答案）</h3>
+  <div class="qz" data-a="佛反问：佛得一切种智及相好身，从何道学得？——从般若波罗蜜中学得；不以是身名为佛，得一切种智故名为佛。身是一切种智所依处，故供般若福多。"><b>问一</b>供般若与供舍利何者福多？佛如何作答？</div>
+  <div class="qz" data-a="业有必受、不必受二种：必应受报者《法句》说业缘难逃；不必受报者，读诵般若得济度——如重罪不可免、轻罪用力势财物可救。"><b>问二</b>现见诵般若者死于刀兵，如何会通？</div>
+  <div class="qz" data-a="三义或说无差别（庄严种种说）；或说：渡水喻——初入水是无疑，出彼岸是决了；见谛道不坏信、修道无疑、无学道决了。"><b>问三</b>「不坏信、无疑、决了」三义有何差别？</div>
+</div>
+<div class="nextv">
+  <b>下一卷预告 · 卷五十八</b>　劝受持品：诸天劝帝释受持般若——退阿修罗、救五死相；梵志品外道求短而遥绕佛；阿难称誉品问「何以独称誉般若」——般若于五度为尊导。
+</div>
+</section>
+</main>
+<aside class="outline" id="outline">
+  <div class="ol-head">本卷骨架</div>
+  <a class="ol-sec" href="#intro">入门层</a><a class="ol-sec" href="#sec-1">壹 宝塔校量品·经：威神护持</a><a class="ol-ch" href="#ch-1">1　经·两阵诵般若刀箭不伤</a><a class="ol-ch" href="#ch-2">2　经·毒蛊火水不能伤</a><a class="ol-ch" href="#ch-3">3　经·大明咒与三世诸佛</a><a class="ol-ch" href="#ch-4">4　经·但书写亦蒙守护</a><a class="ol-ch" href="#ch-5">5　经·菩提树喻</a><a class="ol-sec" href="#sec-2">贰 论释·刀兵之辩</a><a class="ol-ch" href="#ch-6">6　业有必受不必受</a><a class="ol-ch" href="#ch-7">7　释·福慧二事具足</a><a class="ol-ch" href="#ch-8">8　外道咒术况般若</a><a class="ol-ch" href="#ch-9">9　但书写云何得福</a><a class="ol-ch" href="#ch-10">10　菩提树威德喻</a><a class="ol-sec" href="#sec-3">叁 经：舍利校量大问</a><a class="ol-ch" href="#ch-11">11　大问·供般若与供舍利孰福多</a><a class="ol-ch" href="#ch-12">12　经·供般若即供一切种智</a><a class="ol-ch" href="#ch-13">13　经·万法从般若生</a><a class="ol-ch" href="#ch-14">14　经·阎浮提何以不供般若</a><a class="ol-ch" href="#ch-15">15　经·几所人得圣道</a><a class="ol-ch" href="#ch-16">16　经·佛印证·少所人行菩萨道</a><a class="ol-ch" href="#ch-17">17　经·佛眼观离般若堕二乘</a><a class="ol-sec" href="#sec-4">肆 论释·校量与信解之辩</a><a class="ol-ch" href="#ch-18">18　论·何以舍利校量</a><a class="ol-ch" href="#ch-19">19　论·反问与不定答</a><a class="ol-ch" href="#ch-20">20　论·五度从般若生</a><a class="ol-ch" href="#ch-21">21　论·空与戒施相成</a><a class="ol-ch" href="#ch-22">22　论·盲者不识金宝</a><a class="ol-ch" href="#ch-23">23　论·不坏信无疑决了</a><a class="ol-ch" href="#ch-24">24　论·无疑与决了</a><a class="ol-ch" href="#ch-25">25　论·三事果报与帝释能知</a><a class="ol-ch" href="#ch-26">26　论·法华密迹义同般若</a><a class="ol-ch" href="#ch-27">27　论·须陀洹亦学般若</a><a class="ol-sec" href="#sec-5">伍 经论：七宝塔递进校量</a><a class="ol-ch" href="#ch-28">28　经·七宝塔递进不如供般若</a><a class="ol-ch" href="#ch-29">29　论·塔为譬喻</a><a class="ol-ch" href="#ch-30">30　论·塔实与假·塔史</a><a class="ol-sec" href="#sec-6">陆 述诚品·般若在世三宝不灭</a><a class="ol-ch" href="#ch-31">31　论·舍利是无记法</a><a class="ol-ch" href="#ch-32">32　经·五眼三乘皆从般若生</a><a class="ol-ch" href="#ch-33">33　经·般若在世三宝不灭</a><a class="ol-ch" href="#ch-34">34　论·佛印可帝释</a><a class="ol-ch" href="#ch-35">35　论·深井绠短喻</a><a class="ol-ch" href="#ch-36">36　论·三宝摄义·方便门</a><a class="ol-sec" href="#sec-end">✦ 读毕与自测</a>
+</aside>
+</div>
+<div id="tpop"></div>
+<div class="credits">生成自 split/57.md 双语对勘版与 split/57.notes.md 词语注释 · 对话流剧场教学页 v2 · 卷五十七</div>
+<script>
+(function(){
+  var bt=document.getElementById('btn-trans');
+  function setTrans(on){document.body.classList.toggle('show-trans',on);bt.classList.toggle('on',on);
+    try{localStorage.setItem('d57-trans',on?'1':'0')}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('d57-trans')}catch(e){}
+  setTrans(saved==='1');
+  bt.addEventListener('click',function(){setTrans(!document.body.classList.contains('show-trans'))});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.term'))return;  // 术语角标只弹注释，不切换段落译文
+    var seg=e.target.closest('.seg,.qcard');
+    if(seg&&seg.classList.contains('has-trans')&&(e.target.closest('.orig')||e.target.closest('.who')))
+      seg.classList.toggle('open');
+  });
+  var pop=document.getElementById('tpop');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.term');
+    if(t){e.stopPropagation();
+      pop.innerHTML='<b>'+t.dataset.t+'</b>'+t.dataset.g;
+      pop.style.display='block';
+      var r=t.getBoundingClientRect();
+      pop.style.left=Math.min(Math.max(10,r.left+window.scrollX-120),window.scrollX+document.documentElement.clientWidth-280)+'px';
+      pop.style.top=(r.bottom+window.scrollY+8)+'px';return;}
+    pop.style.display='none';
+  });
+  document.querySelectorAll('.fn-card').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open')})});
+  document.querySelectorAll('.qz').forEach(function(q){q.addEventListener('click',function(){
+    if(q.classList.contains('shown')){q.classList.remove('shown');q.querySelector('.ans')&&q.querySelector('.ans').remove();return;}
+    q.classList.add('shown');var a=document.createElement('div');a.className='ans';a.textContent=q.dataset.a;q.appendChild(a);})});
+  var olBtn=document.getElementById('ol-btn');
+  if(olBtn)olBtn.addEventListener('click',function(){document.getElementById('outline').classList.toggle('show')});
+  var secs=[].slice.call(document.querySelectorAll('.chapter,.subsec'));
+  var links=[].slice.call(document.querySelectorAll('.outline a'));
+  var chainLinks={};document.querySelectorAll('.outline a.ol-ch').forEach(function(a){chainLinks[a.getAttribute('href').slice(1)]=a});
+  var segs=[].slice.call(document.querySelectorAll('.seg[id^="ch-"],.qcard[id^="ch-"]'));
+  function spy(){
+    var y=window.scrollY+140,cur=null;
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
+    links.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+cur)});
+    var curCh=null;
+    segs.forEach(function(s){if(s.offsetTop<=y)curCh=s.id});
+    for(var k in chainLinks)chainLinks[k].classList.toggle('act',k===curCh);
+    var rail=document.querySelector('.rail.on');rail&&rail.classList.remove('on');
+    var el=curCh&&document.getElementById(curCh);if(el){var r=el.querySelector('.rail');r&&r.classList.add('on')}
+  }
+  window.addEventListener('scroll',spy);spy();
+  var pb=document.getElementById('pbar');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    pb.style.width=(p*100).toFixed(2)+'%';
+  });
+})();
+</script>
+</body>
+</html>

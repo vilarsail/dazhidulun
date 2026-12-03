@@ -1,0 +1,50 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "修复后页面 caption「大智度论释初品中禅波罗蜜第二十八(卷第十七)龙树菩萨造」命中"
+  },
+  {
+    "id": "para:3",
+    "verdict": "rejected",
+    "change": "该段为译者行的白话编译语，页面 caption 已呈现原文「后秦龟兹国三藏鸠摩罗什奉　诏译」，属版式自由",
+    "evidence": "修复后 caption「后秦龟兹国三藏鸠摩罗什奉　诏译」已渲染于页面（原缺失，随 para:4 修复一并恢复）"
+  },
+  {
+    "id": "para:4",
+    "verdict": "applied",
+    "change": "build_17.py:553 emit_range(2,4)→(0,4)，卷首块 0-1（品题+译者）漏渲染，现按 build_18/19/20 同款补齐 caption",
+    "evidence": "17.html 现 3 条 caption，含译者行；构建 OK"
+  },
+  {
+    "id": "para:190",
+    "verdict": "rejected",
+    "change": "问答合写段被拆为问卡+答声部渲染，内容均在页面中（norm 可命中问句与答文），仅 rail 序号插入致非连续，属设计允许",
+    "evidence": "norm(什么叫作“无想”) 命中 17.html；问卡+答声部拆分渲染"
+  },
+  {
+    "id": "para:297",
+    "verdict": "rejected",
+    "change": "原文「问曰：云何名乱？」以问卡渲染：norm 中「云何名乱」「什么叫作“乱”」均在页面命中，仅 mk 标记与回合标签插入致非连续，属设计允许",
+    "evidence": "17.html 回合「云何名乱？」qcard 存在"
+  },
+  {
+    "id": "para:308",
+    "verdict": "rejected",
+    "change": "该段为卷末「大智度论卷第N」的白话编译语；页面以「—— 大智度论卷第N 终 ——」caption 变体覆盖（本次已补全前缀使品题对照可命中），非正文缺失",
+    "evidence": "build_17.py:528 caption 改为「—— 大智度论卷第十七 终 ——」"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_17.py emit_range(2,4)→(0,4)：块0-1（品题「释初品中禅波罗蜜第二十八(卷第十七)龙树菩萨造」与译者行）原被跳过整条缺失，现补渲染",
+    "evidence": "grep 17.html caption 3 条，品题对照命中"
+  },
+  {
+    "id": "caption:2",
+    "verdict": "applied",
+    "change": "build_17.py volend caption 补「大智度论」前缀，源文卷题「大智度论卷第十七」可命中",
+    "evidence": "apply_fix GATE PASS"
+  }
+]

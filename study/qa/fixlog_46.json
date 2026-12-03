@@ -1,0 +1,32 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "核实 split/46.md 第5行：该段为「> 」引注的编辑白话对照行（品题/卷题的白话编译语），与古典品题/卷题成对，页面以古典 caption 呈现同位信息，属编辑导读自由/版式自由，非正文缺失（L3 古典卷题已在页面 caption 呈现）",
+    "evidence": "split/46.md L3/L5 成对"
+  },
+  {
+    "id": "para:32",
+    "verdict": "rejected",
+    "change": "核实 split/46.md 第65行：该段为「> 」引注的编辑白话对照行（品题/卷题的白话编译语），与古典品题/卷题成对，页面以古典 caption 呈现同位信息，属编辑导读自由/版式自由，非正文缺失（L63 古典品题「大智度论释无缚无脱品第十七」已在页面 caption 呈现）",
+    "evidence": "split/46.md L63/L65 成对"
+  },
+  {
+    "id": "para:132",
+    "verdict": "rejected",
+    "change": "核实 split/46.md 第265行：该段为「> 」引注的编辑白话对照行（品题/卷题的白话编译语），与古典品题/卷题成对，页面以古典 caption 呈现同位信息，属编辑导读自由/版式自由，非正文缺失（L263 古典品题「大智度论释摩诃衍品第十八」已在页面 caption 呈现）",
+    "evidence": "split/46.md L263/L265 成对"
+  },
+  {
+    "id": "para:288",
+    "verdict": "rejected",
+    "change": "核实 split/46.md 第577行：该段为「> 」引注的编辑白话对照行（品题/卷题的白话编译语），与古典品题/卷题成对，页面以古典 caption 呈现同位信息，属编辑导读自由/版式自由，非正文缺失（L575 古典卷题已随本次卷尾 caption 补全串呈现）",
+    "evidence": "split/46.md L575/L577 成对"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_46.py 卷尾 caption 补「大智度论」前缀：「—— 卷第四十六 终 ——」→「—— 大智度论卷第四十六 终 ——」",
+    "evidence": "构建 OK，GATE PASS"
+  }
+]

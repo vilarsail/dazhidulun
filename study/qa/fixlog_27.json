@@ -1,0 +1,7 @@
+[
+  {"id": "para:150", "verdict": "applied", "change": "该行是经句「欲以一切智具足一切种智，当习行般若波罗蜜」的白话对照（split > 行），因母块走 caption 分支而被丢弃。caption 分支补渲染块内 trans，白话句随经句 caption 一并呈现", "evidence": "apply_fix GATE PASS，27.html 白话句逐字命中"},
+  {"id": "para:2", "verdict": "rejected", "change": "编辑白话章节描述行，现随品题 caption 的 trans 一并呈现（本次 caption 补 trans 后自动命中），内容职能已覆盖", "evidence": "27.html 品题 caption 内 trans"},
+  {"id": "para:272", "verdict": "rejected", "change": "卷尾白话对照行，页面以「—— 大智度论卷第二十七 终 ——」变体 caption 覆盖其职能", "evidence": "27.html 卷尾 caption"},
+  {"id": "caption:1", "verdict": "applied", "change": "壹章 emit_range 起点由 J[0] 前移至 i_title，品题行「大智度论释初品大慈大悲义第四十二(卷二十七)圣者龙树造后秦龟兹国三藏鸠摩罗什译」随 caption_set 渲染", "evidence": "apply_fix GATE PASS，captions_html 首项命中"},
+  {"id": "caption:2", "verdict": "applied", "change": "卷尾 caption 补「大智度论」前缀：「—— 大智度论卷第二十七 终 ——」", "evidence": "apply_fix GATE PASS"}
+]

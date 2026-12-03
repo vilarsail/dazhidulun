@@ -1,0 +1,26 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注），页面以原品题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption 命中原品题"
+  },
+  {
+    "id": "para:4",
+    "verdict": "rejected",
+    "change": "该段为译者行的白话编译语，页面 caption 已呈现原文「后秦龟兹国三藏鸠摩罗什奉　诏译」，属版式自由",
+    "evidence": "norm 译者行在 16.html 命中"
+  },
+  {
+    "id": "para:180",
+    "verdict": "rejected",
+    "change": "该段为卷末「大智度论卷第N」的白话编译语；页面以「—— 大智度论卷第N 终 ——」caption 变体覆盖（本次已补全前缀使品题对照可命中），非正文缺失",
+    "evidence": "build_16.py:420 caption 改为「—— 大智度论卷第十六 终 ——」"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_16.py volend caption 补「大智度论」前缀",
+    "evidence": "apply_fix GATE PASS"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注，EDITORIAL 类）；页面以原品题/卷题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释初品中四缘义第四十九(卷三十二)」已呈现原品题"
+  },
+  {
+    "id": "para:339",
+    "verdict": "rejected",
+    "change": "该段为卷末「大智度论卷第N完」白话编译语；页面以「—— 大智度论卷第N 终 ——」caption 变体覆盖（本次已补「大智度论」前缀使品题对照命中），非正文缺失",
+    "evidence": "build_32.py volend caption 已改为「—— 大智度论卷第三十二 终 ——」"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_32.py:589 volend caption 补「大智度论」前缀",
+    "evidence": "apply_fix GATE PASS"
+  }
+]

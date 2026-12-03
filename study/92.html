@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大智度论 · 卷九十二 · 对话流剧场</title>
+<style>
+/* ============ 大智度论·卷九十二：纸面排印风 ============
+   底色近纸，正文以字排为主；声部以左侧章型小签区分，
+   大色块仅保留给「问」（极浅水痕），其余尽量素纸。 */
+:root{
+  --paper:#f8f4ea; --paper2:#f1ebdc; --card:#fdfaf2;
+  --ink:#26221c; --ink2:#7d7362; --line:#ded4bf; --line2:#ece4d2;
+  --cinnabar:#a63a28;            /* 朱：路标与答签 */
+  --indigo:#3d5062;              /* 靛：问 */
+  --plum:#5a4c68;                /* 紫：偈与回合 */
+  --moss:#57683f;                /* 苔：缘（故事） */
+  --bronze:#7d6428;              /* 铜：经文 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  background:var(--paper);color:var(--ink);line-height:1.95;font-size:16.5px}
+::selection{background:#ead9ac}
+a{color:var(--cinnabar)}
+#pbar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--cinnabar);z-index:99}
+
+/* ---- 扉页 ---- */
+header.mast{max-width:1080px;margin:0 auto;padding:56px 20px 26px;text-align:center}
+.mast .m-kick{font-size:.82rem;letter-spacing:.45em;color:var(--ink2);margin-bottom:18px}
+.mast h1{font-size:1.95rem;font-weight:600;letter-spacing:.22em;display:inline-block;position:relative}
+.mast h1 .vol{font-size:1rem;letter-spacing:.2em;color:var(--cinnabar);margin-left:16px;vertical-align:4px}
+.mast .seal{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  background:var(--cinnabar);color:#f8f4ea;border-radius:6px;font-size:.82rem;line-height:1.25;
+  letter-spacing:.1em;vertical-align:middle;margin-left:22px;transform:rotate(3deg);
+  box-shadow:1px 2px 0 rgba(90,40,20,.25)}
+.mast .m-sub{margin-top:14px;font-size:.92rem;color:var(--ink2);letter-spacing:.06em}
+.mast .m-rule{max-width:520px;margin:26px auto 0;border-top:1px solid var(--ink);position:relative}
+.mast .m-rule::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--line)}
+
+/* ---- 工具栏 ---- */
+.hbar{position:sticky;top:0;z-index:60;background:rgba(248,244,234,.94);backdrop-filter:blur(5px);
+  border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px;
+  padding:7px 16px;font-size:.82rem;color:var(--ink2)}
+.hbar .sp{flex:1}
+.hbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 15px;
+  font-size:.82rem;color:var(--ink2);cursor:pointer;font-family:inherit;letter-spacing:.05em}
+.hbtn.on{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+#ol-btn{display:none}
+
+/* ---- 百卷地图：细签条 ---- */
+.mapwrap{max-width:1080px;margin:22px auto 0;padding:0 20px}
+.map-head{font-size:.85rem;color:var(--ink2);letter-spacing:.08em;margin-bottom:8px}
+.map-head b{color:var(--cinnabar)}
+.ticks{display:flex;flex-wrap:wrap;gap:2px;align-items:flex-end}
+.tk{width:8px;height:20px;border-radius:2px;display:block;cursor:default}
+.tk.z0{background:#a63a28}.tk.z1{background:#3d5062}.tk.z2{background:#57683f}.tk.z3{background:#7d6428
+  ;opacity:.85}
+.tk.z1,.tk.z2{opacity:.55}
+.tk.here{background:var(--cinnabar);height:30px;width:12px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.tk.on{background:var(--cinnabar);height:30px;width:12px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--ink2);margin-top:8px}
+.map-legend .lg{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.lg.z0{background:#a63a28}.lg.z1{background:#3d5062}.lg.z2{background:#57683f}.lg.z3{background:#7d6428}
+
+/* ---- 布局 ---- */
+.layout{max-width:1080px;margin:0 auto;padding:0 20px 60px;display:flex;gap:34px;align-items:flex-start}
+main{flex:1;min-width:0;max-width:660px}
+
+/* ---- 入门层 ---- */
+details.intro{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);
+  margin:26px 0 6px;background:transparent}
+details.intro summary{cursor:pointer;padding:13px 2px;font-size:.95rem;letter-spacing:.12em;color:var(--ink)}
+details.intro summary span{float:right;font-size:.74rem;color:var(--ink2);letter-spacing:.05em}
+.intro-bd{padding:2px 2px 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.icard{font-size:.94rem;line-height:1.95;color:#4b4437}
+.icard h3{font-size:.98rem;color:var(--cinnabar);margin-bottom:5px;letter-spacing:.1em}
+.icard p{margin:0}
+.fu-demo{color:var(--cinnabar);font-weight:700}
+.vlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;margin-bottom:4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
+.sw-q{background:var(--indigo)}.sw-a{background:var(--cinnabar)}.sw-lun{background:#9a8f7c}
+.sw-verse{background:var(--plum)}.sw-story{background:var(--moss)}.sw-cue{background:#b3a6c4}
+.term-demo{color:var(--cinnabar);border:1px solid var(--cinnabar);border-radius:50%;padding:0 3px;font-size:.7rem}
+
+/* ---- 章节 ---- */
+section.chapter{margin-top:58px}
+.ch-head{display:flex;align-items:baseline;gap:14px;padding-bottom:9px;margin-bottom:16px;
+  border-bottom:1px solid var(--ink);position:relative}
+.ch-head::after{content:"";position:absolute;left:0;right:0;bottom:2px;border-bottom:1px solid var(--line)}
+.ch-head .num{font-size:.92rem;color:var(--cinnabar);letter-spacing:.1em}
+.ch-head h2{font-size:1.16rem;font-weight:600;letter-spacing:.08em}
+.ch-head .meta{margin-left:auto;font-size:.8rem;color:var(--ink2);white-space:nowrap;letter-spacing:.05em}
+.lead{color:var(--ink2);font-size:.95rem;margin-bottom:20px}
+.caption{text-align:center;color:var(--ink2);font-size:.92rem;margin:12px 0;letter-spacing:.12em}
+.chain-note{text-align:center;color:var(--ink2);font-size:.85rem;letter-spacing:.25em;margin:20px 0 14px}
+.lemma-card{border:1px solid var(--bronze);outline:1px solid var(--bronze);outline-offset:3px;
+  background:var(--card);padding:20px 24px;margin:22px 8px;text-align:center}
+.lemma-card .lk{display:inline-block;color:var(--bronze);font-size:.74rem;letter-spacing:.4em;
+  border:1px solid var(--bronze);padding:1px 8px 1px 12px;margin-bottom:10px}
+.lemma-card .orig{font-size:1.2rem;font-weight:700;letter-spacing:.2em}
+.lemma-card .trans{font-size:.92rem;color:var(--ink2);margin-top:6px}
+/* 经→论交替（逐段注释型卷） */
+.divider{display:flex;align-items:center;gap:12px;margin:26px 0 12px;font-size:.76rem;letter-spacing:.28em}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.divider span{padding:1px 10px 1px 14px;border-radius:999px;border:1px solid}
+.divider.d-jing span{color:var(--bronze);border-color:var(--bronze)}
+.divider.d-lun span{color:var(--cinnabar);border-color:var(--cinnabar)}
+.v-jing .who{background:var(--bronze);color:#fdfaf2}
+.v-jing{background:#f6f1df;border-left:2px solid var(--bronze);padding-left:13px}
+.qcard.nan{border-top-style:dashed}
+.qcard.nan .qk{letter-spacing:.12em}
+.bigq{border:1px solid var(--indigo);border-top:3px solid var(--indigo);background:var(--card);
+  padding:22px 24px 18px;margin:4px 0 20px;position:relative}
+.bigq .bq-tag{position:absolute;top:-13px;left:16px;background:var(--indigo);color:#f8f4ea;
+  border-radius:3px;padding:1px 13px;font-size:.8rem;letter-spacing:.3em}
+.bigq p{font-size:1.02rem;font-weight:600;color:var(--indigo)}
+.bigq .trans{font-size:.92rem;font-weight:400;color:var(--ink2);margin-top:8px}
+/* ---- 小问卡：与大问卡同族的细粒度问题卡 ---- */
+.qcard{border:1px solid var(--indigo);border-top:2.5px solid var(--indigo);background:var(--card);
+  padding:13px 18px 12px;margin:10px 0 12px;position:relative}
+.qcard .qk{position:absolute;top:-11px;left:14px;background:var(--indigo);color:#f8f4ea;
+  border-radius:3px;padding:0 11px;font-size:.78rem;letter-spacing:.25em}
+.qcard .orig{color:var(--indigo)}
+.qcard.has-trans .orig{cursor:pointer}
+.qcard.has-trans .orig::after{content:"译";display:inline-block;margin-left:9px;font-size:.66rem;
+  color:#b6ab96;border:1px solid var(--line);border-radius:50%;width:16px;height:16px;
+  line-height:15px;text-align:center;vertical-align:3px}
+.qcard .trans{display:none;margin-top:7px;padding:8px 14px;background:var(--paper2);
+  border-left:2px solid #c4b48c;font-size:.93rem;color:#554c40;line-height:1.85;white-space:pre-line}
+body.show-trans .qcard .trans,.qcard.open .trans{display:block}
+
+.subsec{margin-top:38px}
+.sub-head{display:inline-block;font-size:1.05rem;letter-spacing:.15em;color:var(--ink);
+  border-bottom:2px solid var(--cinnabar);padding-bottom:2px;margin-bottom:10px}
+.subsec .lead{margin-top:6px}
+
+/* ---- 领读注 ---- */
+.leadnote{font-size:.93rem;line-height:1.75;color:#6a6152;margin:0 0 4px;padding-left:10px;
+  border-left:2px solid var(--cinnabar)}
+.leadnote::before{content:"领读 · ";color:var(--cinnabar);letter-spacing:.08em}
+
+/* ---- 段落（声部）：章型边签 + 素纸 ---- */
+.seg{position:relative;display:flex;gap:11px;padding:11px 4px 11px 0;margin:6px 0;border-radius:2px}
+.seg .who{flex-shrink:0;width:22px;height:22px;margin-top:7px;border-radius:3px;font-size:.74rem;
+  display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.seg .bd{flex:1;min-width:0}
+.seg .orig{white-space:pre-wrap}
+.seg.has-trans .orig{cursor:pointer}
+.seg.has-trans .orig::after{content:"译";display:inline-block;margin-left:9px;font-size:.66rem;
+  color:#b6ab96;border:1px solid var(--line);border-radius:50%;width:16px;height:16px;
+  line-height:15px;text-align:center;vertical-align:3px}
+.seg .trans{display:none;margin-top:7px;padding:8px 14px;background:var(--paper2);
+  border-left:2px solid #c4b48c;font-size:.93rem;color:#554c40;line-height:1.85;white-space:pre-line}
+body.show-trans .seg .trans{display:block}
+.seg.open .trans{display:block}
+
+.v-a .who{background:var(--cinnabar);color:#f8f4ea}
+.v-a{border-left:2px solid #d9a79b;padding-left:13px}
+.v-lun .who{background:#9a8f7c;color:#fdfaf2}
+.v-lun{padding-left:32px}
+.v-q{background:#eef1f4;border-left:2px solid var(--indigo);padding-left:13px}
+.v-q .who{background:var(--indigo);color:#f8f4ea}
+.v-q.nan .who{width:auto;padding:0 4px;font-size:.66rem;letter-spacing:.02em}
+.v-q .orig{color:#2e3c49}
+.v-q.nan{border-left-style:dashed}
+.v-story{background:#f2f0e2;border-left:2px solid var(--moss);padding-left:13px}
+.v-story .who{background:var(--moss);color:#f8f4ea}
+.v-cue{padding:2px 0 2px 34px;display:block}
+.v-cue .who{display:none}
+.v-cue .orig{color:#8b7ca0;font-size:.95rem;letter-spacing:.12em;text-align:center}
+.v-verse{display:block;padding:18px 8px;text-align:center}
+.v-verse .who{display:none}
+.v-verse .orig{color:var(--plum);font-size:1em;line-height:2.05;letter-spacing:.12em;font-weight:600;white-space:normal}
+.v-verse .trans{text-align:center}
+
+.mk{font-weight:700}
+.v-q .mk-q{color:#26333f}
+.v-a .mk-a,.v-lun .mk-a{color:var(--cinnabar)}
+.fu{color:var(--cinnabar);font-weight:700}
+.signpost{display:inline-block;background:#efe8d3;border:1px solid var(--line);color:var(--bronze);
+  border-radius:3px;padding:0 7px;margin:0 2px;font-size:.92em;letter-spacing:.06em}
+
+/* 因缘轨 */
+.rail{position:absolute;left:-13px;top:13px;z-index:2}
+.rail i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;font-style:normal;
+  border-radius:50%;border:1.5px solid var(--cinnabar);color:var(--cinnabar);font-size:.78rem;font-weight:700;
+  background:var(--paper)}
+.rail.on i{background:var(--cinnabar);color:#f8f4ea}
+.rail.on::after{content:"";position:absolute;left:11px;bottom:-8px;width:2px;height:8px;background:var(--cinnabar)}
+
+/* ---- 回合 ---- */
+.round{margin:18px 0 18px 6px;border-left:2px solid #cfc3d6;padding-left:18px}
+.rtag{font-size:.92rem;line-height:1.75;margin-bottom:4px}
+.rtag .rg{color:#f8f4ea;background:var(--plum);border-radius:3px;padding:1px 9px;margin-right:8px;letter-spacing:.1em;font-size:.85rem}
+.rtag .rl{color:var(--plum);letter-spacing:.04em}
+.rtag .rn{display:block;font-style:normal;color:#6a6152;font-size:.93rem}
+.rtag .rn::before{content:"— ";color:var(--plum)}
+
+/* ---- 读毕 ---- */
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:18px 0}
+.fn-card{border:1px solid var(--line);background:var(--card);padding:16px 18px;cursor:pointer;position:relative}
+.fn-card:hover{border-color:var(--cinnabar)}
+.fn-card .cn{font-size:1rem;font-weight:700;color:var(--cinnabar);letter-spacing:.04em}
+.fn-card .sub{font-size:.8rem;color:var(--ink2);margin-top:3px}
+.fn-card .tap{position:absolute;right:12px;bottom:9px;font-size:.68rem;color:#b6ab96}
+.fn-card .back{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;
+  font-size:.93rem;color:#4b4437;line-height:1.9}
+.fn-card.open .back{display:block}
+.quiz{border:1px solid var(--line);background:var(--card);padding:20px 22px;margin:20px 0}
+.quiz h3{font-size:.98rem;color:var(--ink);letter-spacing:.12em;margin-bottom:10px}
+.qz{padding:11px 14px;border-bottom:1px dashed var(--line);cursor:pointer;font-size:.94rem}
+.qz:last-child{border-bottom:none}
+.qz b{color:var(--cinnabar);margin-right:10px;letter-spacing:.1em}
+.qz .ans{margin-top:8px;font-size:.93rem;color:var(--moss);border-top:1px dashed var(--line);padding-top:8px;line-height:1.9}
+.nextv{border:1px solid var(--line);border-left:3px solid var(--indigo);padding:15px 20px;font-size:.93rem;background:var(--card)}
+
+/* ---- 侧栏 ---- */
+.outline{position:sticky;top:46px;width:252px;flex-shrink:0;font-size:.87rem;
+  max-height:calc(100vh - 64px);overflow:auto;padding:4px 0}
+.ol-head{font-weight:700;letter-spacing:.3em;padding:0 8px 8px;margin-bottom:6px;
+  border-bottom:1px solid var(--ink)}
+.outline a{display:block;color:var(--ink2);text-decoration:none;padding:3.5px 8px;line-height:1.55}
+.outline a:hover{color:var(--cinnabar)}
+.outline a.ol-sub{padding-left:22px;font-size:.85rem}
+.outline a.ol-ch{padding-left:22px;font-size:.85rem;color:#9a8f7c}
+.outline a.act{color:var(--cinnabar)}
+.outline a.act::before{content:"▪ ";color:var(--cinnabar)}
+
+/* 术语弹卡 */
+#tpop{display:none;position:absolute;z-index:80;max-width:270px;background:var(--card);
+  border:1px solid var(--ink);border-top:2px solid var(--cinnabar);color:#3c352a;
+  padding:10px 14px;font-size:.9rem;line-height:1.75;box-shadow:3px 4px 0 rgba(60,50,30,.12)}
+#tpop b{color:var(--cinnabar);display:block;margin-bottom:3px;letter-spacing:.05em}
+.term{color:var(--cinnabar);cursor:pointer;font-weight:700;margin-left:1px}
+.credits{text-align:center;color:#b6ab96;font-size:.8rem;padding:34px 10px;letter-spacing:.05em}
+
+/* ---- 响应式 ---- */
+@media (max-width:880px){
+  .layout{display:block}
+  #ol-btn{display:inline-block}
+  .outline{display:none;position:fixed;left:12px;right:12px;top:54px;bottom:12px;z-index:70;
+    max-height:none;width:auto;background:var(--paper);border:1px solid var(--line);padding:12px}
+  .outline.show{display:block}
+  .intro-bd{grid-template-columns:1fr}
+  .ch-head .meta{display:none}
+  .rail{left:-4px}
+  body{font-size:16px}
+  .mast h1{font-size:1.8rem;letter-spacing:.18em}
+}
+.caption .ctrans{display:block;font-size:12px;opacity:.6;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<header class="mast">
+  <div class="m-kick">圣者龙树造 · 后秦龟兹国三藏鸠摩罗什译</div>
+  <h1>大智度论<span class="vol">卷第九十二</span><span class="seal">对话<br>剧场</span></h1>
+  <div class="m-sub">净佛国土品 — 一切法是道 — 行道不住 — 菩提即道 — 众生易度 — 三业净国土</div>
+  <div class="m-rule"></div>
+</header>
+<div class="hbar">
+  <button class="hbtn" id="btn-trans">白话对照</button>
+  <button class="hbtn" id="ol-btn">本卷骨架</button>
+  <span class="sp"></span>
+  <span style="letter-spacing:.03em">术语角标可点击 · 段末「译」可展开</span>
+</div>
+<div class="layout">
+<main>
+<div class="mapwrap">
+  <div class="map-head">《大智度论》百卷 · 你在这里 → <b>卷九十二</b>（净佛国土品）</div>
+  <div class="ticks"><i class="tk z0" title="卷1 · 序·缘起义"></i><i class="tk z1" title="卷2 · 如是我闻总说"></i><i class="tk z1" title="卷3 · 住王舍城"></i><i class="tk z1" title="卷4 · 菩萨义"></i><i class="tk z1" title="卷5 · 摩诃萨埵"></i><i class="tk z1" title="卷6 · 十喻"></i><i class="tk z1" title="卷7 · 佛土愿"></i><i class="tk z1" title="卷8 · 放光"></i><i class="tk z1" title="卷9 · 放光(余)"></i><i class="tk z1" title="卷10 · 十方菩萨来"></i><i class="tk z1" title="卷11 · 舍利弗因缘"></i><i class="tk z1" title="卷12 · 檀·法施(余)"></i><i class="tk z1" title="卷13 · 尸罗波罗蜜"></i><i class="tk z1" title="卷14 · 尸罗(余)"></i><i class="tk z1" title="卷15 · 羼提·忍辱"></i><i class="tk z1" title="卷16 · 毗梨耶·精进"></i><i class="tk z1" title="卷17 · 禅波罗蜜"></i><i class="tk z1" title="卷18 · 般若波罗蜜"></i><i class="tk z1" title="卷19 · 三十七品"></i><i class="tk z1" title="卷20 · 三十七品(余)"></i><i class="tk z1" title="卷21 · 八背舍"></i><i class="tk z1" title="卷22 · 八念(余)"></i><i class="tk z1" title="卷23 · 十想"></i><i class="tk z1" title="卷24 · 十力"></i><i class="tk z1" title="卷25 · 四无所畏"></i><i class="tk z1" title="卷26 · 十八不共法"></i><i class="tk z1" title="卷27 · 大慈大悲"></i><i class="tk z1" title="卷28 · 六神通"></i><i class="tk z1" title="卷29 · 布施随喜"></i><i class="tk z1" title="卷30 · 善根供养"></i><i class="tk z1" title="卷31 · 十八空"></i><i class="tk z1" title="卷32 · 四缘"></i><i class="tk z1" title="卷33 · 到彼岸"></i><i class="tk z1" title="卷34 · 见一切佛世界"></i><i class="tk z2" title="卷35 · 报应品"></i><i class="tk z2" title="卷36 · 习相应品"></i><i class="tk z2" title="卷37 · 习相应品(余)"></i><i class="tk z2" title="卷38 · 往生品(上)"></i><i class="tk z2" title="卷39 · 往生品(中)"></i><i class="tk z2" title="卷40 · 往生品(下)"></i><i class="tk z2" title="卷41 · 三假品"></i><i class="tk z2" title="卷42 · 集散品(上)"></i><i class="tk z2" title="卷43 · 集散品(下)"></i><i class="tk z2" title="卷44 · 幻人无作品"></i><i class="tk z2" title="卷45 · 摩诃萨品"></i><i class="tk z2" title="卷46 · 乘乘品"></i><i class="tk z2" title="卷47 · 摩诃衍品(余)"></i><i class="tk z2" title="卷48 · 四念处品"></i><i class="tk z2" title="卷49 · 发趣品"></i><i class="tk z2" title="卷50 · 发趣品(余)"></i><i class="tk z2" title="卷51 · 胜出品"></i><i class="tk z2" title="卷52 · 会宗品"></i><i class="tk z2" title="卷53 · 无生品"></i><i class="tk z2" title="卷54 · 天主品"></i><i class="tk z2" title="卷55 · 幻人听法品"></i><i class="tk z2" title="卷56 · 顾视品"></i><i class="tk z2" title="卷57 · 宝塔校量品"></i><i class="tk z2" title="卷58 · 劝受持品"></i><i class="tk z2" title="卷59 · 校量舍利品"></i><i class="tk z2" title="卷60 · 挍量法施品"></i><i class="tk z2" title="卷61 · 随喜回向品"></i><i class="tk z2" title="卷62 · 照明品"></i><i class="tk z2" title="卷63 · 信谤品(余)"></i><i class="tk z2" title="卷64 · 叹净品(余)"></i><i class="tk z2" title="卷65 · 无作实相品(余)"></i><i class="tk z2" title="卷66 · 叹信行品"></i><i class="tk z2" title="卷67 · 叹信行品(余)"></i><i class="tk z2" title="卷68 · 魔事品"></i><i class="tk z2" title="卷69 · 两不和合品(余)"></i><i class="tk z2" title="卷70 · 佛母品(余)"></i><i class="tk z3" title="卷71 · 大事起品"></i><i class="tk z3" title="卷72 · 大如品"></i><i class="tk z3" title="卷73 · 阿毗跋致品"></i><i class="tk z3" title="卷74 · 转不转品(余)"></i><i class="tk z3" title="卷75 · 灯喻品(余)"></i><i class="tk z3" title="卷76 · 学空不证品"></i><i class="tk z3" title="卷77 · 梦中不证品(余)"></i><i class="tk z3" title="卷78 · 愿乐品"></i><i class="tk z3" title="卷79 · 称扬品(余)"></i><i class="tk z3" title="卷80 · 无尽方便品"></i><i class="tk z3" title="卷81 · 六度品(余)"></i><i class="tk z3" title="卷82 · 大方便品"></i><i class="tk z3" title="卷83 · 大方便品(余)"></i><i class="tk z3" title="卷84 · 三慧品(余)"></i><i class="tk z3" title="卷85 · 道树品"></i><i class="tk z3" title="卷86 · 遍学品"></i><i class="tk z3" title="卷87 · 次第学品(余)"></i><i class="tk z3" title="卷88 · 六喻品"></i><i class="tk z3" title="卷89 · 四摄品(余)"></i><i class="tk z3" title="卷90 · 实际品"></i><i class="tk z3" title="卷91 · 照明品(余)"></i><i class="tk z3 on" title="卷92 · 净佛土品"></i><i class="tk z3" title="卷93 · 净佛土品(余)"></i><i class="tk z3" title="卷94 · 毕定品(余)"></i><i class="tk z3" title="卷95 · 七喻品"></i><i class="tk z3" title="卷96 · 涅槃如化品"></i><i class="tk z3" title="卷97 · 萨陀波仑品"></i><i class="tk z3" title="卷98 · 萨陀波仑品(余)"></i><i class="tk z3" title="卷99 · 昙无竭品"></i><i class="tk z3" title="卷100 · 昙无竭品(终)"></i></div>
+  <div class="map-legend"><span><i class="lg z0"></i>卷一 · 纲领</span><span><i class="lg z1"></i>卷2–34 · 初品：大乘义理大厦</span><span><i class="lg z2"></i>卷35–70 · 般若正说：逐品释</span><span><i class="lg z3"></i>卷71–100 · 深行与付嘱</span><span class="you"><i class="lg z3 here"></i>当前</span></div>
+</div><details class="intro" id="intro" open>
+<summary>入门层 · 先读我<span>零基础可读 · 有基础可跳过</span></summary>
+<div class="intro-bd">
+  <div class="icard">
+    <h3>这一卷讲什么？</h3>
+    <p>本卷释〈净佛国土品〉（上）。前半经文立三大问：<b>何等是菩萨道</b>——一切法皆是道，但行而不住；<b>云何得菩提</b>——四句俱不得，菩提即是道；<b>云何净佛国土</b>——从初发意净三业粗业。后半龙树释文，以「众生易度」「三业摄一切法」层层收拢。</p>
+  </div>
+  <div class="icard">
+    <h3>怎么读「经论交替」？</h3>
+    <p>分隔条<span class="fu-demo">【经】</span>后是《摩诃般若波罗蜜经》原经文（青铜色「经」声部），<span class="fu-demo">【论】</span>后是龙树义疏，以<b>问曰／答曰</b>推进。虚线「问难」签标出他宗疑难；左侧<b>节点轨</b>标出全卷三十五重推进。</p>
+  </div>
+  <div class="icard">
+    <h3>本卷主要声部</h3>
+    <p class="vlegend">
+      <span><i class="sw sw-q"></i>问 · 设问／反诘</span><span><i class="sw sw-a"></i>答 · 论主作答</span>
+      <span><i class="sw sw-lun"></i>论 · 龙树释文</span><span><i class="sw sw-story"></i>经 · 般若原经</span>
+    </p>
+    <p>正文右侧的<sup class="term-demo">①</sup>术语角标可点击查看释义；点段落末的「译」字或顶部开关可展开<b>白话对照</b>。</p>
+  </div>
+  <div class="icard">
+    <h3>本卷建议路线（60–90 分钟）</h3>
+    <p>① 经一「一切法是道」与「无戏论中作戏论」难（20 分钟）→ ② 经三「四句不得菩提」与论三「一异之辩」（20 分钟）→ ③ 经四「三粗业」对照论五细辨（20 分钟）→ ④ 精读三喻：聚土为谷、热金丸、蛇行竹筒。</p>
+  </div>
+</div>
+</details><section class="chapter" id="sec-0">
+<div class="ch-head"><span class="num">壹</span><h2>经一 · 何等是菩萨道</h2><span class="meta">经 · 净佛国土品 · 约489字</span></div>
+<p class="lead">须菩提心念：何等是菩萨道？佛答：六波罗蜜乃至一切法皆是菩萨道——无有一法菩萨不应学。须菩提难：一切法空，岂非无戏论中作戏论？佛答：正因一切法实空，菩萨方能得一切种智。</p><div class="caption">大智度论释净佛国土品第八十二(卷第九十二)龙树菩萨造后秦龟兹国三藏鸠摩罗什译<span class="ctrans">《大智度论》中解释“净佛国土品”第八十二部分（卷第九十二）龙树菩萨所造后秦时期龟兹国的三藏法师鸠摩罗什翻译</span></div><div class="divider d-jing"><span>经文</span></div><div class="seg v-jing has-trans" id="ch-1"><span class="rail" title="节点 1/38 · 经·何等是菩萨道"><i>1</i></span><span class="who">经</span><div class="bd"><div class="leadnote">须菩提心念问道，佛答：六波罗蜜乃至一切法皆是菩萨道——无有一法菩萨不应学。</div><p class="orig">尔时，须菩提作是念：“何等是菩萨摩诃萨<sup class="term" data-t="菩萨摩诃萨" data-g="“菩萨”即菩提萨埵（觉有情），“摩诃萨”意为大有情。指发大菩提心、上求佛道下化众生的修行者，是本卷佛开示的对象。">①</sup>道？菩萨住是道，能作如是大庄严？”佛知须菩提心所念，告须菩提：“六波罗蜜<sup class="term" data-t="六波罗蜜" data-g="布施（檀）、持戒（尸罗）、忍辱（羼提）、精进（毗梨耶）、禅定、智慧（般若）六种到彼岸之行；论中说为菩萨“初发心道”，多为度众生故行。">②</sup>是菩萨摩诃萨道，三十七助道法<sup class="term" data-t="三十七助道法" data-g="即三十七道品：四念处、四正勤、四如意足、五根、五力、七觉分、八圣道分。论中说小乘人以此但求涅槃；菩萨心远离它反而名为“粗业”。">③</sup>是菩萨摩诃萨道，十八空<sup class="term" data-t="十八空" data-g="内空、外空、空空、性空乃至无法有法空等十八种空，层层遣荡诸法自性；论中列为菩萨道之一分，用以于涅槃中出过声闻、辟支佛地。">④</sup>是菩萨摩诃萨道，八背舍<sup class="term" data-t="八背舍" data-g="即八解脱，观色不净等而舍离贪著的八种禅观，属出世禅法。">⑤</sup>、九次第定<sup class="term" data-t="九次第定" data-g="次第而进的九种定：四禅、四无色定，加灭尽定。">⑥</sup>是菩萨摩诃萨道，佛十力<sup class="term" data-t="佛十力" data-g="唯佛独具的十种智力，如知是处非处力、知众生业报力、宿命力、漏尽力等。">⑦</sup>乃至十八不共法<sup class="term" data-t="十八不共法" data-g="唯佛独有、不与二乘共的十八种功德，如身口意无失、无异想、无不定心、三业随智慧行等。">⑧</sup>是菩萨摩诃萨道，一切法亦是菩萨摩诃萨道。“须菩提！于汝意云何？颇有法菩萨所不学能得阿耨多罗三藐三菩提<sup class="term" data-t="阿耨多罗三藐三菩提" data-g="梵语音译，意译“无上正等正觉”，佛所证的究竟觉悟；本卷反复辨析它与“道”的关系。">⑨</sup>不？须菩提！无有法菩萨所不应学者。何以故？菩萨不学一切法，不能得一切种智<sup class="term" data-t="一切种智" data-g="佛智，兼知一切法总相（空）与别相（种种差别）。本卷立论要点：菩萨不学一切法，不能得一切种智。">⑩</sup>。”</p><p class="trans">那时，须菩提心中这样想：“什么是菩萨摩诃萨的道？菩萨安住在这条道上，能够成就如此广大的庄严？”佛陀知道须菩提心中所想，告诉须菩提：“六波罗蜜是菩萨摩诃萨的道，三十七助道法是菩萨摩诃萨的道，十八空是菩萨摩诃萨的道，八背舍、九次第定是菩萨摩诃萨的道，佛的十力乃至十八不共法是菩萨摩诃萨的道，一切法也都是菩萨摩诃萨的道。“须菩提！你认为如何？是否有某种法是菩萨不去学习就能证得阿耨多罗三藐三菩提的呢？须菩提！没有哪种法是菩萨所不应该学习的。为什么呢？菩萨如果不学习一切法，就不能获得一切种智。”</p></div></div><div class="seg v-jing has-trans" id="ch-2"><span class="rail" title="节点 2/38 · 经·无戏论中作戏论？"><i>2</i></span><span class="who">经</span><div class="bd"><div class="leadnote">一切法空，何以分别此彼世间出世间？——正因实空，菩萨方能得菩提。</div><p class="orig">须菩提白佛言：“世尊！若一切法空，云何言菩萨学一切法？将无世尊无戏论<sup class="term" data-t="戏论" data-g="背离实相的虚妄分别言说，如执此彼、常无常、世间出世间等。须菩提问：一切法空，佛分别诸法岂非“无戏论中作戏论”？佛答：为不知空的众生故分别说。">⑪</sup>中作戏论耶？所谓是此、是彼，是世间法、是出世间法，是有漏法、是无漏法，是有为法、是无为法，是凡夫人法、是阿罗汉<sup class="term" data-t="阿罗汉" data-g="声闻第四果，断尽三界烦恼、不再受生；二果斯陀含（一来）、三果阿那含（不还）居其次。本卷说菩萨于诸道果“我必应当得，我但不应是中住”。">⑫</sup>法、是辟支佛<sup class="term" data-t="辟支佛" data-g="意译缘觉、独觉，无师自悟十二因缘而证果者；贪求辟支佛道与贪须陀洹果同属菩萨粗业。">⑬</sup>法、是佛法！”佛告须菩提：“如是！如是！一切法实空。须菩提！若一切法不空者，菩萨摩诃萨不能得阿耨多罗三藐三菩提。须菩提！今一切法实空故，菩萨摩诃萨能得阿耨多罗三藐三菩提。“须菩提！如汝所言：‘若一切法空，将无佛于无戏论中作戏论：分别此、彼，是世间法、是出世间法，乃至是佛法！’</p><p class="trans">须菩提对佛说：“世尊！如果一切法都是空的，为什么还说菩萨要学习一切法呢？难道世尊在没有戏论的真实境界中反而制造了戏论吗？比如分别这是此、那是彼，这是世间法、那是出世间法，这是有漏法、那是无漏法，这是有为法、那是无为法，这是凡夫的法、那是阿罗汉的法、那是辟支佛的法、那是佛法！”佛告诉须菩提：“是这样！是这样！一切法真实是空的。须菩提！如果一切法不是空的，菩萨摩诃萨就不能证得阿耨多罗三藐三菩提。须菩提！如今正因为一切法真实是空的，菩萨摩诃萨才能证得阿耨多罗三藐三菩提。“须菩提！正如你所说：‘如果一切法空，难道佛在没有戏论中作戏论：分别此、彼，这是世间法、那是出世间法，乃至那是佛法！’</p></div></div></section><section class="chapter" id="sec-1">
+<div class="ch-head"><span class="num">贰</span><h2>经二 · 不住一切法</h2><span class="meta">经 · 约969字</span></div>
+<p class="lead">菩萨知定性不可得、教化众生而无所著；行六度四禅乃至诸果皆不住中——一者道果性空，二者不以少事为足，一心向阿耨多罗三藐三菩提，能生菩提道。</p><div class="seg v-jing has-trans" id="ch-3"><span class="rail" title="节点 3/38 · 经·定性不可得"><i>3</i></span><span class="who">经</span><div class="bd"><div class="leadnote">众生实不知空，故佛得菩提后分别诸法为说；菩萨思惟诸法但从和合因缘起假名。</div><p class="orig">“须菩提！若世间众生知一切法空，菩萨摩诃萨不学一切法、得一切种智。须菩提！今众生实不知一切法空，以是故，菩萨摩诃萨得阿耨多罗三藐三菩提已，分别诸法为众生说。“须菩提！于是菩萨道，从初已来，应如是思惟：‘一切诸法中，定性不可得，但从和合因缘起法故，有名字诸法。’“我当思惟：‘诸法实性无所著——若六波罗蜜性，若三十七助道法，若须陀洹果<sup class="term" data-t="须陀洹果" data-g="声闻四果之初果（预流），入圣者之流、不堕三恶道。本卷特别指出：菩萨若为自身取证而贪须陀洹果，是欺佛、负众生的粗业。">⑭</sup>乃至阿罗汉果、若辟支佛道、若阿耨多罗三藐三菩提。何以故？一切法、一切法性空，空不着空，空亦不可得，何况空中有着！’</p><p class="trans">“须菩提！如果世间的众生知道一切法空，菩萨摩诃萨就不需要学习一切法而能得一切种智。须菩提！如今众生确实不知道一切法空，因此，菩萨摩诃萨证得阿耨多罗三藐三菩提之后，分别解说各种法为众生开示。“须菩提！对于这菩萨道，从最初以来，应当这样思惟：‘在一切诸法中，固定的自性是不可得的，只是从和合因缘生起的法，才有各种法的假名。’“我应当思惟：‘诸法的真实本性是无所执著的——无论是六波罗蜜的本性，还是三十七助道法的本性，还是须陀洹果乃至阿罗汉果、辟支佛道、阿耨多罗三藐三菩提的本性。为什么呢？一切法、一切法的本性是空，空不会执著于空，空本身也不可得，更何况在空中有执著呢！’</p></div></div><div class="seg v-jing has-trans" id="ch-4"><span class="rail" title="节点 4/38 · 经·教化无所著"><i>4</i></span><span class="who">经</span><div class="bd"><div class="leadnote">观众生在虚妄中行——着不实法者易度；教化布施持戒而不令着。</div><p class="orig">“须菩提！菩萨摩诃萨如是思惟，不着一切法而学一切法。住是学中，观众生心行：‘是众生心在何处行？’知众生虚妄不实中行。是时，菩萨作是念：‘是众生着不实虚妄法，易度耳！’“是时，菩萨摩诃萨住般若波罗蜜<sup class="term" data-t="般若波罗蜜" data-g="梵语音译“智慧到彼岸”。论中说“般若是我母”——菩萨是三世十方佛子，依般若而不随逐虚诳法；又安住般若中，以方便力教化众生而无所著。">⑮</sup>时，以方便力故，如是教化言：‘汝诸众生，当行布施，可得饶财，亦莫恃布施果报而自高。何以故？是中无坚实法。持戒、禅定、智慧，亦如是。诸众生行是法，可得须陀洹果，乃至阿罗汉果、辟支佛道、佛道。莫念有是法！’如是教化，行菩萨道而无所著，是中无有坚实故。若如是教化，是名行菩萨道，于诸法无所著故。何以故？一切法无所著相，以性无故，性空故。</p><p class="trans">“须菩提！菩萨摩诃萨这样思惟，不执著一切法而学习一切法。安住于这样的学习中，观察众生的心行：‘这些众生的心在什么地方运行？’知道众生在虚妄不实中运行。这时，菩萨这样想：‘这些众生执著于不真实的虚妄法，是容易度化的！’“这时，菩萨摩诃萨安住于般若波罗蜜时，以方便力的缘故，这样教化说：‘你们这些众生，应当行布施，可以得到丰饶的财富，但也不要依仗布施的果报而自我抬高。为什么呢？这其中没有坚实不变的法。持戒、禅定、智慧也是如此。众生修行这些法，可以证得须陀洹果，乃至阿罗汉果、辟支佛道、佛道。不要忆念有这些法！’像这样教化，行菩萨道而无所执著，因为其中没有坚实不变的缘故。如果这样教化，就叫作行菩萨道，因为对于一切法无所执著的缘故。为什么呢？一切法没有执著之相，因为本性没有的缘故，因为本性空的缘故。”</p></div></div><div class="seg v-jing has-trans" id="ch-5"><span class="rail" title="节点 5/38 · 经·行道无所住"><i>5</i></span><span class="who">经</span><div class="bd"><div class="leadnote">六度、四禅、诸果皆行而不住——初禅相空，行者空，所用法亦空。</div><p class="orig">“须菩提！是菩萨摩诃萨如是行菩萨道时，无所住。是菩萨用不住法故，行檀波罗蜜<sup class="term" data-t="檀波罗蜜" data-g="“檀那”即布施。本卷强调以无著心行施——布施时不取三种相（施者、受者、财物），不恃果报而自高。">⑯</sup>，亦不住是中；行尸罗波罗蜜，亦不住是中；行羼提波罗蜜<sup class="term" data-t="羼提波罗蜜" data-g="羼提（chàn tí）即忍辱，六波罗蜜之一。">⑰</sup>，亦不住是中；行毗梨耶波罗蜜<sup class="term" data-t="毗梨耶波罗蜜" data-g="毗梨耶即精进，六波罗蜜之一。">⑱</sup>，亦不住是中；行禅波罗蜜，亦不住是中；行般若波罗蜜，亦不住是中；行初禅亦不住是中。何以故？是初禅、初禅相空，行禅者亦空，所用法亦空；第二、第三、第四禅，亦如是；慈、悲、喜、舍、四无色定、八背舍、九次第定，亦如是。得须陀洹果，亦不住是中；得斯陀含果、阿那含果、阿罗汉果，亦不住是中；得辟支佛道，亦不住是中。”</p><p class="trans">须菩提！这位菩萨摩诃萨这样修行菩萨道时，没有任何执著安住之处。这位菩萨由于运用不执著安住之法，修行布施波罗蜜，也不执著安住在布施波罗蜜中；修行持戒波罗蜜，也不执著安住在持戒波罗蜜中；修行忍辱波罗蜜，也不执著安住在忍辱波罗蜜中；修行精进波罗蜜，也不执著安住在精进波罗蜜中；修行禅定波罗蜜，也不执著安住在禅定波罗蜜中；修行般若波罗蜜，也不执著安住在般若波罗蜜中；修行初禅，也不执著安住在初禅中。为什么呢？因为这初禅、初禅的相是空的，修行禅定的人也是空的，所运用的方法也是空的；第二、第三、第四禅，也是如此；慈、悲、喜、舍四无量心、四无色定、八背舍、九次第定，也是如此。证得须陀洹果，也不执著安住在须陀洹果中；证得斯陀含果、阿那含果、阿罗汉果，也不执著安住在这些果位中；证得辟支佛道，也不执著安住在辟支佛道中。</p></div></div><div class="seg v-jing has-trans" id="ch-6"><span class="rail" title="节点 6/38 · 经·二因缘不住"><i>6</i></span><span class="who">经</span><div class="bd"><div class="leadnote">一者诸道果性空无住处，二者不以少事为足——一心向菩提，能生菩提道。</div><p class="orig">须菩提白佛言：“世尊！何因缘故不住是中？”佛言：“二因缘故，不住是中。何等二？一者、诸道果性空，无住处，亦无所用法，亦无住者；二者、不以少事为足，作是念：‘我不应不得须陀洹果，我必应当得须陀洹果，我但不应是中住；乃至辟支佛道，我不应不得，我必应当得，我但不应是中住；乃至得阿耨多罗三藐三菩提不应住。何以故？我从初发意已来，更无余心，一心向阿耨多罗三藐三菩提。’“须菩提！菩萨一心向阿耨多罗三藐三菩提中，远离余心，所作身、口、意业皆应阿耨多罗三藐三菩提。须菩提！是菩萨摩诃萨住是一心，能生菩提道。”</p><p class="trans">须菩提对佛说：“世尊！是什么因缘而不执著安住在这些法中呢？”佛说：“有两个因缘，所以不执著安住在这些法中。哪两个呢？第一，各种道果的本性是空的，没有安住之处，也没有所运用的方法，也没有能安住的人；第二，不因为得到一点小成果就满足，心中这样想：‘我不应该不能证得须陀洹果，我必定应当证得须陀洹果，我只是不应该安住在这个果位中；乃至对于辟支佛道，我不应该不能证得，我必定应当证得，我只是不应该安住在这个果位中；乃至证得阿耨多罗三藐三菩提也不应该执著安住。为什么呢？我从最初发心以来，再也没有其他的心念，一心只趋向阿耨多罗三藐三菩提。’须菩提！菩萨一心趋向阿耨多罗三藐三菩提中，远离其他心念，所造作的身、口、意业全都与阿耨多罗三藐三菩提相应。须菩提！这位菩萨摩诃萨安住在这专一的心念中，能够生起菩提道。”</p></div></div></section><section class="chapter" id="sec-2">
+<div class="ch-head"><span class="num">叁</span><h2>经三 · 无生、法住与四句</h2><span class="meta">经 · 约552字</span></div>
+<p class="lead">一切法无生，云何能生菩提道？有佛无佛法相常住，菩萨为众生故生道。用生道、不生道、非生非不生道得菩提？三问三否——菩提即是道，道即是菩提。</p><div class="seg v-jing has-trans" id="ch-7"><span class="rail" title="节点 7/38 · 经·无生云何生道"><i>7</i></span><span class="who">经</span><div class="bd"><div class="leadnote">一切法无生，云何菩萨能生菩提道？——无生者无所作无所起。</div><p class="orig">须菩提白佛言：“世尊！若一切诸法不生，云何菩萨摩诃萨能生菩提道？”佛告须菩提：“如是！如是！一切法无生。云何无生？无所作、无所起者，一切法不生故。”</p><p class="trans">须菩提对佛说：“世尊！如果一切诸法本来不生，那么菩萨摩诃萨怎么能生起菩提道呢？”佛告诉须菩提：“是这样！是这样！一切法无生。什么叫无生呢？没有所造作、没有所生起的事物，因为一切法本来不生的缘故。”</p></div></div><div class="seg v-jing has-trans" id="ch-8"><span class="rail" title="节点 8/38 · 经·法相常住"><i>8</i></span><span class="who">经</span><div class="bd"><div class="leadnote">有佛无佛法相常住；众生不知法住，故菩萨为众生生菩提道拔出生死。</div><p class="orig">须菩提白佛言：“世尊！有佛无佛，诸法法相不常住耶？”佛言：“如是！如是！有佛无佛，是诸法法相常住。以众生不知是法住法相；为是故，菩萨摩诃萨为众生故生菩提道，用是道拔出众生生死。”</p><p class="trans">须菩提对佛说：“世尊！不论有佛出世还是无佛出世，诸法的法相不是永恒常住的吗？”佛说：“是这样！是这样！不论有佛出世还是无佛出世，这些诸法的法相是永恒常住的。因为众生不知道这法安住在法相中；为了这个缘故，菩萨摩诃萨为了众生而发起菩提道，运用这个道来救拔众生出离生死。”</p></div></div><div class="seg v-jing has-trans" id="ch-9"><span class="rail" title="节点 9/38 · 经·四句问菩提"><i>9</i></span><span class="who">经</span><div class="bd"><div class="leadnote">用生道得不？不生道得不？非生非不生道得不？——三问三否。</div><p class="orig">须菩提白佛言：“世尊！用生道得菩提？”佛言：“不也！”“世尊！用不生道得菩提？”佛言：“不也！”“世尊！用不生非不生道得菩提？”</p><p class="trans">须菩提对佛说：“世尊！是用有所生的道证得菩提吗？”佛说：“不是！”须菩提说：“世尊！是用无所生的道证得菩提吗？”佛说：“不是！”须菩提说：“世尊！是用既不是生也不是不生的道证得菩提吗？”</p></div></div><div class="seg v-jing has-trans" id="ch-10"><span class="rail" title="节点 10/38 · 经·菩提即是道"><i>10</i></span><span class="who">经</span><div class="bd"><div class="leadnote">非道非非道得菩提——菩提即是道，道即是菩提。</div><p class="orig">佛言：“不也！”须菩提言：“世尊！云何当得菩提？”佛言：“非用道得菩提，亦不用非道得菩提。“须菩提！菩提即是道，道即是菩提。”</p><p class="trans">佛说：“不是！”须菩提说：“世尊！那究竟如何证得菩提呢？”佛说：“不是依靠道才证得菩提，也不是依靠非道才证得菩提。”“须菩提！菩提就是道，道就是菩提。”</p></div></div><div class="seg v-jing has-trans" id="ch-11"><span class="rail" title="节点 11/38 · 经·佛即是菩提"><i>11</i></span><span class="who">经</span><div class="bd"><div class="leadnote">菩提即道，菩萨未作佛应已成佛？佛反问：佛得菩提不？——具足功德住金刚三昧，一念相应慧故名佛。</div><p class="orig">须菩提白佛言：“世尊！若菩提即是道、道即是菩提者，今菩萨未作佛，应当得阿耨多罗三藐三菩提！云何说诸佛、多陀阿伽度<sup class="term" data-t="多陀阿伽度" data-g="梵语音译，即“如来”；与经中连称的阿罗呵（应供）、三藐三佛陀（正遍知）同为佛的德号，标显佛具三十二相、八十随形好、四无所畏、大慈大悲等果德。">⑲</sup>、阿罗呵、三藐三佛陀，有三十二相、八十随形好、十力、四无所畏、四无碍智、十八不共法、大慈大悲？”佛告须菩提：“于汝意云何？佛得菩提不？”“不也！世尊！佛不得菩提。何以故？佛即是菩提，菩提即是佛。”“如须菩提所问：菩萨时亦应得菩提！须菩提！是菩萨摩诃萨具足六波罗蜜、三十七助道法，具足佛十力、四无所畏、四无碍智、十八不共法，具足住如金刚三昧<sup class="term" data-t="金刚三昧" data-g="菩萨成佛前所住的最后三昧，坚固不坏、能碎一切而不为一切所坏；菩萨具足住如金刚三昧，用一念相应慧得菩提，是时名为佛。">⑳</sup>，用一念相应慧<sup class="term" data-t="一念相应慧" data-g="最后身菩萨于一刹那间与菩提（诸法实相）相应而起的智慧，以此断尽残惑、顿证佛果。">㉑</sup>，得阿耨多罗三藐三菩提，是时名为佛，一切法中得自在。”</p><p class="trans">须菩提对佛说：“世尊！如果菩提就是道、道就是菩提的话，那么现在的菩萨还没有成佛，应当就已经证得无上正等正觉了！为什么经文中还说诸佛、如来、应供、正等正觉，拥有三十二相、八十种随形好、十力、四无所畏、四无碍智、十八不共法、大慈大悲呢？”佛告诉须菩提：“依你的意思看怎么样？佛证得菩提了吗？”“没有啊！世尊！佛并没有‘得到’菩提。为什么呢？因为佛就是菩提，菩提就是佛。”“就像须菩提所问的：在菩萨阶段也应该证得菩提才对！须菩提！这位大菩萨圆满具足六波罗蜜、三十七助道法，圆满具足佛的十力、四无所畏、四无碍智、十八不共法，圆满具足并安住于如金刚三昧之中，运用一念相应的智慧，证得无上正等正觉，这个时候就称为佛，在一切法中得到了大自在。”</p></div></div></section><section class="chapter" id="sec-3">
+<div class="ch-head"><span class="num">肆</span><h2>经四 · 净佛国土：三粗业</h2><span class="meta">经 · 约297字</span></div>
+<p class="lead">换题〈净佛国土品〉：菩萨从初发意自除身口意粗业，亦净他人。悭贪六心、戒不净、远离三十七品三解脱门、贪求二乘果证——皆是粗业。</p><div class="seg v-jing has-trans" id="ch-12"><span class="rail" title="节点 12/38 · 经·云何净佛国土"><i>12</i></span><span class="who">经</span><div class="bd"><div class="leadnote">换题净佛国土：从初发意自除身口意粗业，亦净他人三业。</div><p class="orig">须菩提白佛言：“世尊！云何菩萨摩诃萨净佛国土？”佛言：“有菩萨从初发意已来，自除身粗业、除口粗业、除意粗业，亦净他人身、口、意粗业。”“世尊！何等是菩萨摩诃萨身粗业、口粗业、意粗业？”佛告须菩提：“不善业——若杀生乃至邪见，是名菩萨摩诃萨身、口、意粗业。</p><p class="trans">须菩提对佛说：“世尊！大菩萨是如何清净佛国土的？”佛说：“有的菩萨从初发心以来，自己消除身体的粗恶业、消除口头的粗恶业、消除意念的粗恶业，也清净他人的身体、口头、意念的粗恶业。”“世尊！什么是大菩萨身体的粗恶业、口头的粗恶业、意念的粗恶业呢？”佛告诉须菩提：“不善业——例如杀生乃至邪见，这叫做大菩萨身体、口头、意念的粗恶业。”</p></div></div><div class="seg v-jing has-trans" id="ch-13"><span class="rail" title="节点 13/38 · 经·粗业之相"><i>13</i></span><span class="who">经</span><div class="bd"><div class="leadnote">悭贪六心、戒不净、离三十七品三解脱门、贪二乘果证——皆名菩萨粗业。</div><p class="orig">“复次，须菩提！悭贪心，破戒心，瞋心，懈怠心，乱心，愚痴心，是名菩萨意粗业。“复次，戒不净，是名菩萨身、口粗业。“复次，须菩提！若菩萨远离四念处行，是名菩萨粗业；远离四正勤、四如意足、五根、五力、七觉分、八圣道分，空三昧、无相、无作三昧，亦名菩萨粗业。“复次，须菩提！菩萨摩诃萨贪须陀洹果，乃至贪阿罗汉果证、辟支佛道，是名菩萨摩诃萨粗业。”</p><p class="trans">“再者，须菩提！悭贪的心，毁戒的心，嗔恚的心，懈怠的心，散乱的心，愚痴的心，这叫做菩萨意念的粗恶业。”“再者，持戒不清净，这叫做菩萨身体、口头的粗恶业。”“再者，须菩提！如果菩萨远离四念处修行，这叫做菩萨的粗恶业；如果远离四正勤、四如意足、五根、五力、七觉分、八圣道分，以及空三昧、无相、无作三昧，也叫做菩萨的粗恶业。”“再者，须菩提！大菩萨如果贪求须陀洹果，乃至贪求阿罗汉果的证悟、贪求辟支佛道，这叫做大菩萨的粗恶业。”</p></div></div></section><section class="chapter" id="sec-4">
+<div class="ch-head"><span class="num">伍</span><h2>论一 · 菩萨道三阶</h2><span class="meta">论释 · 一回合 · 约792字</span></div>
+<p class="lead">龙树释须菩提不问而心念之由；佛虽无言而以言答，语不妨禅定。六度多为众生、三十七品但求涅槃、十八空出过二乘——生身菩萨所行；一切法是道，法性生身菩萨所行。</p><div class="divider d-lun"><span>论释</span></div><div class="seg v-lun has-trans" id="ch-14"><span class="rail" title="节点 14/38 · 论·不问而心念"><i>14</i></span><span class="who">论</span><div class="bd"><div class="leadnote">会众疑须菩提已体寂灭犹多问，故不问而心念；亦有深定者不好语言欲得法利。</div><p class="orig">释曰：上来须菩提常种种问空法，以时会疑其已体寂灭无戏论法犹复多问，是以不问而心念。复次，有菩萨及诸天，深入禅定，不好语言而欲得法利，是故须菩提不发言而心念。</p><p class="trans">解释说：在此之前，须菩提经常以各种方式询问关于“空”的法义，因为当时有人可能会怀疑：既然“空”法本体是寂灭、无戏论的，为何还要反复多问？因此须菩提便不再发问，而是在心中默念。其次，有些菩萨及诸天神众，深入禅定之中，不喜欢言语，却想获得佛法的利益，因此须菩提便不发一言，而在心中默念。</p></div></div><div class="round"><div class="rtag"><span class="rg">无言以答之辩</span><span class="rl">回合 1 · 须菩提不问而心念，佛何以言答？</span><em class="rn">答：佛身色视无厌足，声亦如是——语而不妨细禅定；随问随念而答。</em></div><div class="rbody"><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>须菩提虽无言，而世尊以言答？</p><p class="trans">问：须菩提虽然没有说话，为何世尊却用言语来回答呢？</p></div><div class="seg v-a has-trans" id="ch-15"><span class="rail" title="节点 15/38 · 论·佛何以言答"><i>15</i></span><span class="who">答</span><div class="bd"><div class="leadnote">佛身色视无厌足，声亦如是——虽语而不妨细禅定行；随问随念而答。</div><p class="orig"><span class="mk mk-a">答曰：</span>佛身色视无厌足；如色无厌，声亦如是，虽语而不妨细禅定行，是故佛以言答。复次，佛安立寂灭相，于阿耨多罗三藐三菩提中住，不分别一切法若善、若不善等，众生有疑而问，佛随所问、所念而答，是故不与须菩提同。</p><p class="trans">答：佛陀的身相令人百看不厌；正如对身相的观看永无厌倦，佛陀的声音也是如此，虽然说话，却不妨碍细微的禅定修行，所以佛陀用言语回答。其次，佛陀安立于寂灭之相，安住在无上正等正觉之中，不分别一切法是善、是不善等等，众生若有怀疑而提问，佛陀便随其所问、随其所念而作答，所以佛陀与须菩提不同。</p></div></div></div></div><div class="seg v-lun has-trans" id="ch-16"><span class="rail" title="节点 16/38 · 论·须菩提问意"><i>16</i></span><span class="who">论</span><div class="bd"><div class="leadnote">闻六波罗蜜等甚深不能得其边，故问何等是道；佛知其意，为增益诸菩萨故答。</div><p class="orig">须菩提闻是六波罗蜜等诸法甚深义，不能得其边，是故问“何等是菩萨道？行是道，如清净无所著，六波罗蜜等诸善法庄严？”佛知其意，于须菩提所益虽少，为增益诸菩萨故，答：“六波罗蜜等是菩萨道。”</p><p class="trans">须菩提听闻了这六波罗蜜等诸法的甚深义理，无法探知其边际，因此心中发问：“什么是菩萨道？修行此道，是否像清净无著那样，用六波罗蜜等诸善法来庄严呢？”佛陀知晓他的心意，虽然这对须菩提本人的利益或许微小，但为了增益其他菩萨的缘故，便回答道：“六波罗蜜等就是菩萨道。”</p></div></div><div class="seg v-lun has-trans" id="ch-17"><span class="rail" title="节点 17/38 · 论·菩萨道三阶"><i>17</i></span><span class="who">论</span><div class="bd"><div class="leadnote">六度多为众生、三十七品但求涅槃、十八空出过二乘——三种皆生身菩萨所行。</div><p class="orig">六波罗蜜是菩萨初发心道；次行四禅、八背舍、九次第定及三十七道品，但求涅槃；十八空、佛十力等微细，但为求佛道。六波罗蜜道，多为众生故；三十七品等，但求涅槃；十八空等于涅槃中，出过声闻、辟支佛地，入菩萨位道——是三种，皆是生身菩萨<sup class="term" data-t="生身菩萨" data-g="以父母所生肉身修道的菩萨，须分别诸法、次第行六度与三十七品等。">㉒</sup>所行。所以者何？分别诸法故。</p><p class="trans">六波罗蜜是菩萨初发心时的道；其次是修行四禅、八背舍、九次第定以及三十七道品，但这只是为了求证涅槃；至于十八空、佛十力等微细法门，则是为了求证佛道。修习六波罗蜜道，大多是为了众生的缘故；修习三十七道品等，只求证涅槃；修习十八空等，是在涅槃中，超出了声闻、辟支佛的境界，进入菩萨位的道——这三种道，都是生身菩萨所修行的。为什么呢？因为他们还有分别诸法的念头。</p></div></div><div class="seg v-lun has-trans" id="ch-18"><span class="rail" title="节点 18/38 · 论·法性生身菩萨"><i>18</i></span><span class="who">论</span><div class="bd"><div class="leadnote">一切法皆是道，法性生身菩萨所行——不见诸法好恶，安立平等相；一法不学不得一切种智。</div><p class="orig">今又“一切法皆是菩萨道”，是法性生身菩萨<sup class="term" data-t="法性生身菩萨" data-g="得无生法忍后以法性为身、不随生死业的菩萨，不见诸法好恶、安立诸法平等相，故说“一切法皆是菩萨道”。">㉓</sup>所行，不见诸法有好恶，安立诸法平等相故。此中佛自说因缘：“菩萨应学一切法，若一法不学，则不能得一切种智。”“学一切法”者，用一切种门<sup class="term" data-t="一切种门" data-g="以一切种智为门遍学诸法——“用一切种门，思惟、筹量、修观、通达”，即总别兼察地遍学一切法。">㉔</sup>，思惟、筹量、修观、通达。</p><p class="trans">现在又说“一切法皆是菩萨道”，这是法性生身菩萨所修行的，他们不见诸法有好坏之分，因为安立于诸法平等之相的缘故。在这里，佛陀亲自说明了因缘：“菩萨应当学习一切法，如果有一法不学，就不能证得一切种智。”所谓“学习一切法”，就是运用一切种法门，去思惟、筹量、修习观照、通达无碍。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">须菩提白佛：“若一切法一相，所谓空，云何菩萨学一切法，将无于无戏论相法中作戏论耶？所谓此彼诸法。”略说是“戏论相”：此东、彼西，是上、是下，是常、是无常，是实、是虚，是世间、是出世间，乃至是二乘法、是佛法。佛可具说：“一切法空相。”</p><p class="trans">须菩提对佛说：‘如果一切法只有一种相，就是空相，那么菩萨为什么要修学一切法呢？这岂不是在没有戏论相的法中产生了戏论吗？也就是所谓的此法、彼法等区别。’简略地说，所谓的‘戏论相’就是：这是东、那是西，这是上、那是下，这是常、那是无常，这是实、那是虚，这是世间法、那是出世间法，乃至这是二乘法、那是佛法。佛可以详细解说：‘一切法都是空相。’</p></div></div><div class="seg v-lun has-trans" id="ch-19"><span class="rail" title="节点 19/38 · 论·法定有则坏三宝"><i>19</i></span><span class="who">论</span><div class="bd"><div class="leadnote">若法定有则无四谛三宝；今实空而众生愚痴着——菩萨起悲心求佛力分别说。</div><p class="orig">若法实定有、不空者，即是无生无灭；无生无灭故无四谛；无四谛故无佛、法、僧宝——如是三宝等诸法皆坏。今诸法实空，乃至空相亦空，众生愚痴颠倒故着；是故于众生中起悲心，欲拔出故，求佛身力；欲令众生信受其语，舍颠倒入诸法实相。是故菩萨虽知诸法空，而为利益众生分别说；若众生自知诸法空，菩萨但自住空相中，不须学分别一切法。</p><p class="trans">如果诸法真实存在、决定不空，那就是无生无灭；因为无生无灭，所以就没有四圣谛；因为没有四圣谛，所以就没有佛、法、僧三宝——像这样，三宝等一切法都会败坏。现在诸法其实是空的，甚至连空相也是空的，只是因为众生愚痴颠倒所以才执着；因此菩萨对众生生起悲心，想要把他们拔救出来，所以追求佛身的力量；想要让众生信受佛的教诲，舍弃颠倒而证入诸法实相。所以，菩萨虽然知道诸法皆空，但为了利益众生还是要分别解说；如果众生自己知道诸法皆空，菩萨就只需安住在空相中，就不需要修学分别一切法了。</p></div></div></section><section class="chapter" id="sec-5">
+<div class="ch-head"><span class="num">陆</span><h2>论二 · 众生易度</h2><span class="meta">论释 · 约879字</span></div>
+<p class="lead">毕竟空亦不着——般若是母，佛子不随逐虚诳法。聚土为谷之喻：所著非真，长大自休；得慧眼时大自惭愧。热金丸喻：教化布施而莫自高，着则有恼。</p><div class="seg v-lun has-trans" id="ch-20"><span class="rail" title="节点 20/38 · 论·毕竟空亦不着"><i>20</i></span><span class="who">论</span><div class="bd"><div class="leadnote">因缘各各和合乃至毕竟空；般若是母，佛子不应随逐虚诳法——毕竟空中亦不着。</div><p class="orig">菩萨行菩萨道时，从初发意已来，如是思惟一切法无定实性，但从因缘和合起；是众因缘，亦各各从和合起，乃至到毕竟空<sup class="term" data-t="毕竟空" data-g="至极彻底之空，诸法和合假有，乃至空相亦空；论中说毕竟空是唯一真实，余法无性、皆属虚诳，而菩萨于毕竟空中亦不著。">㉕</sup>。毕竟空唯是一法实；余者无性，故皆虚诳。我从无始世来，着是虚诳法，于六道中厌受苦恼。我今是三世十方佛子，般若是我母，今不应复随逐虚诳法；是故菩萨乃至毕竟空中亦不着，何况余法——所谓檀波罗蜜等！</p><p class="trans">菩萨修行菩萨道时，从初发心以来，就这样思惟：一切法没有固定的实性，只是从因缘和合而生起；这些众多的因缘，也各自从和合而生起，推究到底毕竟归于空。毕竟空只有这一法是真实的；其余的都没有自性，所以都是虚妄欺诳的。我从无始以来，执着这些虚诳的法，在六道中厌倦地承受苦恼。我现在是三世十方佛的弟子，般若是我的母亲，现在不应该再随顺追逐虚诳的法；所以菩萨甚至对毕竟空也不执着，何况其余的法——所谓的檀波罗蜜等！</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">尔时，菩萨照明菩萨道，其心安隐；自念：“我但断着心，道自然至。”知是事已，念众生深着世间，而毕竟空亦空、无性、无有住处，众生难可信受。为令众生信受是法故，学一切法，修行生起是度众生方便法。</p><p class="trans">这时，菩萨照明了菩萨道，内心安稳；自己思量：‘我只要断除执着的心，道自然会到来。’知道这件事后，又想到众生深深执着于世间，而毕竟空也是空的、无自性的、没有住处的，众生很难相信接受。为了让众生信受这样的法，所以修学一切法，修习并生起这种度化众生的方便法。</p></div></div><div class="seg v-lun has-trans" id="ch-21"><span class="rail" title="节点 21/38 · 论·聚土为谷喻"><i>21</i></span><span class="who">论</span><div class="bd"><div class="leadnote">儿戏聚土为谷、草木为鸟兽——所著非真，长大自休；得慧眼时大自惭愧，如狂病醒悟。</div><p class="orig">观众生心行所趣，知好何法、念何事、何所志愿。观时悉知众生所著处皆是虚诳颠倒，忆想分别故着，无有根本实事。尔时，菩萨大欢喜，作是念：“众生易度耳！所以者何？众生所著，皆是虚诳无实。”譬如人有一子，喜在不净中戏，聚土为谷，以草木为鸟兽，而生爱着；人有夺者，瞋恚啼哭。其父知已，此子今虽爱着，此事易离耳，小大自休。何以故？此物非真故。菩萨亦如是，观众生爱着不净臭身及五欲<sup class="term" data-t="五欲" data-g="染著色、声、香、味、触五尘的欲乐（一说财、色、名、食、睡）。论中观众生爱著不净臭身及五欲皆无常苦因，所著不真，故易度。">㉖</sup>是无常，种种苦因；知是众生得信等五善根成就时，即能舍离。若小儿所著实是真物，虽复年至百岁，着之转深，不可得舍；若众生所著之物定实有者，虽得信等五根，着之转深，亦不能离。以诸法皆空、虚诳不实故，得无漏清净智慧眼时，即能远离所著，大自惭愧；譬如狂病，所作非法，醒悟之后，羞惭无颜。</p><p class="trans">观察众生心行所趋向的地方，知道他们喜好什么法、思念什么事、有什么志愿。观察时全都知道众生执着之处都是虚诳颠倒的，是因为忆念妄想分别才执着，并没有根本的事实。这时，菩萨生起大欢喜，产生这样的念头：‘众生容易度化啊！为什么呢？因为众生所执着的，都是虚诳不实的。’譬如有人有一个儿子，喜欢在不干净的地方玩耍，聚土当作谷物，把草木当作鸟兽，从而产生爱着；如果有人夺走，他就愤怒啼哭。父亲知道后，想这孩子现在虽然爱着，但这事容易离开，长大一点自然会停止。为什么呢？因为这东西不是真的。菩萨也是这样，观察众生爱着不净臭秽的身体以及五欲是无常的，是种种苦的因；知道这些众生如果得到信等五善根成就时，就能舍离。如果小儿所执着的确实是真东西，虽然长到一百岁，执着会转深，也不可能舍离；如果众生所执着的东西决定实有，虽然得到信等五根，执着也会转深，也不能离开。因为一切法都是空的、虚妄不真实的缘故，当得到无漏的清净智慧眼时，就能远离所执着的事物，生起极大的惭愧心；这就好比患了疯病的人，做了不合正法的事，清醒之后，会感到羞愧得无地自容。</p></div></div><div class="seg v-lun has-trans" id="ch-22"><span class="rail" title="节点 22/38 · 论·热金丸喻"><i>22</i></span><span class="who">论</span><div class="bd"><div class="leadnote">教化布施可得饶财而莫自高——诸法从因缘生无自性，着则生恼，如热金丸捉则烧手。</div><p class="orig">菩萨知众生易度已，安住般若中，以方便力教化众生：“汝等当行布施，可得饶财，莫恃是布施果报而自憍高！此中无有坚实，皆当破坏，与未布施时无异。”持戒等乃至十八不共法，亦如是。“是诸法虽清净、大有所益，皆是有为法，从因缘生，无有自性；汝等若着是法，能生苦恼。”譬如热金丸，虽是宝物，捉则烧手。</p><p class="trans">菩萨知道众生容易度化之后，安住在般若智慧中，运用方便善巧的力量教化众生说：‘你们应当修行布施，可以获得丰饶的财富，但不要依仗这布施的果报而自视甚高！这其中没有坚实不变的东西，最终都会败坏，与没有布施的时候没有什么两样。’持戒等法门，乃至十八不共法，也都是这个道理。‘这些法门虽然清净、有大利益，但都是有为法，是因缘所生，没有自性；你们如果执着于这些法，就会产生苦恼。’这就好比烧热的金丸，虽然是宝物，但拿在手里就会烫伤手。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">如是菩萨教化众生行菩萨道，自无所著，亦为众生说无所著。以无著心行檀波罗蜜故，于檀中不住——“不住”者，所谓布施时不取三种相，亦不着果报而自高生罪业，布施果报灭坏时亦不生恼。</p><p class="trans">像这样，菩萨教化众生修行菩萨道，自己没有执着，也为众生宣说不要执着。因为用无执着的心修行布施波罗蜜（檀波罗蜜）的缘故，所以在布施中不生执着——所谓‘不执着’，就是说布施时不执着于（施者、受者、施物）这三种相，也不执着于布施的果报而自高自大产生罪业，当布施的果报灭坏时也不会心生烦恼。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">尸罗波罗蜜乃至阿耨多罗三藐三菩提，亦如是。此中佛自说不住因缘有二种：一者、菩萨深入空，不见诸法性，故不住；二者、不以小事为足，故不住。是菩萨无有异心，但一向能生菩提道。</p><p class="trans">持戒波罗蜜（尸罗波罗蜜）乃至无上正等正觉（阿耨多罗三藐三菩提），也都是这个道理。在这里，佛陀自己说明了‘不执着’的因缘有两种：第一、菩萨深入空性，不见诸法有实在的体性，所以不执着；第二、不因为微小的成就就感到满足，所以不执着。这位菩萨没有杂异之心，只是一向能够生起菩提道。</p></div></div></section><section class="chapter" id="sec-6">
+<div class="ch-head"><span class="num">柒</span><h2>论三 · 无生、四句与佛即菩提</h2><span class="meta">论释 · 五回合 · 约1千字</span></div>
+<p class="lead">无生法但为无作解脱者说；道与非道平等即是道。四句俱不得菩提——水入大海同为一味。佛是众生、菩提是法，云何佛即菩提？得菩提故名佛；一异俱不实而多用一。</p><div class="round"><div class="rtag"><span class="rg">无生之辩</span><span class="rl">回合 1 · 一切法无生，云何能生菩提道？</span><em class="rn">佛可其意：无生法但为得无作解脱、不起三业者说，非为凡夫。</em></div><div class="rbody"><div class="seg v-lun has-trans" id="ch-23"><span class="rail" title="节点 23/38 · 论·无生为谁说"><i>23</i></span><span class="who">论</span><div class="bd"><div class="leadnote">佛可其意：诸法无生处处说，非为凡夫，但为得无作解脱、不起三业者说。</div><p class="orig">须菩提白佛：“若一切法无生，云何菩萨能生菩提道？”佛可须菩提意：“一切法无生，我实处处说诸法无生，非为凡夫说，但为得无作解脱、不起三种业者说。”</p><p class="trans">须菩提对佛说：‘如果一切法都是本来无生的，那么菩萨怎么能生起菩提道呢？’佛认可了须菩提的意思：‘一切法本来无生，我确实在处处讲说诸法无生，但这不是对凡夫说的，只是对那些已经证得无作解脱、不再起三种业的人说的。’</p></div></div><div class="seg v-lun has-trans" id="ch-24"><span class="rail" title="节点 24/38 · 论·道与非道平等"><i>24</i></span><span class="who">论</span><div class="bd"><div class="leadnote">法相常住而凡夫不知；但为除颠倒故名道——若决定有道可著，即复是颠倒。</div><p class="orig">复问：“世尊！佛自说：‘有佛无佛，诸法法相常住’，如圣人法相空，凡夫亦如是！”佛可其所说：“诸法实相常住；以众生不知不解故，起菩提道。”但为除凡夫颠倒法，故名为“道”；若决定有道可著者，即复是颠倒。道、非道平等，即是“道”，是故不应难！</p><p class="trans">（须菩提）又问道：‘世尊！佛陀您自己说过：“无论有佛出世还是无佛出世，诸法的法相都是常住的”，就像圣人的法相是空的，凡夫的法相也是这样的啊！’佛认可了他所说的：‘诸法的实相是常住的；但因为众生不知道、不理解，所以才要生起菩提道。’‘只是为了除去凡夫的颠倒法，所以才名之为“道”；如果决定有一个实有的“道”可以执着，那这就又是颠倒了。道与非道平等无二，这才是真正的“道”，所以你不应该对此提出责难！’</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">无生之辩</span><span class="rl">回合 2 · 无生法中，用生道得菩提吗？</span><em class="rn">答：观有为生灭相谓实名生道，故言不——如热金丸喻。</em></div><div class="rbody"><div class="seg v-lun has-trans" id="ch-25"><span class="rail" title="节点 25/38 · 论·生道如热金丸"><i>25</i></span><span class="who">论</span><div class="bd"><div class="leadnote">观有为生灭相谓实名生道——佛言不也，如先热金丸喻。</div><p class="orig">须菩提复问：“云何可得菩提？用生道故得耶？”佛言：“不也！”何以故？“生道”者，菩萨观是有为法生灭相谓是实，是故言“不”。如先说热金丸喻。</p><p class="trans">须菩提又问道：‘怎样才能证得菩提？是因为生起了道才证得的吗？’佛说：“不！”为什么呢？所谓的“生道”，是指菩萨观察有为法的生灭相状，将其误认为是真实的，所以说“不”。就像之前所说的热金丸的比喻一样。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“不生法”即是无为，无作法故，亦不可以得菩提。生、不生，二俱有过故。“非生非不生得菩提耶？”答言：“不也！”</p><p class="trans">“不生法”就是无为法，因为它属于无造作的法，所以也不能依此证得菩提。因为“生”与“不生”这两种见解，都有过失。那么，是“既非生也非不生”而证得菩提吗？回答说：“不！”</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">四句得道之辩</span><span class="rl">回合 1 · 非生非不生既无过，何以言不得？</span><em class="rn">答：分别好丑取相生着故有过；能不着即是菩提道。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>若“生不生”二俱有过，“非生非不生”复不应有过，何以言“不得”？</p><p class="trans">（有人）问道：如果“生”与“不生”这两者都有过失，那么“非生非不生”就不应该再有过失了，为什么说“不能证得”呢？（回答）说：如果去分别“非生非不生”是好是坏，执着于相状而产生执着，所以说“有过失”；如果能不执着，那就是菩提道。</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>若分别“非生非不生”是好、是丑，取相生着故，故言“有过”；若能不着，则是菩提道。</p><p class="trans">（有人）问道：如果“生”与“不生”这两者都有过失，那么“非生非不生”就不应该再有过失了，为什么说“不能证得”呢？（回答）说：如果去分别“非生非不生”是好是坏，执着于相状而产生执着，所以说“有过失”；如果能不执着，那就是菩提道。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">四句得道之辩</span><span class="rl">回合 2 · 四句俱不得，云何得道？</span><em class="rn">答：不以道不以非道则得菩提——菩提是诸法实相，无有变异。</em></div><div class="rbody"><div class="seg v-lun has-trans" id="ch-26"><span class="rail" title="节点 26/38 · 论·四句不得菩提"><i>26</i></span><span class="who">论</span><div class="bd"><div class="leadnote">不以道不以非道则得菩提——菩提是诸法实相，无有变异。</div><p class="orig">须菩提问：“若不以四句<sup class="term" data-t="四句" data-g="印度论法就一事作四种推求的格式。本卷就“用生道、不生道、非生非不生道得菩提”逐句否定，显示取相生著皆有过，不著即是菩提道。">㉗</sup>得者，云何得道？”佛答：“不以道、不以非道，则得菩提。”何以故？“菩提即是道，道即是菩提。”“菩提”名诸法实相，是诸佛所得究竟实相，无有变异。</p><p class="trans">须菩提又问：“如果不通过这四句来证得，那么如何得道呢？”佛回答说：“不执着于道、也不执着于非道，就能证得菩提。”为什么呢？“菩提就是道，道就是菩提。”“菩提”这个名字，指的是诸法的真实相状，这是诸佛所证得的究竟真实相，没有任何变异。</p></div></div><div class="seg v-lun has-trans" id="ch-27"><span class="rail" title="节点 27/38 · 论·水入大海一味"><i>27</i></span><span class="who">论</span><div class="bd"><div class="leadnote">一切法入菩提皆寂灭相，如水入海同为一味——菩提性即道性；因果不一不异。</div><p class="orig">一切法入“菩提”中，皆寂灭相；如一切水入大海，同为一味。是故佛说：“菩提性即是道性。”若菩提性、道性异者，不名“菩提为无戏论寂灭相”；是故说“菩提即是道，道即是菩提”。复次，是二法异者，行道不应到菩提；诸法因果，不一不异故。</p><p class="trans">一切法汇入“菩提”之中，都是寂灭的相状；就像一切水流汇入大海，同成一种咸味。所以佛说：“菩提的本性就是道的本性。”如果菩提的本性与道的本性有差异，就不能称“菩提是无戏论的寂灭相”；所以说“菩提就是道，道就是菩提”。其次，如果这二者（菩提与道）有差异，修行道就不应该能到达菩提；因为万法的因果，既不是同一的，也不是相异的。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">菩萨应是佛之辩</span><span class="rl">回合 1 · 道即菩提，行道应便是佛？</span><em class="rn">答：佛反问：佛得菩提不？——二法和合，是佛是菩提，总相答。</em></div><div class="rbody"><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">须菩提复问：若尔者，菩萨行道应便是佛！所以者何？道即是菩提故。又佛应是菩萨！何以故？菩提即是道故。今何以说有差别：“佛有十力等三十二相、八十随形好？”须菩提为新学菩萨故，分别难佛：“菩萨应即是佛！”</p><p class="trans">须菩提又问：如果是这样的话，菩萨修行道就应当就是佛了！为什么呢？因为道就是菩提的缘故。又或者说，佛应当就是菩萨！为什么呢？因为菩提就是道的缘故。现在为什么又说有差别：“佛具有十力、三十二相、八十种随形好”呢？须菩提因为是刚发心修学的菩萨，所以通过分别心来诘问佛：“菩萨应当就是佛啊！”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛以反问答：“佛得菩提不？”答言：“不也！”何以故？菩提不离佛、佛不离菩提；二法和合故，是佛、是菩提。是故不应难言菩萨即是佛。此总相答。</p><p class="trans">佛用反问来回答：“佛证得菩提了吗？”回答说：“没有啊！”为什么呢？因为菩提不离佛、佛也不离菩提；这二者法和合的缘故，即是佛，即是菩提。所以不应诘难说“菩萨就是佛”。这是总括性的回答。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">菩萨应是佛之辩</span><span class="rl">回合 2 · 佛是众生、菩提是法，云何佛即菩提？</span><em class="rn">答：得菩提故名佛；五众和合假名，菩提即五众实相，凡夫心分别有异。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>“佛”是众生，“菩提”是法，云何言“佛即是菩提”？</p><p class="trans">问：“佛”是有情众生，“菩提”是法（事物/真理），怎么能说“佛就是菩提”呢？</p></div><div class="seg v-a has-trans" id="ch-28"><span class="rail" title="节点 28/38 · 论·得菩提故名佛"><i>28</i></span><span class="who">答</span><div class="bd"><div class="leadnote">三十二相庄严身、功德庄严心而不名佛，得菩提故名佛——菩提即五众实相。</div><p class="orig"><span class="mk mk-a">答曰：</span>先有三十二相庄严身、六波罗蜜等功德庄严心，而不名为“佛”；得“菩提”故，名之为佛。是故言“佛与菩提不异”。微妙清净五众<sup class="term" data-t="五众" data-g="即五蕴（旧译“众”）：色、受、想、行、识。论说五众和合假名为佛，而“菩提即是五众实相”。">㉘</sup>和合假名为“佛”，法即是五众，五众不离假名，“菩提”即是五众实相，一切法皆入菩提故；是故“佛即是菩提、菩提即是佛”。但凡夫心中分别有异。</p><p class="trans">答：先前虽然有三十二相来庄严身体、六波罗蜜等功德来庄严心，但还不能称为“佛”；因为证得了“菩提”，才称之为佛。所以说“佛与菩提没有差异”。微妙清净的五蕴（五众）和合，假名称为“佛”，法就是五蕴，五蕴不离假名，“菩提”就是五蕴的实相，因为一切法都汇入菩提的缘故；所以说“佛就是菩提、菩提就是佛”。只是在凡夫的心中分别认为有差异罢了。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">一异之辩</span><span class="rl">回合 1 · 先说不一不异，今何以言即？</span><em class="rn">答：一异俱不实而多用一——着异多生着心，观一相烦恼不生；着一亦患，故说无咎。</em></div><div class="rbody"><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>汝先论议中说言“菩提与道不一不异”，经中何以说：“道即是菩提，菩提即是道”，“佛即是菩提，菩提即是佛”？</p><p class="trans">问：你在之前的议论中说“菩提与道既非一体也非各异”，经典中为什么却说：“道就是菩提，菩提就是道”，“佛就是菩提，菩提就是佛”？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>“一”、“异”虽俱不实而多用“一”，故此中说“菩提即是道，道即是菩提”，无咎！如“常”、“无常”是二边，“常”多生烦恼故不用；“无常”能破颠倒故多用；事既成办，亦舍“无常”。此中亦如是，若以观种种别异法故多生着心；若观诸法一相若无常、苦、空等，是时烦恼不生。着心少故，是故多用是“一”。于实义中“一”亦不用；若著「一”即复是患。复次，别“异”无故，“一”亦不可得，相待法故；但以不着心，不取一相，故说无咎。“一”不实故，菩萨不得即是佛。</p><p class="trans">答：“一体”和“差异”虽然都不真实，但多采用“一体”的说法，所以这里说“菩提就是道，道就是菩提”，是没有过失的！就像“常”和“无常”是两种极端，“常”容易产生烦恼所以不采用；“无常”能破除颠倒妄想所以多采用；等到事情办成了，也要舍弃“无常”这种观念。这里也是一样，如果因为观察种种差别之法就会产生执着之心；如果观察诸法共相（如无常、苦、空等），这时烦恼就不会生起。因为执着心少，所以多采用“一体”的说法。但在真实义理中，“一体”也不采用；如果执着于“一体”，这又成了祸患。此外，既然没有“差别”，“一体”也就不可得，因为这是相对待的法；只是因为心不执着，不执取“一体”之相，所以说没有过失。因为“一体”不真实，所以菩萨不能说就是佛。</p></div></div></div></div><div class="seg v-lun has-trans" id="ch-29"><span class="rail" title="节点 29/38 · 论·金刚三昧一念相应"><i>29</i></span><span class="who">论</span><div class="bd"><div class="leadnote">菩提虽寂灭相，菩萨具足诸功德住金刚三昧，一念相应慧得菩提，于一切法中自在名佛。</div><p class="orig"><span class="fu">复次，</span>今佛更答须菩提，自说因缘：“菩提虽寂灭相，而菩萨能具足六波罗蜜等诸功德，住金刚三昧，以一念相应慧，得阿耨多罗三藐三菩提。尔时，于一切法中自在，得名为佛。”菩萨虽知“道”及“菩提”不异，未具足诸功德故，不名为佛。</p><p class="trans">此外，现在佛陀再次回答须菩提，自己陈述因缘：“菩提虽然是寂灭之相，但菩萨能具足六波罗蜜等一切功德，安住于金刚三昧，用一念相应的智慧，证得阿耨多罗三藐三菩提。这时，在一切法中得大自在，才得名为佛。”菩萨虽然知道“道”和“菩提”没有差别，但因为还没有具足一切功德，所以不能称为佛。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">又佛诸事毕竟，愿、行满足故，不名为菩萨。得者是“佛”；法是“菩提”；求菩提者是“菩萨”。</p><p class="trans">另外，佛陀的一切事相都已究竟，愿力和行持都已圆满，所以不再称为菩萨。证得者就是“佛”；法理就是“菩提”；求取菩提的人就是“菩萨”。</p></div></div></section><section class="chapter" id="sec-7">
+<div class="ch-head"><span class="num">捌</span><h2>论四 · 何等是佛土</h2><span class="meta">论释 · 三回合 · 约626字</span></div>
+<p class="lead">百亿须弥山为一佛土；佛昼夜以佛眼观众生，树出法音——庄严佛土为令众生易度。三业清净非但为净佛土：内法净故外法亦净，弥勒出时人皆十善，地多珍宝。</p><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">须菩提从佛闻菩提相、道相、成就众生已，今问净佛国土事。诸阿罗汉、辟支佛无有力知净佛国事，是故问。</p><p class="trans">须菩提从佛陀那里听闻了菩提之相、道之相、以及成就众生的道理后，现在询问关于净化佛国土的事情。各位阿罗汉、辟支佛没有能力知晓净化佛国土的事，因此才发问。</p></div></div><div class="round"><div class="rtag"><span class="rg">净佛土之辩</span><span class="rl">回合 1 · 何等是净佛土？</span><em class="rn">答：百亿须弥山为一佛土；佛昼夜以佛眼观众生，国土庄严为令易度。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>何等是净佛土？</p><p class="trans">问：什么是清净佛土？回</p></div><div class="seg v-a has-trans" id="ch-30"><span class="rail" title="节点 30/38 · 论·何等是一佛土"><i>30</i></span><span class="who">答</span><div class="bd"><div class="leadnote">百亿须弥山为三千大千世界，无量无边世界名一佛土。</div><p class="orig"><span class="mk mk-a">答曰：</span>“佛土”者，百亿日月，百亿须弥山，百亿四天王等诸天，是名“三千大千世界<sup class="term" data-t="三千大千世界" data-g="以须弥山为中心的一小世界积千为一小千，千小千为中千，千中千为大千，即“百亿日月、百亿须弥山”；无量无边三千大千世界合为一佛土。">㉙</sup>”。如是等无量无边三千大千世界，名为“一佛土”。</p><p class="trans">答：&quot;佛土&quot;指的是，由百亿个太阳和月亮、百亿座须弥山、百亿个四天王天等诸天所组成，这叫做&quot;三千大千世界&quot;。像这样无量无边的三千大千世界，就叫做&quot;一个佛土&quot;。</p></div></div><div class="seg v-lun has-trans" id="ch-31"><span class="rail" title="节点 31/38 · 论·庄严为令易度"><i>31</i></span><span class="who">论</span><div class="bd"><div class="leadnote">佛昼三时夜三时以佛眼观众生；国土无乏少、树出法音——庄严佛土为令众生易度。</div><p class="orig">佛于此中施作佛事，佛常昼三时、夜三时，以佛眼遍观众生：“谁可种善根？谁善根成就应增长？谁善根成就应得度？”见是已，以神通力随所见教化。众生心随逐外缘，得随意事，则不生瞋恼；得不净、无常等因缘，则不生贪欲等烦恼；若得无所有空因缘，则不生痴等诸烦恼。是故诸菩萨庄严佛土，为令众生易度故。国土中无所乏少，无我心故，则不生悭贪、瞋恚等烦恼。有佛国土，一切树木常出诸法实相音声，所谓无生无灭，无起无作等；众生但闻是妙音，不闻异声；众生利根故，便得诸法实相。</p><p class="trans">佛在这个佛土中施行佛陀的事业，佛经常在白天三个时段、夜晚三个时段，用佛眼普遍观察众生：&quot;谁可以种下善根？谁的善根已经成就应该增长？谁已经成就了善根应该得到度化？&quot;看到这些之后，就用神通力随着所见到的情形去教化众生。众生的心随着追逐外在的因缘，如果得到随心所欲的事物，就不会产生瞋恨烦恼；如果得到不净、无常等因缘，就不会产生贪欲等烦恼；如果得到无所有的空因缘，就不会产生愚痴等各种烦恼。因此诸位菩萨庄严佛土，是为了使众生容易得到度化。因为国土中没有什么匮乏缺少，由于没有我执的心念，就不会产生悭贪、瞋恚等烦恼。有的佛土中，一切树木常常发出诸法实相的声音，就是所谓无生无灭、无起无作等；众生只听到这种妙音，听不到其他杂声；因为众生根性锐利的缘故，便能证得诸法实相。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">如是等佛土庄严，名为“净佛土”。如《阿弥陀<sup class="term" data-t="阿弥陀" data-g="指《阿弥陀经》等，说西方极乐世界庄严；论中引之证明“净佛国土”诸经处处宣说。">㉚</sup>》等诸经中说。</p><p class="trans">像这样的佛土庄严，就叫做&quot;净佛土&quot;。如《阿弥陀经》等诸经中所说。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛答：“菩萨从初发意来，自净粗身、口、意业，亦教他人净粗身、口、意业。”</p><p class="trans">佛回答说：&quot;菩萨从最初发心以来，自己清净粗重的身、口、意业，也教他人清净粗重的身、口、意业。&quot;</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">净佛土之辩</span><span class="rl">回合 2 · 净佛土须无生忍神通，何以从初发意？</span><em class="rn">答：三业清净非但为净佛土，一切菩萨道皆净；内净则外净，地平出宝。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>若菩萨净佛土，是菩萨得无生法忍<sup class="term" data-t="无生法忍" data-g="安忍（确证）诸法不生不灭实相的智慧，得之即入不退位；论中说净佛国土须先得无生法忍、住神通波罗蜜。">㉛</sup>，住神通波罗蜜，然后能净佛土；今何以言“从初发意来，净粗身、口、意业”？</p><p class="trans">问道：如果菩萨要净佛土，是菩萨得无生法忍、住在神通波罗蜜中，然后才能净佛土；现在为什么说&quot;从最初发心以来，就清净粗重的身、口、意业&quot;呢？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>三业<sup class="term" data-t="三业" data-g="身、口、意三业。本卷以三业统摄一切善法——意业摄一切心、心数法，身口业摄一切色法，是净佛国土的下手处。">㉜</sup>清净，非但为净佛土，一切菩萨道皆净。</p><p class="trans">回答说：三业清净，不只是为了净佛土，一切菩萨道都需要清净。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">此三业初净身、口、意业，后为净佛土。</p><p class="trans">这三业首先是清净身、口、意业，然后是为了净佛土。</p></div></div><div class="seg v-lun has-trans" id="ch-32"><span class="rail" title="节点 32/38 · 论·内净则外净"><i>32</i></span><span class="who">论</span><div class="bd"><div class="leadnote">内法与外法互为因缘：多恶口故地生荆棘，悭贪多故水旱不调——弥勒出时人皆十善，地多珍宝。</div><p class="orig">自身净亦净他人。何以故？非但一人，生国土中者皆共作因缘。内法与外法作因缘，若善、若不善：多恶口业故，地生荆棘；谄诳曲心故，地则高下不平；悭贪多故，则水旱不调，地生沙砾。不作上诸恶故，地则平正，多出珍宝；如弥勒佛出时，人皆行十善故，地多珍宝。</p><p class="trans">自身清净也能使他人清净。为什么呢？不仅是某一个人，生活在国土中的众生都共同造作因缘。内在法与外在法互为因缘，无论是善法还是不善法：因为众多恶口的业力，所以地上生长荆棘；因为谄媚欺诈弯曲心的缘故，大地就高下不平；因为悭贪多的缘故，就会水旱不调，地上生长沙砾。因为不造作上述各种恶业的缘故，土地就会平整端正，多出产珍宝；就像弥勒佛出世时，因为人们都修行十善的缘故，土地就多出珍宝。</p></div></div></div></div></section><section class="chapter" id="sec-8">
+<div class="ch-head"><span class="num">玖</span><h2>论五 · 三业净与粗业细辨</h2><span class="meta">论释 · 三回合 · 约936字</span></div>
+<p class="lead">作业时思为大，如缝衣针导——说三业则摄一切善法。粗细不定、悭贪不入十恶道、破戒与戒不净之别；蛇行竹筒喻远离四念处则散乱；贪二乘果证是欺佛负众生。</p><div class="round"><div class="rtag"><span class="rg">净佛土之辩</span><span class="rl">回合 3 · 布施等善法皆得净土果报，何以但说净三业？</span><em class="rn">答：作业时思为大，如缝衣针导——三业摄一切善法；面净镜像亦净。</em></div><div class="rbody"><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>若布施等诸善法得净佛土果报，何以但说“净三业”？</p><p class="trans">问：如果布施等各种善法能获得清净佛土的果报，为什么只说“清净三业”呢？</p></div><div class="seg v-a has-trans" id="ch-33"><span class="rail" title="节点 33/38 · 论·三业摄一切法"><i>33</i></span><span class="who">答</span><div class="bd"><div class="leadnote">作业时思为大，如缝衣以针为导——说三业则摄一切善法；面净故镜像亦净。</div><p class="orig"><span class="mk mk-a">答曰：</span>虽知善恶诸法是苦乐因缘，如一切心、心数法<sup class="term" data-t="心数法" data-g="“心所”的古译，指与心识相应俱起的种种心理作用，如念、慧、定、贪、瞋等。">㉝</sup>中，得道时智慧为大；摄心中定为大；作业时思为大；得是思业已，起身、口、意业。布施、禅定等，以思为首；譬如缝衣，以针为导。受后世果报时，业力为大。是故说“三业”，则摄一切善法——意业中尽摄一切心、心数法，身、口则摄一切色法。人身行三种，福德具足，则国土清净；内法净故，外法亦净。譬如面净故，镜中像亦净。如《毗摩罗诘经<sup class="term" data-t="毗摩罗诘经" data-g="即《维摩诘经》，毗摩罗诘是维摩诘（Vimalakīrti）的古译。引“不杀生故人皆长寿”，明众生行业与国土净秽互为因缘。">㉞</sup>》中说：“不杀生故人皆长寿。”如是等。</p><p class="trans">回答说：虽然知道善恶诸法是苦乐的因缘，但在一切心法、心数法中，得道时智慧最大；摄心时禅定最大；造作业力时思（意志）最大；得到这种思业之后，生起身、口、意业。布施、禅定等，是以思为首领；就像缝衣服，以针为引导。受后世果报时，业力最大。所以说“三业”，就摄受了一切善法——意业中完全摄受了一切心、心数法，身、口业则摄受了一切色法。人的身体行持三种（业），福德具足，那么国土就清净；因为内法清净的缘故，外法也就清净。就像脸面干净，镜中的像也就干净。如《毗摩罗诘经》中说：“因为不杀生的缘故，人们都长寿。”像这一类等等。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">粗业细辨之辩</span><span class="rl">回合 1 · 粗业易知，须菩提何以问？</span><em class="rn">答：粗细不定——道人为粗、白衣为细；大乘取善法相乃至涅槃皆粗。</em></div><div class="rbody"><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>身、口、意粗业，是事易知，须菩提何以故问？</p><p class="trans">问：身、口、意的粗业，这件事容易知道，须菩提为什么还要问呢？回答说：因为粗和细是不确定的缘故。比如在求道的人中，布施是粗善，但对于在家人（白衣）来说则是细善。比如在小乘中，不善业是粗，善业是细；在大乘（摩诃衍）中，执着善法的相状，乃至涅槃都名为粗。因为粗、细不确定的缘故才问。</p></div><div class="seg v-a has-trans" id="ch-34"><span class="rail" title="节点 34/38 · 论·粗细不定"><i>34</i></span><span class="who">答</span><div class="bd"><div class="leadnote">布施于道人为粗、于白衣为细；大乘取善法相乃至涅槃皆名为粗——故须菩提问。</div><p class="orig"><span class="mk mk-a">答曰：</span>粗、细不定故。如求道人中布施是粗善，于白衣<sup class="term" data-t="白衣" data-g="指在家人（古印度俗服白衣，出家者着染色衣）。论中举例：布施对求道人为粗善，对白衣为细，说明粗细不定。">㉟</sup>为细。如小乘中不善业为粗，善业为细；摩诃衍<sup class="term" data-t="摩诃衍" data-g="梵语音译，意为大乘。论中说“摩诃衍中取善法相，乃至涅槃皆名为粗”。">㊱</sup>中取善法相，乃至涅槃皆名为粗。以粗、细不定故问。</p><p class="trans">问：身、口、意的粗业，这件事容易知道，须菩提为什么还要问呢？回答说：因为粗和细是不确定的缘故。比如在求道的人中，布施是粗善，但对于在家人（白衣）来说则是细善。比如在小乘中，不善业是粗，善业是细；在大乘（摩诃衍）中，执着善法的相状，乃至涅槃都名为粗。因为粗、细不确定的缘故才问。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛次第为说粗业相，所谓夺命，乃至邪见。是三种身业、四种口业、三种意业，皆名为粗。</p><p class="trans">佛按次第为说粗业的相状，所谓夺命（杀生），乃至邪见。这三种身业、四种口业、三种意业，都名为粗。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig"><span class="fu">复次，</span>破菩萨六波罗蜜法，悭贪等皆名为粗。</p><p class="trans">其次，破坏菩萨六波罗蜜的法，如悭吝、贪欲等，都称为粗业。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">粗业细辨之辩</span><span class="rl">回合 2 · 十不善道已摄悭贪等，何以别说？</span><em class="rn">答：六法不入十恶道——悭心自惜财不恼众生；贪盛欲毁害方成业道。</em></div><div class="rbody"><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>先说十不善道<sup class="term" data-t="十不善道" data-g="身三（杀生、偷盗、邪淫）、口四（妄语、两舌、恶口、绮语）、意三（贪、瞋、邪见）共十种恶业途径，皆以恼害众生为相。">㊲</sup>，已摄悭贪等，何以复别说？</p><p class="trans">问：先前所说的十不善道，已经包含了悭贪等内容，为何现在又要特别说明？</p></div><div class="seg v-a has-trans" id="ch-35"><span class="rail" title="节点 35/38 · 论·悭贪不入十恶道"><i>35</i></span><span class="who">答</span><div class="bd"><div class="leadnote">十不善道皆恼众生，悭心但自惜财不恼众生；贪盛求不得欲毁害方成业道——故别说六法。</div><p class="orig"><span class="mk mk-a">答曰：</span>是六法不入十不善道——十不善道皆是恼众生法；是六法不但为恼众生。如悭心，但自惜财，不恼众生。贪心有二种：一者、但贪他财，未恼众生；二者、贪心转盛，求而不得，则欲毁害，是名业道<sup class="term" data-t="业道" data-g="心驱使造业、趣向果报的途径，故称“道”。论中辨析：悭心、小贪小瞋未起业不名业道，贪盛求不得而欲毁害，方成业道。">㊳</sup>，以能起业故。瞋心亦如是，小者不名业道，以其能趣恶处故为道。是故别说六法无咎。</p><p class="trans">答：这六种法不属于十不善道——因为十不善道都是恼害众生的法；而这六种法不仅仅是为了恼害众生。例如悭吝之心，只是自己爱惜财物，并不恼害众生。贪心有两种：第一种，只是贪图他人的财物，尚未恼害众生；第二种，贪欲之心变得强烈，求取却得不到，于是想要毁损伤害，这就叫作业道，因为它能引生业行的缘故。嗔心也是如此，轻微的嗔心不叫作业道，但因为能趋向恶道，所以仍称为道。因此，特别说明这六种法是没有过失的。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">粗业细辨之辩</span><span class="rl">回合 3 · 六度已说戒，何以复说戒不净？</span><em class="rn">答：破戒是粗罪，戒不净是细罪——三毒覆心、回向天福、邪见持戒。</em></div><div class="rbody"><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>六波罗蜜中已说戒，今何以复说“戒不净”？</p><p class="trans">问：在六波罗蜜中已经讲过“戒”度，现在为何又要讲“戒不净”？</p></div><div class="seg v-a has-trans" id="ch-36"><span class="rail" title="节点 36/38 · 论·破戒与戒不净"><i>36</i></span><span class="who">答</span><div class="bd"><div class="leadnote">破戒是粗罪，戒不净是微细罪——三毒覆心、回向天福、邪见持戒，皆名戒不净。</div><p class="orig"><span class="mk mk-a">答曰：</span>“破戒法”是杀生等粗罪；“戒不净”是微细罪，不恼众生。如饮酒等，不入十不善道。复次，破五众戒，名为“破戒”；不破所受戒，常为三毒覆心，不忆念戒，回向天福，邪见持戒；如是等名为“戒不净”。</p><p class="trans">答：“破戒法”是指杀生等粗重的罪；“戒不净”是指微细的罪，并不恼害众生。例如饮酒等，就不属于十不善道。其次，毁破五众戒，称为“破戒”；而没有毁坏所受的戒律，却常被贪嗔痴三毒覆盖心识，不忆念戒律，持戒只为求取天界福报，或者怀着邪见来持戒；像这些情况就称为“戒不净”。</p></div></div><div class="seg v-lun has-trans" id="ch-37"><span class="rail" title="节点 37/38 · 论·蛇行竹筒喻"><i>37</i></span><span class="who">论</span><div class="bd"><div class="leadnote">心观实法随涅槃，出四念处则散乱——如蛇本性曲，入竹筒则直，出筒还曲。</div><p class="orig"><span class="fu">复次，</span>若菩萨心远离四念处等三十七品、三解脱门<sup class="term" data-t="三解脱门" data-g="空、无相、无作（无愿）三种趣涅槃的门径；本卷说菩萨心远离它即名粗业，又说无生之法但为得无作解脱、不起三种业者说。">㊴</sup>，是名粗业。所以者何？此中心皆观实法，随涅槃，不随世间；若出四念处等法，心则散乱。譬如蛇行本性好曲，若入竹筒则直，出筒还曲。</p><p class="trans">其次，如果菩萨的心远离四念处等三十七道品，以及三解脱门，这就叫作粗业。为什么呢？因为在此法门中，心都是观照真实之法，顺随涅槃，不顺随世间法；如果超出四念处等法，心就会散乱。这就好比蛇爬行时本性是弯曲的，如果进入竹筒中身体就变直，一旦出了竹筒就又变弯曲了。</p></div></div></div></div><div class="seg v-lun has-trans" id="ch-38"><span class="rail" title="节点 38/38 · 论·贪二乘是粗"><i>38</i></span><span class="who">论</span><div class="bd"><div class="leadnote">初发心愿度一切众生，今为自身取证——是欺佛负众生，如请客而不与食。</div><p class="orig"><span class="fu">复次，</span>若菩萨贪须陀洹果证，是为粗。如人闻佛说：“须陀洹果，不堕三恶道，尽无量苦，如五十由旬<sup class="term" data-t="由旬" data-g="古印度里程单位，约帝王一日行军之路（或云四十里）。论中以五十由旬大池的水只剩一渧、二渧（渧，水滴），喻须陀洹所断之苦多、残余之苦少。">㊵</sup>池水，余在者如一渧、二渧”，则生贪心。以其心不牢固，本求作佛、为众生；今为自身而欲取证，是为欺佛，亦负众生，是故名粗。譬如人请客，欲设饮食而竟不与，是则妄语负客；菩萨亦如是，初发心时作愿：“我当作佛、度一切众生”，而贪须陀洹，是则负一切众生。如贪须陀洹果，乃至贪辟支佛道，亦如是。</p><p class="trans">此外，如果菩萨贪求证得须陀洹的果位，这就叫作粗。就像有人听佛说：‘证得须陀洹果，就不会堕入三恶道，能断尽无量的苦难，这就像五十由旬池中的水，剩下的苦仅如一滴、两滴’，于是便生起了贪心。因为他的心志不坚定，本来是发愿求作佛、为了众生；现在却为了自己而想要证得果位，这是在欺骗佛陀，也辜负了众生，所以这就叫作粗。譬如有人请客，本打算以此饮食招待，结果却并没有给，这就是妄语，辜负了客人；菩萨也是如此，在初发心时曾发下誓愿：‘我应当成就佛道、度化一切众生’，却贪求证得须陀洹果，这就是辜负了一切众生。像贪求须陀洹果那样，乃至贪求辟支佛的果位，也是一样的道理。</p></div></div><div class="caption">大智度论卷第九十二<span class="ctrans">《大智度论》第九十二卷</span></div></section><section class="chapter" id="sec-end"><div class="ch-head"><span class="num">✦</span><h2>读毕 · 带走三件事 &amp; 自测三问</h2></div>
+<div class="fn-grid">
+  <div class="fn-card"><div class="front"><div class="cn">一切法皆是菩萨道</div><div class="sub">无有一法不应学 · 行而不住</div><div class="tap">点击展开</div></div>
+    <div class="back">六度多为众生、三十七品但求涅槃、十八空出过二乘——生身菩萨所行；一切法是道，法性生身菩萨所行。一法不学，不得一切种智；行者皆不住中——道果性空，又不以少事为足。</div></div>
+  <div class="fn-card"><div class="front"><div class="cn">四句俱不得，菩提即是道</div><div class="sub">如水入海 · 同为一味</div><div class="tap">点击展开</div></div>
+    <div class="back">用生道、不生道、非生非不生道得菩提？三问三否——取相生着皆有过。不以道不以非道则得菩提；一切法入菩提皆寂灭相，如水入海同为一味。佛即是菩提，得菩提故名佛。</div></div>
+  <div class="fn-card"><div class="front"><div class="cn">净佛国土，从净三业始</div><div class="sub">内法净故外法亦净</div><div class="tap">点击展开</div></div>
+    <div class="back">悭贪六心、戒不净、远离三十七品、贪二乘果证——皆名粗业。作业时思为大，如缝衣针导，说三业则摄一切善法；内净则外净——多恶口故地生荆棘，人皆十善则地多珍宝。</div></div>
+</div>
+<div class="quiz">
+  <h3>自测三问（点击亮答案）</h3>
+  <div class="qz" data-a="若法定有则无四谛三宝；今诸法实空而众生愚痴着，故菩萨起悲心、求佛身力分别说。若众生自知诸法空，菩萨但自住空相中，不须学分别一切法。"><b>问一</b>一切法空，佛何以还分别说世间出世间诸法？</div>
+  <div class="qz" data-a="众生所著皆是虚诳无实——如儿聚土为谷、草木为鸟兽，所著非真，长大自休；得信等五根成就时即能舍离。若所著定实有，则着之转深，永不可离。"><b>问二</b>菩萨观众生行，何以说「众生易度」？</div>
+  <div class="qz" data-a="三业清净非但为净佛土，一切菩萨道皆净；作业时思为大，说三业则摄一切善法——意业摄心心数法，身口摄色法；内法净故外法亦净，如面净故镜像净。"><b>问三</b>布施等诸善法皆得净土果报，何以佛但说「净三业」？</div>
+</div>
+<div class="nextv">
+  <b>下一卷预告 · 卷九十三</b>　〈净佛国土品〉之余接〈毕定品〉：香华伎乐种种供养庄严佛土，无三恶道之名；菩萨毕定不退，虽受畜生身实是变化度生。
+</div></section>
+</main>
+<aside class="outline" id="outline">
+  <div class="ol-head">本卷骨架</div>
+  <a class="ol-sec" href="#intro">入门层</a>
+  <a class="ol-sec" href="#sec-0">壹 何等是菩萨道</a>
+  <a class="ol-sec" href="#sec-1">贰 不住一切法</a>
+  <a class="ol-sec" href="#sec-2">叁 无生、法住与四句</a>
+  <a class="ol-sec" href="#sec-3">肆 净佛国土：三粗业</a>
+  <a class="ol-sec" href="#sec-4">伍 菩萨道三阶</a>
+  <a class="ol-sec" href="#sec-5">陆 众生易度</a>
+  <a class="ol-sec" href="#sec-6">柒 无生、四句与佛即菩提</a>
+  <a class="ol-sec" href="#sec-7">捌 何等是佛土</a>
+  <a class="ol-sec" href="#sec-8">玖 三业净与粗业细辨</a>
+  <a class="ol-ch" href="#ch-1">1　经·何等是菩萨道</a>
+  <a class="ol-ch" href="#ch-2">2　经·无戏论中作戏论？</a>
+  <a class="ol-ch" href="#ch-3">3　经·定性不可得</a>
+  <a class="ol-ch" href="#ch-4">4　经·教化无所著</a>
+  <a class="ol-ch" href="#ch-5">5　经·行道无所住</a>
+  <a class="ol-ch" href="#ch-6">6　经·二因缘不住</a>
+  <a class="ol-ch" href="#ch-7">7　经·无生云何生道</a>
+  <a class="ol-ch" href="#ch-8">8　经·法相常住</a>
+  <a class="ol-ch" href="#ch-9">9　经·四句问菩提</a>
+  <a class="ol-ch" href="#ch-10">10　经·菩提即是道</a>
+  <a class="ol-ch" href="#ch-11">11　经·佛即是菩提</a>
+  <a class="ol-ch" href="#ch-12">12　经·云何净佛国土</a>
+  <a class="ol-ch" href="#ch-13">13　经·粗业之相</a>
+  <a class="ol-ch" href="#ch-14">14　论·不问而心念</a>
+  <a class="ol-ch" href="#ch-15">15　论·佛何以言答</a>
+  <a class="ol-ch" href="#ch-16">16　论·须菩提问意</a>
+  <a class="ol-ch" href="#ch-17">17　论·菩萨道三阶</a>
+  <a class="ol-ch" href="#ch-18">18　论·法性生身菩萨</a>
+  <a class="ol-ch" href="#ch-19">19　论·法定有则坏三宝</a>
+  <a class="ol-ch" href="#ch-20">20　论·毕竟空亦不着</a>
+  <a class="ol-ch" href="#ch-21">21　论·聚土为谷喻</a>
+  <a class="ol-ch" href="#ch-22">22　论·热金丸喻</a>
+  <a class="ol-ch" href="#ch-23">23　论·无生为谁说</a>
+  <a class="ol-ch" href="#ch-24">24　论·道与非道平等</a>
+  <a class="ol-ch" href="#ch-25">25　论·生道如热金丸</a>
+  <a class="ol-ch" href="#ch-26">26　论·四句不得菩提</a>
+  <a class="ol-ch" href="#ch-27">27　论·水入大海一味</a>
+  <a class="ol-ch" href="#ch-28">28　论·得菩提故名佛</a>
+  <a class="ol-ch" href="#ch-29">29　论·金刚三昧一念相应</a>
+  <a class="ol-ch" href="#ch-30">30　论·何等是一佛土</a>
+  <a class="ol-ch" href="#ch-31">31　论·庄严为令易度</a>
+  <a class="ol-ch" href="#ch-32">32　论·内净则外净</a>
+  <a class="ol-ch" href="#ch-33">33　论·三业摄一切法</a>
+  <a class="ol-ch" href="#ch-34">34　论·粗细不定</a>
+  <a class="ol-ch" href="#ch-35">35　论·悭贪不入十恶道</a>
+  <a class="ol-ch" href="#ch-36">36　论·破戒与戒不净</a>
+  <a class="ol-ch" href="#ch-37">37　论·蛇行竹筒喻</a>
+  <a class="ol-ch" href="#ch-38">38　论·贪二乘是粗</a>
+  <a class="ol-sec" href="#sec-end">✦ 读毕与自测</a>
+</aside>
+</div>
+<div id="tpop"></div>
+<div class="credits">生成自 split/92.md 双语对勘版与 split/92.notes.md 词语注释 · 对话流剧场教学页 v2 · 卷九十二</div>
+<script>
+(function(){
+  var bt=document.getElementById('btn-trans');
+  function setTrans(on){document.body.classList.toggle('show-trans',on);bt.classList.toggle('on',on);
+    try{localStorage.setItem('d92-trans',on?'1':'0')}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('d92-trans')}catch(e){}
+  setTrans(saved==='1');
+  bt.addEventListener('click',function(){setTrans(!document.body.classList.contains('show-trans'))});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.term'))return;  // 术语角标只弹注释，不切换段落译文
+    var seg=e.target.closest('.seg,.qcard');
+    if(seg&&seg.classList.contains('has-trans')&&(e.target.closest('.orig')||e.target.closest('.who')))
+      seg.classList.toggle('open');
+  });
+  var pop=document.getElementById('tpop');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.term');
+    if(t){e.stopPropagation();
+      pop.innerHTML='<b>'+t.dataset.t+'</b>'+t.dataset.g;
+      pop.style.display='block';
+      var r=t.getBoundingClientRect();
+      pop.style.left=Math.min(Math.max(10,r.left+window.scrollX-120),window.scrollX+document.documentElement.clientWidth-280)+'px';
+      pop.style.top=(r.bottom+window.scrollY+8)+'px';return;}
+    pop.style.display='none';
+  });
+  document.querySelectorAll('.fn-card').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open')})});
+  document.querySelectorAll('.qz').forEach(function(q){q.addEventListener('click',function(){
+    if(q.classList.contains('shown')){q.classList.remove('shown');q.querySelector('.ans')&&q.querySelector('.ans').remove();return;}
+    q.classList.add('shown');var a=document.createElement('div');a.className='ans';a.textContent=q.dataset.a;q.appendChild(a);})});
+  var olBtn=document.getElementById('ol-btn');
+  if(olBtn)olBtn.addEventListener('click',function(){document.getElementById('outline').classList.toggle('show')});
+  var secs=[].slice.call(document.querySelectorAll('.chapter,.subsec'));
+  var links=[].slice.call(document.querySelectorAll('.outline a'));
+  var chainLinks={};document.querySelectorAll('.outline a.ol-ch').forEach(function(a){chainLinks[a.getAttribute('href').slice(1)]=a});
+  var segs=[].slice.call(document.querySelectorAll('.seg[id^="ch-"]'));
+  function spy(){
+    var y=window.scrollY+140,cur=null;
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
+    links.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+cur)});
+    var curCh=null;
+    segs.forEach(function(s){if(s.offsetTop<=y)curCh=s.id});
+    for(var k in chainLinks)chainLinks[k].classList.toggle('act',k===curCh);
+    var rail=document.querySelector('.rail.on');rail&&rail.classList.remove('on');
+    var el=curCh&&document.getElementById(curCh);if(el){var r=el.querySelector('.rail');r&&r.classList.add('on')}
+  }
+  window.addEventListener('scroll',spy);spy();
+  var pb=document.getElementById('pbar');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    pb.style.width=(p*100).toFixed(2)+'%';
+  });
+})();
+</script>
+</body>
+</html>

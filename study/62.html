@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大智度论 · 卷六十二 · 对话流剧场</title>
+<style>
+/* ============ 大智度论·卷六十二：纸面排印风 ============
+   底色近纸，正文以字排为主；声部以左侧章型小签区分，
+   大色块仅保留给「问」（极浅水痕），其余尽量素纸。 */
+:root{
+  --paper:#f8f4ea; --paper2:#f1ebdc; --card:#fdfaf2;
+  --ink:#26221c; --ink2:#7d7362; --line:#ded4bf; --line2:#ece4d2;
+  --cinnabar:#a63a28;            /* 朱：路标与答签 */
+  --indigo:#3d5062;              /* 靛：问 */
+  --plum:#5a4c68;                /* 紫：偈与回合 */
+  --moss:#57683f;                /* 苔：缘（故事） */
+  --bronze:#7d6428;              /* 铜：经文 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  background:var(--paper);color:var(--ink);line-height:1.95;font-size:16.5px}
+::selection{background:#ead9ac}
+a{color:var(--cinnabar)}
+#pbar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--cinnabar);z-index:99}
+
+/* ---- 扉页 ---- */
+header.mast{max-width:1080px;margin:0 auto;padding:56px 20px 26px;text-align:center}
+.mast .m-kick{font-size:.82rem;letter-spacing:.45em;color:var(--ink2);margin-bottom:18px}
+.mast h1{font-size:1.95rem;font-weight:600;letter-spacing:.22em;display:inline-block;position:relative}
+.mast h1 .vol{font-size:1rem;letter-spacing:.2em;color:var(--cinnabar);margin-left:16px;vertical-align:4px}
+.mast .seal{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  background:var(--cinnabar);color:#f8f4ea;border-radius:6px;font-size:.82rem;line-height:1.25;
+  letter-spacing:.1em;vertical-align:middle;margin-left:22px;transform:rotate(3deg);
+  box-shadow:1px 2px 0 rgba(90,40,20,.25)}
+.mast .m-sub{margin-top:14px;font-size:.92rem;color:var(--ink2);letter-spacing:.06em}
+.mast .m-rule{max-width:520px;margin:26px auto 0;border-top:1px solid var(--ink);position:relative}
+.mast .m-rule::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--line)}
+
+/* ---- 工具栏 ---- */
+.hbar{position:sticky;top:0;z-index:60;background:rgba(248,244,234,.94);backdrop-filter:blur(5px);
+  border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px;
+  padding:7px 16px;font-size:.82rem;color:var(--ink2)}
+.hbar .sp{flex:1}
+.hbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 15px;
+  font-size:.82rem;color:var(--ink2);cursor:pointer;font-family:inherit;letter-spacing:.05em}
+.hbtn.on{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+#ol-btn{display:none}
+
+/* ---- 百卷地图：细签条 ---- */
+.mapwrap{max-width:1080px;margin:22px auto 0;padding:0 20px}
+.map-head{font-size:.85rem;color:var(--ink2);letter-spacing:.08em;margin-bottom:8px}
+.map-head b{color:var(--cinnabar)}
+.ticks{display:flex;flex-wrap:wrap;gap:2px;align-items:flex-end}
+.tk{width:8px;height:20px;border-radius:2px;display:block;cursor:default}
+.tk.z0{background:#a63a28}.tk.z1{background:#3d5062}.tk.z2{background:#57683f}.tk.z3{background:#7d6428
+  ;opacity:.85}
+.tk.z1,.tk.z2{opacity:.55}
+.tk.here{background:var(--cinnabar);height:30px;width:12px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.tk.on{background:var(--cinnabar);height:30px;width:12px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--ink2);margin-top:8px}
+.map-legend .lg{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.lg.z0{background:#a63a28}.lg.z1{background:#3d5062}.lg.z2{background:#57683f}.lg.z3{background:#7d6428}
+
+/* ---- 布局 ---- */
+.layout{max-width:1080px;margin:0 auto;padding:0 20px 60px;display:flex;gap:34px;align-items:flex-start}
+main{flex:1;min-width:0;max-width:660px}
+
+/* ---- 入门层 ---- */
+details.intro{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);
+  margin:26px 0 6px;background:transparent}
+details.intro summary{cursor:pointer;padding:13px 2px;font-size:.95rem;letter-spacing:.12em;color:var(--ink)}
+details.intro summary span{float:right;font-size:.74rem;color:var(--ink2);letter-spacing:.05em}
+.intro-bd{padding:2px 2px 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.icard{font-size:.94rem;line-height:1.95;color:#4b4437}
+.icard h3{font-size:.98rem;color:var(--cinnabar);margin-bottom:5px;letter-spacing:.1em}
+.icard p{margin:0}
+.fu-demo{color:var(--cinnabar);font-weight:700}
+.vlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;margin-bottom:4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
+.sw-q{background:var(--indigo)}.sw-a{background:var(--cinnabar)}.sw-lun{background:#9a8f7c}
+.sw-verse{background:var(--plum)}.sw-story{background:var(--moss)}.sw-cue{background:#b3a6c4}
+.term-demo{color:var(--cinnabar);border:1px solid var(--cinnabar);border-radius:50%;padding:0 3px;font-size:.7rem}
+
+/* ---- 章节 ---- */
+section.chapter{margin-top:58px}
+.ch-head{display:flex;align-items:baseline;gap:14px;padding-bottom:9px;margin-bottom:16px;
+  border-bottom:1px solid var(--ink);position:relative}
+.ch-head::after{content:"";position:absolute;left:0;right:0;bottom:2px;border-bottom:1px solid var(--line)}
+.ch-head .num{font-size:.92rem;color:var(--cinnabar);letter-spacing:.1em}
+.ch-head h2{font-size:1.16rem;font-weight:600;letter-spacing:.08em}
+.ch-head .meta{margin-left:auto;font-size:.8rem;color:var(--ink2);white-space:nowrap;letter-spacing:.05em}
+.lead{color:var(--ink2);font-size:.95rem;margin-bottom:20px}
+.caption{text-align:center;color:var(--ink2);font-size:.92rem;margin:12px 0;letter-spacing:.12em}
+.chain-note{text-align:center;color:var(--ink2);font-size:.85rem;letter-spacing:.25em;margin:20px 0 14px}
+.lemma-card{border:1px solid var(--bronze);outline:1px solid var(--bronze);outline-offset:3px;
+  background:var(--card);padding:20px 24px;margin:22px 8px;text-align:center}
+.lemma-card .lk{display:inline-block;color:var(--bronze);font-size:.74rem;letter-spacing:.4em;
+  border:1px solid var(--bronze);padding:1px 8px 1px 12px;margin-bottom:10px}
+.lemma-card .orig{font-size:1.2rem;font-weight:700;letter-spacing:.2em}
+.lemma-card .trans{font-size:.92rem;color:var(--ink2);margin-top:6px}
+/* 经→论交替（逐段注释型卷） */
+.divider{display:flex;align-items:center;gap:12px;margin:26px 0 12px;font-size:.76rem;letter-spacing:.28em}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.divider span{padding:1px 10px 1px 14px;border-radius:999px;border:1px solid}
+.divider.d-jing span{color:var(--bronze);border-color:var(--bronze)}
+.divider.d-lun span{color:var(--cinnabar);border-color:var(--cinnabar)}
+.v-jing .who{background:var(--bronze);color:#fdfaf2}
+.v-jing{background:#f6f1df;border-left:2px solid var(--bronze);padding-left:13px}
+.qcard.nan{border-top-style:dashed}
+.qcard.nan .qk{letter-spacing:.12em}
+.bigq{border:1px solid var(--indigo);border-top:3px solid var(--indigo);background:var(--card);
+  padding:22px 24px 18px;margin:4px 0 20px;position:relative}
+.bigq .bq-tag{position:absolute;top:-13px;left:16px;background:var(--indigo);color:#f8f4ea;
+  border-radius:3px;padding:1px 13px;font-size:.8rem;letter-spacing:.3em}
+.bigq p{font-size:1.02rem;font-weight:600;color:var(--indigo)}
+.bigq .trans{font-size:.92rem;font-weight:400;color:var(--ink2);margin-top:8px}
+/* ---- 小问卡：与大问卡同族的细粒度问题卡 ---- */
+.qcard{border:1px solid var(--indigo);border-top:2.5px solid var(--indigo);background:var(--card);
+  padding:13px 18px 12px;margin:10px 0 12px;position:relative}
+.qcard .qk{position:absolute;top:-11px;left:14px;background:var(--indigo);color:#f8f4ea;
+  border-radius:3px;padding:0 11px;font-size:.78rem;letter-spacing:.25em}
+.qcard .orig{color:var(--indigo)}
+.qcard.has-trans .orig{cursor:pointer}
+.qcard.has-trans .orig::after{content:"译";display:inline-block;margin-left:9px;font-size:.66rem;
+  color:#b6ab96;border:1px solid var(--line);border-radius:50%;width:16px;height:16px;
+  line-height:15px;text-align:center;vertical-align:3px}
+.qcard .trans{display:none;margin-top:7px;padding:8px 14px;background:var(--paper2);
+  border-left:2px solid #c4b48c;font-size:.93rem;color:#554c40;line-height:1.85;white-space:pre-line}
+body.show-trans .qcard .trans,.qcard.open .trans{display:block}
+
+.subsec{margin-top:38px}
+.sub-head{display:inline-block;font-size:1.05rem;letter-spacing:.15em;color:var(--ink);
+  border-bottom:2px solid var(--cinnabar);padding-bottom:2px;margin-bottom:10px}
+.subsec .lead{margin-top:6px}
+
+/* ---- 领读注 ---- */
+.leadnote{font-size:.93rem;line-height:1.75;color:#6a6152;margin:0 0 4px;padding-left:10px;
+  border-left:2px solid var(--cinnabar)}
+.leadnote::before{content:"领读 · ";color:var(--cinnabar);letter-spacing:.08em}
+
+/* ---- 段落（声部）：章型边签 + 素纸 ---- */
+.seg{position:relative;display:flex;gap:11px;padding:11px 4px 11px 0;margin:6px 0;border-radius:2px}
+.seg .who{flex-shrink:0;width:22px;height:22px;margin-top:7px;border-radius:3px;font-size:.74rem;
+  display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.seg .bd{flex:1;min-width:0}
+.seg .orig{white-space:pre-wrap}
+.seg.has-trans .orig{cursor:pointer}
+.seg.has-trans .orig::after{content:"译";display:inline-block;margin-left:9px;font-size:.66rem;
+  color:#b6ab96;border:1px solid var(--line);border-radius:50%;width:16px;height:16px;
+  line-height:15px;text-align:center;vertical-align:3px}
+.seg .trans{display:none;margin-top:7px;padding:8px 14px;background:var(--paper2);
+  border-left:2px solid #c4b48c;font-size:.93rem;color:#554c40;line-height:1.85;white-space:pre-line}
+body.show-trans .seg .trans{display:block}
+.seg.open .trans{display:block}
+
+.v-a .who{background:var(--cinnabar);color:#f8f4ea}
+.v-a{border-left:2px solid #d9a79b;padding-left:13px}
+.v-lun .who{background:#9a8f7c;color:#fdfaf2}
+.v-lun{padding-left:32px}
+.v-q{background:#eef1f4;border-left:2px solid var(--indigo);padding-left:13px}
+.v-q .who{background:var(--indigo);color:#f8f4ea}
+.v-q.nan .who{width:auto;padding:0 4px;font-size:.66rem;letter-spacing:.02em}
+.v-q .orig{color:#2e3c49}
+.v-q.nan{border-left-style:dashed}
+.v-story{background:#f2f0e2;border-left:2px solid var(--moss);padding-left:13px}
+.v-story .who{background:var(--moss);color:#f8f4ea}
+.v-cue{padding:2px 0 2px 34px;display:block}
+.v-cue .who{display:none}
+.v-cue .orig{color:#8b7ca0;font-size:.95rem;letter-spacing:.12em;text-align:center}
+.v-verse{display:block;padding:18px 8px;text-align:center}
+.v-verse .who{display:none}
+.v-verse .orig{color:var(--plum);font-size:1em;line-height:2.05;letter-spacing:.12em;font-weight:600;white-space:normal}
+.v-verse .trans{text-align:center}
+
+.mk{font-weight:700}
+.v-q .mk-q{color:#26333f}
+.v-a .mk-a,.v-lun .mk-a{color:var(--cinnabar)}
+.fu{color:var(--cinnabar);font-weight:700}
+.signpost{display:inline-block;background:#efe8d3;border:1px solid var(--line);color:var(--bronze);
+  border-radius:3px;padding:0 7px;margin:0 2px;font-size:.92em;letter-spacing:.06em}
+
+/* 因缘轨 */
+.rail{position:absolute;left:-13px;top:13px;z-index:2}
+.rail i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;font-style:normal;
+  border-radius:50%;border:1.5px solid var(--cinnabar);color:var(--cinnabar);font-size:.78rem;font-weight:700;
+  background:var(--paper)}
+.rail.on i{background:var(--cinnabar);color:#f8f4ea}
+.rail.on::after{content:"";position:absolute;left:11px;bottom:-8px;width:2px;height:8px;background:var(--cinnabar)}
+
+/* ---- 回合 ---- */
+.round{margin:18px 0 18px 6px;border-left:2px solid #cfc3d6;padding-left:18px}
+.rtag{font-size:.92rem;line-height:1.75;margin-bottom:4px}
+.rtag .rg{color:#f8f4ea;background:var(--plum);border-radius:3px;padding:1px 9px;margin-right:8px;letter-spacing:.1em;font-size:.85rem}
+.rtag .rl{color:var(--plum);letter-spacing:.04em}
+.rtag .rn{display:block;font-style:normal;color:#6a6152;font-size:.93rem}
+.rtag .rn::before{content:"— ";color:var(--plum)}
+
+/* ---- 读毕 ---- */
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:18px 0}
+.fn-card{border:1px solid var(--line);background:var(--card);padding:16px 18px;cursor:pointer;position:relative}
+.fn-card:hover{border-color:var(--cinnabar)}
+.fn-card .cn{font-size:1rem;font-weight:700;color:var(--cinnabar);letter-spacing:.04em}
+.fn-card .sub{font-size:.8rem;color:var(--ink2);margin-top:3px}
+.fn-card .tap{position:absolute;right:12px;bottom:9px;font-size:.68rem;color:#b6ab96}
+.fn-card .back{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;
+  font-size:.93rem;color:#4b4437;line-height:1.9}
+.fn-card.open .back{display:block}
+.quiz{border:1px solid var(--line);background:var(--card);padding:20px 22px;margin:20px 0}
+.quiz h3{font-size:.98rem;color:var(--ink);letter-spacing:.12em;margin-bottom:10px}
+.qz{padding:11px 14px;border-bottom:1px dashed var(--line);cursor:pointer;font-size:.94rem}
+.qz:last-child{border-bottom:none}
+.qz b{color:var(--cinnabar);margin-right:10px;letter-spacing:.1em}
+.qz .ans{margin-top:8px;font-size:.93rem;color:var(--moss);border-top:1px dashed var(--line);padding-top:8px;line-height:1.9}
+.nextv{border:1px solid var(--line);border-left:3px solid var(--indigo);padding:15px 20px;font-size:.93rem;background:var(--card)}
+
+/* ---- 侧栏 ---- */
+.outline{position:sticky;top:46px;width:252px;flex-shrink:0;font-size:.87rem;
+  max-height:calc(100vh - 64px);overflow:auto;padding:4px 0}
+.ol-head{font-weight:700;letter-spacing:.3em;padding:0 8px 8px;margin-bottom:6px;
+  border-bottom:1px solid var(--ink)}
+.outline a{display:block;color:var(--ink2);text-decoration:none;padding:3.5px 8px;line-height:1.55}
+.outline a:hover{color:var(--cinnabar)}
+.outline a.ol-sub{padding-left:22px;font-size:.85rem}
+.outline a.ol-ch{padding-left:22px;font-size:.85rem;color:#9a8f7c}
+.outline a.act{color:var(--cinnabar)}
+.outline a.act::before{content:"▪ ";color:var(--cinnabar)}
+
+/* 术语弹卡 */
+#tpop{display:none;position:absolute;z-index:80;max-width:270px;background:var(--card);
+  border:1px solid var(--ink);border-top:2px solid var(--cinnabar);color:#3c352a;
+  padding:10px 14px;font-size:.9rem;line-height:1.75;box-shadow:3px 4px 0 rgba(60,50,30,.12)}
+#tpop b{color:var(--cinnabar);display:block;margin-bottom:3px;letter-spacing:.05em}
+.term{color:var(--cinnabar);cursor:pointer;font-weight:700;margin-left:1px}
+.credits{text-align:center;color:#b6ab96;font-size:.8rem;padding:34px 10px;letter-spacing:.05em}
+
+/* ---- 响应式 ---- */
+@media (max-width:880px){
+  .layout{display:block}
+  #ol-btn{display:inline-block}
+  .outline{display:none;position:fixed;left:12px;right:12px;top:54px;bottom:12px;z-index:70;
+    max-height:none;width:auto;background:var(--paper);border:1px solid var(--line);padding:12px}
+  .outline.show{display:block}
+  .intro-bd{grid-template-columns:1fr}
+  .ch-head .meta{display:none}
+  .rail{left:-4px}
+  body{font-size:16px}
+  .mast h1{font-size:1.8rem;letter-spacing:.18em}
+}
+.caption .ctrans{display:block;font-size:12px;opacity:.6;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<header class="mast">
+  <div class="m-kick">圣者龙树造 · 后秦龟兹国三藏鸠摩罗什译</div>
+  <h1>大智度论<span class="vol">卷第六十二</span><span class="seal">对话<br>剧场</span></h1>
+  <div class="m-sub">照明品 — 舍利弗叹般若 — 盲人喻 — 摩诃波罗蜜 — 信谤品 · 破法之诫</div>
+  <div class="m-rule"></div>
+</header>
+<div class="hbar">
+  <button class="hbtn" id="btn-trans">白话对照</button>
+  <button class="hbtn" id="ol-btn">本卷骨架</button>
+  <span class="sp"></span>
+  <span style="letter-spacing:.03em">术语角标可点击 · 段末「译」可展开</span>
+</div>
+<div class="layout">
+<main>
+<div class="mapwrap">
+  <div class="map-head">《大智度论》百卷 · 你在这里 → <b>卷六十二</b>（照明品 · 信谤品）</div>
+  <div class="ticks"><i class="tk z0" title="卷1 · 序·缘起义"></i><i class="tk z1" title="卷2 · 如是我闻总说"></i><i class="tk z1" title="卷3 · 住王舍城"></i><i class="tk z1" title="卷4 · 菩萨义"></i><i class="tk z1" title="卷5 · 摩诃萨埵"></i><i class="tk z1" title="卷6 · 十喻"></i><i class="tk z1" title="卷7 · 佛土愿"></i><i class="tk z1" title="卷8 · 放光"></i><i class="tk z1" title="卷9 · 放光(余)"></i><i class="tk z1" title="卷10 · 十方菩萨来"></i><i class="tk z1" title="卷11 · 舍利弗因缘"></i><i class="tk z1" title="卷12 · 檀·法施(余)"></i><i class="tk z1" title="卷13 · 尸罗波罗蜜"></i><i class="tk z1" title="卷14 · 尸罗(余)"></i><i class="tk z1" title="卷15 · 羼提·忍辱"></i><i class="tk z1" title="卷16 · 毗梨耶·精进"></i><i class="tk z1" title="卷17 · 禅波罗蜜"></i><i class="tk z1" title="卷18 · 般若波罗蜜"></i><i class="tk z1" title="卷19 · 三十七品"></i><i class="tk z1" title="卷20 · 三十七品(余)"></i><i class="tk z1" title="卷21 · 八背舍"></i><i class="tk z1" title="卷22 · 八念(余)"></i><i class="tk z1" title="卷23 · 十想"></i><i class="tk z1" title="卷24 · 十力"></i><i class="tk z1" title="卷25 · 四无所畏"></i><i class="tk z1" title="卷26 · 十八不共法"></i><i class="tk z1" title="卷27 · 大慈大悲"></i><i class="tk z1" title="卷28 · 六神通"></i><i class="tk z1" title="卷29 · 布施随喜"></i><i class="tk z1" title="卷30 · 善根供养"></i><i class="tk z1" title="卷31 · 十八空"></i><i class="tk z1" title="卷32 · 四缘"></i><i class="tk z1" title="卷33 · 到彼岸"></i><i class="tk z1" title="卷34 · 见一切佛世界"></i><i class="tk z2" title="卷35 · 报应品"></i><i class="tk z2" title="卷36 · 习相应品"></i><i class="tk z2" title="卷37 · 习相应品(余)"></i><i class="tk z2" title="卷38 · 往生品(上)"></i><i class="tk z2" title="卷39 · 往生品(中)"></i><i class="tk z2" title="卷40 · 往生品(下)"></i><i class="tk z2" title="卷41 · 三假品"></i><i class="tk z2" title="卷42 · 集散品(上)"></i><i class="tk z2" title="卷43 · 集散品(下)"></i><i class="tk z2" title="卷44 · 幻人无作品"></i><i class="tk z2" title="卷45 · 摩诃萨品"></i><i class="tk z2" title="卷46 · 乘乘品"></i><i class="tk z2" title="卷47 · 摩诃衍品(余)"></i><i class="tk z2" title="卷48 · 四念处品"></i><i class="tk z2" title="卷49 · 发趣品"></i><i class="tk z2" title="卷50 · 发趣品(余)"></i><i class="tk z2" title="卷51 · 胜出品"></i><i class="tk z2" title="卷52 · 会宗品"></i><i class="tk z2" title="卷53 · 无生品"></i><i class="tk z2" title="卷54 · 天主品"></i><i class="tk z2" title="卷55 · 幻人听法品"></i><i class="tk z2" title="卷56 · 顾视品"></i><i class="tk z2" title="卷57 · 宝塔校量品"></i><i class="tk z2" title="卷58 · 劝受持品"></i><i class="tk z2" title="卷59 · 校量舍利品"></i><i class="tk z2" title="卷60 · 挍量法施品"></i><i class="tk z2" title="卷61 · 随喜回向品"></i><i class="tk z2 on" title="卷62 · 照明品"></i><i class="tk z2" title="卷63 · 信谤品(余)"></i><i class="tk z2" title="卷64 · 叹净品(余)"></i><i class="tk z2" title="卷65 · 无作实相品(余)"></i><i class="tk z2" title="卷66 · 叹信行品"></i><i class="tk z2" title="卷67 · 叹信行品(余)"></i><i class="tk z2" title="卷68 · 魔事品"></i><i class="tk z2" title="卷69 · 两不和合品(余)"></i><i class="tk z2" title="卷70 · 佛母品(余)"></i><i class="tk z3" title="卷71 · 大事起品"></i><i class="tk z3" title="卷72 · 大如品"></i><i class="tk z3" title="卷73 · 阿毗跋致品"></i><i class="tk z3" title="卷74 · 转不转品(余)"></i><i class="tk z3" title="卷75 · 灯喻品(余)"></i><i class="tk z3" title="卷76 · 学空不证品"></i><i class="tk z3" title="卷77 · 梦中不证品(余)"></i><i class="tk z3" title="卷78 · 愿乐品"></i><i class="tk z3" title="卷79 · 称扬品(余)"></i><i class="tk z3" title="卷80 · 无尽方便品"></i><i class="tk z3" title="卷81 · 六度品(余)"></i><i class="tk z3" title="卷82 · 大方便品"></i><i class="tk z3" title="卷83 · 大方便品(余)"></i><i class="tk z3" title="卷84 · 三慧品(余)"></i><i class="tk z3" title="卷85 · 道树品"></i><i class="tk z3" title="卷86 · 遍学品"></i><i class="tk z3" title="卷87 · 次第学品(余)"></i><i class="tk z3" title="卷88 · 六喻品"></i><i class="tk z3" title="卷89 · 四摄品(余)"></i><i class="tk z3" title="卷90 · 实际品"></i><i class="tk z3" title="卷91 · 照明品(余)"></i><i class="tk z3" title="卷92 · 净佛土品"></i><i class="tk z3" title="卷93 · 净佛土品(余)"></i><i class="tk z3" title="卷94 · 毕定品(余)"></i><i class="tk z3" title="卷95 · 七喻品"></i><i class="tk z3" title="卷96 · 涅槃如化品"></i><i class="tk z3" title="卷97 · 萨陀波仑品"></i><i class="tk z3" title="卷98 · 萨陀波仑品(余)"></i><i class="tk z3" title="卷99 · 昙无竭品"></i><i class="tk z3" title="卷100 · 昙无竭品(终)"></i></div>
+  <div class="map-legend"><span><i class="lg z0"></i>卷一 · 纲领</span><span><i class="lg z1"></i>卷2–34 · 初品：大乘义理大厦</span><span><i class="lg z2"></i>卷35–70 · 般若正说：逐品释</span><span><i class="lg z3"></i>卷71–100 · 深行与付嘱</span><span class="you"><i class="lg z2 here"></i>当前</span></div>
+</div><details class="intro" id="intro" open>
+<summary>入门层 · 先读我<span>零基础可读 · 有基础可跳过</span></summary>
+<div class="intro-bd">
+  <div class="icard">
+    <h3>这一卷讲什么？</h3>
+    <p>卷六十二释〈照明品〉第四十，卷末开〈信谤品〉第四十一。前半是一卷<b>赞歌</b>：舍利弗以十余叠赞叹礼敬般若——能照一切法、毕竟净、与世尊不二；帝释问难五度与般若的关系，抛出著名的<b>盲人喻</b>。后半是一记<b>警钟</b>：信解深般若者从何方来，毁谤破法者受何等报。</p>
+  </div>
+  <div class="icard">
+    <h3>怎么读「经论交替」？</h3>
+    <p>页内以分隔条标出<b>经文</b>与<b>论释</b>：<span class="fu-demo">【经】</span>是《摩诃般若波罗蜜经》原经文，用青铜色「经」声部；<span class="fu-demo">【论】</span>是龙树的解释。论中<b>问曰</b>多是设问或代人发难，<b>答曰</b>是作答；左侧<b>因缘轨</b>标出全卷十六重推进。</p>
+  </div>
+  <div class="icard">
+    <h3>本卷主要声部</h3>
+    <p class="vlegend">
+      <span><i class="sw sw-q"></i>问 · 设问／问难</span><span><i class="sw sw-a"></i>答 · 论主作答</span>
+      <span><i class="sw sw-lun"></i>论 · 龙树释文</span><span><i class="sw sw-story"></i>经 · 般若原经</span>
+    </p>
+    <p>正文右侧的<sup class="term-demo">①</sup>术语角标可点击查看释义；点段落末的「译」字或顶部开关可展开<b>白话对照</b>。</p>
+  </div>
+  <div class="icard">
+    <h3>本卷建议路线（60–90 分钟）</h3>
+    <p>① 经一：叹般若与盲人喻（20 分钟）→ ② 经一下：无所合·信何法（15 分钟）→ ③ 论释一：三场问难与石散喻（20 分钟）→ ④ 经二＋论释二：摩诃波罗蜜（15 分钟）→ ⑤ 经三＋论释三：破法之诫（20 分钟）。</p>
+  </div>
+</div>
+</details><section class="chapter" id="sec-0">
+<div class="ch-head"><span class="num">壹</span><h2>卷首 · 经一：舍利弗叹般若</h2><span class="meta">经一 · 十五段</span></div>
+<p class="lead">卷六十二释〈照明品〉第四十。舍利弗闻随喜义甚深，从坐而起，以十余叠赞叹礼敬般若——能照一切法、毕竟净、是诸菩萨母；问云何供养，佛答「当如供养世尊」。帝释与舍利弗往复，抛出本卷第一个大喻：五度如盲，般若为导。</p><div class="caption">大智度论释照明品第四十(卷六十二)<span class="ctrans">《大智度论》解释《照明品》第四十（第六十二卷）</span></div><div class="caption">圣者龙树造<span class="ctrans">圣者龙树菩萨造</span></div><div class="caption">后秦龟兹国三藏鸠摩罗什译<span class="ctrans">后秦龟兹国三藏法师鸠摩罗什译</span></div><div class="divider d-jing"><span>经文</span></div><div class="seg v-jing has-trans" id="ch-1"><span class="rail" title="因缘 1/16 · 舍利弗叹般若·与佛不二"><i>1</i></span><span class="who">经</span><div class="bd"><div class="leadnote">慧命舍利弗闻随喜义起坐合掌：般若能照一切法、毕竟净故——一叠十余叹，直赞到「世尊即是般若」。</div><p class="orig">尔时，慧命<sup class="term" data-t="慧命" data-g="对断惑证智的长老弟子之尊称，谓其以智慧为寿命；经中称舍利弗为“慧命舍利弗”。">①</sup>舍利弗白佛言：“世尊！是般若波罗蜜<sup class="term" data-t="般若波罗蜜" data-g="梵语音译“智慧到彼岸”，即照见诸法毕竟净、不生不灭的实相智慧。本卷赞为诸菩萨母、与世尊不二，是一卷之核心。">②</sup>！”佛言：“是般若波罗蜜。”</p><p class="trans">那时，慧命舍利弗对佛禀白道：“世尊！这就是般若波罗蜜！”佛说：“这就是般若波罗蜜。”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“世尊！般若波罗蜜能照一切法，毕竟净故。“世尊！应礼般若波罗蜜。“世尊！般若波罗蜜不着三界。“世尊！般若波罗蜜除诸闇冥，一切烦恼诸见除故。“世尊！般若波罗蜜一切助道法中最上。“世尊！般若波罗蜜安隐，能断一切怖畏苦恼故。</p><p class="trans">“世尊！般若波罗蜜能照亮一切法，因为它毕竟清净的缘故。“世尊！应当礼敬般若波罗蜜。“世尊！般若波罗蜜不执着于三界。“世尊！般若波罗蜜能除去各种黑暗，因为除尽了一切烦恼和各种偏见的缘故。“世尊！般若波罗蜜在一切助道法中是最殊胜的。“世尊！般若波罗蜜安稳寂静，因为它能断除一切恐怖畏惧和苦恼的缘故。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“世尊！般若波罗蜜能与光明，五眼庄严故。“世尊！般若波罗蜜，能示导堕邪道众生离二边故。“世尊！般若波罗蜜是一切种智<sup class="term" data-t="一切种智" data-g="唯佛具足的智慧，能知一切法总相与别相。论谓菩萨住金刚三昧断尽一切烦恼习气，得无碍解脱，名一切种智。">③</sup>，一切烦恼及习断故。“世尊！般若波罗蜜诸菩萨摩诃萨母，能生诸佛法故。“世尊！般若波罗蜜不生不灭，自相空故。“世尊！般若波罗蜜远离生死，非常非灭故。“世尊！般若波罗蜜无救者作护<sup class="term" data-t="无救者作护" data-g="为无所救护的众生作救护。般若令众生信三宝、得世间出世间二种乐，如施一切珍宝，故有此叹。">④</sup>，施一切珍宝故。“世尊！般若波罗蜜具足力，无能破坏故。“世尊！般若波罗蜜能转三转十二行法轮<sup class="term" data-t="三转十二行法轮" data-g="佛初成道转法轮之相：于四谛各作示相、劝修、证知三次教示，四谛合为十二行相。经赞般若能转此轮，论则谓诸法实不转不还。">⑤</sup>，一切诸法不转不还故。“世尊！般若波罗蜜能示诸法性，无法有法空<sup class="term" data-t="无法有法空" data-g="十八空之最后一种：有为法（有法）与无为法（无法）皆空。经中“内空乃至无法有法空”即举十八空首尾以括其余。">⑥</sup>故。”</p><p class="trans">“世尊！般若波罗蜜能赐予光明，因为它能庄严五眼的缘故。“世尊！般若波罗蜜能指示引导堕入邪道的众生，使其远离二边的缘故。“世尊！般若波罗蜜就是一切种智，因为一切烦恼及其习气都已断除的缘故。“世尊！般若波罗蜜是诸位大菩萨的母亲，因为它能生起诸佛的佛法。”“世尊！般若波罗蜜不生也不灭，因为它的自相是空的。”“世尊！般若波罗蜜远离生死，因为它既不是常也不是灭。”“世尊！般若波罗蜜对于没有救度者的人充当保护者，因为它布施一切珍宝。”“世尊！般若波罗蜜具足力量，没有东西能破坏它。”“世尊！般若波罗蜜能转动三转十二行的法轮，因为一切诸法（在实相中）不转动也不流转。”“世尊！般若波罗蜜能示现诸法的本性，因为无法和有法都是空的。”</p></div></div><div class="seg v-jing has-trans" id="ch-2"><span class="rail" title="因缘 2/16 · 供养之问·当如供世尊"><i>2</i></span><span class="who">经</span><div class="bd"><div class="leadnote">般若无相，求定相不得者反生慢心——故问云何供养；佛答：当如供养世尊。</div><p class="orig">“世尊！应云何供养般若波罗蜜？”佛言：“当如供养世尊。礼般若波罗蜜，当如礼世尊。何以故？</p><p class="trans">“世尊！应当如何供养般若波罗蜜？”佛言：“应当像供养世尊那样供养。礼敬般若波罗蜜，应当像礼敬世尊那样。为什么呢？”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“世尊不异般若波罗蜜，般若波罗蜜不异世尊；世尊即是般若波罗蜜，般若波罗蜜即是世尊。</p><p class="trans">“世尊与般若波罗蜜没有不同，般若波罗蜜与世尊没有不同；世尊就是般若波罗蜜，般若波罗蜜就是世尊。”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“是般若波罗蜜中，出生诸佛、菩萨、辟支佛、阿罗汉，阿那含、斯陀含、须陀洹。“般若波罗蜜中，生十善道，四禅、四无量心、四无色定、五神通，内空乃至无法有法空，四念处乃至八圣道分；是般若波罗蜜中，生佛十力、十八不共法、大慈大悲、一切种智。”</p><p class="trans">“在这般若波罗蜜中，出生诸佛、菩萨、辟支佛、阿罗汉、阿那含、斯陀含、须陀洹。”“在般若波罗蜜中，生出十善道、四禅、四无量心、四无色定、五神通，内空乃至无法有法空，四念处乃至八圣道分；在这般若波罗蜜中，生出佛的十力、十八不共法、大慈大悲、一切种智。”</p></div></div><div class="seg v-jing has-trans" id="ch-3"><span class="rail" title="因缘 3/16 · 帝释疑·随喜回向因缘"><i>3</i></span><span class="who">经</span><div class="bd"><div class="leadnote">帝释疑：漏尽阿罗汉何故赞般若如着法人？——舍利弗自说因缘：为般若守护、能随喜回向故问。</div><p class="orig">尔时，释提桓因<sup class="term" data-t="释提桓因" data-g="即帝释天，忉利天（三十三天）之主，佛教的大护法。本卷中他与舍利弗往复论难般若与五度的关系。">⑦</sup>心念：“何因缘故舍利弗问是事？”念已，语舍利弗：“何因缘故问是事？”</p><p class="trans">这时，释提桓因心里想：“是什么缘故舍利弗问这件事？”想完后，对舍利弗说：“是什么缘故问这件事？”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">舍利弗语释提桓因言：“憍尸迦<sup class="term" data-t="憍尸迦" data-g="帝释的本姓（憍音 jiāo）。因帝释前世为憍尸迦氏修福得为天主，故经中常以此称之。">⑧</sup>！诸菩萨摩诃萨为般若波罗蜜守护，以沤和拘舍罗<sup class="term" data-t="沤和拘舍罗" data-g="梵语 upāya-kausalya 的音译，即“方便善巧”。舍利弗谓菩萨以沤和拘舍罗力，能随喜回向福德而不坏般若波罗蜜之相。">⑨</sup>力故，于过去、未来、现在诸佛，从初发心乃至法住<sup class="term" data-t="法住" data-g="指佛法住世之时。“从初发心乃至法住”谓随喜诸佛自初发心直至教法住世之间所作的一切善根。">⑩</sup>，于其中间所作善根，一切和合随喜，回向<sup class="term" data-t="回向" data-g="将所作福德善根不取世间果报，而悉趣向无上菩提。本卷特出“随喜回向而不破般若相”之义。">⑪</sup>阿耨多罗三藐三菩提<sup class="term" data-t="阿耨多罗三藐三菩提" data-g="梵语音译，意译“无上正等正觉”，佛所得的究竟智慧。本卷谓随喜、回向一切善根皆以此为归趣，且“有所得相者”无此菩提。">⑫</sup>。以是因缘故，我问是事。</p><p class="trans">舍利弗对释提桓因说：“憍尸迦！诸位大菩萨被般若波罗蜜守护，凭借方便善巧的力量，对于过去、未来、现在的诸佛，从初发心直到法住期间，在这中间所作的一切善根，全都和合随喜，回向无上正等正觉。因为这个缘故，我问这件事。”</p></div></div><div class="seg v-jing has-trans" id="ch-4"><span class="rail" title="因缘 4/16 · 般若将导五度·盲人喻"><i>4</i></span><span class="who">经</span><div class="bd"><div class="leadnote">五度如百千生盲，无般若前导不能入城；得般若将导，方名有眼、方得波罗蜜之名。</div><p class="orig">“憍尸迦！菩萨摩诃萨般若波罗蜜，胜檀波罗蜜<sup class="term" data-t="檀波罗蜜" data-g="六度之首，布施度。檀（檀那，dāna）音译，能除悭贪。">⑬</sup>、尸罗、羼提、毗梨耶、禅波罗蜜<sup class="term" data-t="禅波罗蜜" data-g="六度之五，禅定度。静虑摄心，能发神通与智慧。">⑭</sup>。“譬如生盲人<sup class="term" data-t="生盲人" data-g="生而失明的盲人。经以百千生盲、无有前导则不能入城，喻五波罗蜜离般若则不能到一切种智。">⑮</sup>，若百若千，若百千而无前导，不能趣道入城。憍尸迦！五波罗蜜亦如是，离般若波罗蜜，如盲无导，不能趣道，不能得一切种智。“憍尸迦！若五波罗蜜得般若波罗蜜将导，是时五波罗蜜名为有眼；般若波罗蜜将导，得波罗蜜名字。”</p><p class="trans">“憍尸迦！菩萨摩诃萨的般若波罗蜜，胜过檀波罗蜜、尸罗、羼提、毗梨耶、禅波罗蜜。”譬如生来就瞎眼的人，无论是一百、一千，还是成千上万，如果没有向导引路，就不能走上道路进入城邑。憍尸迦！其余五种波罗蜜也是如此，如果离开了般若波罗蜜，就像盲人没有向导一样，不能走上正道，也不能证得一切种智。憍尸迦！如果这五种波罗蜜得到般若波罗蜜的引导，这时这五种波罗蜜才被称为‘有眼’；正因为有般若波罗蜜的引导，它们才得以拥有‘波罗蜜’（度到彼岸）的名称。</p></div></div><div class="seg v-jing has-trans" id="ch-5"><span class="rail" title="因缘 5/16 · 帝释反问·何以独赞般若"><i>5</i></span><span class="who">经</span><div class="bd"><div class="leadnote">帝释反诘：无檀等五度，五度亦不得波罗蜜名——何以独赞般若？</div><p class="orig">释提桓因语舍利弗：“如汝所言，般若波罗蜜将导五波罗蜜故，得波罗蜜名字。“舍利弗！若无檀波罗蜜，五波罗蜜不得波罗蜜名字；若无尸罗波罗蜜<sup class="term" data-t="尸罗波罗蜜" data-g="六度之二，持戒度。尸罗（śīla）音译，能防恶行。">⑯</sup>、羼提波罗蜜<sup class="term" data-t="羼提波罗蜜" data-g="六度之三，忍辱度。羼（chàn）提（kṣānti）音译，能忍违恼。">⑰</sup>、毗梨耶波罗蜜<sup class="term" data-t="毗梨耶波罗蜜" data-g="六度之四，精进度。毗梨耶（vīrya）音译，能破懈怠。">⑱</sup>、禅波罗蜜，五波罗蜜不得波罗蜜名字。若尔者，何以故独赞般若波罗蜜？”</p><p class="trans">释提桓因对舍利弗说：“正如你所说，因为般若波罗蜜引导着五种波罗蜜，所以它们才获得了波罗蜜的名称。”“舍利弗！如果没有布施波罗蜜，五种波罗蜜就不能称为波罗蜜；如果没有持戒、忍辱、精进、禅定波罗蜜，五种波罗蜜也不能称为波罗蜜。如果是这样，为什么你唯独赞叹般若波罗蜜呢？”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">舍利弗言：“如是！如是！憍尸迦！无檀波罗蜜，五波罗蜜不得波罗蜜名字；无尸罗波罗蜜、羼提波罗蜜、毗梨耶波罗蜜、禅波罗蜜，五波罗蜜不得波罗蜜名字。但菩萨摩诃萨住般若波罗蜜中，能具足檀波罗蜜、尸罗波罗蜜、羼提波罗蜜、毗梨耶波罗蜜、禅波罗蜜。以是故，憍尸迦！般若波罗蜜于五波罗蜜中，最上、第一、最妙、无上、无与等。”</p><p class="trans">舍利弗说：“正是这样！正是这样！憍尸迦！没有布施波罗蜜，五种波罗蜜就不能称为波罗蜜；没有持戒、忍辱、精进、禅定波罗蜜，五种波罗蜜也不能称为波罗蜜。但是，菩萨摩诃萨安住在般若波罗蜜中，能够圆满具足布施、持戒、忍辱、精进、禅定波罗蜜。因为这个缘故，憍尸迦！般若波罗蜜在五种波罗蜜中，是最上的、第一的、最微妙的、无上的、无与伦比的。”</p></div></div></section><section class="chapter" id="sec-1">
+<div class="ch-head"><span class="num">贰</span><h2>经一下：云何生 · 无所合 · 信何法</h2><span class="meta">经一 · 十四段</span></div>
+<p class="lead">舍利弗连问三题：云何生般若？——色不生故般若生。般若与何法合？——无所合，不为得诸法故生。帝释追到极处：连萨婆若也不合吗？佛答亦不合、亦不得。须菩提收尾：信般若，即不信一切法。</p><div class="seg v-lun has-trans" id="ch-6"><span class="rail" title="因缘 6/16 · 云何生般若·诸法不生"><i>6</i></span><span class="who">论</span><div class="bd"><div class="leadnote">舍利弗进而问：云何生般若？佛答：色不生故般若生——诸法不起不生不得不失，般若应生。</div><p class="orig">舍利弗白佛言：“世尊！云何应生般若波罗蜜？”</p><p class="trans">舍利弗禀告佛陀说：“世尊！应当如何生起般若波罗蜜？”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛告舍利弗：“色不生故，般若波罗蜜生；受、想、行、识不生故，般若波罗蜜生；檀波罗蜜不生故，般若波罗蜜生；乃至禅波罗蜜不生故，般若波罗蜜生；内空乃至无法有法空，四念处乃至八圣道分，佛十力乃至一切智，一切种智不生故，般若波罗蜜生。如是诸法不生故，般若波罗蜜应生。”</p><p class="trans">佛告诉舍利弗：“因为色（物质）不生起的缘故，般若波罗蜜便生起；因为受、想、行、识不生起的缘故，般若波罗蜜便生起；因为布施波罗蜜不生起的缘故，般若波罗蜜便生起；……直到禅定波罗蜜不生起的缘故，般若波罗蜜便生起；因为内空乃至无法有法空，四念处乃至八圣道分，佛十力乃至一切智，一切种智不生起的缘故，般若波罗蜜便生起。像这样，因为一切诸法不生起的缘故，应当生起般若波罗蜜。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">舍利弗言：“世尊！云何色不生故，般若波罗蜜生？乃至一切诸法不生故，般若波罗蜜应生？”佛言：“色不起、不生、不得、不失故，乃至一切诸法不起、不生、不得、不失故，般若波罗蜜生。”</p><p class="trans">舍利弗说：“世尊！为什么说因为色不生起，般若波罗蜜就生起呢？乃至说因为一切诸法不生起，般若波罗蜜就应当生起呢？”佛说：“因为色不生起、不产生、不可得、不失坏的缘故，……乃至因为一切诸法不生起、不产生、不可得、不失坏的缘故，般若波罗蜜便生起。”</p></div></div><div class="seg v-lun has-trans" id="ch-7"><span class="rail" title="因缘 7/16 · 般若何所合·无所合"><i>7</i></span><span class="who">论</span><div class="bd"><div class="leadnote">般若无生，与何法合？——无所合：不为得诸法故生，善与不善、世间出世间、有为无为皆不合。</div><p class="orig">舍利弗白佛言：“如是生般若波罗蜜，与何等法合？”佛言：“无所合，以是故得名般若波罗蜜。”</p><p class="trans">舍利弗禀告佛陀说：“像这样生起的般若波罗蜜，与什么法相合呢？”佛说：“没有什么法与之相合，因为这个缘故，才得名般若波罗蜜。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“世尊！不合何等法？”佛言：“不与不善法合，不与善法合；不与世间法合，不与出世间法合；不与有漏法合，不与无漏法合；不与有罪法合，不与无罪法合；不与有为法合，不与无为法合。何以故？般若波罗蜜，不为得诸法故生，以是故于诸法无所合。”</p><p class="trans">“世尊！不与什么法相合？”佛说：“不与不善法相合，也不与善法相合；不与世间法相合，也不与出世间法相合；不与有漏法相合，也不与无漏法相合；不与有罪法相合，也不与无罪法相合；不与有为法相合，也不与无为法相合。为什么呢？因为般若波罗蜜，不是为了求得诸法才生起的，所以对于一切法都无所相合。”</p></div></div><div class="seg v-lun has-trans" id="ch-8"><span class="rail" title="因缘 8/16 · 萨婆若亦不合耶"><i>8</i></span><span class="who">论</span><div class="bd"><div class="leadnote">帝释独问：连佛果萨婆若也不合吗？——爱未断故问；佛答亦不合、亦不得。</div><p class="orig">尔时，释提桓因白佛言：“世尊！是般若波罗蜜，亦不合萨婆若<sup class="term" data-t="萨婆若" data-g="梵语音译，意译“一切智”，佛智之名。帝释特问：般若是否连萨婆若也“不合”？佛答亦不合、亦不得。">⑲</sup>？”佛言：“如是！憍尸迦！般若波罗蜜，亦不合萨婆若，亦不得。”</p><p class="trans">这时，释提桓因禀告佛陀说：“世尊！这般若波罗蜜，也不与萨婆若（一切智）相合吗？”佛说：“正是如此！憍尸迦！般若波罗蜜，也不与萨婆若相合，也不去证得它。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">释提桓因言：“世尊！云何般若波罗蜜，亦不合萨婆若，亦不得？”佛言：“般若波罗蜜，不如名字、不如相、不如起作法合。”</p><p class="trans">释提桓因说：“世尊！为什么般若波罗蜜也不与萨婆若（一切智）相合，也不证得它呢？”佛说：“般若波罗蜜，不是像名字那样、不是像相状那样、不是像生起运作的法那样相合的。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">释提桓因言：“今云何合？”</p><p class="trans">释提桓因说：“那现在是如何相合的呢？”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛言：“若菩萨摩诃萨如不取、不受、不住、不着、不断，如是合，亦无所合。如是，憍尸迦！般若波罗蜜，一切法合，亦无所合。”</p><p class="trans">佛说：“如果菩萨摩诃萨像这样不执取、不接受、不执着、不贪着、不断灭，像这样相合，实际上也没有什么可合的。正是这样，憍尸迦！般若波罗蜜，与一切法相合，却也无所合。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">尔时，释提桓因白佛言：“未曾有也！世尊！是般若波罗蜜，为一切法不起、不生、不得、不失故生。”</p><p class="trans">这时，释提桓因对佛说：“真是未曾有啊！世尊！这般若波罗蜜，是为了让一切法不起、不生、不得、不失的缘故而生的。”</p></div></div><div class="seg v-lun has-trans" id="ch-9"><span class="rail" title="因缘 9/16 · 舍般若二缘·合念与恶取空"><i>9</i></span><span class="who">论</span><div class="bd"><div class="leadnote">作「合与不合」念是舍般若；执「无所有空虚不坚固」亦是舍——两边皆失。</div><p class="orig">须菩提白佛言：“世尊！若菩萨摩诃萨行般若波罗蜜时，作是念：‘般若波罗蜜，若一切法合、若不合’，是菩萨摩诃萨则舍般若波罗蜜、远离般若波罗蜜。”</p><p class="trans">须菩提对佛说：“世尊！如果菩萨摩诃萨在修行般若波罗蜜时，产生这样的念头：‘般若波罗蜜，是与一切法相合呢？还是不相合呢？’这位菩萨摩诃萨就是舍弃了般若波罗蜜、远离了般若波罗蜜。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛告须菩提：“复有因缘，菩萨摩诃萨舍般若波罗蜜、远离般若波罗蜜。若菩萨摩诃萨作是念：‘是般若波罗蜜无所有、空虚、不坚固’，是菩萨摩诃萨则舍般若波罗蜜、远离般若波罗蜜。须菩提！以是因缘故，舍、离般若波罗蜜。”</p><p class="trans">佛告诉须菩提：“还有另一种因缘，会让菩萨摩诃萨舍弃般若波罗蜜、远离般若波罗蜜。如果菩萨摩诃萨产生这样的念头：‘这般若波罗蜜是实无所有、空虚、不坚固的’，这位菩萨摩诃萨就是舍弃了般若波罗蜜、远离了般若波罗蜜。须菩提！因为这个缘故，就会舍弃、远离般若波罗蜜。”</p></div></div><div class="seg v-lun has-trans" id="ch-10"><span class="rail" title="因缘 10/16 · 信般若·为信何法"><i>10</i></span><span class="who">论</span><div class="bd"><div class="leadnote">空亦不可得，决定心信于何法？——佛答：色等一切法不可得故不可信；信般若即不信一切法。</div><p class="orig">须菩提白佛言：“世尊！信般若波罗蜜，为信何法？”佛告须菩提：“信般若波罗蜜，则不信色，不信受、想、行、识；不信眼乃至意；不信色乃至法；不信眼界乃至意识界；不信檀波罗蜜、尸罗波罗蜜、羼提波罗蜜、毗梨耶波罗蜜、禅波罗蜜；不信内空乃至无法有法空；不信四念处乃至八圣道分；不信佛十力乃至十八不共法；不信须陀洹果、斯陀含果、阿那含果、阿罗汉果、辟支佛道；不信菩萨道；不信阿耨多罗三藐三菩提乃至一切种智。”</p><p class="trans">须菩提对佛说：“世尊！信仰般若波罗蜜，是信仰什么法呢？”佛告诉须菩提：“信仰般若波罗蜜，就不信仰色，不信仰受、想、行、识；不信仰眼乃至意；不信仰色乃至法；不信仰眼界乃至意识界；不信仰檀波罗蜜、尸罗波罗蜜、羼提波罗蜜、毗梨耶波罗蜜、禅波罗蜜；不信仰内空乃至无法有法空；不信仰四念处乃至八圣道分；不信仰佛十力乃至十八不共法；不信仰须陀洹果、斯陀含果、阿那含果、阿罗汉果、辟支佛道；不信仰菩萨道；不信仰阿耨多罗三藐三菩提乃至一切种智。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">须菩提白佛言：“世尊！云何信般若波罗蜜时，不信色乃至一切种智？”佛告须菩提：“色不可得故，信般若波罗蜜，不信色；乃至一切种智不可得故，信般若波罗蜜，不信一切种智。以是故，须菩提！信般若波罗蜜时，不信色乃至不信一切种智。”</p><p class="trans">须菩提对佛说：“世尊！为什么在信仰般若波罗蜜时，就不信仰色乃至一切种智呢？”佛告诉须菩提：“因为色是不可得的，所以信仰般若波罗蜜，就不信仰色；乃至因为一切种智是不可得的，所以信仰般若波罗蜜，就不信仰一切种智。因为这个缘故，须菩提！在信仰般若波罗蜜时，就不信仰色乃至不信仰一切种智。”</p></div></div></section><section class="chapter" id="sec-2">
+<div class="ch-head"><span class="num">叁</span><h2>论释一：叹辞逐句与盲喻三难</h2><span class="meta">约2千字 · 三回合攻防</span></div>
+<p class="lead">龙树逐句释舍利弗的赞叹，随后连起三场问难：何以说「百千」盲人？檀度信罪福破邪见，何故喻无眼？六度和合如四大不相离，何以独归功般若？末以「石散得名、大军归将」二喻作答。</p><div class="divider d-lun"><span>论释</span></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">释曰：上佛、弥勒、须菩提、释提桓因共说随喜义。舍利弗虽默然，听闻是般若波罗蜜随喜义甚深，无量无边，大利益众生；虽漏尽寂灭，发欢喜心，从坐起合掌，白佛言：“能作随喜，断诸戏论，利益无量众生，令入佛道者，是般若波罗蜜。”佛可其语，故言“是”。</p><p class="trans">释曰：上面佛陀、弥勒、须菩提、释提桓因共同宣说了随喜的含义。舍利弗虽然默然不语，但听闻这般若波罗蜜随喜的含义甚深、无量无边，能极大地利益众生；虽然他已漏尽寂灭，但仍生起欢喜心，从座位起立合掌，对佛说：“能作随喜，断除各种戏论，利益无量众生，令众生趣入佛道的，就是般若波罗蜜。”佛认可了他的话，所以说“是”。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">般若波罗蜜中，说诸法实相；诸法实相中，无戏论垢浊，故名“毕竟清净”；毕竟清净，故能遍照一切五种法藏<sup class="term" data-t="五种法藏" data-g="般若毕竟净，能遍照的五类法藏：过去、未来、现在三世，加无为法与不可说法。">⑳</sup>——所谓过去、未来、现在、无为及不可说。是故舍利弗言：“世尊！般若波罗蜜，能照一切法，毕竟净故。”</p><p class="trans">在般若波罗蜜中，宣说诸法的实相；在诸法实相中，没有戏论的垢浊，所以名叫‘毕竟清净’；因为毕竟清净，所以能普遍照见一切五种法藏——也就是所谓的过去、未来、现在、无为以及不可说。因此舍利弗说：“世尊！般若波罗蜜能照见一切法，因为它是毕竟清净的。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">般若波罗蜜，能守护菩萨，救诸苦恼，能满所愿。如梵天王守护三千大千世界，故众生皆礼。三界中三毒泥所不污，故言“不着三界”。破一切爱等百八烦恼<sup class="term" data-t="百八烦恼" data-g="一百零八种烦恼，经论中常以此数总括一切烦恼。论谓般若能破一切爱等百八烦恼。">㉑</sup>，我见等六十二见<sup class="term" data-t="六十二见" data-g="外道依五蕴起断、常等种种妄执所成的六十二种邪见，以我见为本；般若能破之。">㉒</sup>，故言“破无明黑闇”。诸法中智慧最上，一切智慧中般若波罗蜜为上；以智慧为本，分别四念处等三十七品，是故言“一切助道法中最上”。能断生、老、病、死等诸怖畏苦恼，故言“安隐”。是般若波罗蜜中摄五眼，故言“能与光明”。离有边无边等诸二边，故言“能示正道”。菩萨住金刚三昧<sup class="term" data-t="金刚三昧" data-g="坚利如金刚、能摧破一切烦恼习气的定境。论谓菩萨住此三昧断尽烦恼微习，成就一切种智。">㉓</sup>，断一切烦恼微习，令无遗余，得无碍解脱，故言“一切种智”。</p><p class="trans">般若波罗蜜能守护菩萨，救度各种苦恼，能满足所愿。就像梵天王守护三千大千世界一样，所以众生都礼拜它。在三界中不被贪嗔痴三毒泥所污染，所以说“不着三界”。能破除一切贪爱等一百零八种烦恼，以及我见等六十二种邪见，所以说“破无明黑暗”。在万法中智慧是最殊胜的，在一切智慧中般若波罗蜜是最殊胜的；以智慧为根本，分别演说四念处等三十七道品，所以说“在一切助道法中最为殊胜”。能断除生、老、病、死等各种怖畏和苦恼，所以说“安稳”。这般若波罗蜜中包含五眼，所以说“能给予光明”。远离“有边”、“无边”等各种二边见解，所以说“能示正道”。菩萨安住于金刚三昧，断除一切烦恼的细微习气，使其毫无遗留，获得无碍解脱，所以说“一切种智”。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig"><span class="fu">复次，</span>知一切法总相、别相，一切种智因缘，故名“一切种智”。能生十方三世无量诸佛法故，言“诸菩萨母”。一切法中各各自相空故，言“不生不灭”。断、常是诸见本，诸见是诸结使本，诸结使是一切生死中苦本，是故言“远离生死”。能令众生信三宝等诸善法宝；得诸善法宝故，得世间出世间乐；能令众生得二种乐故，言“无救者作护”。是般若波罗蜜相，乃至十方诸佛所不能坏。所以者何？毕竟不可得故，何况余人！故言“具足波罗蜜”。是般若波罗蜜中，无自性故，说诸法不转生死中，不还入涅槃。不生故不转，不灭故不还，故言“能转三转十二行法轮”。“三转十二行法轮”义，如先说。一切法有二分：若有、若无。是般若中，有亦不应取，无亦不应取，离是有、无，即是诸法性，是故言“能示诸法性”。如是等无量因缘，赞叹般若，后当广说。</p><p class="trans">此外，能了知一切法的总相和别相，正是一切种智生起的因缘，所以称为“一切种智”。能生出十方三世无量诸佛的佛法，所以说“是诸菩萨之母”。一切法中各自的自相都是空的，所以说“不生不灭”。“断见”和“常见”是各种邪见的根本，各种邪见是各种结使（烦恼）的根本，各种结使是一切生死中苦的根本，所以说“远离生死”。能使众生信奉三宝等各种善法宝；因为得到各种善法宝，就能得到世间和出世间的快乐；因为能使众生得到这两种快乐，所以说“为无救怙者作救护”。这般若波罗蜜的相状，乃至十方诸佛都不能破坏。为什么呢？因为它是毕竟不可得的，何况其他人呢！所以说“具足波罗蜜”。在这般若波罗蜜中，因为没有自性的缘故，所以说一切法不在生死中流转，也不还入涅槃。因为不生的缘故所以不流转，因为不灭的缘故所以不还入，所以说“能转三转十二行法轮”。“三转十二行法轮”的含义，如前文所说。一切法有两个方面：即‘有’和‘无’。在这般若波罗蜜中，‘有’也不应执取，‘无’也不应执取，离开这‘有’与‘无’，就是诸法的实性，所以说“能示诸法性”。像这样等无量无边的因缘，用来赞叹般若，以后应当详细解说。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">是般若波罗蜜，是无相相。有人心未淳熟，求其定相不能得，便生慢心。是故舍利弗问：应云何供养？佛教言：当如供养佛。以人从久远已来，深着众生相于贵法情薄，是故言“如供养世尊”。智者观之，佛与般若等无异。所以者何？般若修集，即变为一切智。</p><p class="trans">这般若波罗蜜，是无相之相。有些人的心还没有淳熟，寻求它的定相却得不到，便生起傲慢之心。因此舍利弗问道：应当如何供养？佛陀教导说：应当像供养佛那样供养。因为人们从久远以来，深深执着于众生之相，对于尊贵的佛法情分淡薄，所以说“如供养世尊”。有智慧的人观察，佛与般若平等没有差异。为什么呢？修集般若，就会转变为一切智。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">此中佛自说因缘：“是般若波罗蜜中，出生贤圣等，出生十善道等，世间出世间法，乃至一切种智。”</p><p class="trans">这里佛陀自己说明了因缘：“在这般若波罗蜜中，出生贤圣等，出生十善道等，世间法和出世间法，乃至一切种智。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“尔时，帝释作是念”者，帝释意：“以舍利弗漏尽离欲人，如似着法人赞叹般若。”今舍利弗自说因缘：“菩萨为般若守护故，以方便力，能随喜福德回向，而不破般若波罗蜜相”，是事希有故，尊敬般若波罗蜜，是故问佛“云何供养”。</p><p class="trans">所谓“尔时，帝释作是念”，是指帝释心想：“因为舍利弗是漏尽离欲的人，（却）像执着于法的人那样赞叹般若。”现在舍利弗自己说明因缘：“菩萨为了守护般若的缘故，运用方便力，能够随喜福德并回向，却不破坏般若波罗蜜的实相”，这件事希有的缘故，所以尊敬般若波罗蜜，因此问佛“应当如何供养”。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig"><span class="fu">复次，</span>憍尸迦！般若波罗蜜自力势故，胜五波罗蜜。</p><p class="trans">此外，憍尸迦！般若波罗蜜凭借自身的力势，胜过其余五种波罗蜜。</p></div></div><div class="round"><div class="rtag"><span class="rg">盲喻之辩</span><span class="rl">回合 1 · 五盲足矣，何以说「百千」？</span><em class="rn">答：此中说力势不论多少；导五不足为贵故说百千——波罗蜜实有八万四千种。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>五波罗蜜，应以五盲人作喻，何以乃说“百千”？</p><p class="trans">问：五波罗蜜，应当用五个盲人作比喻，为什么却说“百千”呢？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>此中说其力势，不论多少。复次，若言导五不足为贵，故说“百千”。复次，波罗蜜亦多，如《贤劫三昧》中，有八万四千种波罗蜜，广说则无量。</p><p class="trans">答：这里是在说它的力势，不论数量的多少。此外，如果说引导五波罗蜜不足以显得尊贵，所以说“百千”。此外，波罗蜜的数量也很多，就像《贤劫三昧经》中所说的，有八万四千种波罗蜜，如果要广泛解说的话，那是无量无边的。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">盲喻之辩</span><span class="rl">回合 2 · 檀度有眼（信罪福破邪见），何故喻无眼？</span><em class="rn">答：布施中智慧是客非正体；如盲有手足力，得有眼人示导方随意成办。</em></div><div class="rbody"><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>檀波罗蜜亦有眼，所以者何？信有罪福，破邪见等无明，故能布施，何以故喻无眼？</p><p class="trans">问：檀波罗蜜（布施度）也有眼睛，这是为什么呢？因为相信有罪报和福报，能破除邪见等无明，所以能够进行布施，为什么还要用没有眼睛来比喻它呢？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>布施中智慧是客来，非正体。譬如四大常和合，不得相离；诸波罗蜜和合亦如是。不能趣道，“道”者，菩萨十地道；“城”者，一切种智等诸佛法。复次，“道”者，八圣道分；“城”者，涅槃。如盲人虽有手足力，不能得随意有所至；得有眼人示导，则随意所往，皆能成办。五波罗蜜，虽各各有事能，不得般若示导，尚不得二乘，何况无上道！五波罗蜜，得般若波罗蜜将导，故得波罗蜜名字，至成佛道。</p><p class="trans">答：在布施中，智慧是客居而来的，不是布施的本体。就像地、水、火、风四大元素常时和合，不能相互分离；诸波罗蜜的和合也是如此。（若没有智慧）就不能趣向大道，“道”是指菩萨的十地，“城”是指一切种智等诸佛法。另外，“道”是指八圣道分，“城”是指涅槃。就像盲人虽然手脚有力气，却不能随心所欲地到达想去的地方；如果有眼睛的人引导，那么无论想去哪里，都能办到。五波罗蜜虽然各自都有办事的能力，但如果没有般若的引导，尚且不能证得二乘果位，何况是无上佛道！五波罗蜜因为得到般若波罗蜜的统帅引导，所以才获得“波罗蜜”的名称，直至成就佛道。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">盲喻之辩</span><span class="rl">回合 3 · 六度和合互助，何以独归功般若？</span><em class="rn">答：六事和合互相佐助，但般若力大——如合散众药随石得名、大军摧敌功归主将。</em></div><div class="rbody"><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">帝释问：“汝自说诸波罗蜜和合，互相佐助，如四大不得相离。如是者，般若波罗蜜亦待五法，何以独说以般若故五法得波罗蜜名字？”</p><p class="trans">帝释天问道：“你自己曾说诸波罗蜜是和合的，互相辅助，就像四大元素不能分离一样。既然如此，般若波罗蜜也必须依赖其他五种法，为什么唯独说因为般若的缘故，这五种法才获得波罗蜜的名称呢？”回答说：虽然六种波罗蜜和合在一起，互相辅助，但是般若波罗蜜的力量最大，所以五种法因此才得到波罗蜜的名称。比如配制“石散”这种药方，虽然各种药材各自都有药力，但因为石（石膏）的药势大，所以名为石散。又像大军摧毁敌人，虽然士兵各自都有力量，但因为主将的力量大，所以以主将的名字为代表。</p></div></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>虽六事和合，互相佐助，但般若波罗蜜力大，故五法因得波罗蜜名字。譬如合散，虽众药各各有力，石势大故，名为石散<sup class="term" data-t="石散" data-g="配制成的药散（论称“合散”）。众药各各有力，因石药势大，全散即随石得名——喻六度共行而般若力大，五度因般若方得“波罗蜜”之名。">㉔</sup>。又如大军摧敌，虽各各有力，主将力大故，主得名字。</p><p class="trans">帝释天问道：“你自己曾说诸波罗蜜是和合的，互相辅助，就像四大元素不能分离一样。既然如此，般若波罗蜜也必须依赖其他五种法，为什么唯独说因为般若的缘故，这五种法才获得波罗蜜的名称呢？”回答说：虽然六种波罗蜜和合在一起，互相辅助，但是般若波罗蜜的力量最大，所以五种法因此才得到波罗蜜的名称。比如配制“石散”这种药方，虽然各种药材各自都有药力，但因为石（石膏）的药势大，所以名为石散。又像大军摧毁敌人，虽然士兵各自都有力量，但因为主将的力量大，所以以主将的名字为代表。</p></div></div></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">舍利弗已问供养般若事，今问“行者云何生般若波罗蜜？”佛答：“若行者观色等诸法不生相，是则生般若波罗蜜。”</p><p class="trans">舍利弗已经问过供养般若的事，现在问：“修行者如何生起般若波罗蜜？”佛回答说：“如果修行者观察色等诸法‘不生’的相状，这就是生起般若波罗蜜。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">舍利弗复问：“云何观色等不生故，般若波罗蜜生？”</p><p class="trans">舍利弗又</p></div></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>“色等因缘和合起，行者知色虚妄不令起，不起故不生，不生故不得，不得故不失。”</p><p class="trans">问：“为什么观察色等诸法不生，般若波罗蜜就能生起呢？”回答说：“色等诸法是因缘和合而起的，修行者知道色是虚妄的，不让它生起；因为不生起所以就是‘不生’，因为不生所以就无法‘得’，因为无法‘得’所以也就无所谓‘失’。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">尔时，舍利弗问意：“般若无生缘处，行者亦无生，如是般若与何法合？终归何处住？得何果报？”</p><p class="trans">这时，舍利弗询问其中的含义：“般若没有生起的缘处，修行者也是无生的，像这样，般若与什么法相合呢？最终停留在哪里？能得到什么果报？”回答说：“般若波罗蜜具有无生的相状，所以没有所合的对象。如果般若波罗蜜有法相合，无论是善法、不善法等，就不能叫作般若波罗蜜；现在没有所合的对象，所以归入般若波罗蜜的范畴之中。”</p></div></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>“般若波罗蜜无生相，故无所合。若般若波罗蜜有法合者，若善、若不善等，是不名般若波罗蜜；今无所合，故入般若波罗蜜数中。”</p><p class="trans">这时，舍利弗询问其中的含义：“般若没有生起的缘处，修行者也是无生的，像这样，般若与什么法相合呢？最终停留在哪里？能得到什么果报？”回答说：“般若波罗蜜具有无生的相状，所以没有所合的对象。如果般若波罗蜜有法相合，无论是善法、不善法等，就不能叫作般若波罗蜜；现在没有所合的对象，所以归入般若波罗蜜的范畴之中。”</p></div></div><div class="round"><div class="rtag"><span class="rg">萨婆若之辩</span><span class="rl">回合 1 · 何以独问「萨婆若不合」？</span><em class="rn">答：帝释深着般若，于萨婆若爱未断，故问「乃至萨婆若亦不合耶」。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>若尔者，帝释已知一切法不合，何以独问“萨婆若不合”？</p><p class="trans">问：如果是这样，帝释已经知道一切法都不相合，为什么唯独问“萨婆若不相合”呢？回答说：帝释尊贵且深深执着于这般若，对于萨婆若的爱着尚未断除，所以</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>帝释贵重深着是般若，于萨婆若爱未断，故言：“乃至萨婆若亦不合耶？”</p><p class="trans">问：“难道连萨婆若也不相合吗？”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛答：“般若波罗蜜，萨婆若亦不合，一切法毕竟无生故。”此中佛破断灭邪见，故说“合”；般若波罗蜜，不如凡夫人取相著名，作起有为法合，如佛心合。</p><p class="trans">佛回答：“般若波罗蜜，萨婆若也不相合，因为一切法毕竟是无生的缘故。”在这里，佛为了破除断灭的邪见，所以说到“合”；般若波罗蜜，不像凡夫那样取相、执着于名相，生起有为法的和合，而是像佛心那样的和合。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">萨婆若之辩</span><span class="rl">回合 2 · 云何如佛心合？</span><em class="rn">答：不取相、不受、不住、不着、不断——深入大悲救众生，菩萨应如佛心合。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>云何如佛心合？</p><p class="trans">问：怎么样才是像佛心那样的和合呢？回答说：一切相状都是虚妄欺诳的，所以“不取相”；一切法中都有无常等过失，所以“不受”；我与我所有的心被世间束缚执着都是变动的相状，所以“不住”；能生起种种苦恼，后来又会变异，所以“不着”；一切世间都是颠倒的，颠倒的果报不真实，如幻如梦，没有可灭的东西，所以“不断”。因此佛不执着于法，不生高傲之心，证入毕竟空的善相中，深入大悲，以此救度众生，菩萨应当像佛心那样和合。</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>一切相虚诳，故“不取相”；一切法中有无常等过咎，故“不受”；吾我心缚着世间皆动相，故“不住”；能生种种苦恼，后变异，故“不着”；一切世间颠倒，颠倒果报不实，如幻如梦，无所灭，故“不断”。是故佛不着法，不生高心，入毕竟空善相中，深入大悲，以救众生，菩萨应如佛心合。</p><p class="trans">问：怎么样才是像佛心那样的和合呢？回答说：一切相状都是虚妄欺诳的，所以“不取相”；一切法中都有无常等过失，所以“不受”；我与我所有的心被世间束缚执着都是变动的相状，所以“不住”；能生起种种苦恼，后来又会变异，所以“不着”；一切世间都是颠倒的，颠倒的果报不真实，如幻如梦，没有可灭的东西，所以“不断”。因此佛不执着于法，不生高傲之心，证入毕竟空的善相中，深入大悲，以此救度众生，菩萨应当像佛心那样和合。</p></div></div></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">帝释欢喜，赞言：“希有！是般若波罗蜜，不破坏诸法，不生不得不失故，而能成就菩萨，令得至佛。”</p><p class="trans">帝释欢喜地赞叹道：“真希有！这般若波罗蜜，不破坏诸法，因为不生、不得、不失的缘故，却能成就菩萨，让菩萨得以到达佛果。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">须菩提言：“若菩萨用有所得<sup class="term" data-t="有所得" data-g="执著诸法实有可取之相。本卷以之为失般若之因：“有所得相者，无阿耨多罗三藐三菩提”。">㉕</sup>，如是分别一切智等，一切法若合若不合，是菩萨则失般若波罗蜜。”佛然可其言：“如是更有因缘，菩萨若取汝所说，一切法无合不合，取是空相，言般若空无所有不牢固，是亦失般若波罗蜜。”</p><p class="trans">须菩提说：“如果菩萨怀着有所得的心，像这样去分别一切智等，分别一切法是相合还是不相合，这位菩萨就失去了般若波罗蜜。”佛认可了他的话并说：“是这样，但还有另一个因缘，如果菩萨执着于你所说的‘一切法没有合与不合’，执着于这个空相，说般若是空无所有、不牢固的，这也失去了般若波罗蜜。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">须菩提知般若波罗蜜不可得相，是故问：“若信般若波罗蜜，信何法？般若波罗蜜空亦不可得，为决定心信于何法？”佛言：“色等一切法不可信。何以故？色等一切法自性不可得，故不可信。”</p><p class="trans">须菩提知道般若波罗蜜没有可执着的相状，因此问道：&quot;如果信仰般若波罗蜜，应当信仰什么法呢？般若波罗蜜的自性空也是不可得的，那么应当以什么确定的心来信仰什么法呢？&quot;佛陀说：&quot;色等一切法都不可信赖。为什么呢？因为色等一切法的自性不可得，所以不可信赖。&quot;</p></div></div></section><section class="chapter" id="sec-3">
+<div class="ch-head"><span class="num">肆</span><h2>经二：摩诃波罗蜜</h2><span class="meta">经二 · 六段</span></div>
+<p class="lead">须菩提疑心开解而赞叹：般若名大波罗蜜——于色乃至佛，不作大小、不合散、不无量非无量、不广狭、不有力无力。新发意若离五度而作此念，即是「不行般若波罗蜜」。</p><div class="divider d-jing"><span>经文</span></div><div class="seg v-jing has-trans" id="ch-11"><span class="rail" title="因缘 11/16 · 摩诃波罗蜜·不作大小"><i>11</i></span><span class="who">经</span><div class="bd"><div class="leadnote">经二换题：须菩提赞般若为大波罗蜜——于色乃至佛不作大小、合散、广狭、有力无力。</div><p class="orig">须菩提白佛言：“世尊！是般若波罗蜜名为摩诃波罗蜜<sup class="term" data-t="摩诃波罗蜜" data-g="摩诃意即“大”。须菩提以般若于色乃至佛不作大小、合散、广狭、有力无力，如实随法性而观，故称般若为“大波罗蜜”。">㉖</sup>。”“须菩提！何因缘故，是般若波罗蜜名为摩诃波罗蜜？”</p><p class="trans">须菩提对佛陀说：&quot;世尊！般若波罗蜜又称为大波罗蜜。&quot;&quot;须菩提！是什么原因，般若波罗蜜称为大波罗蜜呢？&quot;</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">须菩提言：“世尊！是般若波罗蜜，不作色大，不作色小，受、想、行、识不作大，不作小；眼乃至意，色乃至法，眼识界乃至意识界，不作大，不作小；檀波罗蜜乃至禅波罗蜜，不作大，不作小；内空乃至无法有法空，不作大，不作小；四念处乃至阿耨多罗三藐三菩提，不作大，不作小；诸佛法不作大，不作小；诸佛不作大，不作小。是般若波罗蜜，不作色合、不作色散，受、想、行、识不作合、不作散；乃至诸佛不作合、不作散；色不作无量、不作非无量；乃至诸佛不作无量、亦不作非无量；色不作广、不作狭；乃至诸佛不作广、不作狭；不作色有力、不作色无力；乃至诸佛不作有力、不作无力。世尊！以是因缘故，是般若波罗蜜，名摩诃波罗蜜。</p><p class="trans">须菩提说：&quot;世尊！这个般若波罗蜜，不让色变大或变小，受、想、行、识不让它变大或变小；眼乃至意，色乃至法，眼识界乃至意识界，不让它变大或变小；布施波罗蜜乃至禅定波罗蜜，不让它变大或变小；内空乃至无法有法空，不让它变大或变小；四念处乃至无上正等正觉，不让它变大或变小；诸佛法不让它变大或变小；诸佛不让它变大或变小。这个般若波罗蜜，不让色相合、不让色相散，受、想、行、识不让它相合、不让它相散；乃至诸佛不让它相合、不让它相散；色不让它无量、不让它非无量；乃至诸佛不让它无量、也不让它非无量；色不让它广、不让它狭；乃至诸佛不让它广、不让它狭；不让色有力、不让色无力；乃至诸佛不让有力、不让无力。世尊！因为这些缘故，这个般若波罗蜜叫做大波罗蜜。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“世尊！若新发意菩萨<sup class="term" data-t="新发意菩萨" data-g="初发菩提心、修行未久的菩萨。本卷说新发意者若于诸法作大小等分别，即是“不行般若波罗蜜”。">㉗</sup>摩诃萨，若不远离般若波罗蜜，不远离禅波罗蜜，不远离毗梨耶波罗蜜，不远离羼提波罗蜜，不远离尸罗波罗蜜，不远离檀波罗蜜，如是念：‘是般若波罗蜜，不作色大、不作色小，乃至诸佛不作大、不作小；色不作合、不作散，不作色无量、不作色非无量；不作色有力、不作色无力，乃至诸佛不作有力、不作无力。’世尊！菩萨摩诃萨若如是知，是为不行般若波罗蜜。何以故？是非般若波罗蜜相，所谓作色大小，乃至诸佛作大小；色有力无力，乃至诸佛有力无力。</p><p class="trans">&quot;世尊！如果是初发心的菩萨摩诃萨，如果不远离般若波罗蜜，不远离禅定波罗蜜，不远离精进波罗蜜，不远离忍辱波罗蜜，不远离持戒波罗蜜，不远离布施波罗蜜，像这样思惟：&#x27;这个般若波罗蜜，不让色变大、不让色变小，乃至诸佛不让它变大、不让变小；色不让它相合、不让它相散，不让它无量、不让它非无量；不让色有力、不让色无力，乃至诸佛不让有力、不让无力。&#x27;世尊！菩萨摩诃萨如果这样认知，就是没有真正行般若波罗蜜。为什么呢？因为这不是般若波罗蜜的本相，而是执着于色的大小，乃至执着于诸佛的大小；执着于色有力无力，乃至执着于诸佛有力无力。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“世尊！是菩萨摩诃萨用有所得故，有大过失。所谓行般若波罗蜜时，作色大、作色小，乃至诸佛作有力、作无力。何以故？有所得相者，无阿耨多罗三藐三菩提。“所以者何？众生不生故，般若波罗蜜亦应不生；色不生故，般若波罗蜜不生；乃至佛不生故，般若波罗蜜不生。“众生性无故，般若波罗蜜性无；色性无故，般若波罗蜜性无；乃至佛性无故，般若波罗蜜性无。“众生非法故，般若波罗蜜非法；色非法故，般若波罗蜜非法；乃至佛非法故，般若波罗蜜非法。“众生空故。般若波罗蜜空；色空故，般若波罗蜜空；乃至佛空故，般若波罗蜜空。“众生离故，般若波罗蜜离；色离故，般若波罗蜜离；乃至佛离故，般若波罗蜜离。“众生无有故，般若波罗蜜无有；色无有故，般若波罗蜜无有；乃至佛无有故，般若波罗蜜无有。</p><p class="trans">&quot;世尊！这个菩萨摩诃萨因为执着有所得的缘故，犯了大过失。就是说行般若波罗蜜的时候，执着于色的大小，乃至执着于诸佛的有力无力。为什么呢？因为执着有所得相的人，无法证得无上正等正觉。&quot;为什么呢？因为众生不生的缘故，般若波罗蜜也应当不生；色不生的缘故，般若波罗蜜不生；乃至佛不生的缘故，般若波罗蜜不生。&quot;因为众生无自性的缘故，般若波罗蜜也无自性；色无自性的缘故，般若波罗蜜也无自性；乃至佛无自性的缘故，般若波罗蜜也无自性。&quot;因为众生非实有的缘故，般若波罗蜜也非实有；色非实有的缘故，般若波罗蜜也非实有；乃至佛非实有的缘故，般若波罗蜜也非实有。&quot;因为众生是空的缘故，般若波罗蜜也是空的；色是空的缘故，般若波罗蜜也是空的；乃至佛是空的缘故，般若波罗蜜也是空的。&quot;因为众生离相的缘故，般若波罗蜜也离相；色离相的缘故，般若波罗蜜也离相；乃至佛离相的缘故，般若波罗蜜也离相。&quot;因为众生无有的缘故，般若波罗蜜也无有；色无有的缘故，般若波罗蜜也无有；乃至佛无有的缘故，般若波罗蜜也无有。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“众生不可思议故，般若波罗蜜不可思议；色不可思议故，般若波罗蜜不可思议；乃至佛不可思议故，般若波罗蜜不可思议。“众生不灭故，般若波罗蜜不灭；色不灭故，般若波罗蜜不灭；乃至佛不灭故，般若波罗蜜不灭。“众生不可知故，般若波罗蜜不可知；色不可知故，般若波罗蜜不可知；乃至佛不可知故，般若波罗蜜不可知。“众生力不成就故，般若波罗蜜力不成就；色力不成就故，般若波罗蜜力不成就；乃至佛力不成就故，般若波罗蜜力不成就。“世尊！以是因缘故，诸菩萨摩诃萨般若波罗蜜，名为摩诃波罗蜜。”</p><p class="trans">&quot;因为众生不可思议的缘故，般若波罗蜜也不可思议；色不可思议的缘故，般若波罗蜜也不可思议；乃至佛不可思议的缘故，般若波罗蜜也不可思议。“因为众生不灭的缘故，般若波罗蜜也不灭；因为色不灭的缘故，般若波罗蜜也不灭；乃至因为佛不灭的缘故，般若波罗蜜也不灭。“因为众生不可知的缘故，般若波罗蜜也不可知；因为色不可知的缘故，般若波罗蜜也不可知；乃至因为佛不可知的缘故，般若波罗蜜也不可知。“因为众生的力不成就的缘故，般若波罗蜜的力也不成就；因为色的力不成就的缘故，般若波罗蜜的力也不成就；乃至因为佛的力不成就的缘故，般若波罗蜜的力也不成就。“世尊！因为这个缘故，诸位菩萨摩诃萨的般若波罗蜜，被称为大波罗蜜。”</p></div></div></section><section class="chapter" id="sec-4">
+<div class="ch-head"><span class="num">伍</span><h2>论释二：不作大小与二法无生</h2><span class="meta">约1千字 · 一问难</span></div>
+<p class="lead">凡夫随心作大小：急则心缩、乐则心宽；般若随色性如实观。龙树又申「复有大因缘」：离五度行般若则堕空相——先着大小是失，着不大不小亦是失。二法（众生、法）无生故，般若诸相俱不成就。</p><div class="divider d-lun"><span>论释</span></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">释曰：须菩提闻佛所说，疑心开解，赞叹般若波罗蜜言：“是般若名为摩诃波罗蜜。”佛反问须菩提：“于汝意云何？何以名为大波罗蜜？”须菩提答：“色等诸法不作大、不作小故。”</p><p class="trans">解释说：须菩提听闻佛陀所说的法后，心中的疑虑得以化解，于是赞叹般若波罗蜜说：“这般若波罗蜜可以称为大波罗蜜。”佛陀反问须菩提：“在你看来是什么意思呢？为什么称它为大波罗蜜？”须菩提回答说：“因为色等诸法既不是大，也不是小。”</p></div></div><div class="seg v-lun has-trans" id="ch-12"><span class="rail" title="因缘 12/16 · 凡夫作大小·般若随法性"><i>12</i></span><span class="who">论</span><div class="bd"><div class="leadnote">急则心缩、乐则心宽；指业指数合为色是作大，执微尘是作小——般若随色性如实观，不作大小。</div><p class="orig">凡夫人心，于诸法中随意作大、小。如人急时，其心缩小；安隐富乐时，心则宽大。又如八背舍中，随心故外色或大、或小。又如凡夫人于眼见色中，非色事亦言色；如指业、指量、指数、指一异等法合为色，是名色作大。有人眼见色，可见处名色，不可见处不名色。有人言：粗色虚诳非真色，但微尘常故是真色，微尘和合时，假名为色，是名色作小。如是等因缘，凡夫人于色或作大、或作小，随忆想分别故，破诸法性；般若波罗蜜，随色性如实观，不作大、小。</p><p class="trans">凡夫人的心，对于诸法会随意判定为大或小。比如人在急迫的时候，心就会变得狭小；在安稳富足快乐的时候，心就会变得宽大。又如在修习八背舍时，因为随着心的缘故，外在的色相显现出或大、或小。又如凡夫人在眼见色法时，把不属于色法的事也说是色；比如指称业力、指称度量、指称数量、指称一与异等法，将其合起来称为色，这就叫作把色看作大。有人眼见色时，把可见的地方称为色，不可见的地方不称为色。有人说：粗显的色是虚妄不实的，不是真色，只有微尘是恒常的才是真色，微尘和合时，只是假名为色，这就叫作把色看作小。像这些因缘，凡夫对于色或者看作大、或者看作小，这是随顺忆念和分别的缘故，破坏了诸法的实性；而般若波罗蜜，是随顺色的本性如实观察，不看作大，也不看作小。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“不合不散”者，般若波罗蜜，不说微色和合更有色生，但有假名，无有定相色，是故无合无散。色无边故无量，无处不有色，无时不有色，故无有量。色是作法；般若波罗蜜中，不以微尘合故有粗色；不以粗色散故还归微尘，是故言“不合不散”。起法有分别筹量多少，不得言不合不散无量。如凡人空故说无量，实故说有量；般若波罗蜜远离空、实故，言“非量非无量”。</p><p class="trans">所谓“不合不散”，是指般若波罗蜜不说微细的色和合后更有色产生，只有假名，没有固定相状的色，所以没有合也没有散。色无边界的缘故所以无量，没有地方没有色，没有时间没有色，所以没有限量。色法是由因缘而造作的；在般若波罗蜜的智慧中，并不认为是因为微尘组合而产生了粗色，也不认为是因为粗色消散而回归微尘，所以说“不合不散”。至于起心造法时会有关于多少的分别衡量，但不能说因为不合不散就是没有数量（无量）。就像凡夫因为执着于“空”而说无量，因为执着于“实”而说有量；而般若波罗蜜远离了空与实的执着，所以说“既非有量，也非无量”。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">凡夫人随心忆念得解，故于色作广作狭，般若波罗蜜观实法相，不随心故，非广非狭。凡夫人不知和合因缘生诸法，故言“色有力”。如合众缕以为绳，不知者谓绳有力；又如墙崩杀人，言墙有力；若各各分散，则无有力。般若波罗蜜，知和合相，不说一法有力、不说言无力。是故名“摩诃般若波罗蜜”。</p><p class="trans">凡夫随着内心的忆念和主观理解去认知，所以对色法产生宽广或狭窄的分别；般若波罗蜜观察真实的法相，不随心而转，所以既非宽广也非狭窄。凡夫不知道诸法是由和合因缘而生，所以说“色法具有力量”。就像将许多细缕合在一起结成绳子，不知情的人会认为绳子本身有力；又如墙壁崩塌压死人，会说墙壁有力；但如果将它们各自拆散，就没有这种力量了。般若波罗蜜了知和合的相状，所以既不说单一的法有力，也不说无力。因此，这被称为“摩诃般若波罗蜜”。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">复有大因缘，若菩萨不远离六波罗蜜，色等诸法不作大、不作小，但行般若波罗蜜，则心散乱不调顺，多生疑悔邪见，失般若波罗蜜相。若与五波罗蜜和合行，则调柔不错，能成办众事。譬如八圣道分，正见是道，若无七事佐助，则不能办事，亦不名正见。是故佛说：一切诸善法，皆从因缘和合共生，无有一法独自生者。是故和合时各各有力，但力有大、小。是名“行般若波罗蜜”。</p><p class="trans">此外还有一个重要的因缘：如果菩萨不远离六波罗蜜（即不将般若与其他五波罗蜜结合），虽然对色法等不再作大、小的分别，但仅行般若波罗蜜，那么内心会散乱不调顺，容易产生许多疑惑、悔恨和邪见，从而失去般若波罗蜜的相状。如果将般若与五波罗蜜和合而行，那么心境就会柔和且不偏差，能够成就各种事业。这就好比八圣道分中，正见虽然是道，但如果没有其他七项事项辅助，就不能办成事情，也不能被称为真正的正见。因此佛陀说：一切善法都是由因缘和合共生的，没有任何一个法能独自产生。所以和合之时，各法都发挥作用（有力），只是力量有大有小。这才是名为“行般若波罗蜜”。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">若菩萨离五波罗蜜，行般若波罗蜜，分别色等诸法若大、若小等，是人即堕用有所得，堕有边中；若于色等诸法无所分别若大、若小，离五波罗蜜，着是不大不小等空相！先分别诸法大小，有所得为失；今着不大不小等空相，亦是失。</p><p class="trans">如果菩萨脱离了五波罗蜜而单独行般若波罗蜜，去分别色法等是大的还是小的，那么这个人就堕入了“有所得”的执着，堕入了有边见之中；如果他对色法等不再分别大小，但依然脱离五波罗蜜，而执着于“不大不小”这种空相，这同样是错误！首先分别诸法大小而有所得是失策，现在执着于不大不小的空相，同样也是失策。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">所以者何？此中须菩提说因缘：“有所得相者，乃至无阿耨多罗三藐三菩提。”所以者何？“阿耨多罗三藐三菩提”，寂灭相、无所得相、毕竟清净相；“有所得相”者，生诸戏论诤竞。一切法无生无灭，无所得相。</p><p class="trans">这是为什么呢？在这方面须菩提阐明了因缘：“只要有‘有所得’的相，就无法达到无上正等正觉（阿耨多罗三藐三菩提）。”这是为什么呢？因为“无上正等正觉”是寂灭相、无所得相、毕竟清净相；而“有所得相”则会产生各种戏论和争执。一切法都没有生，也没有灭，没有可以获得之相。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">如我、众生，十方求索不可得，但有假名，实不生，众生不生故；般若波罗蜜亦如众生相，破吾我颠倒，故不生不灭。如色等诸法生相不可得故不生。</p><p class="trans">就像我以及众生，在十方世界中寻找却不可得，仅仅是有个假名，实际上并没有产生，因为众生本身不生。般若波罗蜜对待众生相也是如此，破除我对“我”的颠倒执着，所以不生不灭。由于色法等诸法的生相不可得，所以是不生的。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">二法摄一切法：若众生、若法。此二法因缘故和合生，但有假名，无有定性；若法无定性，此法即是无生。是二法无生故，当知色等诸法亦无生。</p><p class="trans">两种法涵盖了一切法：即“众生”与“法”。这两类法都是因为因缘和合而生，仅有假名，没有固定不变的自性；如果法没有定性，那么这种法就是无生的。既然这两类法都是无生的，应当知道色法等诸法也同样是无生的。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">众生、法，无性、无所有、空、离、不可思议、不灭、不可知，亦如是。</p><p class="trans">众生与法，同样也是无自性、无所有、空、离、不可思议、不灭、不可知的。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“众生力不成就故，般若波罗蜜力不成就”者，先说：一切法从因缘和合生，各各无自力；般若波罗蜜，知诸法各各无自力，故无自性，无自性故空。般若波罗蜜从诸法生，故无自力；无自力故，亦同诸法毕竟空。是故说：“众生及法力不成就故，般若波罗蜜力亦不成就。”</p><p class="trans">所谓“众生力不成就故，般若波罗蜜力不成就”，是之前所说的：一切法都是因缘和合而生，各自都没有自己的力量；般若波罗蜜，了知一切法各自都没有自己的力量，所以没有自性，因为没有自性所以是空。般若波罗蜜是从诸法中产生的，所以没有自力；因为没有自力，所以也同诸法一样毕竟是空的。因此说：“众生及法力不成就故，般若波罗蜜力亦不成就。”</p></div></div><div class="round"><div class="rtag"><span class="rg">力不成就之辩</span><span class="rl">回合 1 · 不作有力无力，何以又说力不成就？</span><em class="rn">答：上说般若能观，听者或谓「能观即有大力」——故再说众生色等力不成就，般若力亦不成就。</em></div><div class="rbody"><div class="qcard has-trans" id="ch-13"><span class="qk">问</span><span class="rail" title="因缘 13/16 · 力不成就·重问再破"><i>13</i></span><div class="leadnote">先说不作有力无力，今何以又说力不成就？——恐听者谓「般若能观即有大力」，故再破之。</div><p class="orig"><span class="mk mk-q">问曰：</span>先说“色等诸法不作有力、不作无力”，今何以更说“众生及色等诸法力不成就故，般若波罗蜜力亦不成就”？</p><p class="trans">问：之前说过“色等诸法不作有力、不作无力”，现在为什么又说“众生及色等诸法力不成就故，般若波罗蜜力亦不成就”呢？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>上说“般若观诸法不作有力、不作无力”，听者谓：“般若波罗蜜能作是观，即有大力”，是故此中说“众生、色等力不成就故，般若波罗蜜力亦不成就。”</p><p class="trans">答：上面说“般若观察诸法不作有力、不作无力”，听者会认为：“般若波罗蜜能作这种观察，就是有大力量”，所以在这里说“众生、色等力不成就故，般若波罗蜜力亦不成就。”</p></div></div></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">如是等种种因缘故，名“摩诃波罗蜜”。</p><p class="trans">由于像这样的种种因缘，所以称为“摩诃波罗蜜”。</p></div></div></section><section class="chapter" id="sec-5">
+<div class="ch-head"><span class="num">陆</span><h2>经三：信谤品——破法之诫</h2><span class="meta">经三 · 十六段</span></div>
+<p class="lead">卷末换题〈信谤品〉。信解深般若者从他方佛土来、无量劫常行六度；反面是破法人——闻深般若舍去毁谤，堕大地狱展转十方。五逆与破法孰重？佛言不相似，且不听问其受身大小。</p><div class="caption">大智度论释信谤品第四十一<span class="ctrans">《大智度论》解释第四十一“信谤品”</span></div><div class="divider d-jing"><span>经文</span></div><div class="seg v-jing has-trans" id="ch-14"><span class="rail" title="因缘 14/16 · 信解者从何来·信谤品"><i>14</i></span><span class="who">经</span><div class="bd"><div class="leadnote">经三换题信谤品：信解深般若者从何处终、发心几时、供养几佛？——从他方佛土来，无量劫常行六度。</div><p class="orig">尔时，慧命舍利弗白佛言：“世尊！有菩萨摩诃萨，信解是般若波罗蜜者，从何处终，来生是间？“发阿耨多罗三藐三菩提心来为几时？“为供养几佛？“行檀波罗蜜，尸罗波罗蜜，羼提波罗蜜，毗梨耶波罗蜜，禅波罗蜜，般若波罗蜜来几时？“能随顺解深般若波罗蜜义？”</p><p class="trans">那时，慧命舍利弗对佛说：“世尊！如果有菩萨摩诃萨，信解这般若波罗蜜的，是从哪里命终，来生到这里的？“发阿耨多罗三藐三菩提心已经有多长时间了？“供养过几尊佛？“修行檀波罗蜜、尸罗波罗蜜、羼提波罗蜜、毗梨耶波罗蜜、禅波罗蜜、般若波罗蜜有多长时间了？“并且能够随顺通达深般若波罗蜜的义理？”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">佛告舍利弗：“是菩萨摩诃萨供养十方诸佛，来生是间。“是菩萨发阿耨多罗三藐三菩提心来，无量无边阿僧祇<sup class="term" data-t="阿僧祇" data-g="梵语音译，意为“无数”，表极大之数；大乘以“阿僧祇劫”说菩萨久修成佛之时量。">㉘</sup>百千万亿劫。“是菩萨摩诃萨，从初发心，常行檀波罗蜜、尸罗波罗蜜、羼提波罗蜜、毗梨耶波罗蜜、禅波罗蜜、般若波罗蜜；供养无量无边不可思议阿僧祇诸佛，来生是间。“舍利弗！是菩萨摩诃萨若见、若闻般若波罗蜜，作是念：‘我见佛，从佛闻法。’舍利弗！是菩萨摩诃萨能随顺解深般若波罗蜜义，以无相、无二、无所得故。”</p><p class="trans">佛告诉舍利弗：这位大菩萨供养了十方诸佛，才转生到这里。这位菩萨发起无上正等正觉心以来，已经过了无量无边阿僧祇百千万亿劫。这位大菩萨，从初发心开始，常修布施波罗蜜、持戒波罗蜜、忍辱波罗蜜、精进波罗蜜、禅定波罗蜜、般若波罗蜜；供养了无量无边不可思议阿僧祇诸佛，才转生到这里。舍利弗！这位大菩萨若是见到或听到般若波罗蜜，就会生起这样的念头：‘我见到了佛，是从佛那里听闻了佛法。’舍利弗！这位大菩萨能够随顺通达深般若波罗蜜的义理，因为它是无相、无二、无所得的缘故。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">须菩提白佛言：“世尊！是般若波罗蜜可闻、可见耶？”佛告须菩提：“是般若波罗蜜，无有闻者、无有见者；般若波罗蜜无闻、无见，诸法钝故。禅波罗蜜、毗梨耶波罗蜜、羼提波罗蜜、尸罗波罗蜜、檀波罗蜜无闻、无见，诸法钝故。</p><p class="trans">须菩提对佛说：“世尊！这般若波罗蜜是可以听闻、可以看见的吗？”佛告诉须菩提：“这般若波罗蜜，没有能听闻的人，也没有能看见的人；般若波罗蜜本身没有声音可听、没有形相可见，因为诸法都是钝昧的缘故。禅波罗蜜、精进波罗蜜、忍辱波罗蜜、持戒波罗蜜、布施波罗蜜也没有声音可听、没有形相可见，因为诸法都是钝昧的缘故。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“内空无闻、无见，诸法钝故；乃至无法有法空无闻、无见，诸法钝故。“四念处无闻、无见，诸法钝故；乃至八圣道分无闻、无见，诸法钝故。“佛十力乃至十八不共法无闻、无见，诸法钝故。“须菩提！佛及佛道无闻、无见，诸法钝故。”</p><p class="trans">内空没有声音可听、没有形相可见，因为诸法都是钝昧的缘故；乃至无法有法空也没有声音可听、没有形相可见，因为诸法都是钝昧的缘故。四念处没有声音可听、没有形相可见，因为诸法都是钝昧的缘故；乃至八圣道分也没有声音可听、没有形相可见，因为诸法都是钝昧的缘故。佛的十力乃至十八不共法，也没有声音可听、没有形相可见，因为诸法都是钝昧的缘故。须菩提！佛以及佛道，也没有声音可听、没有形相可见，因为诸法都是钝昧的缘故。”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">须菩提白佛言：“世尊！是菩萨几时行佛道，能习行如是深般若波罗蜜？”佛告须菩提：“是中应分别说。</p><p class="trans">须菩提对佛说：“世尊！这位菩萨修行佛道多久了，才能修习像这样深奥的般若波罗蜜？”佛告诉须菩提：“这里应当分别来说明。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“须菩提！有菩萨摩诃萨，初发意习行深般若波罗蜜、禅波罗蜜、毗梨耶波罗蜜、羼提波罗蜜、尸罗波罗蜜、檀波罗蜜，以方便力故，于诸法无所破坏，不见诸法无利益者；亦终不远离行六波罗蜜，亦不远离诸佛；从一佛世界至一佛世界，若欲以善根力供养诸佛，随意即得；终不生母人腹中，终不离诸神通，终不生诸烦恼及声闻、辟支佛心；从一佛世界至一佛世界，成就众生，净佛世界。须菩提！如是等诸菩萨摩诃萨，能习行深般若波罗蜜。”</p><p class="trans">须菩提！有的菩萨摩诃萨，初发心就修习深般若波罗蜜、禅定波罗蜜、精进波罗蜜、忍辱波罗蜜、持戒波罗蜜、布施波罗蜜，凭借方便力的缘故，对于诸法无所破坏，不见诸法中有无利益者；也始终不远离修行六波罗蜜，也始终不远离诸佛；从一个佛世界到另一个佛世界，如果想以善根力供养诸佛，随心就能办到；始终不从母腹中出生，始终不离开各种神通，始终不生起各种烦恼以及声闻、辟支佛之心；从一个佛世界到另一个佛世界，成就众生，净化佛国土。须菩提！像这类大菩萨，能够修习深般若波罗蜜。”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“须菩提！有菩萨摩诃萨，多见诸佛，若无量百千万亿，从诸佛所，行布施、持戒、忍辱、精进、一心、智慧，皆以有所得故。“是菩萨闻说深般若波罗蜜时，便从众中起去，不恭敬深般若波罗蜜及诸佛。是菩萨今在此众中坐，闻是甚深般若波罗蜜，不乐便舍去。何以故？是善男子、善女人等，先世闻深般若波罗蜜时弃舍去；今世闻深般若波罗蜜亦弃舍去，身心不和。是人种愚痴因缘业，种是愚痴因缘罪故，闻说深般若波罗蜜毁呰<sup class="term" data-t="毁呰" data-g="毁谤讥呵。呰音 zǐ，同“訾”。本卷谓闻深般若而毁呰者，即是毁呰三世诸佛一切智、一切种智。">㉙</sup>；毁訾般若波罗蜜故，毁呰过去、未来、现在诸佛，一切智、一切种智。</p><p class="trans">须菩提！有的菩萨摩诃萨，虽然见过许多佛，数量如无量百千万亿那样多，也从诸佛那里，修行布施、持戒、忍辱、精进、禅定、智慧，但都是因为心存有所得的缘故。这位菩萨听闻宣说深般若波罗蜜时，就会从大众中起身离开，不恭敬深般若波罗蜜以及诸佛。这位菩萨如今坐在这个大众中，听闻这甚深般若波罗蜜，因为不欢喜便舍弃离开。为什么呢？这些善男子、善女人等，前世听闻深般若波罗蜜时就舍弃离开；今生听闻深般若波罗蜜也舍弃离开，身心不调和。这些人种下了愚痴的因缘业，因为种下这愚痴因缘罪的缘故，听闻宣说深般若波罗蜜便加以毁谤；因为毁谤般若波罗蜜的缘故，也就毁谤了过去、未来、现在诸佛，以及一切智、一切种智。”</p></div></div><div class="seg v-jing has-trans" id="ch-15"><span class="rail" title="因缘 15/16 · 破法人堕大地狱"><i>15</i></span><span class="who">经</span><div class="bd"><div class="leadnote">闻深般若舍去毁谤者：从阿鼻至阿鼻遍历十方，罪薄生畜生下贱之家——破法之报。</div><p class="orig">“是人毁呰三世诸佛一切智，起破法业；因缘集故，无量百千万亿岁堕大地狱中。是破法人<sup class="term" data-t="破法人" data-g="毁谤破坏般若波罗蜜的人（亦称“污法人”）。佛谓其自毁亦毁他，如自饮毒复饮他毒，堕大地狱展转受无量苦。">㉚</sup>辈，从一大地狱至一大地狱；若火劫<sup class="term" data-t="火劫" data-g="坏劫时起的大火，能烧至初禅天。地狱、畜生中罪业未尽者，逢火劫起即展转生往他方世界受报。">㉛</sup>起时，至他方大地狱中。生在彼间从一大地狱，至一大地狱；彼间若火劫起时，复至他方大地狱中生。在彼间从一大地狱，至一大地狱，如是遍十方：彼间若火劫起故，从彼死，破法业因缘未尽故，还来是间大地狱中生。此间亦从一大地狱至一大地狱，受无量苦；此间火劫起故，复至十方他世界生。畜生中，受破法罪业苦，如地狱中说。</p><p class="trans">这人毁谤三世诸佛的一切智，造下破坏佛法的恶业；因为业缘聚集，将在无量百千万亿年中堕入大地狱。这些破坏佛法的人，从一个大地狱到另一个大地狱；如果遇到火灾劫难起时，就转生到他方世界的大地狱中。生在那里也是从一个大地狱到另一个大地狱；如果那里火灾劫难起时，又转生到他方世界的大地狱中。在那里也是从一个大地狱到另一个大地狱，像这样遍满十方世界；如果那里火灾劫难起，从那里死后，因为破坏佛法的业因缘还没尽，又回到这里的大地狱中受生。在这里也是从一个大地狱到另一个大地狱，受无量的苦；这里火灾劫难起时，又转生到十方其他世界受生。在畜生道中，受破坏佛法罪业的苦楚，就像在地狱中说的一样。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“重罪渐薄，或得人身，生盲人家，生旃陀罗<sup class="term" data-t="旃陀罗" data-g="古印度种姓之外的贱民阶层（旃音 zhān），多操屠贩、除粪等贱业。轻贱说法之人者，感生旃陀罗等下贱之家。">㉜</sup>家，生除厕、担死人种种下贱家；若无眼、若一眼、若眼瞎，若无舌、无耳、无手；所生处无佛、无法、无佛弟子处。何以故？种破法业积集厚重具足故，受是果报。”</p><p class="trans">重罪逐渐减轻后，或者得到人身，生在盲人家，生在旃陀罗家，生在清除厕所、挑死尸等各种下贱人家；或者没有眼、或者只有一只眼、或者眼瞎，或者没有舌头、没有耳朵、没有手；所生的地方没有佛、没有法、没有佛弟子的地方。为什么呢？因为种下破坏佛法的恶业积聚厚重具足，所以受这样的果报。</p></div></div><div class="seg v-jing has-trans" id="ch-16"><span class="rail" title="因缘 16/16 · 五逆与破法·不相似"><i>16</i></span><span class="who">经</span><div class="bd"><div class="leadnote">五逆但坏肉身，谤般若坏佛母法藏——自失亦令他失，相去悬远；故佛不听问其受身大小。</div><p class="orig">尔时，舍利弗白佛言：“世尊！五逆罪<sup class="term" data-t="五逆罪" data-g="杀父、杀母、杀阿罗汉、出佛身血、破和合僧五种极重之罪，堕阿鼻一劫。舍利弗以此问谤般若之罪是否相似，佛言不相似、相去悬远。">㉝</sup>与破法相似耶？”佛告舍利弗：“不应言相似。所以者何？若有人听说是甚深般若波罗蜜时，毁呰不信，作是言：‘不应学是法！是非法，非善，非佛教，诸佛不说是语。’是人自毁訾般若波罗蜜，亦教他人毁訾般若波罗蜜；自坏其身，亦坏他人身；自饮毒杀身，亦饮他人毒；自失其身，亦失他人身；自不知不信、毁訾深般若波罗蜜，亦教他人令不信不知。</p><p class="trans">这时，舍利弗对佛说：“世尊！五逆罪与破法罪相似吗？”佛告诉舍利弗：“不应当说相似。为什么呢？如果有人听说是这甚深般若波罗蜜时，毁谤不信，这样说：‘不应学这法！这不是法，不是善，不是佛教，诸佛没说这话。’这人自己毁谤般若波罗蜜，也教他人毁谤般若波罗蜜；自己毁坏自身，也毁坏他人；自己饮毒杀身，也让他人饮毒；自己丧失身命，也让他人丧失身命；自己不知不信、毁谤甚深般若波罗蜜，也教他人令其不信不知。</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">“舍利弗！如是人，我不听闻其名字，何况眼见？何以故？当知是人名为污法人，为堕衰浊<sup class="term" data-t="衰浊" data-g="厄运与垢浊。论释：如人“着衰”，虽好衣美食常无气力、勤作而财产日耗；喻破法者虽修善法终不增长，如浊水不能照影、不中饮。">㉞</sup>黑性<sup class="term" data-t="黑性" data-g="佛法中以善法为白、不善法为黑。常积集不善法所成的习性名“黑性”，与下文“白性”相对。">㉟</sup>。如是人，若有听其言，信用其语，亦受如是苦。舍利弗！若人破般若波罗蜜，当知是名为破法人。”</p><p class="trans">舍利弗！这样的人，我连听都没听过他的名字，何况亲眼见到？为什么呢？应当知道这人名叫污秽佛法的人，是堕落衰败浑浊黑性的人。这样的人，如果有听他的话，信受他的言语，也会受这样的苦。舍利弗！如果人破坏般若波罗蜜，应当知道这人名叫破法人。”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">舍利弗白佛言：“世尊！世尊说破法之人所受重罪，不说是人所受身体大小！”佛告舍利弗：“不须说是人受身大小。何以故？是破法人若闻所受身大小，便当吐热血，若死、若近死苦。是破法人闻如是身有如是重罪，是人便大愁忧，如箭入心，渐渐干枯，作是念：‘破法罪故，得如是大丑身，受如是无量苦。’”以是故，佛不听舍利弗问是人所受身体大小。</p><p class="trans">舍利弗对佛说：“世尊！世尊说破法之人所受的重罪，没说这人受的身体大小！”佛告诉舍利弗：“不需要说这人受身的大小。为什么呢？这破法人如果听说所受身体的大小，就会吐热血，或者死、或者受接近死的苦。这破法人听说这样的身体有这样的重罪，这人就会大愁忧，像箭射入心一样，渐渐干枯，会这样想：‘因为破法罪的缘故，得到这样的大丑陋身，受这样的无量苦。’因为这个缘故，佛不许舍利弗问这人受身的大小。”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">舍利弗白佛言：“愿佛说之，为未来世作明诫！令知破法业积集故，得如是大丑身，受如是大苦。”佛告舍利弗：“后世人若闻是破法业积集厚重具足，受大地狱中久久无量苦，闻是久久无量苦时，足为未来世作明诫！”</p><p class="trans">舍利弗对佛说：“希望佛说出来，为未来世作明白的警戒！让（众生）知道因为破法业积集的缘故，得到这样的大丑陋身，受这样的大苦。”佛告诉舍利弗：“后世的人如果听说这破法业积集厚重具足，在大地狱中受久久的无量苦，听说这久久的无量苦时，就足以作为未来世的明白警戒了！”</p></div></div><div class="seg v-jing has-trans"><span class="who">经</span><div class="bd"><p class="orig">舍利弗白佛言：“世尊！若白净善男子、善女人闻是法足作依止，宁失身命，终不破法。自念：我若破法，当受如是苦！”</p><p class="trans">舍利弗对佛说：“世尊！如果清净善男子、善女人听说这法足以作为依止，宁愿丧失身命，终不破法。自己这样想：我如果破法，应当受这样的苦！”</p></div></div></section><section class="chapter" id="sec-6">
+<div class="ch-head"><span class="num">柒</span><h2>论释三：破法罪与五逆之校量</h2><span class="meta">约2千字 · 四回合攻防</span></div>
+<p class="lead">龙树校量罪报：五逆但坏肉身，谤般若坏佛母法藏，自失亦令他失——如父母不能施眼，般若菩萨头目髓脑施众生。释「衰浊黑性」：善法不增如浊水不中饮。佛止不说受身大小，为未来世作明诫。</p><div class="divider d-lun"><span>论释</span></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">释曰：舍利弗闻般若波罗蜜甚深微妙，闻者尚难，何况能行！是故言：“信解般若者，是为希有！”是故问世尊：“若信解般若者，是人于何处终，来生是间？”</p><p class="trans">解释说：舍利弗听闻般若波罗蜜甚深微妙，听闻者尚且难得，何况能修持！所以说：‘信解般若的人，是希有的！’因此问世尊：‘如果信解般若的人，这人在何处命终，来生到这里？’</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">舍利弗作是念：“是人应从好世界终，来生是间；是人不应新发意，不应少供养佛，不应少行六波罗蜜，必是大德人，未圣而能知圣法故。”是故问：“发意几时？供养几佛？行六波罗蜜几时？”</p><p class="trans">舍利弗这样想：‘这人应当是从好世界命终，来生到这里；这人不应是新发意，不应是少供养佛，不应是少行六波罗蜜，必是大德人，还没证圣果却能知圣法的缘故。’所以问：‘发心多久？供养几佛？行六波罗蜜多久？’</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“能随顺解深般若波罗蜜义”者，是菩萨于诸法不取相，不着空，行空行，和合五波罗蜜，行般若波罗蜜，用大慈悲心，为一切众生行般若波罗蜜故。</p><p class="trans">‘能随顺解深般若波罗蜜义’，是说这位菩萨对于一切法不执取相状，也不滞着于空，而依空的道理修行；他把五波罗蜜与般若波罗蜜和合起来修行，怀着大慈悲心，为了一切众生而修习般若波罗蜜。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“十方诸佛清净世界中终，来生是间”者，为度有缘众生；又与释迦文尼佛共因缘故。虽有此间死此间生者，但以从他方佛所来者贵故。</p><p class="trans">所谓“在十方诸佛的清净世界中命终，转生到这里”，是为了度化有缘的众生；也是因为与释迦牟尼佛有共业的缘故。虽然有在此间命终、在此间受生的情况，但因为从其他佛土来的菩萨更为尊贵的缘故。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">发心来无量阿僧祇劫，诸福德力集厚故，能信解随顺深义。有人虽无量阿僧祇劫发心久，不行功德者，是故说：“从发心来，常行六波罗蜜。”常行六波罗蜜福德故，能得见、能得供养无量无边阿僧祇佛。</p><p class="trans">发菩提心已经历了无量阿僧祇劫，因为积聚的福德力深厚，所以能够信解并随顺深奥的义理。有人虽然经历了无量阿僧祇劫，发心很久，但不修习功德，所以说：“从发心以来，常修六波罗蜜。”因为常修六波罗蜜的福德，能够得见、能够供养无量无边阿僧祇佛。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">是菩萨成就上四因缘故，得无量无边福德、智慧；是福德因缘故，诸烦恼薄，心柔软。菩萨信、慧等诸根利，转增得力故，深入般若波罗蜜，污厌世间事。若见般若波罗蜜经卷，即时心生“如见佛”；若披卷寻义，即时心生“如从佛闻”。</p><p class="trans">这位菩萨成就了上述四种因缘，获得无量无边的福德和智慧；因为有了这些福德因缘，各种烦恼变得微薄，心性调柔。菩萨的信根、慧根等诸根变得锐利，辗转增进而得力，所以能深入般若波罗蜜，厌恶世间俗事。如果见到般若波罗蜜经卷，心中立刻生起“如同见到佛”的感觉；如果展开经卷探寻义理，心中立刻生起“如同亲闻佛说法”的感觉。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">信力成就、慧力成就故，随顺解深般若波罗蜜义，所谓一切无相故；出十二入二法；不二法中，心无所著故，名“无所得”。略说三相，是“随顺解般若波罗蜜”义。</p><p class="trans">因为信力成就、慧力成就的缘故，能够随顺理解深奥的般若波罗蜜义理，也就是所谓的一切法无相；超脱十二入（六根六尘）的二法对待；在不二法门中，心无所执着，所以称为“无所得”。简略地说这三个方面，就是“随顺理解般若波罗蜜”的义理。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">须菩提闻说见经卷如见佛、读经文如从佛闻，如似有着；是故问：“般若可见可闻耶？”须菩提意：以般若波罗蜜毕竟空，天眼、天耳犹不能见闻，何况肉眼、肉耳！出世间慧眼亦不得见，何况世间眼！佛顺其意答：“般若波罗蜜不可得见闻。”</p><p class="trans">须菩提听到说“见经卷如见佛、读经文如从佛闻”，觉得这似乎有所执着；因此问道：“般若是可见、可闻的吗？”须菩提的意思是：因为般若波罗蜜毕竟是空，天眼、天耳尚且不能见、不能闻，何况是肉眼、肉耳！出世间的慧眼也不能见，何况是世间的眼！佛顺随他的意思回答说：“般若波罗蜜不可见、不可闻。”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">此中说因缘：诸法入般若波罗蜜中，皆一相、无相，是中无分别闻者、见者及可闻、可见。三界凡夫人作分别：是眼、是色、是耳、是声；六情是利，六尘是钝；色等诸法是钝，慧等是利。诸法入般若波罗蜜中，如百川归海，皆为一味，是故说：“般若波罗蜜不可见、不可闻，以诸法钝故。”从檀波罗蜜乃至佛道，须陀洹乃至佛，亦如是。</p><p class="trans">这里在说明因缘：一切法在般若波罗蜜中，都是一相、无相，其中没有分别的闻者、见者以及可闻、可见之法。三界中的凡夫会生起分别：这是眼、这是色、这是耳、这是声；认为六情是利（能取），六尘是钝（所取）；色等诸法是钝，慧等法是利。但诸法在般若波罗蜜中，就像百川归海一样，都只有一味，所以说：“般若波罗蜜不可见、不可闻，因为诸法（在实相中）归于钝（无分别）的缘故。”从布施波罗蜜乃至佛道，从须陀洹乃至佛，也都是这样。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig"><span class="fu">复次，</span>众生离法，不能闻、不能见；法离众生，亦不能闻、不能见。</p><p class="trans">此外，众生离开法，不能闻、不能见；法离开众生，也不能闻、不能见。</p></div></div><div class="round"><div class="rtag"><span class="rg">破法之辩</span><span class="rl">回合 1 · 前已问过发心几时，何以再问？</span><em class="rn">答：佛二相说般若——亦言见经如见佛，亦言不可见闻；故问云何行有行无而不堕。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>上已问“菩萨发意几时、供养几佛，能顺解深义”，今何以更问？</p><p class="trans">问：上面已经问过“菩萨发心多久、供养几尊佛，才能随顺理解深奥义理”，现在为什么又问？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>上佛说：“般若无闻无见”；亦说“见般若经卷如见佛，读般若如从佛闻。”二相说是般若——亦言“可见可闻”，亦言“不可见不可闻”；是故还问佛：“菩萨几时行，得是方便，能行有、能行无，行有不堕三界，行无不堕断灭，能随般若波罗蜜相行？”</p><p class="trans">答：上面佛说：“般若没有闻、没有见”；又说“见般若经卷如见佛，读般若如从佛闻。”用这两种相状来说明般若——既说“可见可闻”，又说“不可见不可闻”；所以再问佛：“菩萨修行多久，能获得这种方便，既能行‘有’，也能行‘无’，行‘有’而不堕入三界，行‘无’而不堕入断灭，能随顺般若波罗蜜的实相而行？”</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">佛答：有此事不定，应当分别说。或有菩萨，初发心，便能习行甚深六波罗蜜。“习行”者，一心信受常行。“方便力故”者，虽行六波罗蜜，起福德因缘，而心不着。</p><p class="trans">佛回答说：这件事是不一定的，应当分别来说明。有的菩萨，刚发菩提心，就能修习甚深的六波罗蜜。“习行”的意思，就是一心相信、接受并持之以恒地修行。所谓“方便力故”，是指虽然修行六波罗蜜，生起福德因缘，但内心并不执着。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“诸法无所破坏”者，是菩萨信力、智慧力大故，闻摩诃衍深法，即时信；闻声闻法亦信；闻外道在家、出家法，亦不破坏。而于中出二种利：一者、分别是道、非道，舍非道、行是道；二者、一切法入般若波罗蜜中，无是、无非，无破、无受。</p><p class="trans">所谓“诸法无所破坏”，是因为这位菩萨的信力和智慧力强大的缘故，听闻大乘（摩诃衍）深奥的佛法，立刻就能相信；听闻声闻乘的佛法也能相信；听闻外道在家、出家的法，也不会被破坏。从中能生出两种利益：第一、能分辨什么是道、什么不是道，舍弃非道，修行正道；第二、将一切法都摄入般若波罗蜜中，没有是、没有非，没有破坏、没有受取。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“不见诸法无利益”者，即是上说于中出利者。是德福具足故，终不远离六波罗蜜，乃至净佛世界，略说义。</p><p class="trans">所谓“不见诸法无利益”，就是上面所说的从中能生出利益。因为这位菩萨福德具足，所以始终不远离六波罗蜜，乃至能净化佛国土，这是简略的含义。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">有菩萨虽新发意，深信受是般若波罗蜜。有菩萨，久发意，供养千万亿诸佛，用有所得行六波罗蜜，不信受是般若波罗蜜。</p><p class="trans">有的菩萨虽然刚发心，却能深深信受这般若波罗蜜。有的菩萨，发心很久，供养了千万亿尊佛，却带着“有所得”的心修行六波罗蜜，不信受这般若波罗蜜。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">此中佛自说因缘：是人于过去世闻深般若波罗蜜，不信不受，从坐起去；今佛为说，不信不受，破般若波罗蜜罪业果报故，说是人不信不受业因缘故，即起愚痴业因缘；得愚痴业因缘故，疑悔恶邪，着心转增；着心转增故，于大众中，毁訾破坏般若波罗蜜。破坏般若波罗蜜故，破三世十方诸佛一切智；破三世十方诸佛一切智罪故，转身堕大地狱。</p><p class="trans">这里佛自己说明了因缘：这个人在过去世听闻深般若波罗蜜时，不信、不接受，甚至从座位上起身离去；现在佛为他讲说，他仍然不信、不接受。因为破坏般若波罗蜜的罪业果报，所以说这个人因为不信、不受的业因缘，就生起了愚痴的业因缘；得到愚痴的业因缘后，便产生疑虑、悔恨、邪恶之心，执着心转而增长；执着心增长的缘故，就在大众中，毁谤、破坏般若波罗蜜。因为破坏般若波罗蜜的缘故，就破坏了三世十方诸佛的一切智；因为犯了破坏三世十方诸佛一切智的罪，转身就会堕入大地狱。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“大地狱”者，阿鼻地狱<sup class="term" data-t="阿鼻地狱" data-g="“无间地狱”，八大地狱中最下、苦无间断者。本卷谓毁谤般若者堕此，且遍历百亿世界之阿鼻。">㊱</sup>，无量百千万亿阿僧祇岁，受忧愁、苦恼。“忧愁”是心苦，“恼”是身苦。</p><p class="trans">所谓“大地狱”，就是阿鼻地狱，要在无量百千万亿阿僧祇岁中，承受忧愁和苦恼。“忧愁”是指内心的痛苦，“苦恼”是指身体的痛苦。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“从一大地狱至一大地狱”者，如福德因缘故，上有六欲天；罪业因缘亦如是，下有八种大地狱。八种大地狱，各有十六小地狱，是中阿鼻最大。余须弥四天下，亦如是。是三千大千世界中，有百亿须弥山，有百亿阿鼻地狱，是故说从一阿鼻大地狱，至一阿鼻大地狱，如人从会至会。</p><p class="trans">所谓“从一大地狱至一大地狱”，就像因为福德因缘，上面有六欲天一样；罪业因缘也是如此，下面有八种大地狱。这八种大地狱，各有十六个小地狱，其中阿鼻地狱最大。其余须弥山四周的四大部洲也是如此。在这三千大千世界中，有百亿须弥山，就有百亿阿鼻地狱，所以说从一个阿鼻大地狱，到另一个阿鼻大地狱，就像人从一个法会到另一个法会一样。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig"><span class="fu">又如</span>入正位<sup class="term" data-t="正位" data-g="指入圣者决定之位，得不退堕。论中以入正位者于天上人间往来受乐，喻破法罪人在诸地狱中展转受生、罪尽乃止。">㊲</sup>者，从天上来受人间乐，从人中还至天上受乐。若此间火劫起，其罪未尽，故转至他处十方世界大地狱中受罪，若彼间火劫起，复展转至他方。他方火劫起，复还生此间阿鼻地狱中，展转如前。</p><p class="trans">又像证得正位的圣人，从天下来享受人间的快乐，又从人回到天上去享受快乐。如果此处的火灾劫难起时，他的罪业还没受完，所以转投到他方十方世界的大地狱中去受罪；如果彼处的火灾劫难起，又辗转流落到其他地方。如果其他地方的火灾劫难起，又转生回此间的阿鼻地狱中，像前面一样辗转受苦。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">是破般若波罗蜜罪小灭，展转生勤苦畜生中；此间火劫起，复生他方世界畜生中，展转受苦；彼间火劫起，还来此间，复展转如前。</p><p class="trans">当破坏般若波罗蜜的罪业稍微减轻后，就辗转生在勤苦劳作的畜生道中；此间火灾劫起时，又生到他方世界的畜生道中，辗转受苦；彼处火灾劫起时，又回到此间，像前面一样辗转。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">罪转微轻，或得人身，生下贱家，所谓生生盲家，不欲见般若波罗蜜罪故。轻贱说法人，故生旃陀罗及除粪、担死人等下贱家。毁呰说法者故无舌，不欲闻故无耳，麾手非拨<sup class="term" data-t="麾手非拨" data-g="麾（huī）同“挥”，挥手摈斥、诋毁排拨。论谓因麾手非拨说法之人，故感“无手”之报。">㊳</sup>故无手。此人心虽爱佛，以愚痴无智故，毁灭佛母，破坏法藏；破坏法藏故，生无佛、法、众处。</p><p class="trans">罪业变得更加轻微后，或许能得人身，却生在下贱之家，所谓生在世世盲人的家庭，这是因为他不想见般若波罗蜜的罪业所致。因为轻贱说法的人，所以生在旃陀罗以及除粪、担死人等下贱之家。因为毁呰说法者的缘故没有舌头，因为不想听闻的缘故没有耳朵，因为挥手拒绝的缘故没有手。这个人虽然心里爱佛，但因为愚痴没有智慧，毁灭了佛母，破坏了法藏；因为破坏法藏的缘故，就生在没有佛、法、僧的地方。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">破法之辩</span><span class="rl">回合 2 · 破法者何以不说生饿鬼？</span><em class="rn">答：破法者多瞋恚愚痴二烦恼；悭贪方堕饿鬼，此中无悭故不说。</em></div><div class="rbody"><div class="qcard has-trans"><span class="qk">问</span><p class="orig"><span class="mk mk-q">问曰：</span>何以不说生饿鬼中？</p><p class="trans">问：为什么不说（他们）转生到饿鬼道中呢？回答说：</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>是破坏法者，多以二烦恼：所谓瞋恚、愚痴。悭贪发故堕饿鬼，此中无悭，故不说。</p><p class="trans">这些破坏佛法的人，大多是因为两种烦恼：就是瞋恚和愚痴。因为悭贪而堕入饿鬼道，但这（种人）当中没有悭贪心，所以不说（他们生饿鬼中）。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">破法之辩</span><span class="rl">回合 3 · 五逆与破法，相似否？</span><em class="rn">答：五逆坏肉身，谤般若坏佛母法藏；父母爱子不能施眼，般若菩萨头目髓脑施众生——相去悬远。</em></div><div class="rbody"><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>舍利弗何以言“五逆罪与破法罪相似”？</p><p class="trans">问：舍利弗为什么说“五逆重罪与破坏佛法的罪业相似”？回答说：舍利弗是声闻乘的人，常听说五逆罪最重，会堕入阿鼻地狱，受苦一劫。声闻人不完全了解供养般若波罗蜜能获得大果报，也不了解毁谤般若波罗蜜会招致大罪业，所以举出五逆罪，来问是否相似？</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>舍利弗是声闻人，常闻五逆罪最重，堕阿鼻地狱，一劫受苦。声闻人不悉知供养般若得大果报，又不知谤毁般若得大罪，故举五逆，对问相似不？</p><p class="trans">问：舍利弗为什么说“五逆重罪与破坏佛法的罪业相似”？回答说：舍利弗是声闻乘的人，常听说五逆罪最重，会堕入阿鼻地狱，受苦一劫。声闻人不完全了解供养般若波罗蜜能获得大果报，也不了解毁谤般若波罗蜜会招致大罪业，所以举出五逆罪，来问是否相似？</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">答言“不相似”者，以相去悬远故。所以者何？此人毁谤般若者，自失大利，亦令他失；自远离般若，亦令他远离；自破坏善根，亦破他善根；自涂邪见毒，亦涂他邪见毒；自失其身，亦失他身；自不知故，着法爱故破，亦令他破般若波罗蜜。</p><p class="trans">回答说“不相似”，是因为两者相差悬殊的缘故。为什么呢？这个毁谤般若波罗蜜的人，自己失去大利益，也使他人失去大利益；自己远离般若，也使他人远离般若；自己破坏善根，也破坏他人的善根；自己涂上邪见的毒药，也给他人涂上邪见的毒药；自己丧失法身慧命，也使他人丧失法身慧命；因为自己无知，执着于法爱而破坏（般若），也使他人破坏般若波罗蜜。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">如父母爱子，恩极一世，又以因缘故爱；是行般若波罗蜜菩萨，于无边世中，深心爱念众生。父母念子，无能以一眼与者；行般若波罗蜜者，于无边劫中，以头、目、髓、脑，积过须弥，以施众生。出佛身血，杀阿罗汉，但坏肉身，不坏法身；坏僧是离眷属，赞五法不坏般若：是故五逆罪不得似坏般若波罗蜜。般若波罗蜜，能令人作佛，毁般若罪则无喻。</p><p class="trans">就像父母爱护子女，恩德极尽一生，又因为因缘而爱护；修行般若波罗蜜的菩萨，在无边的世界中，深切地爱护、挂念众生。父母挂念子女，没有能（为了他人）把一只眼珠给出去的；而修行般若波罗蜜的人，在无边的劫数中，将头、目、髓、脑布施给众生，堆积起来超过须弥山。出佛身血、杀阿罗汉，只是毁坏肉身，没有毁坏法身；破和合僧只是让眷属离散；赞叹五法并不会毁坏般若：所以五逆罪不能等同于毁坏般若波罗蜜的罪。般若波罗蜜能让人成佛，毁谤般若的罪业则无法比喻。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“是故破般若人，我不欲听闻其名字，何况眼见！”是破般若人，或先世福德因缘，广学多闻，富贵威德，巧于谈语，诸魔官属，常随逐佐助故。未得阿鞞跋致<sup class="term" data-t="阿鞞跋致" data-g="梵语音译，意译“不退转”，指于无上菩提不再退失的菩萨位。未得此位者，易为破法人表面的富贵威德所惑。">㊴</sup>菩萨，见其多人供养，多有出家在家弟子，是故若有说其名者，不听闻之，何况亲附礼拜、受其教训？所以者何？菩萨欲增长善法，利益众生；是人欲破法，令众生堕大衰浊，二事相违故。</p><p class="trans">“所以对于破坏般若的人，我不愿听到他的名字，更何况亲眼见到！”这些破坏般若的人，或许因为前世福德的因缘，广博多闻，富贵威严，善于言谈，又有诸魔的眷属常跟随协助。未得不退转位的菩萨，见到有很多人供养他，有很多出家和在家的弟子，所以如果有人提到他的名字，都不愿听闻，更何况去亲近礼拜、接受他的教导呢？为什么呢？菩萨想要增长善法，利益众生；而这个人想要破坏佛法，让众生堕入极大的衰败与浑浊之中，这两件事是相违背的。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“衰浊”者，如人着衰，虽好衣美食，常无色力；虽勤身作务，财产日耗。是人坏一切佛上法宝故，虽身口业善，持戒、布施、赞经，善法终不增长；如浊水泥，不见面像，亦不中饮。是人不中亲近，若亲近者，则喜染着。是人破法故，邪见疑悔常扰乱心。先所闻法，深染爱着，不解般若波罗蜜相，故言“般若波罗蜜无所有、空、不坚固，无有罪福”。如是浊乱蔽其心故，不能得见清净实法相。</p><p class="trans">所谓“衰浊”，就像人遭遇衰败之气，虽然穿好衣吃美食，却总是面无血色、无力气；虽然身体勤于劳作，财产却日渐消耗。这个人毁坏了一切佛上的法宝，虽然身口业行善，持戒、布施、赞叹经典，但善法终究不能增长；就像浑浊的泥水，照不出面容像，也不适合饮用。这种人不值得亲近，如果亲近了，就会欢喜染着。因为这个人破坏佛法的缘故，邪见、疑虑、悔恨常扰乱他的心。对于先前所听闻的法，深深染着爱恋，不理解般若波罗蜜的实相，所以说“般若波罗蜜什么都没有、是空的、不坚固，没有罪报福报”。像这样浑浊混乱蒙蔽了他的心，所以不能得见清净的实相法。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“黑性”者，佛法中善法名白，不善法名黑。是人常积集不善法，故成不善性。若有信受其语，其罪亦同。</p><p class="trans">所谓“黑性”，在佛法中善法称为白，不善法称为黑。这个人常积集不善法，所以形成了不善的恶性。如果有人相信接受他的话，他的罪业也相同。</p></div></div></div></div><div class="round"><div class="rtag"><span class="rg">破法之辩</span><span class="rl">回合 4 · 问受身大小，佛何不答？</span><em class="rn">答：说则彼或吐热血而死，或人不信反受久剧之苦——佛止不说，为未来作明诫。</em></div><div class="rbody"><div class="qcard nan has-trans"><span class="qk">问难</span><p class="orig"><span class="mk mk-q">问曰：</span>舍利弗何以问是人受身大小，而佛不答？</p><p class="trans">提问说：舍利弗为什么要问这个人受生身体的大小，而佛却不回答呢？回答说：舍利弗既然已经听闻了受罪报的时间期限以及处所，却没有听闻身体的大小，心里想要听佛说明他的身体很大。又像帝释天身体长十里，享受的快乐遍满全身；所以想要知道受罪报时身体有多大，也就知道受的苦有多少。</p></div><div class="seg v-a has-trans"><span class="who">答</span><div class="bd"><p class="orig"><span class="mk mk-a">答曰：</span>舍利弗既闻受罪时节及处所，不闻其身大小，意欲闻佛说其大身。又如帝释身长十里，受乐遍满；故欲知受罪身大，受苦亦多。</p><p class="trans">提问说：舍利弗为什么要问这个人受生身体的大小，而佛却不回答呢？回答说：舍利弗既然已经听闻了受罪报的时间期限以及处所，却没有听闻身体的大小，心里想要听佛说明他的身体很大。又像帝释天身体长十里，享受的快乐遍满全身；所以想要知道受罪报时身体有多大，也就知道受的苦有多少。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">有二因缘故，佛不为说：一者、上已说其在二恶道中，久受苦恼；今复说其身大丑恶，人或不信，不信者当受久剧之苦故。二者、若信佛语，则大忧怖，忧怖故风发，吐热血死；“若死等”者，设令不死，身常干枯。若不信，后世受重罪，故佛不说。</p><p class="trans">有两个原因，所以佛不（为他）说：第一，上面已经说了他在两种恶道中，长久地承受苦恼；现在如果再说他的身体巨大且丑陋，人们或许会不相信，不相信的人将会遭受长久且剧烈的痛苦的缘故。第二，如果相信佛说的话，就会非常忧愁恐怖，因为忧愁恐怖而导致风病发作，吐热血而死；所谓‘若死等’的意思是，假设令他不死，身体也经常干枯。如果不相信，后世会遭受重罪，所以佛不说。</p></div></div></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">舍利弗白佛：“今虽以二因缘故不说，愿怜愍未来世人故说。”佛言：“若有善根白性<sup class="term" data-t="白性" data-g="善根淳厚之性，与黑性相违。佛谓白净福德人闻破法受苦之事足为依止之诫，宁失身命终不破法。">㊵</sup>福德人，足作依止。”“白性”者，与黑性相违。</p><p class="trans">舍利弗对佛说：“现在虽然因为这两个缘故不说，但希望为了怜愍未来世人的缘故而说。”佛说：“如果有善根、白性、福德的人，（这就）足以作为依靠。”所谓“白性”，是与黑性相违背的。</p></div></div><div class="seg v-lun has-trans"><span class="who">论</span><div class="bd"><p class="orig">“依止”者，闻是受苦，更不敢作。若不信，虽说身大亦不信；若信，闻上受苦久远，足可信。</p><p class="trans">所谓“依止”，是指听闻了这种受苦的报应，就再也不敢造作（恶业）了。如果不相信，虽然说身体巨大也不相信；如果相信，听闻上面所说的受苦久远，就足以相信了。</p></div></div><div class="caption">大智度论卷第六十二<span class="ctrans">《大智度论》卷第六十二</span></div></section><section class="chapter" id="sec-end"><div class="ch-head"><span class="num">✦</span><h2>读毕 · 带走三件事 &amp; 自测三问</h2></div>
+<div class="fn-grid">
+  <div class="fn-card"><div class="front"><div class="cn">般若与世尊不二</div><div class="sub">当如供养世尊</div><div class="tap">点击展开</div></div>
+    <div class="back">世尊不异般若波罗蜜，般若不异世尊；诸佛贤圣皆从般若出生，般若修集即变为一切智——供养般若即是供养佛，故佛答「当如供养世尊」。</div></div>
+  <div class="fn-card"><div class="front"><div class="cn">五度如盲，般若为导</div><div class="sub">石散得名 · 大军归将</div><div class="tap">点击展开</div></div>
+    <div class="back">六度和合互助，如四大不相离；但般若力大——如合散众药因石势大随石得名、大军摧敌功归主将。五度得般若将导，方名有眼、方得波罗蜜之名。</div></div>
+  <div class="fn-card"><div class="front"><div class="cn">破法罪重于五逆</div><div class="sub">宁失身命 · 终不破法</div><div class="tap">点击展开</div></div>
+    <div class="back">五逆但坏肉身，毁谤般若则坏佛母法藏——自失大利亦令他失，堕大地狱展转十方。佛不听问破法人受身大小，闻受苦久远足为未来世明诫。</div></div>
+</div>
+<div class="quiz">
+  <h3>自测三问（点击亮答案）</h3>
+  <div class="qz" data-a="世尊不异般若波罗蜜——般若修集即变为一切智，诸佛、菩萨乃至一切善法皆从般若出生；供养般若即供养佛。"><b>问一</b>为什么供养般若当如供养世尊？</div>
+  <div class="qz" data-a="六事和合互相佐助，但般若力大：如合散众药因石势大名为石散、大军摧敌功归主将——五法因般若方得波罗蜜名字。"><b>问二</b>六度和合互助如四大不相离，何以独赞般若？</div>
+  <div class="qz" data-a="五逆出佛身血、杀罗汉但坏肉身，不坏法身；毁谤般若则坏佛母法藏——自失亦令他失，相去悬远，故佛言不相似。"><b>问三</b>五逆罪与破法罪为什么不相似？</div>
+</div>
+<div class="nextv">
+  <b>下一卷预告 · 卷六十三</b>　〈信谤品〉后半。毁谤与受持的对照将步步展开：破法者的「衰浊黑性」之报、两舌教人弃舍般若之罪，以及受持读诵者的功德校量。
+</div></section>
+</main>
+<aside class="outline" id="outline">
+  <div class="ol-head">本卷骨架</div>
+  <a class="ol-sec" href="#intro">入门层</a>
+  <a class="ol-sec" href="#sec-0">壹 舍利弗叹般若</a>
+  <a class="ol-sec" href="#sec-1">贰 云何生 · 无所合 · 信何法</a>
+  <a class="ol-sec" href="#sec-2">叁 叹辞逐句与盲喻三难</a>
+  <a class="ol-sec" href="#sec-3">肆 摩诃波罗蜜</a>
+  <a class="ol-sec" href="#sec-4">伍 不作大小与二法无生</a>
+  <a class="ol-sec" href="#sec-5">陆 信谤品——破法之诫</a>
+  <a class="ol-sec" href="#sec-6">柒 破法罪与五逆之校量</a>
+  <a class="ol-ch" href="#ch-1">1　舍利弗叹般若·与佛不二</a>
+  <a class="ol-ch" href="#ch-2">2　供养之问·当如供世尊</a>
+  <a class="ol-ch" href="#ch-3">3　帝释疑·随喜回向因缘</a>
+  <a class="ol-ch" href="#ch-4">4　般若将导五度·盲人喻</a>
+  <a class="ol-ch" href="#ch-5">5　帝释反问·何以独赞般若</a>
+  <a class="ol-ch" href="#ch-6">6　云何生般若·诸法不生</a>
+  <a class="ol-ch" href="#ch-7">7　般若何所合·无所合</a>
+  <a class="ol-ch" href="#ch-8">8　萨婆若亦不合耶</a>
+  <a class="ol-ch" href="#ch-9">9　舍般若二缘·合念与恶取空</a>
+  <a class="ol-ch" href="#ch-10">10　信般若·为信何法</a>
+  <a class="ol-ch" href="#ch-11">11　摩诃波罗蜜·不作大小</a>
+  <a class="ol-ch" href="#ch-12">12　凡夫作大小·般若随法性</a>
+  <a class="ol-ch" href="#ch-13">13　力不成就·重问再破</a>
+  <a class="ol-ch" href="#ch-14">14　信解者从何来·信谤品</a>
+  <a class="ol-ch" href="#ch-15">15　破法人堕大地狱</a>
+  <a class="ol-ch" href="#ch-16">16　五逆与破法·不相似</a>
+  <a class="ol-sec" href="#sec-end">✦ 读毕与自测</a>
+</aside>
+</div>
+<div id="tpop"></div>
+<div class="credits">生成自 split/62.md 双语对勘版与 split/62.notes.md 词语注释 · 对话流剧场教学页 v2 · 卷六十二</div>
+<script>
+(function(){
+  var bt=document.getElementById('btn-trans');
+  function setTrans(on){document.body.classList.toggle('show-trans',on);bt.classList.toggle('on',on);
+    try{localStorage.setItem('d62-trans',on?'1':'0')}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('d62-trans')}catch(e){}
+  setTrans(saved==='1');
+  bt.addEventListener('click',function(){setTrans(!document.body.classList.contains('show-trans'))});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.term'))return;  // 术语角标只弹注释，不切换段落译文
+    var seg=e.target.closest('.seg,.qcard');
+    if(seg&&seg.classList.contains('has-trans')&&(e.target.closest('.orig')||e.target.closest('.who')))
+      seg.classList.toggle('open');
+  });
+  var pop=document.getElementById('tpop');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.term');
+    if(t){e.stopPropagation();
+      pop.innerHTML='<b>'+t.dataset.t+'</b>'+t.dataset.g;
+      pop.style.display='block';
+      var r=t.getBoundingClientRect();
+      pop.style.left=Math.min(Math.max(10,r.left+window.scrollX-120),window.scrollX+document.documentElement.clientWidth-280)+'px';
+      pop.style.top=(r.bottom+window.scrollY+8)+'px';return;}
+    pop.style.display='none';
+  });
+  document.querySelectorAll('.fn-card').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open')})});
+  document.querySelectorAll('.qz').forEach(function(q){q.addEventListener('click',function(){
+    if(q.classList.contains('shown')){q.classList.remove('shown');q.querySelector('.ans')&&q.querySelector('.ans').remove();return;}
+    q.classList.add('shown');var a=document.createElement('div');a.className='ans';a.textContent=q.dataset.a;q.appendChild(a);})});
+  var olBtn=document.getElementById('ol-btn');
+  if(olBtn)olBtn.addEventListener('click',function(){document.getElementById('outline').classList.toggle('show')});
+  var secs=[].slice.call(document.querySelectorAll('.chapter,.subsec'));
+  var links=[].slice.call(document.querySelectorAll('.outline a'));
+  var chainLinks={};document.querySelectorAll('.outline a.ol-ch').forEach(function(a){chainLinks[a.getAttribute('href').slice(1)]=a});
+  var segs=[].slice.call(document.querySelectorAll('.seg[id^="ch-"],.qcard[id^="ch-"]'));
+  function spy(){
+    var y=window.scrollY+140,cur=null;
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
+    links.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+cur)});
+    var curCh=null;
+    segs.forEach(function(s){if(s.offsetTop<=y)curCh=s.id});
+    for(var k in chainLinks)chainLinks[k].classList.toggle('act',k===curCh);
+    var rail=document.querySelector('.rail.on');rail&&rail.classList.remove('on');
+    var el=curCh&&document.getElementById(curCh);if(el){var r=el.querySelector('.rail');r&&r.classList.add('on')}
+  }
+  window.addEventListener('scroll',spy);spy();
+  var pb=document.getElementById('pbar');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    pb.style.width=(p*100).toFixed(2)+'%';
+  });
+})();
+</script>
+</body>
+</html>

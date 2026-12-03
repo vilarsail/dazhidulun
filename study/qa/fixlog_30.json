@@ -1,0 +1,6 @@
+[
+  {"id": "para:2", "verdict": "rejected", "change": "编辑白话章节描述行，页面以古典品题 caption「大智度论释初品中善根供养义第四十六(卷第三十)圣者龙树造后秦龟兹国三藏鸠摩罗什译」呈现，属编辑导读自由", "evidence": "30.html caption 品题"},
+  {"id": "para:184", "verdict": "rejected", "change": "编辑白话小节标题行，页面以古典品题 caption「大智度论初品中诸佛称赞其名释论第四十七」呈现，属编辑导读自由", "evidence": "30.html caption 第四十七品题"},
+  {"id": "para:262", "verdict": "rejected", "change": "卷尾白话对照行，页面以「—— 大智度论卷第三十 终 ——」变体 caption 覆盖其职能", "evidence": "30.html 卷尾 caption"},
+  {"id": "caption:1", "verdict": "applied", "change": "卷尾 caption 补「大智度论」前缀：「—— 大智度论卷第三十 终 ——」", "evidence": "apply_fix GATE PASS"}
+]

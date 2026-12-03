@@ -1,0 +1,8 @@
+[
+  {"id": "para:115", "verdict": "applied", "change": "核实 STATIC-DISPUTE 属实：该段问答俱在（round 7 问卡逐字含「佛与转轮圣王有何相似？」，chain 35 承载答文），仅过渡句「复次，佛转法轮，如转轮圣王转宝轮。」缺失。将该过渡句原样补入 chain 35 领读句首，段落逐段核对通过", "evidence": "apply_fix GATE PASS，static para:115 清零；25.html 领读含过渡句"},
+  {"id": "static:para:115", "verdict": "applied", "change": "同 para:115：回合化拆分属设计允许，过渡句经领读补入后 MISSING-PARA 判定消除", "evidence": "prepare_check 复验 para:115 不再出现"},
+  {"id": "para:2", "verdict": "rejected", "change": "编辑白话章节描述行，页面以古典品题 caption「大智度论释初品中四无畏义第四十(卷二十五)」呈现，属编辑导读自由", "evidence": "25.html caption 品题"},
+  {"id": "para:6", "verdict": "rejected", "change": "译者行白话对照；页面 caption 已呈现译者行「后秦龟兹国三藏鸠摩罗什译」，属版式自由", "evidence": "25.html caption 译者行"},
+  {"id": "para:196", "verdict": "rejected", "change": "卷尾白话对照行，页面以「—— 大智度论卷第二十五 终 ——」变体 caption 覆盖其职能", "evidence": "25.html 卷尾 caption"},
+  {"id": "caption:1", "verdict": "applied", "change": "卷尾 caption 补「大智度论」前缀：「—— 大智度论卷第二十五 终 ——」；另补 build_25.py 无参运行默认路径 fallback", "evidence": "apply_fix GATE PASS"}
+]

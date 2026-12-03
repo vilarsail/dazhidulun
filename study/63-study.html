@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《大智度论》卷63 · 交互式学习模块</title>
+<style>
+:root{
+  --ink:#2b2620;
+  --ink-soft:#5c5348;
+  --paper:#f7f3ec;
+  --card:#fffdf8;
+  --accent:#9a3b2e;      /* 朱红 */
+  --accent-soft:#f3e2dd;
+  --blue:#2e4a62;        /* 藏青 */
+  --blue-soft:#e2eaf1;
+  --gold:#8a6d1f;
+  --gold-soft:#f4ecd4;
+  --green:#3d6b4f;
+  --green-soft:#e0eee5;
+  --line:#e4dccc;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  background:var(--paper);color:var(--ink);line-height:1.85;
+}
+a{color:var(--blue)}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 120px}
+
+/* ===== 顶部 ===== */
+header.hero{
+  background:linear-gradient(135deg,#2e4a62 0%,#3d5f7d 60%,#5a4632 100%);
+  color:#f5efe2;text-align:center;padding:64px 20px 56px;
+}
+header.hero .kicker{letter-spacing:.35em;font-size:.85rem;opacity:.75;margin-bottom:14px}
+header.hero h1{font-size:2rem;font-weight:600;letter-spacing:.08em;margin-bottom:14px}
+header.hero p.sub{max-width:640px;margin:0 auto;opacity:.88;font-size:1.02rem}
+header.hero .tagline{
+  display:inline-block;margin-top:26px;padding:10px 26px;border:1px solid rgba(245,239,226,.4);
+  border-radius:999px;font-size:.95rem;letter-spacing:.12em;
+}
+
+/* ===== 导航 ===== */
+nav.toc{
+  position:sticky;top:0;z-index:50;background:rgba(247,243,236,.96);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(6px);
+  overflow-x:auto;white-space:nowrap;padding:10px 12px;
+}
+nav.toc a{
+  display:inline-block;padding:4px 12px;margin:0 3px;border-radius:999px;
+  font-size:.86rem;color:var(--ink-soft);text-decoration:none;
+}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+nav.toc a.done{color:var(--green)}
+
+/* ===== 学习路径 ===== */
+.path-box{
+  margin:34px 0 10px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 26px;
+}
+.path-box h2{font-size:1.15rem;margin-bottom:6px;color:var(--blue)}
+.path-box p.hint{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px}
+.step-item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.step-item:first-of-type{border-top:none}
+.step-item label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;flex:1}
+.step-item input{margin-top:8px;accent-color:var(--green);width:17px;height:17px;flex-shrink:0}
+.step-item .no{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);
+  color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:4px;
+}
+.step-item.completed .no{background:var(--green);color:#fff}
+.step-item .txt b{font-size:1rem}
+.step-item .txt span{display:block;font-size:.87rem;color:var(--ink-soft)}
+.progress-bar{height:8px;background:var(--blue-soft);border-radius:99px;overflow:hidden;margin-top:14px}
+.progress-bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--green),#6fa585);transition:width .4s}
+.progress-text{font-size:.82rem;color:var(--ink-soft);text-align:right;margin-top:4px}
+
+/* ===== 章节 ===== */
+section.chapter{margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-head .num{
+  font-size:2.4rem;font-weight:700;color:var(--accent);opacity:.25;line-height:1;
+}
+.sec-head h2{font-size:1.5rem;color:var(--ink)}
+.sec-lead{color:var(--ink-soft);font-size:.98rem;margin-bottom:22px;max-width:720px}
+.divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin-top:18px}
+
+/* ===== 卡片 ===== */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:18px;
+}
+.card h3{font-size:1.08rem;color:var(--blue);margin-bottom:10px}
+.card .quote{
+  background:var(--blue-soft);border-left:3px solid var(--blue);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.9rem;color:var(--blue);
+  margin:10px 0;
+}
+.card .quote .src{display:block;text-align:right;font-size:.78rem;opacity:.65;margin-top:4px}
+.analogy{
+  background:var(--gold-soft);border-left:3px solid var(--gold);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.93rem;margin:10px 0;
+}
+.analogy::before{content:"比喻 ";font-weight:700;color:var(--gold);font-size:.82rem;letter-spacing:.1em}
+.analogy b{color:var(--gold)}
+.plain{background:var(--green-soft);border-left:3px solid var(--green);
+  padding:10px 16px;border-radius:0 10px 10px 0;font-size:.95rem;margin:10px 0}
+.plain::before{content:"一句话 ";font-weight:700;color:var(--green);font-size:.82rem;letter-spacing:.1em}
+.case{
+  background:var(--accent-soft);border:1px dashed var(--accent);
+  padding:10px 16px;border-radius:10px;font-size:.93rem;margin:10px 0;
+}
+.case::before{content:"案例 · ";font-weight:700;color:var(--accent);font-size:.82rem;letter-spacing:.1em}
+
+/* 翻转卡片 */
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fn-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;
+}
+.fn-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(60,50,30,.1)}
+.fn-card .front .cn{font-size:1.15rem;font-weight:700;color:var(--accent)}
+.fn-card .front .sub{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
+.fn-card .front .tap{position:absolute;right:16px;bottom:12px;font-size:.75rem;color:#b7ab98}
+.fn-card.open{background:var(--blue-soft);border-color:var(--blue)}
+.fn-card .back{display:none;font-size:.9rem;margin-top:12px;border-top:1px dashed var(--blue);padding-top:12px}
+.fn-card.open .back{display:block}
+.fn-card .back em{display:block;color:var(--blue);font-size:.85rem;margin-top:8px}
+
+/* 演示区 */
+.demo-area{text-align:center;padding:10px 0}
+
+/* 流程推演（问答链） */
+.flow-track{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px;justify-content:center}
+.flow-node{
+  padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);
+  font-size:.9rem;color:var(--ink-soft);transition:all .25s;cursor:pointer;
+}
+.flow-node.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.flow-node.past{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.flow-detail{
+  min-height:96px;background:var(--card);border:1px dashed var(--accent);
+  border-radius:var(--radius);padding:18px 22px;font-size:.97rem;
+}
+.flow-detail b{color:var(--accent)}
+.flow-ctrl{text-align:center;margin-top:12px}
+
+/* 条件模拟器 */
+.cond-row{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 6px;border-top:1px dashed var(--line)}
+.cond-row:first-of-type{border-top:none}
+.cond-row .name{font-weight:700}
+.cond-row .name small{display:block;font-weight:400;color:var(--ink-soft);font-size:.84rem}
+.switch{position:relative;width:52px;height:28px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#cfc4b2;border-radius:99px;cursor:pointer;transition:.2s}
+.slider::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;
+  background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .slider{background:var(--green)}
+.switch input:checked + .slider::before{transform:translateX(24px)}
+#condResult{
+  margin-top:16px;padding:16px 20px;border-radius:var(--radius);
+  background:var(--blue-soft);color:var(--blue);font-size:.98rem;
+}
+#condResult.fail{background:var(--accent-soft);color:var(--accent)}
+.obstacle-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.obstacle-tags span{font-size:.83rem;background:var(--paper);border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;color:var(--ink-soft)}
+
+/* 时间轴 */
+.timeline{position:relative;margin:22px 0 6px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:6px 0 20px}
+.tl-item::before{content:"";position:absolute;left:-25px;top:14px;width:12px;height:12px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--accent)}
+.tl-item .t{font-weight:700;color:var(--accent)}
+.tl-item .d{font-size:.92rem;color:var(--ink-soft)}
+
+/* 对比卡片 */
+.yuan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.yuan-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.yuan-card h4{color:var(--blue);font-size:1.02rem;margin-bottom:6px}
+.yuan-card .y-tag{display:inline-block;font-size:.75rem;background:var(--blue-soft);color:var(--blue);
+  border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.yuan-card p{font-size:.9rem;color:var(--ink-soft)}
+.yuan-card p b{color:var(--ink)}
+
+/* 归类练习 */
+.tri-row{display:flex;gap:10px;align-items:center;justify-content:space-between;
+  padding:10px 6px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.tri-row:first-of-type{border-top:none}
+.tri-row .acts{display:flex;gap:8px}
+.tri-btn{font-family:inherit;font-size:.85rem;padding:5px 16px;border-radius:99px;cursor:pointer;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);transition:all .15s}
+.tri-btn.correct{background:var(--green);border-color:var(--green);color:#fff}
+.tri-btn.wrong{background:var(--accent);border-color:var(--accent);color:#fff}
+.tri-exp{width:100%;font-size:.86rem;color:var(--green);display:none;padding-top:4px}
+.tri-exp.show{display:block}
+
+/* 字典区 */
+details.dict{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);
+  margin-bottom:10px;overflow:hidden}
+details.dict summary{cursor:pointer;padding:15px 20px;font-weight:700;color:var(--blue);
+  list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.dict summary::after{content:"展开 ▾";font-size:.8rem;color:var(--ink-soft);font-weight:400}
+details.dict[open] summary::after{content:"收起 ▴"}
+details.dict summary .hint{font-size:.8rem;font-weight:400;color:var(--ink-soft);margin-left:10px}
+details.dict .body{padding:0 20px 18px;font-size:.92rem;color:var(--ink-soft)}
+details.dict .body p{margin-bottom:8px}
+details.dict .body p b{color:var(--ink)}
+
+/* 词源卡 */
+.ety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ety{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.ety .zi{font-size:1.9rem;font-weight:700;color:var(--accent);line-height:1}
+.ety .gc{font-size:.85rem;color:var(--ink-soft);margin:8px 0;font-style:italic}
+.ety .bhu{font-size:.9rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+
+/* 表格 */
+.table-wrap{overflow-x:auto}
+table.nine{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);
+  border-radius:var(--radius);overflow:hidden}
+table.nine th,table.nine td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+table.nine th{background:var(--blue);color:#fff;font-weight:600}
+table.nine td:nth-child(2){color:var(--accent);font-weight:600;white-space:nowrap}
+
+/* 偈颂 */
+.gatha{
+  text-align:center;background:linear-gradient(135deg,#2e4a62,#5a4632);
+  color:#f5efe2;border-radius:var(--radius);padding:34px 20px;margin:26px 0;
+}
+.gatha .lines{font-size:1.15rem;letter-spacing:.2em;line-height:2.4}
+.gatha .mean{margin-top:16px;font-size:.9rem;opacity:.8;letter-spacing:.05em}
+
+footer{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:.84rem}
+@media (max-width:640px){
+  .sec-head .num{font-size:1.8rem}
+  header.hero h1{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">大智度论 · 释信谤品之余 / 释叹净品</div>
+  <h1>卷第六十三 · 交互式学习模块</h1>
+  <p class="sub">这一卷先讲「谤」：动一根舌头毁谤般若，为什么会一路连锁砸碎三宝、砸出无量罪；再讲「净」：从色到一切种智，为什么每个法都毕竟清净、无二无别——而所谓「空」，不过是「清净」的另一个名字。</p>
+  <div class="tagline">8 个主题 · 6 个学习步骤 · 31 组案例</div>
+</header>
+
+<nav class="toc" id="toc">
+<a href="#s1">① 全卷地图</a>
+<a href="#s2">② 舌头闯的祸</a>
+<a href="#s3">③ 四种病根</a>
+<a href="#s4">④ 不缚亦不解</a>
+<a href="#s5">⑤ 一切皆净</a>
+<a href="#s6">⑥ 心异罪异</a>
+<a href="#s7">⑦ 叹净连环问</a>
+<a href="#s8">⑧ 收官回顾</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 学习路径 ============ -->
+<div class="path-box">
+  <h2>学习路径（由易到难）</h2>
+  <p class="hint">按顺序勾选，进度会自动保存在浏览器里。每一步对应下方一个章节。</p>
+  <div id="steps">
+<div class="step-item" data-target="#s1"><label><input type="checkbox" data-step="1"><span class="no">1</span><span class="txt"><b>看懂全卷地图</b><span>分清「经」与「论」、两个品目，用时间轴建立整卷骨架</span></span></label></div>
+<div class="step-item" data-target="#s2"><label><input type="checkbox" data-step="2"><span class="no">2</span><span class="txt"><b>追踪一条罪业连锁链</b><span>破般若 → 破一切智 → 破三宝 → 破正见，亲手推演动口之罪如何放大</span></span></label></div>
+<div class="step-item" data-target="#s3"><label><input type="checkbox" data-step="3"><span class="no">3</span><span class="txt"><b>诊断四种病根</b><span>魔使、不信、恶知识、瞋慢——用模拟器拆解毁谤者是怎么炼成的</span></span></label></div>
+<div class="step-item" data-target="#s4"><label><input type="checkbox" data-step="4"><span class="no">4</span><span class="txt"><b>理解「不缚不解」</b><span>般若为何甚深难信：无所有性，所以既不束缚谁、也无处解脱</span></span></label></div>
+<div class="step-item" data-target="#s5"><label><input type="checkbox" data-step="5"><span class="no">5</span><span class="txt"><b>进入「一切皆净」的义理核心</b><span>三毒净、十二因缘净、有为无为净、三世净——空即是清净</span></span></label></div>
+<div class="step-item" data-target="#s8"><label><input type="checkbox" data-step="6"><span class="no">6</span><span class="txt"><b>收官回顾</b><span>带走判例思维（心异罪异）、叹净问答的节奏，与一张关键词地图</span></span></label></div>
+  </div>
+  <div class="progress-bar"><div id="pathBar"></div></div>
+  <div class="progress-text" id="pathText">0 / 0</div>
+</div>
+
+<!-- ============ 第1章 全卷地图 ============ -->
+<section class="chapter" id="s1">
+  <div class="sec-head"><span class="num">01</span><h2>全卷地图：两个品目，一条主线</h2></div>
+  <p class="sec-lead">读《大智度论》先看骨架再读肉。这一卷由前后两个品目拼成：前半是「释信谤品第四十一之余」——讲毁谤般若的罪与因；后半是「释叹净品第四十二」——从舍利弗到须菩提，连环赞叹「净」的甚深。一条主线贯穿：般若波罗蜜（以智慧到达彼岸的智慧度）到底「深」在哪里，谁信它、谁谤它、信与谤各得什么。</p>
+
+  <div class="card">
+    <h3>先分清「经」与「论」</h3>
+    <p>《大智度论》是龙树对《大品般若经》的注释。排版上凡标【经】的段落是佛与弟子的对话原文，凡标【论】的段落是龙树的解释——本卷的「论」非常好看，因为它几乎全用「问曰／答曰」写成，像一场连续的学术答辩会。读的时候可以把【经】当成「课堂笔记」，把【论】当成「课后答疑」。</p>
+    <div class="analogy">论中「经—论」的分工，像一份<b>带讲师旁白的录像回放</b>：先放一段原始对谈（经），然后讲师按暂停键逐个回放解释「刚才佛为什么这样答」（论）。先看回放再听讲解，比一头扎进对谈里轻松得多。</div>
+    <div class="plain">读法建议：先扫【经】的对白抓住问题，卡住就跳【论】——龙树大概率已经替你把疑问问出来了。</div>
+    <div class="case"><b>初次读佛经的体验：</b>小周在网上刷到一段《大品般若经》白话帖，看到「色不缚不解」直接划走了——他不知道这段话后面跟着龙树两千字的「问曰／答曰」答疑。如果他先翻到本卷【论】的部分，看到有人替他问出了「口业是破法，何以言“摄身口意业”？」这种一模一样的疑惑，就不会觉得这书是天书了——这正对应本卷「论」的体裁功能：先替你把疑问问出来，再一层层答。</div>
+  </div>
+
+  <div class="card">
+    <h3>前半卷：释信谤品之余——罪与因</h3>
+    <p>须菩提问出全卷第一个重头问题：光凭嘴巴造业，真能闯出这么大的祸吗？佛给了肯定答复，并开出「毁谤般若的四因缘」清单。龙树随后的「论」逐一拆解：什么是魔所使、五部分裂的声闻人为何「如刀伤心」、瞋恚者为何看不上说法人。</p>
+    <div class="plain">前半卷定罪：谤般若不是观点分歧，而是拆三宝的地基；至于病根，是下一章的四因缘。</div>
+    <div class="case"><b>办公室的一句传闻：</b>小刘没摸过某项目代码，只在茶水间说「那套架构肯定是外包瞎写的」，第二天全组都开始传「项目要黄」。他没写一行代码、没删一个文件——仅凭一句话，项目的信任基础就塌了。这正对应经中「以积集口业故，有是破法重罪」：不用动手，动口即可闯祸。</div>
+    <div class="case"><b>家族群转谣言：</b>舅舅在家族群转发「某疫苗芯片论」，配文「教科书都不敢写」，一年后侄女真生病了不敢去正规医院。舅舅没碰过侄女一根手指，但一句转发的「不信」，实实在在地改变了别人的命运轨迹——这正对应经文中「破世间正见故，则为破四念处④，乃至破一切种智⑤法」的连锁：摧毁的不只是一句话，而是听话者整套判断世界的坐标。</div>
+  </div>
+
+  <div class="card">
+    <h3>后半卷：释叹净品——连环的「净」</h3>
+    <p>舍利弗连续十几轮感叹「是净甚深」「是净明」「是净无垢」……，佛每轮只用四个字回应——「毕竟净故」，然后再补一句「何法净故」的具体理由。接着须菩提换一种问法：「我净故色净」，佛依然印证。最后落到菩萨行般若的「方便力」：布施时不觉得「我在布施」。</p>
+    <div class="quote">“世尊！是净甚深！”佛言：“毕竟净故。”<span class="src">—— 卷63原文</span></div>
+    <div class="plain">后半卷的节奏几乎是一首回旋曲：弟子换着词赞叹，佛始终回答同一件事——彻底地、究极地清净（毕竟净），所以才甚深。</div>
+    <div class="analogy">这种「一叹一证」的结构像<b>健身教练的「离心控制」训练</b>：学员换各种动作（推、拉、蹲），教练只喊同一个口令「慢放、控制」。动作在变，练的是同一块核心力量——舍利弗换着词叹，佛答的始终是「毕竟净」这一个核心。</div>
+    <div class="case"><b>老中医问诊：</b>实习生连报三种新仪器指标，说「这病太复杂了」，老中医只回一句「回到脉象上看」。三次追问，三次同一句回话——实习生这才明白，老师不是敷衍，而是在告诉他：万变的现象底下是同一个病机。这正对应「佛言：毕竟净故」的连环回答：不是没话说，而是把所有问题收摄到同一个实相上。</div>
+  </div>
+
+  <div class="card">
+    <h3>全卷六站地图（时间轴）</h3>
+    <p>把整卷压成六站，先建立整体印象，后面各章逐一展开：</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="t">第一站 · 罪的规模</div><div class="d">须菩提问「但以口业得如是罪耶」，佛开示十环节连锁（→ 第2章）</div></div>
+      <div class="tl-item"><div class="t">第二站 · 罪的病根</div><div class="d">毁谤四因缘清单，龙树逐条解剖（→ 第3章）</div></div>
+      <div class="tl-item"><div class="t">第三站 · 深在何处</div><div class="d">「不缚不解、无所有性」的遍历排比（→ 第4章）</div></div>
+      <div class="tl-item"><div class="t">第四站 · 净的铺开</div><div class="d">三毒净、十二因缘净、有为无为净、三世净（→ 第5章）</div></div>
+      <div class="tl-item"><div class="t">第五站 · 罪福判例</div><div class="d">出血与破像两组对照：心异罪异（→ 第6章）</div></div>
+      <div class="tl-item"><div class="t">第六站 · 叹净与方便</div><div class="d">两轮连环问答，落到「无所碍」（→ 第7-8章）</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第2章 舌头闯的祸 ============ -->
+<section class="chapter" id="s2">
+  <div class="sec-head"><span class="num">02</span><h2>舌头闯的祸：一条十环节的连锁链</h2></div>
+  <p class="sec-lead">世人的直觉是「打人才重、说话而已」。这一段专门纠正这个直觉：一个出家人诽谤深般若波罗蜜，会触发一条环环相扣的十环节连锁——从破一切智一路砸到无量忧苦。龙树还补了一句狠话：这人「自无急事，又无使作者，亦无所得」，纯属为舌头而疯狂。</p>
+
+  <div class="card">
+    <h3>经文原文：破法连锁</h3>
+    <div class="quote">“须菩提！若破般若波罗蜜，毁呰般若波罗蜜，则为破十方诸佛一切智；一切智破故，则为破佛宝，破佛宝故破法宝，破法宝故破僧宝；破三宝故，则破世间正见；破世间正见故，则为破四念处④，乃至破一切种智⑤法；破一切种智法故，则得无量无边阿僧祇⑥罪；得无量无边阿僧祇⑥罪已，则受无量无边阿僧祇⑥忧苦。”<span class="src">—— 卷63原文</span></div>
+    <p>阿僧祇（asamkhya，无数、无量数）是佛经里的天文级计数单位。这条链条的逻辑是「连坐式」的：般若是一切智的核心说明书，烧掉说明书就是烧掉佛的一切智，佛之智被否定则三宝整体失去根基，三宝塌了则世间正见（判断善恶的基本坐标）随之瓦解，正见瓦解则道品（四念处：观身、观受、观心、观法的四种修行功课）乃至一切种智（佛独有的圆满遍知）全部无从建立——所以罪不是「说错一句话」，而是拆掉整座楼的地基。</p>
+    <div class="plain">重，就重在传导：这句口业拆的是三宝与正见共用的承重结构，不是一句可收回的评论。</div>
+    <div class="analogy">论主说这罪像<b>在一座城市里拆承重墙</b>：你只动了自己家里那一面墙（一句谤言），但整栋楼（三宝）、这条街（世间正见）、整个城市的供水供电（道品与一切种智）都跟着出问题——动手极小，传导极深，这正是「无量无边」的由来。</div>
+    <div class="case"><b>拆迁队的电线杆：</b>装修工人图省事，锯掉了院子里一根「碍事」的金属杆，殊不知那是全区光缆的骨干桩——当晚三个小区断网、医院挂号系统瘫痪。他锯的只是一根杆，赔的是整张网络。这正对应经文「若破般若波罗蜜，毁呰般若波罗蜜，则为破十方诸佛一切智」：毁掉的是枢纽，不是普通零件。</div>
+    <div class="case"><b>散谣的up主：</b>某博主为流量做了期「某公益基金会黑幕」的视频，素材全是道听途说。基金会次月捐款腰斩，三个助学项目停摆。他没贪一分钱、没伤一个人，只是「说了段话」——但善法因他的话而坏。这正对应论中「是愚痴人自无急事，又无使作者，亦无所得，而自以舌故，作如是罪，是为大狂」：无利可图、无人指使，纯为口舌之快造业。</div>
+  </div>
+
+  <div class="card">
+    <h3>为什么「三业同摄」而不只管嘴</h3>
+    <p>有部众问龙树：毁谤明明是口业，经文为何说「摄身口意业」三样一起收摄？龙树的答复点出了修行的次第——<b>意业是口业之本</b>。</p>
+    <div class="quote">意业是口业之本，若欲摄口业，先摄意业。意业摄故，身口业亦善；身口业善，意业亦善。<span class="src">—— 卷63原文（论）</span></div>
+    <div class="plain">管嘴先管心：心里先起了瞋慢，嘴上才吐得出诽谤；单单闭嘴，心里的毒还在，迟早换个出口。</div>
+    <div class="analogy">三业的关系像<b>水龙头、水管与水塔</b>：口业是龙头，身业是水管，意业是水塔里的水。龙头关不严光换垫圈没用——得看水塔里装的是什么水。水净了，龙头水管里流出的才都净。</div>
+    <div class="case"><b>戒糖失败的老张：</b>老张决心戒奶茶，把外卖软件都删了（管身），可乐也当众宣布不喝（管口），但加班到晚上十点，脑子里全是「来一杯不过分吧」（意未摄）——三个月后他通过同事代购喝得比以前还多。这正对应「若欲摄口业，先摄意业」：不处理源头心念，只在行为层面围堵，终会决堤。</div>
+  </div>
+
+  <div class="card">
+    <h3>交互推演：亲手走一遍这条连锁</h3>
+    <p>点击节点或「下一步」，看一句口业如何一环扣一环地传导（原十环节，此处归并为六段）：</p>
+    <div class="demo-area">
+      <div class="flow-track" id="track63a"></div>
+      <div class="flow-detail" id="detail63a"></div>
+      <div class="flow-ctrl"><button class="tri-btn" id="prev63a">← 上一步</button> <button class="tri-btn" id="next63a">下一步 →</button></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第3章 四种病根 ============ -->
+<section class="chapter" id="s3">
+  <div class="sec-head"><span class="num">03</span><h2>四种病根：毁谤者是怎么炼成的</h2></div>
+  <p class="sec-lead">佛开出「毁谤深般若」的四因缘清单：为魔所使、不信深法、随恶知识、多行瞋恚自高轻人。龙树逐一解剖，还补了两个「反例」——有人跟了恶师却因烦恼薄而仍能信般若；有人利根无魔却因恶师而破。可见因缘不是单选题，是「叠加态」。</p>
+
+  <div class="card">
+    <h3>四因缘清单（经文原文）</h3>
+    <div class="quote">“是愚痴人为魔所使故，欲毁呰破坏深般若波罗蜜，是名初因缘。“是愚痴人不信深法，不信不解，心不得清净，是第二因缘故，是愚痴人欲毁呰破坏深般若波罗蜜。“是愚痴人与恶知识⑦相随，心没懈怠，坚着五受众⑧，是第三因缘故，是愚痴人欲毁呰破坏深般若波罗蜜。“是愚痴人多行瞋恚，自高轻人，是第四因缘故，是愚痴人欲毁呰破坏深般若波罗蜜。<span class="src">—— 卷63原文</span></div>
+    <p>恶知识（坏的师友、错误的信息源）与五受众（即五蕴：色受想行识，构成「人」的五种成分堆积）这两个音译/意译词，是理解此段的钥匙：跟错人 + 执着身心实有，是一对互相喂养的病根。</p>
+    <div class="analogy">四因缘像<b>免疫系统失守的四道缺口</b>：外部感染（魔使）、自身无抗体（不信）、天天待在污染源旁（恶知识）、长期熬夜发炎（瞋慢）。单一缺口未必致病，四个叠加，一场「毁谤」就发作了。</div>
+    <div class="plain">毁谤不是突发事件，是病程：四种因缘长期喂养后的总发作。</div>
+  </div>
+
+  <div class="card">
+    <h3>魔不是拿叉子的怪物</h3>
+    <p>龙树把「魔所使」讲得极实在：魔是「来入其心中，转其身口」——入侵点在心念。他还给出四魔分类，并举了一个惊人的例子：佛陀侍者阿难，佛三次问他「阎浮提乐，寿命亦乐」，他竟三次没接话——因为魔罩住了他。证初果的阿难尚且如此，何况凡夫。</p>
+    <div class="quote">如阿难，佛三问阎浮提乐，寿命亦乐，魔入身故，三不答佛。阿难得初道，犹为魔娆，何况凡人？<span class="src">—— 卷63原文（论）</span></div>
+    <div class="plain">魔力的运作方式是「借你的心说话」：那些突然冒出来的、特别顺口的贬损念头，未必是你深思熟虑的结论。</div>
+    <div class="analogy">魔入心像<b>手机被装了流氓推送</b>：系统还是你的系统，但每隔一阵就弹出一条「快看这个黑料」。你不点，它一直弹；你点了，它就接管你的注意力。阿难「三不答」就是推送恰好卡住了响应——修行者要做的不是砸手机，而是学会不点。</div>
+    <div class="case"><b>深夜的置顶评论：</b>小蔡凌晨两点刷到一条恶劣评论，突然「特别想」注册小号骂回去——那个念头强烈得像自己的主意。第二天白天再看，他完全不认识昨晚那个自己。这正对应「若魔若魔人来入其心中，转其身口」：瞋的念头来得不由自主，付诸身口才成业。</div>
+  </div>
+
+  <div class="card">
+    <h3>「如刀伤心」的声闻人</h3>
+    <p>龙树给毁谤者画了一幅历史肖像——声闻人（听闻教法、自求解脱的弟子）：佛灭五百年后，僧团分出五部，各部「求诸法决定相」——要一个字面上钉死的确定性。听到「诸法毕竟空」，就像刀子扎进心口：我修了一辈子的「决定法」，你说是空？</p>
+    <div class="quote">不知佛为解脱故说法，而坚着语言故，闻说般若诸法毕竟空⑩，如刀伤心！<span class="src">—— 卷63原文（论）</span></div>
+    <div class="plain">毁谤的深层心理是「把地图当成了疆土」：佛说法本是为了引人解脱，有人却执着文字本身实有，文字一旦被动摇，便如丧考妣。</div>
+    <div class="analogy">像<b>用了三十年某导航软件的老司机</b>：某天有人告诉他「这地图上画的国界线只是制图员的示意」，他勃然大怒——因为他把地图上的线当成了大地本身。般若说的「空」，动的不是大地（实相），只是他攥了三十年的那张纸。</div>
+    <div class="case"><b>背了十年菜谱的厨师：</b>老师傅参加新派研修班，听到「克数只是参考，看食材状态随手调」，当场翻脸：「没有标准克数还叫菜谱？」他练的是手感，护的却是那张写满克数的纸——这正对应「坚着语言故，闻说般若诸法毕竟空⑩，如刀伤心」：把指月的手指当成了月亮本身。</div>
+  </div>
+
+  <div class="card">
+    <h3>瞋相即是不信相</h3>
+    <div class="quote">瞋相者是不信相，是人刚强自高，轻贱说法人：“我智德如是，尚不能解，况汝愚贱而能知之？”<span class="src">—— 卷63原文（论）</span></div>
+    <p>注意这个心理学观察：龙树把「瞋恚」直接等同于「不信的外在相貌」。毁谤的动力常常不是义理分歧，而是地位受威胁——「我都懂不了的东西，你怎么配讲？」</p>
+    <div class="analogy">瞋恚与不信像<b>烟雾与报警器</b>：你听到的刺耳警报（不信的言论）多是瞋慢的烟触发的——散掉烟雾，比砸掉报警器有用。</div>
+    <div class="case"><b>组会上的学长：</b>研三学长在组会上打断本科生的文献汇报：「这模型我都没跑通过，你讲什么机理？」会后他私下承认根本没看完那篇论文。他维护的不是学术标准，是资历的面子——这正对应「自高轻人」：障碍不在对方讲得对不对，在我咽不下这口气。</div>
+    <div class="case"><b>家族群的二叔：</b>二叔看到侄子转发一篇营养学科普，回了一句「读几年书就敢教长辈吃饭了？」他没点开链接。知识本身他一秒都没评估——评估的是辈分秩序被冒犯的怒气。这正对应「瞋恚、憍慢多故，破般若波罗蜜」：慢心一起，判断力先下线。</div>
+  </div>
+
+  <div class="card">
+    <h3>交互实验：凑齐几个条件，一个人会开始毁谤？</h3>
+    <p>根据四因缘清单做一组思想实验。拨动下面的开关，看看「毁谤般若」这件事需要哪些条件凑齐——也看看龙树说的两个反例（烦恼薄者虽随恶师仍能信）如何体现。</p>
+    <div class="cond-row"><div class="name">被「魔」入心<small>瞋慢烦恼的念头不由自主地涌起</small></div><label class="switch"><input type="checkbox" id="c63-magic"><span class="slider"></span></label></div>
+    <div class="cond-row"><div class="name">不信深法<small>听到「毕竟空」本能排斥，心不得清净</small></div><label class="switch"><input type="checkbox" id="c63-faith"><span class="slider"></span></label></div>
+    <div class="cond-row"><div class="name">随恶知识<small>长期浸泡在否定般若的圈子/信息源里</small></div><label class="switch"><input type="checkbox" id="c63-bad"><span class="slider"></span></label></div>
+    <div class="cond-row"><div class="name">烦恼结使厚重<small>结使即烦恼：贪执瞋慢习气厚，缺乏对冲善根</small></div><label class="switch"><input type="checkbox" id="c63-thick"><span class="slider"></span></label></div>
+    <div id="condResult">拨动开关试试 ——</div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第4章 不缚亦不解 ============ -->
+<section class="chapter" id="s4">
+  <div class="sec-head"><span class="num">04</span><h2>不缚亦不解：般若为何「甚深难信」</h2></div>
+  <p class="sec-lead">须菩提问：般若到底深在哪、难信在哪？佛的回答是密密麻麻一组排比：「色不缚不解……檀波罗蜜不缚不解……四念处不缚不解……一切种智不缚不解」——理由全部一样：无所有性。龙树把这句咒语般的回答拆成人话。</p>
+
+  <div class="card">
+    <h3>先把两个词钉住：缚与解</h3>
+    <div class="quote">三毒是“缚”，三解脱门⑰是“解”。<span class="src">—— 卷63原文（论）</span></div>
+    <p>三毒＝贪、瞋、痴三种根本烦恼（捆住你的绳）；三解脱门＝空、无相、无愿三种观法（剪绳的剪刀）。寻常理解：先被捆，后剪开。但佛说「不缚不解」——绳与剪刀都谈不上。为什么？<b>绳是虚诳不实的</b>：它「从和合因缘生，无自性」——细看那条捆你的绳，是无数纤维条件性拧成的，没有一条独立的「绳自体」。</p>
+    <div class="plain">「不缚不解」不是说没感觉痛，而是说：那条捆你的绳，按死看，找不到一根实体的绳；绳既不实，「剪断」这件事也无从安立。</div>
+    <div class="analogy">像<b>半夜被「绳子」缠住脚惊醒</b>：开灯一看，是充电线绕在脚踝上。梦里它是巨蟒（缚），醒来找剪刀（解）——再定睛，线根本没有缠死结，抖一抖就脱落。「不缚不解」就是那个抖一抖的瞬间：既没有真的蟒，也不需要真的剪。</div>
+    <div class="case"><b>焦虑的「铁笼」：</b>小孟觉得「35岁必须买房」像铁笼般困住自己，为此失眠两年。某次跟朋友把账一算：首付缺口、父母养老、职业变动——所谓「必须」，是中介话术、同学攀比、父母期待三股线拧成的一根「绳」。看清单子的那一刻，笼子没有锁。这正对应「诸烦恼，虚诳不实，从和合因缘生，无自性故“无缚”」：烦恼的束缚感是真的，束缚的实体是找不到的。</div>
+    <div class="case"><b>「解套」的幻觉：</b>老郑总觉得「等我升职就解脱了」，升了职又觉得「等孩子上学就解脱了」。他一直把「解」设想成未来某个事件——但让他焦虑的那根「绳」每一轮都在换原料。这正对应论中「破是三毒故，三解脱门亦空」：若执着一扇「解脱之门」，门本身又成了新的绳。</div>
+  </div>
+
+  <div class="card">
+    <h3>佛自己给出的理由：无所有性</h3>
+    <div class="quote">“须菩提！色不缚不解⑭，何以故？无所有性⑮是色；受、想、行、识不缚不解，何以故？无所有性是受、想、行、识。<span class="src">—— 卷63原文</span></div>
+    <p>「无所有性」＝找不到一个可以抓在手里的固有本质。色（物质现象）、受想行识（感受、认知、意志、意识），从五蕴到六度、从十八空到一切种智，佛用同一个句式全部刷了一遍。这不是复读机，是在做「遍历」：任何一个法，无论凡圣、无论高低，拿来检查，结论都一样。</p>
+    <div class="analogy">这像<b>安检口的传送带</b>：无论包里装的是金条还是面包，过扫描仪时都呈现同一类 X 光影像结构。佛把「色→受想行识→六度→空→念处→一切智」整条流水线过了一遍，每一件行李扫出来的都是同一个结果：无所有性。</div>
+    <div class="plain">般若的「甚深」不在文句难，而在这个结论的反直觉：从最低的色法到最高的佛智，底层结构完全一致——都是缘起、都无自性。</div>
+  </div>
+
+  <div class="card">
+    <h3>好人与恶人的分水岭</h3>
+    <div class="quote">是时，须菩提知般若波罗蜜非甚深、非不甚深，如后品中说：“若谓般若波罗蜜甚深，则远离般若波罗蜜。”以是故白佛言：“世尊！恶人以般若波罗蜜甚深难解，非谓善人。”<span class="src">—— 卷63原文（论）</span></div>
+    <p>点睛之笔：深不深，不在般若那边，在人这边。「甚深难解」是恶人的体验报告；对具足善根者，般若并不是一座翻不过的山。论中还给了一张「难信者画像」：懈怠、少进、喜忘（健忘）、无巧便慧（缺乏善巧分辨的智慧）、系属于魔。</p>
+    <div class="plain">「甚深难解」不是般若的固有属性，而是读者状态的读数——同一部经，善根具足者读来只是实话。</div>
+    <div class="case"><b>健身房的两类会员：</b>同一套杠铃课程，天天久坐的小何练完直呼「反人类」，教练练完只是常规训练。杠铃没变，「难」是从小何的身体状况这边说的。这正对应「恶人以般若波罗蜜甚深难解，非谓善人」：难度随人自身的条件而迁。</div>
+    <div class="case"><b>报税软件的用户分层：</b>同一年度报税页面，自由职业者小袁觉得「表格深似海」，因为她的票据散落三个App、从没记账（喜忘、少进）；习惯每周末花十分钟对账的同行却十分钟填完。页面相同，深浅由人的准备状态决定——这正对应「不勤精进、不种善根、恶友相得、懈怠、少进、喜忘、无巧便慧，如此之人，实难信难解」。</div>
+  </div>
+
+  <details class="dict">
+    <summary>「不缚不解」的完整遍历清单<span class="hint">（经文原排比，可跳过）</span></summary>
+    <div class="body">
+      <p><b>五蕴：</b>色、受、想、行、识——不缚不解，无所有性。</p>
+      <p><b>六波罗蜜：</b>檀（布施）、尸罗（持戒）、羼提（忍辱）、毗梨耶（精进）、禅（禅定）、般若（智慧）——一一不缚不解。</p>
+      <p><b>诸空：</b>内空乃至无法有法空——不缚不解。</p>
+      <p><b>道品与智：</b>四念处乃至一切智、一切种智——不缚不解。</p>
+      <p><b>三际：</b>本际（过去际）、后际（未来际）、现在——色乃至一切种智，三际皆不缚不解。</p>
+      <p>结构提示：清单无论多长，理由只有一句——<b>无所有性</b>。这正是「遍历」的教学法：换任何一法来检查，结论不变。</p>
+    </div>
+  </details>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第5章 一切皆净 ============ -->
+<section class="chapter" id="s5">
+  <div class="sec-head"><span class="num">05</span><h2>一切皆净：空即是清净的另一个名字</h2></div>
+  <p class="sec-lead">如果说「不缚不解」是破，那「净」就是立。佛连说了三组石破天惊的「净」：淫怒痴净、十二因缘（从无明到老死的十二支因果链）支支净、有为净故无为净、三世互相净。每一句都在冲击常识——烦恼也「净」？龙树的注脚点破：所谓毕竟空、所谓毕竟清净，是同一件事，因为人怕「空」这个字，佛才方便说成「净」。</p>
+
+  <div class="card">
+    <h3>最惊世骇俗的三句：淫净、瞋净、痴净</h3>
+    <div class="quote">“复次，须菩提！淫净故色净乃至一切种智净。何以故？淫净、色净乃至一切种智净，不二不别。<span class="src">—— 卷63原文</span></div>
+    <p>注意：这不是说纵欲无妨。论里立刻有人发问：「佛说三毒是垢秽不净，此中云何言“淫欲等净故色等亦净”？」龙树的回答是——<b>佛说三毒实性清净</b>：三毒的本性（实性）是毕竟空的，就这层「本性」而言说是净；至于三毒的「表相」，仍是垢秽。就像镜子蒙尘：尘是尘（相），镜面的光洁从未被尘真正污染（性）。</p>
+    <div class="plain">烦恼的「衣服」脏，烦恼的「底子」空——说「三毒净」，说的是底子那层，不是给你纵容烦恼发许可证。</div>
+    <div class="analogy">像<b>乌云与天空</b>：乌云再厚，天空本身没有一块被真正染黑——云是暂时聚合的水汽（相垢），天空的「蓝」从未增减（性净）。修行不是消灭天空，是看穿云的来历。</div>
+    <div class="case"><b>心理咨询的「重组」：</b>来访者阿柯一直痛恨自己的暴脾气，越恨越炸。咨询师带他回头看：脾气背后是父亲的贬低、是学生时代的孤立——那一团火是几十年的因缘拧出来的，「不是我的本质」。当阿柯把怒气看作「条件的产物」而非「我这个人」，发作频率反而降了。这正对应「三毒实性清净故」：把烦恼视为缘起之物，恰恰是转化它的起点。</div>
+  </div>
+
+  <div class="card">
+    <h3>十二因缘：一支净，支支净</h3>
+    <div class="quote">“复次，须菩提！无明㉑净故诸行净，诸行净故识净，识净故名色净，名色净故六入净，六入净故触净，触净故受净，受净故爱净，爱净故取净，取净故有净，有净故生净，生净故老死净<span class="src">—— 卷63原文</span></div>
+    <p>十二因缘是佛陀描述「苦如何被制造出来」的流水线：无明（根本无知）→行→识→名色→六入（六根）→触→受→爱→取→有→生→老死。佛在这里说：这条制造苦的流水线本身，每一站都「净」——因为每一站的实性都不可得。接着链条继续延伸：老死净故，般若波罗蜜净，般若波罗蜜净故，乃至檀波罗蜜净；檀波罗蜜净故，内空净……一路推到一切种智净。<b>造苦的链条与解脱的智慧，在实相层面是同一种材料。</b></p>
+    <div class="plain">「老死净故，般若波罗蜜净」能一路推下去，正因流转与解脱共用同一种材料——无所有性。</div>
+    <div class="analogy">像<b>同一条河流的上游与下游</b>：上游是排污口（无明→生老死），下游是入海口（般若→一切种智），水质化学式同样是 H₂O。净与染的差别在「当下流着什么」，不在「水的本质」。</div>
+    <div class="case"><b>同一条生产线的两种产品：</b>一家玻璃厂用同一窑玻璃，白天吹医疗器械的安瓿瓶，晚上吹酒吧的酒杯。原料（实性）完全相同，成品用途天差地别。十二因缘与六度就是这窑炉的两班倒——这正对应「老死净故，般若波罗蜜净」：流转门与还灭门共用同一种「无所有性」的材料。</div>
+  </div>
+
+  <div class="card">
+    <h3>有为净故无为净：一对最奇怪的搭档</h3>
+    <div class="quote">有为法实相，即是无为法。<span class="src">—— 卷63原文（论）</span></div>
+    <p>有为法（有生灭造作的法，如情绪、事件、行动）与无为法（无生灭的法，如涅槃）在常识里是两个世界。论中给出两个论证：其一，在有为法中找常、乐、我、净「不可得」——这个「看清了不可得」本身，就是无为法；其二，因有为才立无为，名字互相依存，所以经说「有为净故无为净」，论释又云「无为法清净故有为法清净」。</p>
+    <div class="plain">看清「电影是光影」的那个明白，不在电影外，就在放映之中——有为法的真相就是无为。</div>
+    <div class="analogy">像<b>银幕与电影</b>：电影（有为）演尽生灭悲欢，银幕（无为）从不入戏，却也从未离开放映——换的是看的维度，不是换座位。</div>
+    <div class="case"><b>看破魔术的瞬间：</b>孩子看魔术师的「空中飞人」目瞪口呆（有为的幻境）；坐在侧台的灯光师从头到尾看见吊钢丝的走位（同一场景的无为视角）。灯光师没有离开剧场去看——他就在同一场演出里，只是看的方式不同。这正对应「有为法实相，即是无为法」：不是离开现象另找一个寂静处。</div>
+    <div class="case"><b>堵车时的两种心：</b>同一段晚高峰，小杜越堵越怒（在有为相里打转）；老司机打开播客，顺带观察自己怒气的起落——「哦，又上来了，又下去了」（于有为中见无常）。路没变、车流没变，变的是观察的层次。这正对应「知净行者，于诸法中，求常、乐、我、净不可得」：在流动中直接看见流动的真相。</div>
+  </div>
+
+  <div class="card">
+    <h3>三世净：过去已灭、未来未生、现在无住</h3>
+    <div class="quote">复次，有为法念念生灭，故无住时；住时无故，无现在世；三世空故，有为法空；有为法空故，无为法空。<span class="src">—— 卷63原文（论）</span></div>
+    <p>论中的时间分析极其锋利：过去已散灭（找不回）、未来未生（摸不着）、现在呢？「念念生灭，故无住时」——「现在」像一个永远踩不住的滑板，你刚说「现在」，它已经溜走。三世皆空，故有为空；有为空，故无为亦空。</p>
+    <div class="plain">过去已灭、未来未生、现在无住——三世各自成空，所以佛说「现在净故，过去、未来净」。</div>
+    <div class="analogy">想<b>拍下「现在」这张照片</b>：快门按下的刹那，画面已成过去；你永远只能拍到「刚刚」。所谓现在，是过去与未来之间一道踩不住的门槛——论中说得干脆：「有先有后，知有现在」，现在只是被前后两个影子夹出来的错觉。</div>
+    <div class="case"><b>语音条里的自己：</b>小姜回听自己昨天发的语音，觉得声音陌生；再听三年前的语音，简直换了个人。「昨天的我」已散灭，「明天的我」未生，「此刻的我」在话音落地时已成录音。这正对应「过去世破坏散灭无所有故空，未来世未生未有故空」——三世的「我」都在流动，没有一个定格可抓。</div>
+  </div>
+
+  <div class="card">
+    <h3>关键注脚：为什么换着词说「净」</h3>
+    <div class="quote">“毕竟空”即是“毕竟清净”；以人畏空，故言“清净”。<span class="src">—— 卷63原文（论）</span></div>
+    <p>这是全卷最体贴的一句话：众生怕「空」这个字，一听就慌，佛便把同一个实相唤作「清净」。论中还列出这个实相的一串别名——「如」「法性」「实际」「般若波罗蜜」「道」「无生无灭」「毕竟空」——无量无边的名字，指向同一处。</p>
+    <div class="analogy">像<b>同一味药的多个商品名</b>：成分表（实相）一模一样，包装上分别印着「空」「净」「如」「实际」——因为有的病人看到某个字就拒绝服用。医生（佛）按病人的忌口换标签，从不换药。</div>
+    <div class="case"><b>「重构」还是「裁员」：</b>公司内部信写「组织重构」，员工读出的是「裁员」，集体恐慌；HR 改口「人才升级」，同一件事，接受度立刻不同。语言标签直接决定心理反应——这正对应「以人畏空，故言清净」：说法者选词，是为听者着想，不是因为义理有两样。</div>
+  </div>
+
+  <div class="card">
+    <h3>四组「净」的对照</h3>
+    <p>佛在本卷连说四组净，各组打破一道常识边界：</p>
+    <div class="yuan-grid">
+      <div class="yuan-card"><span class="y-tag">烦恼边</span><h4>三毒净</h4><p><b>打破：</b>「贪瞋痴是脏的」——三毒<b>实性</b>清净，表相仍是垢。</p></div>
+      <div class="yuan-card"><span class="y-tag">流转边</span><h4>十二因缘净</h4><p><b>打破：</b>「苦的流水线是坏的」——从无明到老死，每一站实性不可得。</p></div>
+      <div class="yuan-card"><span class="y-tag">法类边</span><h4>有为净故无为净</h4><p><b>打破：</b>「造作与寂静是两个世界」——有为法的实相即是无为法。</p></div>
+      <div class="yuan-card"><span class="y-tag">时间边</span><h4>三世互相净</h4><p><b>打破：</b>「三世各有实体」——已灭、未生、无住，三世皆空。</p></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第6章 心异罪异 ============ -->
+<section class="chapter" id="s6">
+  <div class="sec-head"><span class="num">06</span><h2>心异罪异：同样一件事，为何有人得福有人得罪</h2></div>
+  <p class="sec-lead">有人问出全卷最尖锐的难题：犯五逆罪（杀父、杀母、杀阿罗汉、破和合僧、出佛身血五种极重罪）的人信般若能成佛吗？持戒精进的人不信般若会堕地狱吗？如果罪福不看行为看什么？龙树用两组对照故事回答：看心。这一章是全卷的「判例法」。</p>
+
+  <div class="card">
+    <h3>两组判例：出血与破像</h3>
+    <div class="quote">如调达㉕出佛身血，祇域㉖亦出佛身血；虽同一名出血，心异故，一人得罪，一人得福。如画作佛像，一人以像不好故破，一人以恶心故破；以心不同故，一人得福，一人得罪。<span class="src">—— 卷63原文（论）</span></div>
+    <p>调达即提婆达多（分裂僧团、欲害佛陀的反面人物），他让佛出血是想加害；祇域即耆域（佛时代的名医），他让佛出血是为放血治病。同样是「出佛身血」这个动作，一个五逆重罪，一个医者仁心。第二组：画师觉得佛像画得不够庄严，毁掉重画是恭敬；恶人出于憎恨砸毁是罪。</p>
+    <div class="plain">判定业性质的枢纽不在动作清单，在动作背后那颗心的方向——同一支笔，能开处方也能下毒。</div>
+    <div class="analogy">像<b>同一把手术刀</b>：外科医生划开病人胸口是救人，劫匪划开路人胸口是害人。法院绝不因为「都是持刀伤人」就判同样的刑——量刑要问动机与情境。论主的判例逻辑与此同构，但更深：连「福」的分量也由心的纯度决定。</div>
+    <div class="case"><b>删代码的两个人：</b>实习生小李深夜删掉了项目里三万行祖传代码，第二天被通报表扬——他反复验证后确认那是死代码，为的是给团队减负；同月另一公司的员工也删了三万行，被刑事立案——他是离职前泄愤。同样的 rm -rf，一个叫「重构」，一个叫「破坏」。这正对应「虽同一名出血，心异故，一人得罪，一人得福」。</div>
+    <div class="case"><b>拆圣诞树：</b>一月的两个邻居都在拆灯串：一位小心包好标签「明年再用」，一位连扯带踩扔进垃圾桶。动作几乎一样，一位是收藏的惜物，一位是泄愤的糟蹋。这正对应「画作佛像，一人以像不好故破，一人以恶心故破」：对象相同，心念给动作定性。</div>
+  </div>
+
+  <div class="card">
+    <h3>破般若的两种人（下限与上限）</h3>
+    <p>论中把「不信」分成层级：最重的是从根本上否定——「非是佛说，是魔若魔民所作」「虽是佛说，其中处处余人增益」；其次有人口说空而心著有（着心论议）——论主居然判「不名为破般若」，因为只是慧解未到，不是恶意诽谤。反过来，「信」也分两种：知实义之信得大果报，只信经卷文字之信得福较少。甚至五逆罪人阿阇世王（为夺王位杀父的君主），因遇佛陀与文殊师利（大智菩萨）这样的善知识，重罪得除，还受了成佛的授记。</p>
+    <div class="quote">如阿阇世王杀父之罪，蒙佛、文殊师利善知识故，除其重罪，得如所说般若果报，受无上道记。<span class="src">—— 卷63原文（论）</span></div>
+    <div class="plain">业的大门上写的不是「准入资格」，而是「心的方向」：连杀父者遇上真正的善缘都能转向，何况普通人；但披着修行外衣的邪见，会把持戒精进全部带偏。</div>
+    <div class="analogy">论中佛自己给了喻：<b>「如种苦种，虽复四大所成，皆作苦味」</b>——邪见像在土里埋了苦瓜籽，之后无论浇多少水（持戒）、施多少肥（精进），长出来的永远是苦果。反之，正见的种子即便瘦弱，结的也是甜瓜。</div>
+    <div class="case"><b>考纲里的两套辅导书：</b>学生小方用了一套「高考必考 500 考点」的盗版资料，每天背五小时（精进）、笔记工整（持戒），考完才发现考点是十年前的——努力全喂给了一个错误框架。这正对应「邪见罪重故，虽持戒等身口业好，皆随邪见恶心」：精进与持戒不自动校正方向，方向盘在见地里。</div>
+    <div class="case"><b>回头的下单者：</b>双十一凌晨，阿雷在直播间狂刷「全是骗局，主播就是骗钱的」——过后复盘，他发现自己其实没研究过商品，只是在那天被裁员、胸口憋着一团火。他与「冷静比价后差评」的买家说的可能是同一句话，业的性质却完全不同：一个从瞋火里喷出，一个从分别心里流出。这正对应「心异故」的判例原则——先审心，再审言。</div>
+  </div>
+
+  <div class="card">
+    <h3>交互练习：先审心，再审事</h3>
+    <p>下面每条都是日常场景，判断它更接近哪种业相。注意：这不是判罪工具，而是训练「看事先看心」的视角——本卷论主反复演示的正是这种审察方式。</p>
+    <div id="sorter63"></div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第7章 叹净连环问 ============ -->
+<section class="chapter" id="s7">
+  <div class="sec-head"><span class="num">07</span><h2>叹净连环问：舍利弗与须菩提的两轮冲锋</h2></div>
+  <p class="sec-lead">释叹净品是一套精密的双引擎问答机：舍利弗连发十来轮「是净X——毕竟净故」，每轮换一个赞叹词；随后须菩提改打「我净故色净」路线，佛依然印可。两人一个从「净的属性」问，一个从「我的空」问，最后共同落到菩萨行般若的「方便力」（善巧起用而不执实的方法力）。用问答链组件走一遍，最能体会这种节奏。</p>
+
+  <div class="card">
+    <h3>双引擎结构：谁在问，为什么换人</h3>
+    <p>论中解释：舍利弗已得「声闻波罗蜜」（解脱道的圆满），佛是「一切智人」，这两位对答，本该让菩萨们对般若生起贪着；所以舍利弗特意补上「是般若波罗蜜，于萨婆若㉘无益无损」（萨婆若即一切智），替菩萨们把这个贪着也拆掉。须菩提则是佛亲命说般若的法将，他说的话「不应求其因缘」，佛只负责印证。两位声闻弟子，一唱一和，把「净」从各个角度照了一遍。</p>
+    <div class="quote">舍利弗已问清净相，佛作证；今须菩提说清净相，佛亦为证。<span class="src">—— 卷63原文（论）</span></div>
+    <div class="plain">换人问、佛照印——「净」不因提问者不同而动摇：两位大弟子从两个方向抵达同一实相。</div>
+    <div class="case"><b>发布会上的双讲师：</b>产品发布会上，技术合伙人先连答十轮「这架构为什么稳」，每个答案都落回同一句「因为底层的冗余设计」；随后联合创始人换角度讲「用户为什么需要它」，讲的还是同一套底层。台下观众这才听懂：产品真正的护城河就一条，两人只是各自换角度照射。这正对应舍利弗与须菩提的两轮问答：换的是探照灯的位置，照的是同一个「毕竟净」。</div>
+  </div>
+
+  <div class="card">
+    <h3>问答链推演：从「我净」到「方便力」</h3>
+    <p>点击下面的节点，走完须菩提这一轮最完整的问答链——从「我净故色净」一路推到菩萨行般若时不生「我在布施」的念头。</p>
+    <div class="demo-area">
+      <div class="flow-track" id="track63"></div>
+      <div class="flow-detail" id="detail63"></div>
+      <div class="flow-ctrl"><button class="tri-btn" id="prev63">← 上一步</button> <button class="tri-btn" id="next63">下一步 →</button></div>
+    </div>
+    <div class="case"><b>匿名捐款被认出：</b>企业家老魏匿名资助了三所乡村小学，多年后被媒体认出。记者问他「捐了这么多图什么」，他愣了一下说「没想过这个问题，就是看到校舍照片睡不着觉」。他自己都没把「我在行善」当成一件事——这正对应经文所说的「以方便力故，不作是念」：不是压抑功劳感，而是「我施，与彼人」这类念头压根没在最重要的位置上生起。</div>
+  </div>
+
+  <div class="card">
+    <h3>「无益无损」：般若的终极超然</h3>
+    <div class="quote">“世尊！是般若波罗蜜，于萨婆若㉘无益无损！”佛言：“毕竟净故。”<span class="src">—— 卷63原文</span></div>
+    <p>萨婆若即一切智（佛的遍知智）。这句听起来像在贬低般若：它对佛智既没增益也没减损？论中给了两个妙喻：如梦如幻中，虽有得失，亦无益无损；又如虚空——万物皆依虚空而得成济（盖房、行路皆依空），却不能说虚空「做了什么」。檀波罗蜜（布施度）因般若而成为波罗蜜，般若本身却如虚空，无一物可得。</p>
+    <div class="plain">般若如虚空：万物依之而成，它却不因之增减——所以于萨婆若「无益无损」。</div>
+    <div class="analogy">像<b>登山者与空气</b>：登山者每一步都靠大气供氧（布施因般若而圆满），但账面上没有人给「空气」记功——空气无所得，也不因此不在。般若「无益无损」，说的正是这种「成就一切而不居功」的位置。</div>
+    <div class="case"><b>球队的无名中场：</b>复盘进球集锦时，镜头全在射手身上，只有教练的数据板记录着：那脚直塞前的三次无球拉扯。中场核心的「贡献值」无法换算成进球数——他让所有队友变好，自己却不在计分栏里。这正对应「檀波罗蜜因般若波罗蜜有所作，是故言般若波罗蜜无益无损」：成就他者，而不占据功劳位。</div>
+  </div>
+
+  <div class="card">
+    <h3>清净的别名谱系（翻转卡片）</h3>
+    <p>论中明说：这同一个实相「有种种名字」。点击卡片背面，看每个名字各自强调哪一面——以及它们为何是同一味药的不同包装。</p>
+    <div class="fn-grid" id="fnGrid63"></div>
+    <div class="case"><b>手机的一体多面：</b>同一部手机，在快递单上叫「收件电话」，在合同里叫「联系方式」，在支付软件里叫「验证终端」——名目随场景变，机器始终是那一台。这正对应「或名如、法性、实际，或名般若波罗蜜，或名道」：名字服务于此刻要解决的问题，本体不动。</div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 第8章 收官回顾 ============ -->
+<section class="chapter" id="s8">
+  <div class="sec-head"><span class="num">08</span><h2>收官回顾：带走一张术语地图</h2></div>
+  <p class="sec-lead">全卷读罢，把散落的名相收进一张地图。这张表不求全，只收本卷实际登场、且容易卡住阅读的关键词——左栏是术语，中栏是它在卷63里出现的语境，右栏是给你的一句人话。</p>
+
+  <div class="card">
+    <h3>本卷关键词对照表</h3>
+    <div class="table-wrap">
+      <table class="nine">
+        <thead><tr><th>名相</th><th>卷63 语境</th><th>通俗理解</th></tr></thead>
+        <tbody>
+          <tr><td>般若波罗蜜</td><td>全卷主角，被谤也被叹</td><td>以智慧到达彼岸；看清一切法无自性的那种明白</td></tr>
+          <tr><td>一切智 / 萨婆若</td><td>破般若则破一切智</td><td>佛的遍知智；音译「萨婆若」与意译「一切智」同物</td></tr>
+          <tr><td>一切种智</td><td>不缚不解遍历的终点</td><td>佛圆满遍知一切法相的智，比一切智更穷尽</td></tr>
+          <tr><td>阿耨多罗三藐三菩提</td><td>净果亦净段</td><td>无上正等正觉——佛果的完整名称</td></tr>
+          <tr><td>五众 / 五受众</td><td>毁谤第三因缘坚着五受众⑧</td><td>即五蕴（色受想行识），堆成「一个人」的五种成分</td></tr>
+          <tr><td>阿僧祇</td><td>得无量无边阿僧祇⑥罪</td><td>无数，佛经的天文级计数单位</td></tr>
+          <tr><td>恶知识</td><td>毁谤第三因缘</td><td>坏师友、错误的信息环境——「知识」此处指师友</td></tr>
+          <tr><td>毕竟空</td><td>论注：毕竟空即毕竟清净</td><td>彻头彻尾、无一处例外的空；换个标签叫「毕竟净」</td></tr>
+          <tr><td>无所有性</td><td>不缚不解的统一理由</td><td>找不到可抓的固有本质——检查每个法都得出同一结论</td></tr>
+          <tr><td>十二因缘</td><td>十二支辗转皆净</td><td>无明→行→识→名色→六入→触→受→爱→取→有→生→老死：苦的流水线</td></tr>
+          <tr><td>四念处</td><td>破正见连锁中的一环</td><td>观身、观受、观心、观法四种基本功</td></tr>
+          <tr><td>方便力</td><td>菩萨行般若的诀窍</td><td>善巧的方法力：即知毕竟空，仍善用分别引导众生</td></tr>
+          <tr><td>调达 / 祇域</td><td>出血判例</td><td>提婆达多（害佛者）与耆域（名医）：同施出血，心异罪福异</td></tr>
+          <tr><td>五逆罪</td><td>问难所举的极重罪人</td><td>杀父、杀母、杀阿罗汉、破和合僧、出佛身血五种极重罪</td></tr>
+          <tr><td>有余 / 无余涅槃</td><td>叹净品的「净明」「不相续」</td><td>烦恼已尽而身命尚在（有余）；身命亦尽、不再相续（无余）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>全卷三句话收束</h3>
+    <p><b>一、谤由心起，罪沿链走。</b>一句口业能连锁砸穿三宝与正见，是因为它毁掉的是枢纽不是零件；而枢纽被砸的起点，往往是瞋慢之心而非义理之争。</p>
+    <p><b>二、深不深，看你带着什么来。</b>般若本身非甚深非不甚深——懈怠、恶友、不种善根的人觉得它深，具足善根的人觉得它只是实话。</p>
+    <p><b>三、空与净是同一味药。</b>从色到一切种智，从三毒到十二因缘，检查到底都是无所有性；佛怕你怕「空」，才给它换了「净」的包装。带着这张地图，你可以回去重读任何一段原文了。</p>
+    <div class="quote">“须菩提！是名菩萨摩诃萨行般若波罗蜜，方便力故无所碍。”<span class="src">—— 卷63原文</span></div>
+    <div class="plain">全卷最后的落点：以方便力行般若，于一切法无所碍——知空，而不碍善用。</div>
+    <div class="case"><b>期末合上笔记本：</b>考研人小唐把二十页笔记缩成三张卡片才敢进考场：一张公式（罪链结构），一张误区（深浅在人不在法），一张同义词表（空＝净＝如）。考场上遇到没背过的题，她靠三张卡片现场推。这正对应本章的收束方式：不带走全部细节，带走能重新生成细节的骨架。</div>
+    <div class="case"><b>导游的最后一站：</b>博物馆讲解员收尾时不再讲展品，只带游客回到大厅地图前：「您已经走过的八个厅，其实都在讲同一件事——人心如何看待真实。」游客回头望向长长的走廊，忽然看清了整栋建筑的形状。这正对应本模块的设计：八个章节是八条展线，出口处值得回头看一眼全卷的骨架。</div>
+  </div>
+
+  <div class="divider"></div>
+</section>
+
+</div>
+
+<footer>
+基于《大智度论》卷第六十三（split/63.md 原文译文对照版）制作 · 交互式学习模块<br>比喻仅作理解辅助，法义以原文为准
+</footer>
+
+<script>
+/* ===== 学习路径进度（固定，勿改） ===== */
+const STUDY_KEY='dazhidulun63-study-progress';
+function loadProgress(){try{return JSON.parse(localStorage.getItem(STUDY_KEY))||{}}catch(e){return{}}}
+function saveProgress(p){localStorage.setItem(STUDY_KEY,JSON.stringify(p))}
+function renderPath(){
+  const p=loadProgress();
+  const steps=document.querySelectorAll('#steps input');
+  let done=0;
+  steps.forEach(cb=>{
+    cb.checked=!!p[cb.dataset.step];
+    cb.closest('.step-item').classList.toggle('completed',cb.checked);
+    if(cb.checked)done++;
+    const item=cb.closest('.step-item');
+    const target=item.dataset.target;
+    if(target){
+      const link=document.querySelector('#toc a[href="'+target+'"]');
+      if(link)link.classList.toggle('done',cb.checked);
+    }
+  });
+  document.getElementById('pathBar').style.width=(steps.length?done/steps.length*100:0)+'%';
+  document.getElementById('pathText').textContent=done+' / '+steps.length;
+}
+document.querySelectorAll('#steps input').forEach(cb=>{
+  cb.addEventListener('change',()=>{
+    const p=loadProgress();p[cb.dataset.step]=cb.checked;saveProgress(p);renderPath();
+  });
+});
+
+/* ===== 流程推演组件（通用，勿改） ===== */
+function initStepper(trackId,detailId,prevId,nextId,data){
+  let idx=0;
+  const track=document.getElementById(trackId),detail=document.getElementById(detailId);
+  function render(){
+    track.innerHTML=data.map((c,i)=>'<div class="flow-node '+(i===idx?'active':i<idx?'past':'')+'">'+c.t+'</div>').join('');
+    track.querySelectorAll('.flow-node').forEach((n,i)=>n.onclick=()=>{idx=i;render();});
+    detail.innerHTML=data[idx].d;
+  }
+  if(prevId)document.getElementById(prevId).onclick=()=>{idx=Math.max(0,idx-1);render();};
+  if(nextId)document.getElementById(nextId).onclick=()=>{idx=Math.min(data.length-1,idx+1);render();};
+  render();
+}
+
+/* ===== 归类练习组件（通用，勿改） ===== */
+function initSorter(areaId,items){
+  const area=document.getElementById(areaId);
+  area.innerHTML=items.map((t,i)=>
+    '<div class="tri-row"><div style="flex:1;min-width:200px;font-size:.95rem">'+t.a+'</div>'+
+    '<div class="acts">'+t.opts.map(o=>'<button class="tri-btn" data-i="'+i+'" data-v="'+o+'">'+o+'</button>').join('')+'</div>'+
+    '<div class="tri-exp" id="triExp'+i+'">✓ 正确答案：'+t.ans+' —— '+t.exp+'</div></div>'
+  ).join('');
+  area.querySelectorAll('.tri-btn').forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.i,v=b.dataset.v,t=items[i];
+      b.closest('.tri-row').querySelectorAll('.tri-btn').forEach(x=>{
+        x.classList.remove('correct','wrong');
+        if(x.dataset.v===t.ans)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      document.getElementById('triExp'+i).classList.add('show');
+    };
+  });
+}
+
+/* ===== 本章定制交互 ===== */
+/* 1) 罪业连锁推演（第2章） */
+initStepper('track63a','detail63a','prev63a','next63a',[
+  {t:'① 破般若',d:'<b>起点：</b>一个在佛法中出家受戒的人，毁呰深般若波罗蜜、不肯接受——全程只动了一条舌头。'},
+  {t:'② 破一切智',d:'<b>传导：</b>般若宣示诸法实相，谤般若即等同破十方诸佛的一切智——枢纽被拆。'},
+  {t:'③ 破三宝',d:'<b>扩大：</b>一切智破故破佛宝，佛宝破故破法宝、僧宝——三宝一体塌方。'},
+  {t:'④ 破正见',d:'<b>下沉：</b>三宝破故破世间正见——世人判断善恶的公共坐标随之瓦解。'},
+  {t:'⑤ 破道果',d:'<b>到底：</b>正见破故破四念处，乃至破一切种智法——整个修行体系失去地基。'},
+  {t:'⑥ 无量罪苦',d:'<b>结算：</b>得无量无边阿僧祇罪，受无量无边阿僧祇忧苦。动手极小，传导极深——这就是「重罪」的算法。'}
+]);
+
+/* 2) 毁谤四因缘模拟器（第3章） */
+(function(){
+  const ids=['c63-magic','c63-faith','c63-bad','c63-thick'];
+  const box=document.getElementById('condResult');
+  function upd(){
+    const s=ids.map(i=>document.getElementById(i).checked);
+    const on=s.filter(Boolean).length;
+    if(on===0){box.className='';box.innerHTML='当前四种因缘都不现前——健康基线。但论中提醒：阿难证初果尚且被魔娆，凡夫没有永久免疫。';return;}
+    if(!s[1]&&!s[3]){box.className='';box.innerHTML='<b>仍能信般若：</b>对应论中「有人虽属恶知识，诸结使薄，故勤精进，能信般若波罗蜜」——即便恶友在侧'+(s[2]?'（开关③开着）':'')+'，只要不坚执不信、烦恼轻薄，信心仍可守护。';return;}
+    if(s[1]&&s[3]){box.className='fail';box.innerHTML=(on===4?'<b>四因缘齐聚：</b>':'<b>毁谤因缘成熟：</b>')+'不信深法＋结使厚重'+(s[0]?'＋魔娆':'')+(s[2]?'＋恶知识':'')+'——论中「二事和合为一」的叠加态，毁谤几乎必然发生。';return;}
+    if(s[1]&&s[2]){box.className='fail';box.innerHTML='<b>随师而破：</b>对应「有人利根堪信，魔又不来，但随恶师教故，破般若」——自身未必不信，但长期跟随否定般若的师友，足以致破。';return;}
+    if(s[1]){box.className='';box.innerHTML='<b>单因子状态：</b>仅有「不信」，习气尚薄、恶友未随——因缘不具足，尚未发作。但论中警示「先生疑，后定心于空法生邪见」，疑是邪见的前奏。';return;}
+    box.className='';box.innerHTML='<b>带病修行：</b>习气厚重但未坚执不信——善根仍在，精进对治犹可守护信心，这正是修行的战场。';
+  }
+  ids.forEach(i=>document.getElementById(i).addEventListener('change',upd));
+  upd();
+})();
+
+/* 3) 先审心再审事 · 归类练习（第6章） */
+initSorter('sorter63',[
+  {a:'研究生小郑连刷三周「佛法皆骗局」的帖子，越看越信，转头在读书会上发难——他自己也说不清为什么这么上头',opts:['魔所使','不信深法','随恶知识','瞋慢自高'],ans:'魔所使',exp:'念头不受控地涌起并被裹挟，对应「若魔若魔人来入其心中，转其身口」。'},
+  {a:'聚会上阿斌一听「无自性」就摆手：「什么都没有，还奋斗什么？」他从没读过一页原文',opts:['魔所使','不信深法','随恶知识','瞋慢自高'],ans:'不信深法',exp:'未听先拒、心不得清净，对应「不信深法，不信不解」。'},
+  {a:'小雷本将信将疑，加入一个专门嘲讽经典的群三个月后，开始逐条转发群里的「扒皮文」',opts:['魔所使','不信深法','随恶知识','瞋慢自高'],ans:'随恶知识',exp:'长期浸泡在否定性信息环境里，对应「与恶知识⑦相随，心没懈怠」。'},
+  {a:'论坛大佬看到年轻博主讲般若，冷笑：「我研究二十年都没懂，你算什么？」连夜发长帖逐段嘲讽',opts:['魔所使','不信深法','随恶知识','瞋慢自高'],ans:'瞋慢自高',exp:'「我智德如是，尚不能解，况汝愚贱而能知之」——地位受威胁时慢心发作。'},
+  {a:'阿娟性情温和也爱读经，但两年来每周末都听一位坚称「这些经非佛说」的讲师授课，如今她也这么讲了',opts:['魔所使','不信深法','随恶知识','瞋慢自高'],ans:'随恶知识',exp:'对应「有人利根堪信，魔又不来，但随恶师教故，破般若」——自身条件不差，坏在师承。'}
+]);
+
+/* 4) 须菩提问答链推演（第7章） */
+initStepper('track63','detail63','prev63','next63',[
+  {t:'问：我净故色净',d:'<b>须菩提：</b>「我净故色净」——假名之「我」毕竟无所有，五蕴亦然，故我净则色净。'},
+  {t:'佛印可',d:'<b>佛：</b>「毕竟净故」——并给出理由：我无所有故，色无所有毕竟净。'},
+  {t:'问：圣果亦净',d:'<b>须菩提：</b>我净故，从须陀洹果（初果）到佛道皆净。佛答「自相空故」——无为法不说「无所有」，只说自相空。'},
+  {t:'问：般若于萨婆若',d:'<b>须菩提：</b>般若于萨婆若无益无损？佛答「法常住相故」——如虚空，成就一切而不居功。'},
+  {t:'方便力',d:'<b>佛说菩萨行：</b>行般若以方便力故，不作「我施与彼」之念——布施时不生施者、受者、所施物的实有分别。'},
+  {t:'无所碍',d:'<b>落点：</b>以内空乃至自相空，于一切法无所碍——知毕竟空，仍善用分别引导众生。'}
+]);
+
+/* 5) 清净别名翻转卡（第7章） */
+(function(){
+  const cards=[
+    {cn:'如 / 法性',sub:'万法的本来如此',back:'实相别名之一。<em>「如」＝像它本来的样子；「法性」＝一切法共通的底性。不因凡圣、不因时间而改动。</em>'},
+    {cn:'实际',sub:'实相的底线',back:'强调走到极处的边界之证。<em>修行实证到无可再退的地方，就是实际——名字不同，指向同一个无所有性。</em>'},
+    {cn:'道',sub:'通向解脱的路',back:'能通向涅槃的路也叫它。<em>路不是目的地，但路与目的地在实相中不二——所以「道」也是这清净的别名。</em>'},
+    {cn:'无生无灭',sub:'从时间维度说',back:'从时间轴描述实相。<em>过去已灭、未来未生、现在无住——「无生无灭」就是三世净的另一种说法。</em>'},
+    {cn:'毕竟空',sub:'破执的总名',back:'彻头彻尾、无一例外的空。<em>论中明说："毕竟空"即是"毕竟清净"——只是众生怕「空」字，佛才换标签。</em>'},
+    {cn:'般若波罗蜜',sub:'能证的智慧',back:'能照见这一切的智慧本身，也叫这同一个名字。<em>能照之智与所照之净，在实相中无二无别。</em>'}
+  ];
+  const g=document.getElementById('fnGrid63');
+  g.innerHTML=cards.map(c=>'<div class="fn-card"><div class="front"><div class="cn">'+c.cn+'</div><div class="sub">'+c.sub+'</div><div class="tap">点击翻面 ▸</div></div><div class="back">'+c.back+'</div></div>').join('');
+  g.querySelectorAll('.fn-card').forEach(c=>{c.onclick=()=>{c.classList.toggle('open');};});
+})();
+
+renderPath();
+</script>
+</body>
+</html>

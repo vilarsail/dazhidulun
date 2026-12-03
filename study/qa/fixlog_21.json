@@ -1,0 +1,14 @@
+[
+  {"id": "para:2", "verdict": "rejected", "change": "编辑白话章节描述行（split 中与古典品题成对），页面以古典品题 caption 呈现，属编辑导读自由", "evidence": "21.html caption「大智度论释初品中八背舍义第三十四(卷二十一)」"},
+  {"id": "para:3", "verdict": "rejected", "change": "「圣者龙树造」及其 > 白话注合成的短段，作者/译者行属版式自由，页面 caption 已呈现译者行", "evidence": "21.html caption「后秦龟兹国三藏鸠摩罗什译」"},
+  {"id": "para:96", "verdict": "rejected", "change": "编辑白话章节描述行，与「九相义第三十五」品题成对，属编辑导读自由", "evidence": "21.html caption「大智度论释初品中九相义第三十五」"},
+  {"id": "para:168", "verdict": "rejected", "change": "编辑白话章节描述行，与「八念义第三十六之一」品题成对，属编辑导读自由", "evidence": "21.html caption「大智度论释初品中八念义第三十六之一」"},
+  {"id": "para:268", "verdict": "rejected", "change": "卷尾白话对照行，页面以「—— 大智度论卷第二十一 终 ——」变体 caption 覆盖其职能", "evidence": "21.html 卷尾 caption"},
+  {"id": "caption:1", "verdict": "applied", "change": "build_21.py 壹章 emit_range 起点由 i_body 前移至 i_title，品题块「大智度论释初品中八背舍①义第三十四(卷二十一)」随 caption_set 正常渲染", "evidence": "apply_fix GATE PASS，captions_html 首项命中"},
+  {"id": "caption:2", "verdict": "applied", "change": "卷尾 caption 补「大智度论」前缀：「—— 卷第二十一 终 ——」→「—— 大智度论卷第二十一 终 ——」", "evidence": "apply_fix GATE PASS"},
+  {"id": "round:1", "verdict": "applied", "change": "回合2开篇领读原为后续净背舍单元文案，改为承问转入式：「答前问：但内坏色相、外色不能坏——取未来死相况今身易观……由此转出第三背舍：不净中作净观」", "evidence": "packet_21 round1 lead 与所锚二胜处之问相符"},
+  {"id": "round:4", "verdict": "applied", "change": "回合5领读改为承实观/得解观之问：「答前问：三背舍、八胜处、十一切处有实观亦有得解观……承此入后五背舍」", "evidence": "packet_21 round4 lead 与实观/得解观之问相符"},
+  {"id": "round:5", "verdict": "applied", "change": "回合6领读改为承无色定之异问：「答前问：无色定与无色背舍之异——凡夫得定名无色……承此立第八背舍」", "evidence": "packet_21 round5 lead 与无色定亦尔之问相符"},
+  {"id": "round:9", "verdict": "applied", "change": "一切处回合1领读改为承不立一切处之问：「答前问：无所有处无物可广亦不得乐、非有想非无想处心钝难得取相……」", "evidence": "packet_21 round9 lead 与无所有/非想之问相符"},
+  {"id": "round:15", "verdict": "applied", "change": "九相十想回合5领读改为承九相性/缘/摄之问：「答前问：九相取相性、缘欲界身、色阴摄……承此连环开门」", "evidence": "packet_21 round15 lead 与是九相有何性之问相符"}
+]

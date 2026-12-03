@@ -1,0 +1,5 @@
+[
+  {"id": "chain:13", "verdict": "applied", "change": "build_68.py:49 链标签「八喻舍深取浅」→「七喻舍深取浅」；同页导言（:336）与共读路径（:352）的「八喻」一并改「七喻」以保持页面一致", "evidence": "split/68.md 段 171-211 逐数核对恰为七喻（狗、象迹、海/牛迹、帝殿/日月、轮王/小王、百味/谷饭、摩尼/水精），领读末尾亦自言「七喻连发」；重建后 chains=21/rounds=10 与修复前一致"},
+  {"id": "para:222", "verdict": "rejected", "change": "无需修改：卷末题写法变体「大智度论第六十八卷」，正题段 221「大智度论卷第六十八」已由页面 caption 命中（missing_paras 为空），变体不构成内容缺失", "evidence": "fixplan static 项注记 captions_html[3] 已含「大智度论卷第六十八」；missing_paras=[]"},
+  {"id": "static:para:222", "verdict": "rejected", "change": "同 para:222：卷末题重复变体，正题已命中，属检查器应并入卷题类豁免的变体", "evidence": "captions_html[3] 含「大智度论卷第六十八」；missing_paras=[]"}
+]

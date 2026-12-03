@@ -1,0 +1,10 @@
+[
+  {"id": "para:1", "verdict": "applied", "change": "十想品题行「大智度论初品中十想释论第三十七(卷二十三)」此前整缺（静态包误归 SHORT-PARA），壹章 emit_range 起点前移至 i_title 后品题随 caption 渲染，逐字命中", "evidence": "23.html caption 逐字含「大智度论初品中十想释论第三十七(卷二十三)」；static para:1 清零"},
+  {"id": "para:2", "verdict": "rejected", "change": "编辑白话章节描述行，与古典品题成对，属编辑导读自由", "evidence": "23.html caption 十想品题"},
+  {"id": "para:3", "verdict": "rejected", "change": "「圣者龙树造」与 > 白话注合成短段，作者/译者行属版式自由，页面 caption 已呈现译者行", "evidence": "23.html caption 译者行"},
+  {"id": "para:150", "verdict": "rejected", "change": "十一智小节的编辑白话章节描述行（含丹本按语），页面以「大智度初品中十一智释论第三十八(丹云…)」古典品题 caption 呈现，属编辑导读自由", "evidence": "23.html caption 十一智品题"},
+  {"id": "para:258", "verdict": "rejected", "change": "卷尾白话对照行，页面以「—— 大智度论卷第二十三 终 ——」变体 caption 覆盖其职能", "evidence": "23.html 卷尾 caption"},
+  {"id": "caption:1", "verdict": "applied", "change": "卷尾 caption 补「大智度论」前缀：「—— 大智度论卷第二十三 终 ——」", "evidence": "apply_fix GATE PASS"},
+  {"id": "caption:0", "verdict": "applied", "change": "十想部分整缺品题：壹章 emit_range 起点由 i_fa 前移至 i_title，补入「大智度论初品中十想释论第三十七(卷二十三)」caption（十想 chains 1-44 之前）", "evidence": "23.html captions_html 首项为十想品题"},
+  {"id": "round:16", "verdict": "applied", "change": "十一智回合1开篇领读原为后续世智假智单元文案，改为承问转入式：「答前问：知他心心数法，何以但名知他心？——心是主故……承此说世智假智」", "evidence": "packet_23 round16 lead 与知他心之问相符"}
+]

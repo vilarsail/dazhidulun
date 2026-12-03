@@ -1,0 +1,32 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "该段为品题/卷题的白话编译语（split md 中 > 引注，EDITORIAL 类）；页面以原品题/卷题 caption 呈现，属版式自由/编辑改写，非正文缺失",
+    "evidence": "页面 caption「大智度论释习相应品第三之余(卷三十七)」已呈现原品题"
+  },
+  {
+    "id": "para:300",
+    "verdict": "rejected",
+    "change": "该段为卷末「大智度论卷第N完」白话编译语；页面以「—— 大智度论卷第N 终 ——」caption 变体覆盖（本次已补「大智度论」前缀使品题对照命中），非正文缺失",
+    "evidence": "build_37.py volend caption 已改为「—— 大智度论卷第三十七 终 ——」"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_37.py:634 volend caption 补「大智度论」前缀",
+    "evidence": "apply_fix GATE PASS"
+  },
+  {
+    "id": "chain:5",
+    "verdict": "applied",
+    "change": "build_37.py NANnan 增「问曰：如〈随喜品〉中说」（chain5/qcard0），问卡显示「问难」，与 rail「难：随喜品念诸佛，云何不合」一致；链数/轨数不变",
+    "evidence": "split/37.md:39 引〈随喜品〉经文反难「萨婆若不与三世合」，确为问难；37.html ch-5 现渲染「问难」"
+  },
+  {
+    "id": "chain:6",
+    "verdict": "applied",
+    "change": "build_37.py NANnan 增「问曰：菩萨亦念」（chain6/qcard1）",
+    "evidence": "split/37.md:47 以「我当得萨婆若即是与未来合」反诘经说；37.html ch-6 现渲染「问难」"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "para:2",
+    "verdict": "rejected",
+    "change": "核实 split/48.md 第5行：该段为「> 」引注的编辑白话对照行（品题/卷题的白话编译语），与古典品题/卷题成对，页面以古典 caption 呈现同位信息，属编辑导读自由/版式自由，非正文缺失（L3 古典卷题「大智度论释四念处①品第十九(卷四十八)龙树菩萨造后秦龟兹国三藏鸠摩罗什译」已在页面 caption 呈现）",
+    "evidence": "split/48.md L3/L5 成对"
+  },
+  {
+    "id": "caption:1",
+    "verdict": "applied",
+    "change": "build_48.py 卷尾 caption 补全串：「—— 卷第四十八 终 ——」→「—— 大智度论卷第四十八(释第十九品) 终 ——」（对应 split L431 古典卷题，括注后缀须全串命中）",
+    "evidence": "构建 OK，GATE PASS"
+  },
+  {
+    "id": "caption:2",
+    "verdict": "applied",
+    "change": "build_48.py 卷尾增补第二行 caption「—— 大智度论卷第四十八（解释第十九品） 白话对照 终 ——」（对应 split L433 白话卷题，全角括注与 L431 半角括注为两个不同源 cap，norm 不归一括号，须分别命中）",
+    "evidence": "构建 OK，GATE PASS"
+  }
+]
